@@ -1,69 +1,179 @@
-import Image from "next/image";
+import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, GitBranch, Layers3, MoveUpRight, Sparkles, WandSparkles } from "lucide-react";
+import Link from "next/link";
+import { AnimatedButton } from "@/registry/components/animated-button";
+import { GlowCard } from "@/registry/components/glow-card";
+import { TextReveal } from "@/registry/components/text-reveal";
+import { ComponentPreview } from "@/components/previews/component-preview";
+import { registryItems } from "@/lib/registry";
+
+const categories = [
+  { name: "Buttons", count: "01", detail: "Actions with a little momentum", icon: MoveUpRight, href: "/components?category=Buttons" },
+  { name: "Text", count: "01", detail: "Words that know when to move", icon: WandSparkles, href: "/components?category=Text" },
+  { name: "Cards", count: "01", detail: "Surfaces with a softer edge", icon: Layers3, href: "/components?category=Cards" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <section className="hero-section">
+        <div className="hero-grid-line" aria-hidden="true" />
+        <div className="hero-content">
+          <div className="hero-copy">
+            <span className="eyebrow"><span className="eyebrow-dot" /> OPEN SOURCE MOTION COMPONENTS</span>
+            <h1>Interfaces<br />with <span>a pulse.</span></h1>
+            <p className="hero-description">
+              Considered React components for the moments that make an interface feel unmistakably alive.
+            </p>
+            <div className="hero-actions">
+              <Link className="button-primary" href="/components">Explore components <ArrowUpRight aria-hidden="true" size={15} /></Link>
+              <Link className="button-quiet" href="/docs">Read the docs <ArrowRight aria-hidden="true" size={14} /></Link>
+            </div>
+            <div className="hero-footnote">
+              <span className="status-pulse" /> Built in the open
+              <span className="footnote-divider" />
+              Copy, adapt, make it yours
+            </div>
+          </div>
+
+          <div className="hero-art" aria-label="Animated component preview">
+            <div className="art-orbit orbit-one" aria-hidden="true" />
+            <div className="art-orbit orbit-two" aria-hidden="true" />
+            <div className="art-coordinate coordinate-top">FIG. 001 <span>MICRO-INTERACTIONS</span></div>
+            <div className="hero-specimen">
+              <div className="specimen-header">
+                <span className="specimen-leds"><i /><i /><i /></span>
+                <span>reigns / playground</span>
+                <span className="specimen-live"><i /> LIVE</span>
+              </div>
+              <div className="specimen-content">
+                <div className="specimen-index"><span>01</span> THE FIRST IMPRESSION</div>
+                <TextReveal
+                  className="specimen-title"
+                  delay={0.15}
+                  stagger={0.08}
+                  text="Make every interaction count."
+                />
+                <p className="specimen-caption">A little movement. A lot of intention.</p>
+                <AnimatedButton className="specimen-button">Feel the difference</AnimatedButton>
+              </div>
+              <div className="specimen-footer">
+                <span>SPRING / 420</span>
+                <span>RESPECTS REDUCED MOTION <i /></span>
+              </div>
+            </div>
+            <div className="floating-note note-left"><span className="note-dot" /> Motion, never noise</div>
+            <div className="floating-note note-right"><span>0.24</span> sec / response</div>
+            <div className="art-coordinate coordinate-bottom">40° 43′ 55.3″ N <span>MADE FOR THE DETAILS</span></div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <a aria-label="Scroll to the component collection" className="scroll-cue" href="#collection"><ArrowDown aria-hidden="true" size={14} /></a>
+        <span className="hero-side-note">A SMALL LIBRARY WITH ROOM TO GROW</span>
+      </section>
+
+      <section className="collection-section" id="collection">
+        <div className="section-container">
+          <div className="section-heading-row">
+            <div>
+              <span className="eyebrow"><span className="eyebrow-dot" /> THE STARTING SET</span>
+              <h2>Three good places<br /><span>to begin.</span></h2>
+            </div>
+            <div className="section-heading-aside">
+              <p>Not a hundred things you don’t need. Just a few carefully made pieces, ready for your codebase.</p>
+              <Link className="inline-link" href="/components">Browse all components <ArrowUpRight aria-hidden="true" size={14} /></Link>
+            </div>
+          </div>
+
+          <div className="home-component-grid">
+            {registryItems.map((item, index) => (
+              <article className={`home-component-card home-card-${index + 1}`} key={item.name}>
+                <div className="home-card-preview"><ComponentPreview name={item.preview.component} /></div>
+                <div className="home-card-meta">
+                  <div>
+                    <span>{item.category} / 0{index + 1}</span>
+                    <h3><Link href={item.documentation.route}>{item.title}</Link></h3>
+                  </div>
+                  <Link aria-label={`View ${item.title}`} className="round-arrow" href={item.documentation.route}>
+                    <ArrowUpRight aria-hidden="true" size={15} />
+                  </Link>
+                </div>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="categories-section">
+        <div className="section-container categories-layout">
+          <div className="categories-intro">
+            <span className="eyebrow"><span className="eyebrow-dot" /> A LITTLE ORDER</span>
+            <h2>Find your<br /><span>starting point.</span></h2>
+            <p>Each piece belongs to a growing family. Start with what your interface needs today.</p>
+          </div>
+          <div className="category-list">
+            {categories.map(({ icon: Icon, ...category }) => (
+              <Link className="category-row" href={category.href} key={category.name}>
+                <span className="category-icon"><Icon aria-hidden="true" size={18} /></span>
+                <span className="category-description"><strong>{category.name}</strong><small>{category.detail}</small></span>
+                <span className="category-count">{category.count}</span>
+                <ArrowUpRight aria-hidden="true" className="category-arrow" size={16} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="installation-section">
+        <div className="section-container installation-layout">
+          <div className="installation-copy">
+            <span className="eyebrow"><span className="eyebrow-dot" /> YOUR CODE, YOUR RULES</span>
+            <h2>Keep the source.<br /><span>Make it yours.</span></h2>
+            <p>Reigns components are designed to live in your project. No black boxes, no runtime dependency on our site. Just the code you choose and the freedom to change it.</p>
+            <Link className="text-link" href="/docs">How installation works <ArrowRight aria-hidden="true" size={14} /></Link>
+          </div>
+          <GlowCard className="install-card">
+            <div className="install-card-top"><span><i /> READY WHEN YOU ARE</span><span>01 — 03</span></div>
+            <div className="install-command"><span className="command-sign">$</span> npm install motion</div>
+            <div className="install-file">
+              <span className="file-icon"><Boxes aria-hidden="true" size={16} /></span>
+              <div><strong>animated-button.tsx</strong><small>src/registry/components/</small></div>
+              <ArrowUpRight aria-hidden="true" size={15} />
+            </div>
+            <div className="install-card-foot"><span>Copy into your project</span><span className="green-check">✓</span></div>
+          </GlowCard>
+        </div>
+      </section>
+
+      <section className="principles-section">
+        <div className="section-container">
+          <div className="principles-heading">
+            <span className="eyebrow"><Sparkles aria-hidden="true" size={13} /> A FEW THINGS WE BELIEVE</span>
+            <h2>Motion should<br /><span>mean something.</span></h2>
+          </div>
+          <div className="principle-cards">
+            <article><span>01 / PURPOSEFUL</span><h3>Every motion<br />has a reason.</h3><p>Movement guides attention, confirms an action, or brings a little joy. Nothing just wiggles.</p></article>
+            <article><span>02 / CONSIDERED</span><h3>Accessible by<br />default.</h3><p>Reduced-motion preferences matter. Interaction should feel good for everyone.</p></article>
+            <article><span>03 / YOURS</span><h3>Open source.<br />Open ended.</h3><p>Read it, remix it, and send something back. The best systems are built together.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="contribute-section">
+        <div className="contribute-inner">
+          <div className="contribute-mark"><GitBranch aria-hidden="true" size={21} /></div>
+          <div className="contribute-copy">
+            <span className="eyebrow"><span className="eyebrow-dot" /> BUILT IN THE OPEN</span>
+            <h2>Good things get<br /><span>better together.</span></h2>
+            <p>Reigns is early by design. Explore the source, share an idea, or help shape what comes next.</p>
+          </div>
+          <a className="contribute-button" href="https://github.com/AvikSrivastava10/Reigns" rel="noreferrer" target="_blank">
+            Visit the repository <ArrowUpRight aria-hidden="true" size={15} />
+          </a>
+          <span className="contribute-decoration" aria-hidden="true">R.</span>
+        </div>
+      </section>
+
+      <div className="home-bottom-note"><span>REIGNS / 2026</span><span>DESIGNED TO FEEL RIGHT <span className="bottom-note-dot" /></span></div>
+    </main>
   );
 }

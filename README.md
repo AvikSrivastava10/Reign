@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Reigns
 
-## Getting Started
+Reigns is an open-source collection of animated React components. Components are shipped as readable source files so teams can install, inspect, and adapt only what they need.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs at [http://localhost:3000](http://localhost:3000). Run `npm run lint`, `npm run typecheck`, and `npm run build` before submitting changes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+src/
+  app/                      Next.js App Router pages and design tokens
+  components/
+    previews/               Website-only component compositions
+    site/                   Navigation, browsing, and documentation UI
+  lib/registry.ts           Registry types and metadata access
+  registry/components/      Standalone installable React source
+registry/registry.json      shadcn-compatible component manifest
+```
 
-## Learn More
+The website's previews are separate from the installable source. Component metadata lives in `registry/registry.json`, including npm dependencies and the intended project destination for each file.
 
-To learn more about Next.js, take a look at the following resources:
+## Installing a component
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The registry CLI is not released yet. For now, install the component's listed dependencies, then copy its source from `src/registry/components/` to the destination shown on its documentation page. Each component page includes the complete source, props, dependencies, and a usage example.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All three initial components use [Motion](https://motion.dev/) and Tailwind CSS. Components honor reduced-motion preferences where applicable.
 
-## Deploy on Vercel
+## Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add their metadata to `registry/registry.json`, and provide a separate preview under `src/components/previews/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT. See [LICENSE](./LICENSE).

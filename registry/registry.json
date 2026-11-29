@@ -1,0 +1,149 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "reigns",
+  "homepage": "https://github.com/AvikSrivastava10/Reigns",
+  "items": [
+    {
+      "name": "animated-button",
+      "type": "registry:component",
+      "title": "Animated Button",
+      "description": "A crisp, spring-driven action button with a directional hover cue.",
+      "category": "Buttons",
+      "preview": {
+        "component": "animated-button"
+      },
+      "documentation": {
+        "route": "/components/animated-button"
+      },
+      "dependencies": ["motion"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-button.tsx",
+          "target": "components/ui/animated-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion",
+      "usage": "<AnimatedButton onClick={() => console.log('Action')}>Get started</AnimatedButton>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"outline\"",
+          "default": "\"solid\"",
+          "description": "Visual treatment of the button."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Button label or content."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional Tailwind classes."
+        },
+        {
+          "name": "…button props",
+          "type": "ComponentProps<typeof motion.button>",
+          "description": "Native button attributes and Motion props are forwarded."
+        }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:component",
+      "title": "Text Reveal",
+      "description": "A word-by-word blur and rise reveal that begins as the text enters view.",
+      "category": "Text",
+      "preview": {
+        "component": "text-reveal"
+      },
+      "documentation": {
+        "route": "/components/text-reveal"
+      },
+      "dependencies": ["motion"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/text-reveal.tsx",
+          "target": "components/ui/text-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion",
+      "usage": "<TextReveal text=\"Small details make a big difference.\" />",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "The text to reveal; also used as the accessible label."
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": "0",
+          "description": "Delay in seconds before the reveal starts."
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": "0.035",
+          "description": "Delay in seconds between each word."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional Tailwind classes."
+        }
+      ]
+    },
+    {
+      "name": "glow-card",
+      "type": "registry:component",
+      "title": "Glow Border Card",
+      "description": "A quiet surface with a soft, color-customizable halo on hover.",
+      "category": "Cards",
+      "preview": {
+        "component": "glow-card"
+      },
+      "documentation": {
+        "route": "/components/glow-card"
+      },
+      "dependencies": ["motion"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/glow-card.tsx",
+          "target": "components/ui/glow-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion",
+      "usage": "<GlowCard><div className=\"p-6\">Your content</div></GlowCard>",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Card content."
+        },
+        {
+          "name": "glowColor",
+          "type": "string",
+          "default": "\"rgba(190, 255, 116, 0.3)\"",
+          "description": "CSS color used by the radial hover glow."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional classes on the outer card."
+        },
+        {
+          "name": "…div props",
+          "type": "HTMLAttributes<HTMLDivElement>",
+          "description": "Native div attributes are forwarded."
+        }
+      ]
+    }
+  ]
+}
