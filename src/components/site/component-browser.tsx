@@ -51,7 +51,7 @@ export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
             type="search"
             value={query}
           />
-          <span aria-hidden="true" className="search-hint">⌘ K</span>
+          <span aria-hidden="true" className="search-hint">Ctrl / ⌘ K</span>
         </label>
         <div aria-label="Filter by category" className="category-filters" role="group">
           {categories.map((name) => (

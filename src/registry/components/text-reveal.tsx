@@ -33,7 +33,6 @@ export function TextReveal({
 
   return (
     <motion.p
-      aria-label={text}
       className={className}
       style={{ textAlign: align }}
       initial={reduceMotion ? false : "hidden"}
@@ -45,6 +44,7 @@ export function TextReveal({
         visible: { transition: { delayChildren: delay, staggerChildren: stagger } },
       }}
     >
+      <span className="sr-only">{text}</span>
       {text.split(" ").map((word, index) => (
         <span
           aria-hidden="true"

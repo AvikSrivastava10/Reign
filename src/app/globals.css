@@ -8,7 +8,7 @@
   --surface-raised: #151a14;
   --ink: #f0f2ed;
   --muted: #9a9e96;
-  --quiet: #636a60;
+  --quiet: #8f9687;
   --line: rgba(235, 243, 230, 0.1);
   --line-strong: rgba(235, 243, 230, 0.17);
   --lime: #c6ff7a;
@@ -25,11 +25,11 @@
   --surface-raised: #f9faf6;
   --ink: #171b15;
   --muted: #5f665c;
-  --quiet: #7d8479;
+  --quiet: #636a60;
   --line: rgba(27, 35, 22, 0.11);
   --line-strong: rgba(27, 35, 22, 0.18);
-  --lime: #a7e75a;
-  --lime-ink: #18220e;
+  --lime: #426b14;
+  --lime-ink: #fff;
 }
 
 @theme inline {
@@ -57,9 +57,6 @@ body {
   transition: background-color 240ms ease, color 240ms ease;
 }
 
-button, input { font: inherit; }
-a { color: inherit; text-decoration: none; }
-button { color: inherit; }
 ::selection { color: #17220d; background: #c6ff7a; }
 
 .site-nav {
@@ -393,7 +390,7 @@ button { color: inherit; }
 .file-icon { display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid rgba(198, 255, 122, 0.17); border-radius: 8px; background: rgba(198, 255, 122, 0.06); color: #c6ff7a; }
 .install-file div { display: flex; flex: 1; flex-direction: column; gap: 4px; }
 .install-file strong { font-family: var(--font-code); font-size: 9px; font-weight: 500; }
-.install-file small { color: #747b70; font-family: var(--font-code); font-size: 8px; }
+.install-file small { color: #9a9e96; font-family: var(--font-code); font-size: 8px; }
 .install-file > svg { color: #70776b; }
 .install-card-foot { padding-top: 13px; font-size: 8px; letter-spacing: 0; }
 .green-check { color: #c6ff7a; font-size: 14px; }
@@ -483,11 +480,11 @@ button { color: inherit; }
 .docs-section-heading h2 { margin: 0; font-size: 17px; font-weight: 550; letter-spacing: -0.04em; }
 .docs-section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 .code-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #0d100d; color: #dbe0d5; }
-.code-panel-header { display: flex; min-height: 38px; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid rgba(235, 243, 230, 0.08); color: #8b9385; font-family: var(--font-code); font-size: 8px; }
+.code-panel-header { display: flex; min-height: 38px; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid rgba(235, 243, 230, 0.08); color: #8b9385; font-family: var(--font-code); font-size: 9px; }
 .code-panel-actions { display: flex; align-items: center; gap: 15px; }
-.code-panel-actions button { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; border: 0; background: transparent; color: #a7afa0; cursor: pointer; font-size: 8px; }
+.code-panel-actions button { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; border: 0; background: transparent; color: #a7afa0; cursor: pointer; font-size: 9px; }
 .code-panel-actions button:hover { color: #c6ff7a; }
-.code-panel pre { max-height: 440px; overflow: auto; margin: 0; padding: 15px; color: #d0d6ca; font-family: var(--font-code); font-size: 9px; line-height: 1.75; tab-size: 2; white-space: pre; }
+.code-panel pre { max-height: 440px; overflow: auto; margin: 0; padding: 15px; color: #d0d6ca; font-family: var(--font-code); font-size: 11px; line-height: 1.65; tab-size: 2; white-space: pre; }
 .source-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; color: var(--quiet); font-size: 9px; }
 .source-note > code, .source-target code, .cli-note code { color: var(--muted); font-family: var(--font-code); font-size: 8px; }
 .source-target { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
@@ -500,7 +497,7 @@ button { color: inherit; }
 .prop-topline { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .prop-topline > code { color: var(--lime); font-family: var(--font-code); font-size: 9px; }
 .prop-topline > span { color: var(--quiet); font-family: var(--font-code); font-size: 7px; }
-.prop-type { display: block; margin-top: 6px; color: #aeb5a8; font-family: var(--font-code); font-size: 8px; overflow-wrap: anywhere; }
+.prop-type { display: block; margin-top: 6px; color: var(--muted); font-family: var(--font-code); font-size: 8px; overflow-wrap: anywhere; }
 .prop-item p, .sidebar-copy { margin: 7px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
 .dependency-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
 .dependency-list span { padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-family: var(--font-code); font-size: 8px; }
