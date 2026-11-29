@@ -48,9 +48,11 @@ export function getPackageInstallArguments(
     throw new Error("Refusing to pass an unpinned or invalid package spec to the package manager.");
   }
   if (packageManager === "yarn" && yarnMajor >= 2) {
-    return ["add", ...dependencies];
+    return ["add", "--exact", "--mode=skip-build", ...dependencies];
   }
-  return [packageManager === "npm" ? "install" : "add", "--ignore-scripts", ...dependencies];
+  const command = packageManager === "npm" ? "install" : "add";
+  const exactFlag = packageManager === "npm" || packageManager === "pnpm" ? "--save-exact" : "--exact";
+  return [command, "--ignore-scripts", exactFlag, ...dependencies];
 }
 
 export function getPackageInstallInvocation(

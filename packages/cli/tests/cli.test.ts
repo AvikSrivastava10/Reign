@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve, sep } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { configSchema, DEFAULT_REGISTRY_URL, readConfig } from "../src/config.js";
@@ -208,13 +208,16 @@ test("dependency detection and package manager commands are explicit", async (t)
     ["lucide-react"],
   );
   const pinnedMotion = ["motion@14.14.0"];
-  assert.deepEqual(getPackageInstallArguments("npm", pinnedMotion), ["install", "--ignore-scripts", ...pinnedMotion]);
-  assert.deepEqual(getPackageInstallArguments("pnpm", pinnedMotion), ["add", "--ignore-scripts", ...pinnedMotion]);
-  assert.deepEqual(getPackageInstallArguments("yarn", pinnedMotion), ["add", "--ignore-scripts", ...pinnedMotion]);
-  assert.deepEqual(getPackageInstallArguments("bun", pinnedMotion), ["add", "--ignore-scripts", ...pinnedMotion]);
-  assert.deepEqual(getPackageInstallArguments("yarn", pinnedMotion, 4), ["add", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("npm", pinnedMotion), ["install", "--ignore-scripts", "--save-exact", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("pnpm", pinnedMotion), ["add", "--ignore-scripts", "--save-exact", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("yarn", pinnedMotion), ["add", "--ignore-scripts", "--exact", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("bun", pinnedMotion), ["add", "--ignore-scripts", "--exact", ...pinnedMotion]);
+  assert.deepEqual(
+    getPackageInstallArguments("yarn", pinnedMotion, 4),
+    ["add", "--exact", "--mode=skip-build", ...pinnedMotion],
+  );
   assert.deepEqual(getPackageInstallInvocation("yarn", pinnedMotion, 4), {
-    args: ["add", ...pinnedMotion],
+    args: ["add", "--exact", "--mode=skip-build", ...pinnedMotion],
     env: { YARN_ENABLE_SCRIPTS: "false" },
   });
   assert.throws(() => getPackageInstallArguments("npm", ["motion"]), /unpinned or invalid/);
@@ -351,6 +354,56 @@ test("CLI installs components into a temporary JavaScript React project", async 
   assert.match(output.join("\n"), /Tailwind CSS utility classes/);
   assert.match(output.join("\n"), /lifecycle scripts/);
   assert.match(output.join("\n"), /Installation complete/);
+});
+
+test("CLI installs each new catalog component into a temporary TypeScript React project", async (t) => {
+  const project = await createTempProject(t);
+  const ids = [
+    "magnetic-button",
+    "ripple-button",
+    "typewriter-text",
+    "animated-counter",
+    "spotlight-card",
+    "tilt-card",
+    "aurora-background",
+    "animated-tabs",
+    "progress-loader",
+    "animated-accordion",
+  ];
+  await writeFile(join(project, "package.json"), JSON.stringify({
+    name: "fixture-app",
+    dependencies: { react: "^19.0.0", vite: "^7.0.0" },
+  }));
+  await mkdir(join(project, "src"), { recursive: true });
+  await writeFile(join(project, "vite.config.ts"), "export default {};");
+  await writeFile(join(project, "tsconfig.json"), JSON.stringify({
+    compilerOptions: { jsx: "react-jsx" },
+  }));
+
+  const registry = await new StaticRegistryClient(repositoryRegistry).load();
+  const componentsDirectory = (await detectProject(project)).componentsDirectory;
+  const installedDependencies: string[] = [];
+  for (const id of ids) {
+    const item = registry.items.find((candidate) => candidate.id === id);
+    assert.ok(item, `Expected registry entry for ${id}`);
+    await runCli(
+      ["add", id, "--yes", "--registry", repositoryRegistry, "--trust-registry"],
+      {
+        cwd: project,
+        isTTY: false,
+        write: () => undefined,
+        dependencyInstaller: (_manager, dependencies) => installedDependencies.push(...dependencies),
+      },
+    );
+
+    for (const file of item.files) {
+      const installedPath = join(project, componentsDirectory, basename(file.target));
+      const installedSource = await readFile(installedPath, "utf8");
+      assert.match(installedSource, /export (?:function|interface) /, `${id} source should be copied`);
+      assert.doesNotMatch(installedSource, /@\/components\/|@\/lib\//, `${id} should not depend on site aliases`);
+    }
+  }
+  assert.deepEqual(installedDependencies, Array(ids.length).fill("motion@14.14.0"));
 });
 
 test("CLI conflict options never overwrite silently and can safely skip existing files", async (t) => {
