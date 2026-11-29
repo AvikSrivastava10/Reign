@@ -19,11 +19,19 @@ function formatAttribute(value: PlaygroundValue): string {
   return JSON.stringify(value);
 }
 
+function formatControlAttribute(control: PlaygroundControl, value: PlaygroundValue): string {
+  if (control.type === "text" && control.multiline) {
+    const phrases = String(value).split(/\r?\n/).map((phrase) => phrase.trim()).filter(Boolean);
+    return `{${JSON.stringify(phrases)}}`;
+  }
+  return formatAttribute(value);
+}
+
 export function createUsageCode(item: RegistryItem, values: PlaygroundValues): string {
   const childControl = item.playground.controls.find((control) => control.name === "children");
   const attributes = item.playground.controls
     .filter((control) => control !== childControl)
-    .map((control) => `${control.name}=${formatAttribute(getValue(control, values))}`)
+    .map((control) => `${control.name}=${formatControlAttribute(control, getValue(control, values))}`)
     .join(" ");
   const importLine = `import { ${item.usage.importName} } from "${item.usage.importPath}";`;
 

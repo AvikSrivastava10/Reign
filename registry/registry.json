@@ -342,6 +342,7 @@
         "controls": [
           { "name": "children", "label": "Button text", "type": "text", "defaultValue": "Come a little closer" },
           { "name": "strength", "label": "Magnetic strength", "type": "slider", "defaultValue": 12, "min": 0, "max": 32, "step": 1 },
+          { "name": "radius", "label": "Magnetic radius", "type": "slider", "defaultValue": 96, "min": 16, "max": 320, "step": 8 },
           {
             "name": "variant",
             "label": "Variant",
@@ -375,6 +376,7 @@
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Button label or content." },
         { "name": "strength", "type": "number", "default": "12", "description": "Maximum pointer-follow distance in pixels, clamped to 32." },
+        { "name": "radius", "type": "number", "default": "96", "description": "Distance from the button center that controls magnetic falloff, clamped to 16–320 pixels." },
         { "name": "variant", "type": "\"solid\" | \"outline\"", "default": "\"solid\"", "description": "Visual treatment of the button." },
         { "name": "disabled", "type": "boolean", "default": "false", "description": "Native disabled behavior; also suppresses pointer movement." },
         { "name": "className", "type": "string", "description": "Additional Tailwind classes." },
@@ -441,7 +443,7 @@
         "importName": "RippleButton",
         "importPath": "@/components/ui/ripple-button"
       },
-      "accessibility": "Uses a native button and native disabled behavior. The decorative ripple is hidden from assistive technology and omitted when reduced motion is requested.",
+      "accessibility": "Uses a native button, so pointer and keyboard activation work normally. Keyboard-triggered ripples start at the button center; the decorative effect is hidden from assistive technology and omitted when reduced motion is requested.",
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Button label or content." },
         { "name": "variant", "type": "\"solid\" | \"outline\"", "default": "\"solid\"", "description": "Visual treatment of the button." },
@@ -456,7 +458,7 @@
       "id": "typewriter-text",
       "name": "Typewriter Text",
       "type": "registry:component",
-      "description": "Reveals text one character at a time with an optional blinking cursor.",
+      "description": "Types, pauses, and erases a configurable phrase sequence with an optional cursor.",
       "category": "Text",
       "tags": ["text", "typewriter", "reveal"],
       "status": "stable",
@@ -470,9 +472,12 @@
       },
       "playground": {
         "controls": [
-          { "name": "text", "label": "Text", "type": "text", "defaultValue": "Ideas, with a little motion.", "maxLength": 120 },
-          { "name": "speed", "label": "Character interval", "type": "slider", "defaultValue": 34, "min": 12, "max": 120, "step": 1 },
-          { "name": "cursor", "label": "Show cursor", "type": "toggle", "defaultValue": true }
+          { "name": "texts", "label": "Text sequence", "type": "text", "defaultValue": "Interfaces with intention.\nEvery detail in motion.", "multiline": true, "maxLength": 180, "description": "Enter one phrase per line." },
+          { "name": "speed", "label": "Typing interval", "type": "slider", "defaultValue": 42, "min": 12, "max": 120, "step": 2 },
+          { "name": "deletingSpeed", "label": "Deleting interval", "type": "slider", "defaultValue": 22, "min": 12, "max": 80, "step": 2 },
+          { "name": "delay", "label": "Pause between phrases", "type": "slider", "defaultValue": 700, "min": 0, "max": 2000, "step": 100 },
+          { "name": "cursor", "label": "Show cursor", "type": "toggle", "defaultValue": true },
+          { "name": "loop", "label": "Repeat sequence", "type": "toggle", "defaultValue": true }
         ]
       },
       "documentation": { "route": "/components/typewriter-text" },
@@ -491,12 +496,16 @@
         "importName": "TypewriterText",
         "importPath": "@/components/ui/typewriter-text"
       },
-      "accessibility": "The complete string is exposed to assistive technology while the changing visual text and cursor are hidden; reduced motion shows the full text immediately.",
+      "accessibility": "The complete phrase sequence is exposed as static text while the changing visual text and cursor are hidden; reduced motion shows the first phrase immediately without timers.",
       "props": [
-        { "name": "text", "type": "string", "description": "Text to reveal and the complete accessible label." },
+        { "name": "text", "type": "string", "default": "\"\"", "description": "Fallback phrase when no sequence is provided." },
+        { "name": "texts", "type": "readonly string[]", "description": "Phrases to type and erase in order." },
         { "name": "className", "type": "string", "default": "\"\"", "description": "Additional classes on the text wrapper." },
-        { "name": "speed", "type": "number", "default": "34", "description": "Interval between characters in milliseconds, with a 12ms minimum." },
-        { "name": "cursor", "type": "boolean", "default": "true", "description": "Whether to show the decorative blinking cursor." }
+        { "name": "speed", "type": "number", "default": "42", "description": "Typing interval in milliseconds, with a 12ms minimum." },
+        { "name": "deletingSpeed", "type": "number", "default": "22", "description": "Deletion interval in milliseconds, with a 12ms minimum." },
+        { "name": "delay", "type": "number", "default": "700", "description": "Pause in milliseconds at the start and between phrases." },
+        { "name": "cursor", "type": "boolean", "default": "true", "description": "Whether to show the decorative cursor." },
+        { "name": "loop", "type": "boolean", "default": "true", "description": "Whether to repeat the phrase sequence." }
       ]
     },
     {
@@ -869,6 +878,140 @@
         { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Whether the panel starts expanded." },
         { "name": "className", "type": "string", "description": "Additional classes on the root container." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "shimmer-button",
+      "name": "Shimmer Button",
+      "type": "registry:component",
+      "description": "A focused light sweep that responds to pointer hover and keyboard focus.",
+      "category": "Buttons",
+      "tags": ["button", "shimmer", "action"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "shimmer-button",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Button text", "type": "text", "defaultValue": "Catch the light" },
+          { "name": "shimmerColor", "label": "Shimmer color", "type": "color", "defaultValue": "#ffffff" },
+          { "name": "speed", "label": "Sweep duration", "type": "slider", "defaultValue": 1.1, "min": 0.35, "max": 5, "step": 0.05 },
+          { "name": "intensity", "label": "Shimmer intensity", "type": "slider", "defaultValue": 0.55, "min": 0, "max": 1, "step": 0.05 },
+          {
+            "name": "variant",
+            "label": "Variant",
+            "type": "segmented",
+            "defaultValue": "solid",
+            "options": [
+              { "label": "Solid", "value": "solid" },
+              { "label": "Outline", "value": "outline" }
+            ]
+          },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/shimmer-button" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/shimmer-button.tsx",
+          "target": "components/ui/shimmer-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "ShimmerButton",
+        "importPath": "@/components/ui/shimmer-button"
+      },
+      "accessibility": "Uses a native button. The shimmer layer ignores pointer input, responds to keyboard focus, and is disabled for reduced motion.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Button label or content." },
+        { "name": "shimmerColor", "type": "string", "default": "\"#ffffff\"", "description": "Color of the decorative light sweep." },
+        { "name": "speed", "type": "number", "default": "1.1", "description": "Sweep duration in seconds, clamped from 0.35 to 5." },
+        { "name": "intensity", "type": "number", "default": "0.55", "description": "Sweep opacity, clamped from 0 to 1." },
+        { "name": "variant", "type": "\"solid\" | \"outline\"", "default": "\"solid\"", "description": "Visual treatment of the button." },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": "Native disabled behavior; also suppresses the sweep." },
+        { "name": "className", "type": "string", "description": "Additional Tailwind classes." },
+        { "name": "…button props", "type": "ComponentProps<typeof motion.button>", "description": "Native button attributes and Motion props are forwarded." }
+      ]
+    },
+    {
+      "id": "blur-text",
+      "name": "Blur Text",
+      "type": "registry:component",
+      "description": "Reveals words with a soft blur, opacity, and directional movement.",
+      "category": "Text",
+      "tags": ["text", "blur", "reveal"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "blur-text",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "text", "label": "Text", "type": "text", "defaultValue": "Clarity emerges, one detail at a time.", "maxLength": 120 },
+          {
+            "name": "direction",
+            "label": "Direction",
+            "type": "segmented",
+            "defaultValue": "up",
+            "options": [
+              { "label": "Up", "value": "up" },
+              { "label": "Down", "value": "down" },
+              { "label": "Left", "value": "left" },
+              { "label": "Right", "value": "right" }
+            ]
+          },
+          { "name": "duration", "label": "Word duration", "type": "slider", "defaultValue": 0.5, "min": 0.1, "max": 1.2, "step": 0.05 },
+          { "name": "stagger", "label": "Word stagger", "type": "slider", "defaultValue": 0.04, "min": 0, "max": 0.2, "step": 0.01 },
+          {
+            "name": "trigger",
+            "label": "Trigger",
+            "type": "segmented",
+            "defaultValue": "in-view",
+            "options": [
+              { "label": "In view", "value": "in-view" },
+              { "label": "Immediate", "value": "immediate" }
+            ]
+          }
+        ]
+      },
+      "documentation": { "route": "/components/blur-text" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/blur-text.tsx",
+          "target": "components/ui/blur-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "BlurText",
+        "importPath": "@/components/ui/blur-text"
+      },
+      "accessibility": "Exposes the full text as one static accessible string and hides the animated word fragments; the reveal runs once and is skipped for reduced motion.",
+      "props": [
+        { "name": "text", "type": "string", "description": "Text to reveal." },
+        { "name": "className", "type": "string", "default": "\"\"", "description": "Additional classes on the text wrapper." },
+        { "name": "direction", "type": "\"up\" | \"down\" | \"left\" | \"right\"", "default": "\"up\"", "description": "Direction words travel while appearing." },
+        { "name": "duration", "type": "number", "default": "0.5", "description": "Duration in seconds for each word." },
+        { "name": "stagger", "type": "number", "default": "0.04", "description": "Delay in seconds between words." },
+        { "name": "trigger", "type": "\"in-view\" | \"immediate\"", "default": "\"in-view\"", "description": "Reveal when visible or immediately after mount." }
       ]
     }
   ]

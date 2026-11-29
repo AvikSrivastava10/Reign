@@ -26,16 +26,28 @@ export function ControlField({ control, value, onChange }: ControlFieldProps) {
       </div>
 
       {control.type === "text" && (
-        <input
-          aria-describedby={control.description ? descriptionId : undefined}
-          className="control-input"
-          id={controlId}
-          maxLength={control.maxLength}
-          onChange={(event) => onChange(event.currentTarget.value)}
-          placeholder={control.placeholder}
-          type="text"
-          value={String(value)}
-        />
+        control.multiline ? (
+          <textarea
+            aria-describedby={control.description ? descriptionId : undefined}
+            className="control-input control-textarea"
+            id={controlId}
+            maxLength={control.maxLength}
+            onChange={(event) => onChange(event.currentTarget.value)}
+            placeholder={control.placeholder}
+            value={String(value)}
+          />
+        ) : (
+          <input
+            aria-describedby={control.description ? descriptionId : undefined}
+            className="control-input"
+            id={controlId}
+            maxLength={control.maxLength}
+            onChange={(event) => onChange(event.currentTarget.value)}
+            placeholder={control.placeholder}
+            type="text"
+            value={String(value)}
+          />
+        )
       )}
 
       {(control.type === "number" || control.type === "slider") && (

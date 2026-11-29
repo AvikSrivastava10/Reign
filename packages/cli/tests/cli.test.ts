@@ -360,8 +360,10 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   const project = await createTempProject(t);
   const ids = [
     "magnetic-button",
+    "shimmer-button",
     "ripple-button",
     "typewriter-text",
+    "blur-text",
     "animated-counter",
     "spotlight-card",
     "tilt-card",

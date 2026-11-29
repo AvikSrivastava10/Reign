@@ -9,8 +9,10 @@ import { AnimatedTabs } from "@/registry/components/animated-tabs";
 import { AuroraBackground } from "@/registry/components/aurora-background";
 import { GlowCard } from "@/registry/components/glow-card";
 import { MagneticButton } from "@/registry/components/magnetic-button";
+import { BlurText } from "@/registry/components/blur-text";
 import { ProgressLoader } from "@/registry/components/progress-loader";
 import { RippleButton } from "@/registry/components/ripple-button";
+import { ShimmerButton } from "@/registry/components/shimmer-button";
 import { SpotlightCard } from "@/registry/components/spotlight-card";
 import { TextReveal } from "@/registry/components/text-reveal";
 import { TiltCard } from "@/registry/components/tilt-card";
@@ -70,12 +72,27 @@ export function ComponentPreview({
         <MagneticButton
           disabled={booleanValue(values, "disabled", false)}
           onClick={onAction}
+          radius={numberValue(values, "radius", 96)}
           strength={numberValue(values, "strength", 12)}
           variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
           className={background === "light" ? "!bg-lime-600 !text-white" : ""}
         >
           {stringValue(values, "children", "Come a little closer")}
         </MagneticButton>
+      );
+    case "shimmer-button":
+      return (
+        <ShimmerButton
+          disabled={booleanValue(values, "disabled", false)}
+          intensity={numberValue(values, "intensity", 0.55)}
+          onClick={onAction}
+          shimmerColor={stringValue(values, "shimmerColor", "#ffffff")}
+          speed={numberValue(values, "speed", 1.1)}
+          variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
+          className={background === "light" ? "!bg-lime-600 !text-white" : ""}
+        >
+          {stringValue(values, "children", "Catch the light")}
+        </ShimmerButton>
       );
     case "ripple-button":
       return (
@@ -113,13 +130,43 @@ export function ComponentPreview({
           trigger={oneOf(stringValue(values, "trigger", "in-view"), ["in-view", "immediate"] as const, "in-view")}
         />
       );
-    case "typewriter-text":
+    case "typewriter-text": {
+      const phrases = stringValue(values, "texts", "")
+        .split(/\r?\n/)
+        .map((phrase) => phrase.trim())
+        .filter(Boolean);
       return (
         <TypewriterText
           className={`text-xl font-medium leading-relaxed tracking-tight ${background === "light" ? "text-[#171b15]" : "text-white"}`}
           cursor={booleanValue(values, "cursor", true)}
-          speed={numberValue(values, "speed", 34)}
+          delay={numberValue(values, "delay", 700)}
+          deletingSpeed={numberValue(values, "deletingSpeed", 22)}
+          loop={booleanValue(values, "loop", true)}
+          speed={numberValue(values, "speed", 42)}
+          text={phrases[0] ?? ""}
+          texts={phrases}
+          key={JSON.stringify([phrases, values.speed, values.deletingSpeed, values.delay, values.loop])}
+        />
+      );
+    }
+    case "blur-text":
+      return (
+        <BlurText
+          key={[
+            stringValue(values, "text", ""),
+            numberValue(values, "duration", 0.5),
+            numberValue(values, "stagger", 0.04),
+            stringValue(values, "direction", "up"),
+            stringValue(values, "trigger", "in-view"),
+          ].join(":")}
+          className={`max-w-lg text-xl font-medium leading-relaxed tracking-tight ${
+            background === "light" ? "text-[#171b15]" : "text-white"
+          }`}
+          direction={oneOf(stringValue(values, "direction", "up"), ["up", "down", "left", "right"] as const, "up")}
+          duration={numberValue(values, "duration", 0.5)}
+          stagger={numberValue(values, "stagger", 0.04)}
           text={stringValue(values, "text", "")}
+          trigger={oneOf(stringValue(values, "trigger", "in-view"), ["in-view", "immediate"] as const, "in-view")}
         />
       );
     case "animated-counter":

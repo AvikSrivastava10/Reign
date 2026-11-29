@@ -9,6 +9,7 @@ export interface MagneticButtonProps extends Omit<
 > {
   children: ReactNode;
   strength?: number;
+  radius?: number;
   variant?: "solid" | "outline";
   onPointerMove?: PointerEventHandler<HTMLButtonElement>;
   onPointerLeave?: PointerEventHandler<HTMLButtonElement>;
@@ -20,6 +21,7 @@ export function MagneticButton({
   disabled = false,
   onPointerLeave,
   onPointerMove,
+  radius = 96,
   strength = 12,
   style,
   variant = "solid",
@@ -28,15 +30,20 @@ export function MagneticButton({
   const reduceMotion = useReducedMotion();
   const x = useSpring(0, { stiffness: 260, damping: 22 });
   const y = useSpring(0, { stiffness: 260, damping: 22 });
-  const pull = Math.max(0, Math.min(strength, 32));
+  const pull = Number.isFinite(strength) ? Math.max(0, Math.min(strength, 32)) : 12;
+  const influenceRadius = Number.isFinite(radius) ? Math.max(16, Math.min(radius, 320)) : 96;
 
   function handlePointerMove(event: PointerEvent<HTMLButtonElement>) {
     onPointerMove?.(event);
     if (reduceMotion || disabled) return;
 
     const bounds = event.currentTarget.getBoundingClientRect();
-    x.set(((event.clientX - bounds.left) / bounds.width - 0.5) * pull);
-    y.set(((event.clientY - bounds.top) / bounds.height - 0.5) * pull);
+    if (bounds.width === 0 || bounds.height === 0) return;
+    const offsetX = event.clientX - (bounds.left + bounds.width / 2);
+    const offsetY = event.clientY - (bounds.top + bounds.height / 2);
+    const influence = Math.max(0, 1 - Math.hypot(offsetX, offsetY) / influenceRadius);
+    x.set((offsetX / bounds.width) * pull * influence);
+    y.set((offsetY / bounds.height) * pull * influence);
   }
 
   function handlePointerLeave(event: PointerEvent<HTMLButtonElement>) {

@@ -40,10 +40,12 @@ export function RippleButton({
     if (!reduceMotion) {
       const bounds = event.currentTarget.getBoundingClientRect();
       const diameter = Math.max(bounds.width, bounds.height) * 2;
+      const pointerX = event.detail === 0 ? bounds.width / 2 : event.clientX - bounds.left;
+      const pointerY = event.detail === 0 ? bounds.height / 2 : event.clientY - bounds.top;
       const ripple = {
         id: nextId.current++,
-        left: event.clientX - bounds.left - diameter / 2,
-        top: event.clientY - bounds.top - diameter / 2,
+        left: pointerX - diameter / 2,
+        top: pointerY - diameter / 2,
         diameter,
       };
       setRipples((current) => [...current.slice(-5), ripple]);

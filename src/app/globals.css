@@ -712,6 +712,7 @@ body {
 .playground-control-heading label { color: var(--ink); font-size: 9px; font-weight: 500; }
 .control-help { color: var(--quiet); font-size: 8px; text-align: right; }
 .control-input { width: 100%; min-height: 33px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 5px; outline: 0; background: var(--page-soft); color: var(--ink); font-size: 9px; }
+.control-textarea { min-height: 78px; padding: 8px 9px; resize: vertical; line-height: 1.5; }
 .control-input:focus-visible, .control-select:focus-visible { border-color: var(--lime); outline: 2px solid color-mix(in srgb, var(--lime) 25%, transparent); }
 .control-select { cursor: pointer; }
 .numeric-control { display: flex; align-items: center; gap: 10px; }

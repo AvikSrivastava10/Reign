@@ -10,6 +10,7 @@ const textControl = z.object({
   defaultValue: z.string(),
   description: z.string().optional(),
   placeholder: z.string().optional(),
+  multiline: z.boolean().optional(),
   maxLength: z.number().int().positive().optional(),
 });
 
@@ -117,9 +118,11 @@ const componentSchema = z.object({
     component: z.enum([
       "animated-button",
       "magnetic-button",
+      "shimmer-button",
       "ripple-button",
       "text-reveal",
       "typewriter-text",
+      "blur-text",
       "animated-counter",
       "glow-border-card",
       "spotlight-card",
@@ -164,10 +167,12 @@ const componentSchema = z.object({
 
 const supportedControlNames = {
   "animated-button": ["children", "variant", "size", "motionIntensity", "disabled"],
-  "magnetic-button": ["children", "strength", "variant", "disabled"],
+  "magnetic-button": ["children", "strength", "radius", "variant", "disabled"],
+  "shimmer-button": ["children", "shimmerColor", "speed", "intensity", "variant", "disabled"],
   "ripple-button": ["children", "variant", "size", "rippleColor", "disabled"],
   "text-reveal": ["text", "duration", "delay", "stagger", "direction", "align", "trigger"],
-  "typewriter-text": ["text", "speed", "cursor"],
+  "typewriter-text": ["texts", "speed", "deletingSpeed", "delay", "cursor", "loop"],
+  "blur-text": ["text", "direction", "duration", "stagger", "trigger"],
   "animated-counter": ["value", "duration", "prefix", "suffix", "decimals"],
   "glow-border-card": ["children", "glowColor", "glowIntensity", "radius"],
   "spotlight-card": ["children", "spotlightColor", "intensity", "spotlightSize", "radius"],
