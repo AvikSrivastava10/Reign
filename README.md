@@ -16,6 +16,7 @@ npm run lint
 npm run typecheck
 npm run validate:registry
 npm run test:cli
+npm run cli:build
 npm run build
 ```
 
@@ -73,11 +74,11 @@ Run `npx reigns-ui init` in a React project to create a `reigns.json` configurat
 
 The default registry is pinned to a Git commit. Installing from a different registry requires the explicit `--trust-registry` option. Registry dependencies are pinned to exact versions, and the CLI disables package lifecycle scripts during automatic installs. See [the CLI README](./packages/cli/README.md) for all options and current publishing limitations.
 
-All three initial components use [Motion](https://motion.dev/) and Tailwind CSS. Component pages include interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, props, dependencies, and source.
+All components currently use [Motion](https://motion.dev/) and Tailwind CSS. Component pages include interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, props, dependencies, and source.
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add validated metadata and playground controls to `registry/registry.json`, extend the preview adapter in `src/components/previews/component-preview.tsx`, and run the validation, CLI tests, lint, typecheck, and production build.
+Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add validated metadata and playground controls to `registry/registry.json`, extend the preview adapter in `src/components/previews/component-preview.tsx`, and run the validation, CLI tests, lint, typecheck, CLI build, and production build. See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup and [SECURITY.md](./SECURITY.md) for vulnerability reporting.
 
 ## License
 

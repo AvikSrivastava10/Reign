@@ -13,7 +13,7 @@ reigns-ui add animated-button
 reigns-ui init
 ```
 
-`add` detects a React project, prints the registry source, target files, and exact dependency versions, and asks for confirmation before installing. The built-in registry URL is pinned to a Git commit. Installing from a custom or project-configured registry requires explicitly passing `--trust-registry`; inspect and trust that source before doing so. The CLI installs dependencies with package lifecycle scripts disabled and copies only files declared in the registry. If a dependency requires a lifecycle script, review and run it yourself after installation. Tailwind requirements are reported, but Tailwind is not installed or configured automatically.
+`add` detects a React project, prints the registry source, target files, and exact dependency versions, and asks for confirmation before installing. Exact versions are saved in the project manifest. The built-in registry URL is pinned to a Git commit. Installing from a custom or project-configured registry requires explicitly passing `--trust-registry`; inspect and trust that source before doing so. Automatic installs disable dependency lifecycle scripts; Yarn Berry also skips workspace build scripts. The CLI copies only files declared in the registry. If a dependency requires a lifecycle script, review and run it yourself after installation. Tailwind requirements are reported, but Tailwind is not installed or configured automatically.
 
 For non-interactive use, `--yes` confirms the install. Existing files still require an explicit policy:
 
@@ -23,6 +23,8 @@ reigns-ui add animated-button --yes --overwrite
 ```
 
 Do not pass both conflict options. Without a TTY, a conflicting install stops unless one policy is selected.
+
+Real installation checks have covered npm, pnpm, Yarn Classic, and Yarn Berry. Bun's command generation has unit coverage, but its runtime installation path has not been exercised; treat Bun as unverified.
 
 Other options:
 

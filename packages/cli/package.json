@@ -2,6 +2,24 @@
   "name": "reigns-ui",
   "version": "0.1.0",
   "description": "Install Reigns animated React components into your project",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AvikSrivastava10/Reigns.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/AvikSrivastava10/Reigns/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/AvikSrivastava10/Reigns/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "animation",
+    "motion",
+    "registry",
+    "cli"
+  ],
   "type": "module",
   "bin": {
     "reigns-ui": "./bin/reigns-ui.js"
@@ -9,6 +27,7 @@
   "files": [
     "bin",
     "dist",
+    "LICENSE",
     "README.md"
   ],
   "scripts": {
