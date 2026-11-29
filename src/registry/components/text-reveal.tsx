@@ -7,6 +7,10 @@ export interface TextRevealProps {
   className?: string;
   delay?: number;
   stagger?: number;
+  duration?: number;
+  direction?: "up" | "down" | "left" | "right";
+  align?: "left" | "center" | "right";
+  trigger?: "in-view" | "immediate";
 }
 
 export function TextReveal({
@@ -14,15 +18,27 @@ export function TextReveal({
   className = "",
   delay = 0,
   stagger = 0.035,
+  duration = 0.48,
+  direction = "up",
+  align = "center",
+  trigger = "in-view",
 }: TextRevealProps) {
   const reduceMotion = useReducedMotion();
+  const hiddenOffset = {
+    up: { y: 12 },
+    down: { y: -12 },
+    left: { x: 14 },
+    right: { x: -14 },
+  }[direction];
 
   return (
     <motion.p
       aria-label={text}
       className={className}
+      style={{ textAlign: align }}
       initial={reduceMotion ? false : "hidden"}
-      whileInView={reduceMotion ? undefined : "visible"}
+      animate={!reduceMotion && trigger === "immediate" ? "visible" : undefined}
+      whileInView={!reduceMotion && trigger === "in-view" ? "visible" : undefined}
       viewport={{ once: true, amount: 0.65 }}
       variants={{
         hidden: {},
@@ -38,12 +54,13 @@ export function TextReveal({
           <motion.span
             className="inline-block"
             variants={{
-              hidden: { opacity: 0, y: 12, filter: "blur(5px)" },
+              hidden: { opacity: 0, ...hiddenOffset, filter: "blur(5px)" },
               visible: {
                 opacity: 1,
                 y: 0,
+                x: 0,
                 filter: "blur(0px)",
-                transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+                transition: { duration, ease: [0.22, 1, 0.36, 1] },
               },
             }}
           >

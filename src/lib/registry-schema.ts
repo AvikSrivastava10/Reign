@@ -1,0 +1,257 @@
+import { z } from "zod";
+
+const textControl = z.object({
+  name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
+  label: z.string().min(1),
+  type: z.literal("text"),
+  defaultValue: z.string(),
+  description: z.string().optional(),
+  placeholder: z.string().optional(),
+  maxLength: z.number().int().positive().optional(),
+});
+
+const numericControl = z.object({
+  name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
+  label: z.string().min(1),
+  type: z.enum(["number", "slider"]),
+  defaultValue: z.number(),
+  min: z.number(),
+  max: z.number(),
+  step: z.number(),
+  description: z.string().optional(),
+});
+
+const colorControl = z.object({
+  name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
+  label: z.string().min(1),
+  type: z.literal("color"),
+  defaultValue: z.string().regex(/^#[\da-fA-F]{6}$/),
+  description: z.string().optional(),
+});
+
+const toggleControl = z.object({
+  name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
+  label: z.string().min(1),
+  type: z.literal("toggle"),
+  defaultValue: z.boolean(),
+  description: z.string().optional(),
+});
+
+const optionControl = z.object({
+  name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
+  label: z.string().min(1),
+  type: z.enum(["select", "segmented"]),
+  defaultValue: z.string().min(1),
+  options: z.array(z.object({
+    label: z.string().min(1),
+    value: z.string().min(1),
+  })).min(1),
+  description: z.string().optional(),
+});
+
+export const playgroundControlSchema = z.discriminatedUnion("type", [
+  textControl,
+  numericControl,
+  colorControl,
+  toggleControl,
+  optionControl,
+]).superRefine((control, context) => {
+  if (control.type === "text" && control.maxLength !== undefined && control.defaultValue.length > control.maxLength) {
+    context.addIssue({ code: "custom", path: ["defaultValue"], message: "Default text must fit within maxLength." });
+  }
+
+  if (control.type === "number" || control.type === "slider") {
+    if (control.min >= control.max) {
+      context.addIssue({ code: "custom", path: ["max"], message: "Maximum must be greater than minimum." });
+    }
+    if (control.step <= 0) {
+      context.addIssue({ code: "custom", path: ["step"], message: "Step must be greater than zero." });
+    }
+    if (control.defaultValue < control.min || control.defaultValue > control.max) {
+      context.addIssue({ code: "custom", path: ["defaultValue"], message: "Default value must be within the control range." });
+    } else if (control.step > 0) {
+      const stepCount = (control.defaultValue - control.min) / control.step;
+      if (Math.abs(stepCount - Math.round(stepCount)) > 1e-8) {
+        context.addIssue({ code: "custom", path: ["defaultValue"], message: "Default value must align with the configured step." });
+      }
+    }
+  }
+
+  if ((control.type === "select" || control.type === "segmented")
+    && !control.options.some((option) => option.value === control.defaultValue)) {
+    context.addIssue({ code: "custom", path: ["defaultValue"], message: "Default value must match one of the options." });
+  }
+
+  if (control.type === "select" || control.type === "segmented") {
+    const optionValues = control.options.map((option) => option.value);
+    if (new Set(optionValues).size !== optionValues.length) {
+      context.addIssue({ code: "custom", path: ["options"], message: "Option values must be unique." });
+    }
+  }
+});
+
+const relativePathSchema = z.string()
+  .min(1)
+  .refine(
+    (value) => !value.startsWith("/")
+      && !value.includes("\\")
+      && !/^[a-zA-Z]:/.test(value)
+      && !value.split("/").includes("..")
+      && !value.split("/").includes("."),
+    "Path must be a normalized project-relative path.",
+  );
+
+const componentSchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  name: z.string().min(1),
+  type: z.literal("registry:component"),
+  description: z.string().min(1),
+  category: z.string().min(1),
+  tags: z.array(z.string().min(1)).min(1),
+  status: z.enum(["stable", "beta", "planned"]),
+  preview: z.object({
+    component: z.enum(["animated-button", "text-reveal", "glow-card"]),
+    backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
+    defaultBackground: z.enum(["dark", "light", "grid"]),
+    defaultViewport: z.enum(["desktop", "tablet", "mobile"]),
+    responsive: z.boolean(),
+  }),
+  playground: z.object({
+    controls: z.array(playgroundControlSchema),
+  }),
+  documentation: z.object({
+    route: z.string().min(1),
+  }),
+  dependencies: z.array(z.string()),
+  registryDependencies: z.array(z.string()),
+  files: z.array(z.object({
+    path: relativePathSchema,
+    target: relativePathSchema,
+    type: z.literal("registry:component"),
+  })).min(1),
+  install: z.string().min(1),
+  usage: z.object({
+    importName: z.string().regex(/^[A-Z][A-Za-z0-9]*$/),
+    importPath: z.string().startsWith("@/"),
+  }),
+  props: z.array(z.object({
+    name: z.string().min(1),
+    type: z.string().min(1),
+    default: z.string().optional(),
+    description: z.string().min(1),
+  })),
+  accessibility: z.string().min(1),
+});
+
+const supportedControlNames = {
+  "animated-button": ["children", "variant", "size", "motionIntensity", "disabled"],
+  "text-reveal": ["text", "duration", "delay", "stagger", "direction", "align", "trigger"],
+  "glow-card": ["children", "glowColor", "glowIntensity", "radius"],
+} as const;
+
+export const registrySchema = z.object({
+  $schema: z.string().url(),
+  name: z.string().min(1),
+  homepage: z.string().url(),
+  items: z.array(componentSchema).min(1),
+}).superRefine((registry, context) => {
+  const ids = new Set<string>();
+  const itemIds = new Set(registry.items.map((item) => item.id));
+
+  registry.items.forEach((item, index) => {
+    if (ids.has(item.id)) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "id"],
+        message: `Duplicate component ID "${item.id}".`,
+      });
+    }
+    ids.add(item.id);
+
+    if (new Set(item.dependencies).size !== item.dependencies.length) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "dependencies"],
+        message: "Dependencies must not contain duplicates.",
+      });
+    }
+
+    if (!item.dependencies.every((dependency) => /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(dependency))) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "dependencies"],
+        message: "Dependencies must be valid npm package names.",
+      });
+    }
+
+    item.registryDependencies.forEach((dependency) => {
+      if (!itemIds.has(dependency)) {
+        context.addIssue({
+          code: "custom",
+          path: ["items", index, "registryDependencies"],
+          message: `Unknown registry dependency "${dependency}".`,
+        });
+      }
+    });
+
+    if (item.documentation.route !== `/components/${item.id}`) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "documentation", "route"],
+        message: `Documentation route must be "/components/${item.id}".`,
+      });
+    }
+
+    if (!item.preview.backgrounds.includes(item.preview.defaultBackground)) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "preview", "defaultBackground"],
+        message: "Default background must be one of the supported backgrounds.",
+      });
+    }
+
+    const controlNames = new Set<string>();
+    item.playground.controls.forEach((control, controlIndex) => {
+      if (controlNames.has(control.name)) {
+        context.addIssue({
+          code: "custom",
+          path: ["items", index, "playground", "controls", controlIndex, "name"],
+          message: `Duplicate playground control "${control.name}".`,
+        });
+      }
+      controlNames.add(control.name);
+
+      const allowedControls: readonly string[] = supportedControlNames[item.preview.component];
+      if (!allowedControls.includes(control.name)) {
+        context.addIssue({
+          code: "custom",
+          path: ["items", index, "playground", "controls", controlIndex, "name"],
+          message: `Control "${control.name}" is not supported by the "${item.preview.component}" preview.`,
+        });
+      }
+    });
+
+    if (!itemIds.has(item.preview.component)) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "preview", "component"],
+        message: `Unknown component reference "${item.preview.component}".`,
+      });
+    }
+
+    item.files.forEach((file) => {
+      if (file.target.split("/").includes("node_modules")) {
+        context.addIssue({
+          code: "custom",
+          path: ["items", index, "files"],
+          message: "Component destinations must not write into node_modules.",
+        });
+      }
+    });
+  });
+});
+
+export type PlaygroundControl = z.infer<typeof playgroundControlSchema>;
+export type PlaygroundValue = string | number | boolean;
+export type RegistryItem = z.infer<typeof componentSchema>;
+export type RegistryData = z.infer<typeof registrySchema>;

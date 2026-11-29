@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, GitBranch, Layers3, MoveUpRight, Sparkles, WandSparkles } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { AnimatedButton } from "@/registry/components/animated-button";
 import { GlowCard } from "@/registry/components/glow-card";
@@ -6,11 +7,23 @@ import { TextReveal } from "@/registry/components/text-reveal";
 import { ComponentPreview } from "@/components/previews/component-preview";
 import { registryItems } from "@/lib/registry";
 
-const categories = [
-  { name: "Buttons", count: "01", detail: "Actions with a little momentum", icon: MoveUpRight, href: "/components?category=Buttons" },
-  { name: "Text", count: "01", detail: "Words that know when to move", icon: WandSparkles, href: "/components?category=Text" },
-  { name: "Cards", count: "01", detail: "Surfaces with a softer edge", icon: Layers3, href: "/components?category=Cards" },
-];
+const categoryDetails: Record<string, { detail: string; icon: LucideIcon }> = {
+  Buttons: { detail: "Actions with a little momentum", icon: MoveUpRight },
+  Text: { detail: "Words that know when to move", icon: WandSparkles },
+  Cards: { detail: "Surfaces with a softer edge", icon: Layers3 },
+};
+
+const categories = [...new Set(registryItems.map((item) => item.category))].map((name) => {
+  const category = categoryDetails[name] ?? { detail: "Explore this component family", icon: Boxes };
+  const count = registryItems.filter((item) => item.category === name).length;
+  return {
+    name,
+    count: String(count).padStart(2, "0"),
+    detail: category.detail,
+    icon: category.icon,
+    href: `/components?category=${encodeURIComponent(name)}`,
+  };
+});
 
 export default function Home() {
   return (
@@ -85,14 +98,14 @@ export default function Home() {
 
           <div className="home-component-grid">
             {registryItems.map((item, index) => (
-              <article className={`home-component-card home-card-${index + 1}`} key={item.name}>
-                <div className="home-card-preview"><ComponentPreview name={item.preview.component} /></div>
+              <article className={`home-component-card home-card-${index + 1}`} key={item.id}>
+                <div className="home-card-preview"><ComponentPreview item={item} /></div>
                 <div className="home-card-meta">
                   <div>
                     <span>{item.category} / 0{index + 1}</span>
-                    <h3><Link href={item.documentation.route}>{item.title}</Link></h3>
+                    <h3><Link href={item.documentation.route}>{item.name}</Link></h3>
                   </div>
-                  <Link aria-label={`View ${item.title}`} className="round-arrow" href={item.documentation.route}>
+                  <Link aria-label={`View ${item.name}`} className="round-arrow" href={item.documentation.route}>
                     <ArrowUpRight aria-hidden="true" size={15} />
                   </Link>
                 </div>

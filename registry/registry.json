@@ -4,13 +4,57 @@
   "homepage": "https://github.com/AvikSrivastava10/Reigns",
   "items": [
     {
-      "name": "animated-button",
+      "id": "animated-button",
+      "name": "Animated Button",
       "type": "registry:component",
-      "title": "Animated Button",
       "description": "A crisp, spring-driven action button with a directional hover cue.",
       "category": "Buttons",
+      "tags": ["button", "action", "motion"],
+      "status": "stable",
       "preview": {
-        "component": "animated-button"
+        "component": "animated-button",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Button text", "type": "text", "defaultValue": "Feel the difference" },
+          {
+            "name": "variant",
+            "label": "Variant",
+            "type": "segmented",
+            "defaultValue": "solid",
+            "options": [
+              { "label": "Solid", "value": "solid" },
+              { "label": "Outline", "value": "outline" }
+            ]
+          },
+          {
+            "name": "size",
+            "label": "Size",
+            "type": "segmented",
+            "defaultValue": "md",
+            "options": [
+              { "label": "Small", "value": "sm" },
+              { "label": "Medium", "value": "md" },
+              { "label": "Large", "value": "lg" }
+            ]
+          },
+          {
+            "name": "motionIntensity",
+            "label": "Motion",
+            "type": "select",
+            "defaultValue": "balanced",
+            "options": [
+              { "label": "Subtle", "value": "subtle" },
+              { "label": "Balanced", "value": "balanced" },
+              { "label": "Expressive", "value": "expressive" }
+            ]
+          },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
       },
       "documentation": {
         "route": "/components/animated-button"
@@ -25,13 +69,35 @@
         }
       ],
       "install": "npm install motion",
-      "usage": "<AnimatedButton onClick={() => console.log('Action')}>Get started</AnimatedButton>",
+      "usage": {
+        "importName": "AnimatedButton",
+        "importPath": "@/components/ui/animated-button"
+      },
+      "accessibility": "Uses a native button element, preserves disabled semantics, and removes movement when reduced motion is requested.",
       "props": [
         {
           "name": "variant",
           "type": "\"solid\" | \"outline\"",
           "default": "\"solid\"",
           "description": "Visual treatment of the button."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "\"md\"",
+          "description": "Controls the button's dimensions."
+        },
+        {
+          "name": "motionIntensity",
+          "type": "\"subtle\" | \"balanced\" | \"expressive\"",
+          "default": "\"balanced\"",
+          "description": "Sets the spring-driven hover and press distance."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Native disabled behavior; also suppresses hover movement."
         },
         {
           "name": "children",
@@ -51,13 +117,60 @@
       ]
     },
     {
-      "name": "text-reveal",
+      "id": "text-reveal",
+      "name": "Text Reveal",
       "type": "registry:component",
-      "title": "Text Reveal",
       "description": "A word-by-word blur and rise reveal that begins as the text enters view.",
       "category": "Text",
+      "tags": ["text", "reveal", "motion"],
+      "status": "stable",
       "preview": {
-        "component": "text-reveal"
+        "component": "text-reveal",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "text", "label": "Text", "type": "text", "defaultValue": "A little motion can make the whole interface feel alive.", "maxLength": 120 },
+          { "name": "duration", "label": "Duration", "type": "slider", "defaultValue": 0.48, "min": 0.1, "max": 1.2, "step": 0.02 },
+          { "name": "delay", "label": "Start delay", "type": "slider", "defaultValue": 0, "min": 0, "max": 2, "step": 0.1 },
+          { "name": "stagger", "label": "Word stagger", "type": "slider", "defaultValue": 0.035, "min": 0, "max": 0.15, "step": 0.005 },
+          {
+            "name": "direction",
+            "label": "Direction",
+            "type": "segmented",
+            "defaultValue": "up",
+            "options": [
+              { "label": "Up", "value": "up" },
+              { "label": "Down", "value": "down" },
+              { "label": "Left", "value": "left" },
+              { "label": "Right", "value": "right" }
+            ]
+          },
+          {
+            "name": "align",
+            "label": "Alignment",
+            "type": "segmented",
+            "defaultValue": "center",
+            "options": [
+              { "label": "Left", "value": "left" },
+              { "label": "Center", "value": "center" },
+              { "label": "Right", "value": "right" }
+            ]
+          },
+          {
+            "name": "trigger",
+            "label": "Trigger",
+            "type": "select",
+            "defaultValue": "in-view",
+            "options": [
+              { "label": "When in view", "value": "in-view" },
+              { "label": "Immediately", "value": "immediate" }
+            ]
+          }
+        ]
       },
       "documentation": {
         "route": "/components/text-reveal"
@@ -72,7 +185,11 @@
         }
       ],
       "install": "npm install motion",
-      "usage": "<TextReveal text=\"Small details make a big difference.\" />",
+      "usage": {
+        "importName": "TextReveal",
+        "importPath": "@/components/ui/text-reveal"
+      },
+      "accessibility": "Provides the complete text as one accessible label, hides individual animated words from assistive technology, and disables animation for reduced motion.",
       "props": [
         {
           "name": "text",
@@ -92,6 +209,30 @@
           "description": "Delay in seconds between each word."
         },
         {
+          "name": "duration",
+          "type": "number",
+          "default": "0.48",
+          "description": "Duration in seconds of each word's reveal."
+        },
+        {
+          "name": "direction",
+          "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+          "default": "\"up\"",
+          "description": "Direction words travel while appearing."
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\"",
+          "default": "\"center\"",
+          "description": "Text alignment."
+        },
+        {
+          "name": "trigger",
+          "type": "\"in-view\" | \"immediate\"",
+          "default": "\"in-view\"",
+          "description": "Starts when visible or immediately after mount."
+        },
+        {
           "name": "className",
           "type": "string",
           "description": "Additional Tailwind classes."
@@ -99,13 +240,27 @@
       ]
     },
     {
-      "name": "glow-card",
+      "id": "glow-card",
+      "name": "Glow Border Card",
       "type": "registry:component",
-      "title": "Glow Border Card",
       "description": "A quiet surface with a soft, color-customizable halo on hover.",
       "category": "Cards",
+      "tags": ["card", "surface", "glow"],
+      "status": "stable",
       "preview": {
-        "component": "glow-card"
+        "component": "glow-card",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Light finds its edge.", "maxLength": 80 },
+          { "name": "glowColor", "label": "Glow color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "glowIntensity", "label": "Glow intensity", "type": "slider", "defaultValue": 0.75, "min": 0, "max": 1, "step": 0.05 },
+          { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 22, "min": 0, "max": 48, "step": 1 }
+        ]
       },
       "documentation": {
         "route": "/components/glow-card"
@@ -120,7 +275,11 @@
         }
       ],
       "install": "npm install motion",
-      "usage": "<GlowCard><div className=\"p-6\">Your content</div></GlowCard>",
+      "usage": {
+        "importName": "GlowCard",
+        "importPath": "@/components/ui/glow-card"
+      },
+      "accessibility": "The glow is decorative and hidden from assistive technology. The card content remains in the normal semantic document flow.",
       "props": [
         {
           "name": "children",
@@ -130,8 +289,20 @@
         {
           "name": "glowColor",
           "type": "string",
-          "default": "\"rgba(190, 255, 116, 0.3)\"",
+          "default": "\"#c6ff7a\"",
           "description": "CSS color used by the radial hover glow."
+        },
+        {
+          "name": "glowIntensity",
+          "type": "number",
+          "default": "0.75",
+          "description": "Maximum opacity of the hover glow."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": "22",
+          "description": "Outer corner radius in pixels."
         },
         {
           "name": "className",

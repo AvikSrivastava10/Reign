@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ComponentBrowser } from "@/components/site/component-browser";
+import { registryItems } from "@/lib/registry";
 
 export const metadata: Metadata = {
   title: "Components",
@@ -16,7 +17,7 @@ export default function ComponentsPage() {
         <p>Thoughtful React components with motion built into the moment, not bolted on after.</p>
       </section>
       <Suspense fallback={<div aria-label="Loading components" className="browser-loading" />}>
-        <ComponentBrowser />
+        <ComponentBrowser items={registryItems} />
       </Suspense>
     </main>
   );

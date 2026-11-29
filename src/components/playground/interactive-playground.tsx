@@ -1,0 +1,198 @@
+"use client";
+
+import { Code2, Monitor, RotateCcw, Smartphone, Tablet } from "lucide-react";
+import { useState } from "react";
+import { CodePanel } from "@/components/site/code-panel";
+import { ComponentPreview } from "@/components/previews/component-preview";
+import { createInstallationCode, createUsageCode, getDefaultPlaygroundValues } from "@/lib/playground-code";
+import type { PlaygroundValue, RegistryItem } from "@/lib/registry-schema";
+import { ControlField } from "./control-field";
+
+type PlaygroundTab = "preview" | "usage" | "installation" | "source";
+type PreviewBackground = "dark" | "light" | "grid";
+type PreviewViewport = "desktop" | "tablet" | "mobile";
+
+const tabs: { id: PlaygroundTab; label: string }[] = [
+  { id: "preview", label: "Preview" },
+  { id: "usage", label: "Usage" },
+  { id: "installation", label: "Installation" },
+  { id: "source", label: "Source" },
+];
+
+const viewportOptions: { id: PreviewViewport; label: string; icon: typeof Monitor }[] = [
+  { id: "desktop", label: "Desktop", icon: Monitor },
+  { id: "tablet", label: "Tablet", icon: Tablet },
+  { id: "mobile", label: "Mobile", icon: Smartphone },
+];
+
+interface InteractivePlaygroundProps {
+  item: RegistryItem;
+  sourceFiles: { target: string; code: string }[];
+}
+
+export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygroundProps) {
+  const [values, setValues] = useState(() => getDefaultPlaygroundValues(item));
+  const [background, setBackground] = useState<PreviewBackground>(item.preview.defaultBackground);
+  const [viewport, setViewport] = useState<PreviewViewport>(item.preview.defaultViewport);
+  const [activeTab, setActiveTab] = useState<PlaygroundTab>("preview");
+  const [actionCount, setActionCount] = useState(0);
+
+  function updateValue(name: string, value: PlaygroundValue) {
+    setValues((current) => ({ ...current, [name]: value }));
+  }
+
+  function resetPlayground() {
+    setValues(getDefaultPlaygroundValues(item));
+    setBackground(item.preview.defaultBackground);
+    setViewport(item.preview.defaultViewport);
+    setActionCount(0);
+  }
+
+  const activeCode = activeTab === "usage"
+    ? createUsageCode(item, values)
+    : activeTab === "installation"
+      ? createInstallationCode(item)
+      : sourceFiles.map((file) => `// ${file.target}\n${file.code}`).join("\n\n");
+  const activeLanguage = activeTab === "installation" ? "bash" : "tsx";
+  const sourceLabel = sourceFiles.length === 1
+    ? sourceFiles[0].target
+    : `${sourceFiles.length} source files`;
+
+  return (
+    <section aria-label={`${item.name} interactive playground`} className="interactive-playground">
+      <div className="playground-heading">
+        <div>
+          <span className="eyebrow"><span className="eyebrow-dot" /> INTERACTIVE PLAYGROUND</span>
+          <h2>Make it <span>yours.</span></h2>
+        </div>
+        <button className="playground-reset" onClick={resetPlayground} type="button">
+          <RotateCcw aria-hidden="true" size={13} /> Reset configuration
+        </button>
+      </div>
+
+      <div
+        aria-label="Playground views"
+        className="playground-tabs"
+        onKeyDown={(event) => {
+          const currentIndex = tabs.findIndex((tab) => tab.id === activeTab);
+          const direction = event.key === "ArrowRight" || event.key === "ArrowDown"
+            ? 1
+            : event.key === "ArrowLeft" || event.key === "ArrowUp"
+              ? -1
+              : 0;
+          if (direction === 0) return;
+          event.preventDefault();
+          const nextTab = tabs[(currentIndex + direction + tabs.length) % tabs.length];
+          setActiveTab(nextTab.id);
+          event.currentTarget.querySelector<HTMLButtonElement>(`#playground-tab-${nextTab.id}`)?.focus();
+        }}
+        role="tablist"
+      >
+        {tabs.map((tab) => (
+          <button
+            aria-controls="playground-tab-panel"
+            aria-selected={activeTab === tab.id}
+            className={activeTab === tab.id ? "playground-tab playground-tab-active" : "playground-tab"}
+            id={`playground-tab-${tab.id}`}
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            role="tab"
+            tabIndex={activeTab === tab.id ? 0 : -1}
+            type="button"
+          >
+            {tab.id === "source" && <Code2 aria-hidden="true" size={13} />}
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div
+        aria-labelledby={`playground-tab-${activeTab}`}
+        className="playground-tab-panel"
+        id="playground-tab-panel"
+        role="tabpanel"
+        tabIndex={0}
+      >
+        {activeTab === "preview" ? (
+          <>
+            <div className="playground-workspace">
+              <div className="playground-stage">
+                <div className="canvas-toolbar">
+                  {item.preview.responsive && (
+                    <div aria-label="Preview size" className="viewport-options" role="group">
+                      {viewportOptions.map(({ id, label, icon: Icon }) => (
+                        <button
+                          aria-label={`${label} preview`}
+                          aria-pressed={viewport === id}
+                          className={viewport === id ? "viewport-option viewport-option-active" : "viewport-option"}
+                          key={id}
+                          onClick={() => setViewport(id)}
+                          title={`${label} preview`}
+                          type="button"
+                        >
+                          <Icon aria-hidden="true" size={14} />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <div aria-label="Preview background" className="background-options" role="group">
+                    {item.preview.backgrounds.map((option) => (
+                      <button
+                        aria-pressed={background === option}
+                        className={background === option ? "background-option background-option-active" : "background-option"}
+                        key={option}
+                        onClick={() => setBackground(option)}
+                        type="button"
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className={`playground-canvas playground-canvas-${background}`}>
+                  <div
+                    aria-label={`${viewport} component preview`}
+                    className={`playground-viewport playground-viewport-${viewport}`}
+                  >
+                    <ComponentPreview
+                      background={background}
+                      item={item}
+                      onAction={() => setActionCount((count) => count + 1)}
+                      values={values}
+                    />
+                  </div>
+                </div>
+                <p aria-live="polite" className="playground-status" role="status">
+                  {actionCount > 0 ? `Action triggered ${actionCount} ${actionCount === 1 ? "time" : "times"}.` : "Component is interactive — try it out."}
+                </p>
+              </div>
+
+              <aside aria-label="Component configuration" className="playground-controls">
+                <div className="controls-heading">
+                  <h3>Controls</h3>
+                  <span>{item.playground.controls.length}</span>
+                </div>
+                <div className="control-list">
+                  {item.playground.controls.map((control) => (
+                    <ControlField
+                      control={control}
+                      key={control.name}
+                      onChange={(value) => updateValue(control.name, value)}
+                      value={values[control.name] ?? control.defaultValue}
+                    />
+                  ))}
+                </div>
+              </aside>
+            </div>
+          </>
+        ) : (
+          <CodePanel
+            code={activeCode}
+            label={activeTab === "source" ? sourceLabel : item.name}
+            language={activeLanguage}
+          />
+        )}
+      </div>
+    </section>
+  );
+}

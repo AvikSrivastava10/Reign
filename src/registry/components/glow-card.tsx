@@ -6,30 +6,39 @@ import type { HTMLAttributes, ReactNode } from "react";
 export interface GlowCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   glowColor?: string;
+  glowIntensity?: number;
+  radius?: number;
 }
 
 export function GlowCard({
   children,
   className = "",
-  glowColor = "rgba(190, 255, 116, 0.3)",
+  glowColor = "#c6ff7a",
+  glowIntensity = 0.75,
+  radius = 22,
+  style,
   ...props
 }: GlowCardProps) {
   const reduceMotion = useReducedMotion();
 
   return (
     <div
-      className={`group/glow relative isolate rounded-[1.4rem] border border-white/[0.12] bg-[#111510] p-px ${className}`}
+      className={`group/glow relative isolate border border-white/[0.12] bg-[#111510] p-px ${className}`}
+      style={{ ...style, borderRadius: radius }}
       {...props}
     >
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px -z-10 rounded-[inherit] blur-xl"
         style={{ background: `radial-gradient(70% 70% at 50% 50%, ${glowColor}, transparent)` }}
-        initial={{ opacity: 0.14 }}
-        whileHover={reduceMotion ? undefined : { opacity: 0.75 }}
+        initial={{ opacity: glowIntensity * 0.18 }}
+        whileHover={reduceMotion ? undefined : { opacity: glowIntensity }}
         transition={{ duration: reduceMotion ? 0 : 0.3 }}
       />
-      <div className="relative h-full overflow-hidden rounded-[calc(1.4rem-1px)] bg-[#111510]">
+      <div
+        className="relative h-full overflow-hidden bg-[#111510]"
+        style={{ borderRadius: Math.max(0, radius - 1) }}
+      >
         {children}
       </div>
     </div>

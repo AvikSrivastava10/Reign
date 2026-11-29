@@ -30,6 +30,8 @@ const guides = [
   },
 ];
 
+const registryExample = registryItems[0];
+
 export default function DocsPage() {
   return (
     <main className="page-shell docs-shell">
@@ -77,7 +79,20 @@ export default function DocsPage() {
               <div><h2>Registry format</h2><p>A small manifest with the details a future installer needs.</p></div>
             </div>
             <CodePanel
-              code={`{\n  "name": "animated-button",\n  "type": "registry:component",\n  "preview": { "component": "animated-button" },\n  "documentation": { "route": "/components/animated-button" },\n  "dependencies": ["motion"],\n  "files": [{\n    "path": "src/registry/components/animated-button.tsx",\n    "target": "components/ui/animated-button.tsx",\n    "type": "registry:component"\n  }]\n}`}
+              code={JSON.stringify({
+                id: registryExample.id,
+                name: registryExample.name,
+                type: registryExample.type,
+                category: registryExample.category,
+                tags: registryExample.tags,
+                status: registryExample.status,
+                dependencies: registryExample.dependencies,
+                files: registryExample.files,
+                documentation: registryExample.documentation,
+                preview: registryExample.preview,
+                playground: { controls: registryExample.playground.controls.slice(0, 2) },
+                usage: registryExample.usage,
+              }, null, 2)}
               label="registry/registry.json"
               language="json"
             />

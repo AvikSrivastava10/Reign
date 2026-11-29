@@ -5,13 +5,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ComponentPreview } from "@/components/previews/component-preview";
-import { registryItems } from "@/lib/registry";
+import type { RegistryItem } from "@/lib/registry-schema";
 
-const categories = ["All", ...new Set(registryItems.map((item) => item.category))];
-
-export function ComponentBrowser() {
+export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
   const searchParams = useSearchParams();
   const requestedCategory = searchParams.get("category");
+  const categories = ["All", ...new Set(items.map((item) => item.category))];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(
     () => categories.find((name) => name === requestedCategory) ?? "All",
@@ -32,12 +31,12 @@ export function ComponentBrowser() {
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return registryItems.filter((item) => {
+    return items.filter((item) => {
       const matchesCategory = category === "All" || item.category === category;
-      const searchableText = `${item.title} ${item.description} ${item.category}`.toLowerCase();
+      const searchableText = `${item.name} ${item.description} ${item.category} ${item.tags.join(" ")}`.toLowerCase();
       return matchesCategory && searchableText.includes(normalizedQuery);
     });
-  }, [category, query]);
+  }, [category, items, query]);
 
   return (
     <div className="browser">
@@ -76,18 +75,18 @@ export function ComponentBrowser() {
       {filteredItems.length ? (
         <div className="component-grid">
           {filteredItems.map((item, index) => (
-            <article className="component-card" key={item.name} style={{ animationDelay: `${index * 70}ms` }}>
+            <article className="component-card" key={item.id} style={{ animationDelay: `${index * 70}ms` }}>
               <div className="component-card-preview">
-                <ComponentPreview name={item.preview.component} />
+                <ComponentPreview item={item} />
               </div>
               <div className="component-card-info">
                 <div className="component-card-heading">
                   <div>
                     <span className="component-category">{item.category}</span>
-                    <h2>{item.title}</h2>
+                    <h2>{item.name}</h2>
                   </div>
                   <Link
-                    aria-label={`Open ${item.title}`}
+                    aria-label={`Open ${item.name}`}
                     className="card-arrow"
                     href={item.documentation.route}
                   >

@@ -5,31 +5,47 @@ import type { ComponentProps, ReactNode } from "react";
 
 export type AnimatedButtonProps = Omit<
   ComponentProps<typeof motion.button>,
-  "children" | "whileHover" | "whileTap"
+  "children" | "whileHover" | "whileTap" | "size"
 > & {
   children: ReactNode;
   variant?: "solid" | "outline";
+  size?: "sm" | "md" | "lg";
+  motionIntensity?: "subtle" | "balanced" | "expressive";
 };
 
 export function AnimatedButton({
   children,
   className = "",
   variant = "solid",
+  size = "md",
+  motionIntensity = "balanced",
+  disabled = false,
   ...props
 }: AnimatedButtonProps) {
   const reduceMotion = useReducedMotion();
+  const hoverMotion = {
+    subtle: { y: -1, scale: 1.005 },
+    balanced: { y: -2, scale: 1.015 },
+    expressive: { y: -3, scale: 1.035 },
+  }[motionIntensity];
+  const sizeClasses = {
+    sm: "min-h-9 gap-2 px-4 text-xs",
+    md: "min-h-12 gap-3 px-5 text-sm",
+    lg: "min-h-14 gap-3.5 px-7 text-base",
+  }[size];
 
   return (
     <motion.button
       type="button"
-      whileHover={reduceMotion ? undefined : { y: -2, scale: 1.015 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+      disabled={disabled}
+      whileHover={reduceMotion || disabled ? undefined : hoverMotion}
+      whileTap={reduceMotion || disabled ? undefined : { scale: motionIntensity === "subtle" ? 0.99 : 0.97 }}
       transition={{ type: "spring", stiffness: 420, damping: 22 }}
-      className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-sm font-semibold tracking-[-0.01em] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] ${
+      className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] disabled:cursor-not-allowed disabled:opacity-45 ${
         variant === "solid"
           ? "bg-[#c6ff7a] text-[#12200b] hover:bg-[#d4ff9b]"
           : "border border-white/15 bg-white/[0.035] text-white hover:border-white/30 hover:bg-white/[0.08]"
-      } ${className}`}
+      } ${sizeClasses} ${className}`}
       {...props}
     >
       <span>{children}</span>
