@@ -1,6 +1,7 @@
 import { readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DEFAULT_REGISTRY_URL } from "./config.js";
 import {
   registrySchema,
   type RegistryData,
@@ -9,6 +10,9 @@ import {
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 15_000;
+const PINNED_LEGACY_DEPENDENCY_VERSIONS: Record<string, string> = {
+  motion: "14.14.0",
+};
 
 export class StaticRegistryClient {
   private readonly baseUrl: URL;
@@ -29,7 +33,7 @@ export class StaticRegistryClient {
       throw new Error(`Could not load registry metadata: ${message}`);
     }
 
-    const result = registrySchema.safeParse(raw);
+    const result = registrySchema.safeParse(adaptPinnedLegacyRegistry(raw, this.baseUrl));
     if (!result.success) {
       const detail = result.error.issues
         .map((issue) => `${issue.path.join(".") || "registry"}: ${issue.message}`)
@@ -83,6 +87,30 @@ export class StaticRegistryClient {
     }
     return readBoundedResponse(response, path);
   }
+}
+
+function adaptPinnedLegacyRegistry(raw: unknown, registryRoot: URL): unknown {
+  if (
+    registryRoot.href !== new URL(`${DEFAULT_REGISTRY_URL}/`).href
+    || !isRecord(raw)
+    || !Array.isArray(raw.items)
+  ) {
+    return raw;
+  }
+
+  return {
+    ...raw,
+    items: raw.items.map((item) => {
+      if (!isRecord(item) || "dependencyVersions" in item || !Array.isArray(item.dependencies)) return item;
+      const dependencyVersions: Record<string, string> = {};
+      for (const dependency of item.dependencies) {
+        if (typeof dependency !== "string") continue;
+        const version = PINNED_LEGACY_DEPENDENCY_VERSIONS[dependency];
+        if (version) dependencyVersions[dependency] = version;
+      }
+      return { ...item, dependencyVersions };
+    }),
+  };
 }
 
 export function resolveComponentTree(registry: RegistryData, componentId: string): RegistryItem[] {
@@ -167,4 +195,8 @@ function assertInside(root: string, candidate: string): void {
   if (relativePath === ".." || relativePath.startsWith(`..${sep}`) || isAbsolute(relativePath)) {
     throw new Error("Registry source path resolves outside the configured registry root.");
   }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

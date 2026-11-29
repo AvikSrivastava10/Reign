@@ -1,10 +1,11 @@
-import { access, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { isAbsolute, resolve } from "node:path";
 import { z } from "zod";
 import type { PackageManager } from "./args.js";
+import { inspectDestination, validateRelativePath } from "./paths.js";
 
 export const DEFAULT_REGISTRY_URL =
-  "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/main";
+  "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/8d23ff80a55ddc52d11e2823fbbe81631d37645d";
 
 const relativeDirectorySchema = z.string().min(1).refine((value) => (
   !isAbsolute(value)
@@ -28,19 +29,13 @@ export async function readConfig(
   projectRoot: string,
   configPath = "reigns.json",
 ): Promise<{ config: ReignsConfig; exists: boolean }> {
-  const fullPath = resolve(projectRoot, configPath);
-  try {
-    await access(fullPath);
-  } catch (error) {
-    if (isMissingFile(error)) {
-      return { config: configSchema.parse({}), exists: false };
-    }
-    throw error;
-  }
+  const safePath = validateRelativePath(configPath, "configuration path");
+  const destination = await inspectDestination(projectRoot, safePath);
+  if (!destination.exists) return { config: configSchema.parse({}), exists: false };
 
   let raw: unknown;
   try {
-    raw = JSON.parse(await readFile(fullPath, "utf8"));
+    raw = JSON.parse(await readFile(destination.path, "utf8"));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`Could not read configuration "${configPath}": ${message}`);
@@ -62,13 +57,11 @@ export async function writeConfig(
   config: ReignsConfig,
 ): Promise<string> {
   const parsed = configSchema.parse(config);
-  const fullPath = resolve(projectRoot, configPath);
-  await writeFile(fullPath, `${JSON.stringify(parsed, null, 2)}\n`, { flag: "wx" });
-  return fullPath;
-}
-
-function isMissingFile(error: unknown): boolean {
-  return error instanceof Error && "code" in error && error.code === "ENOENT";
+  const safePath = validateRelativePath(configPath, "configuration path");
+  const destination = await inspectDestination(projectRoot, safePath);
+  if (destination.exists) throw new Error(`Configuration already exists at "${configPath}".`);
+  await writeFile(destination.path, `${JSON.stringify(parsed, null, 2)}\n`, { flag: "wx" });
+  return destination.path;
 }
 
 export function resolveConfigPath(projectRoot: string, configPath?: string): string {

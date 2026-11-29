@@ -35,7 +35,9 @@ export async function prepareFiles(
       return {
         sourcePath: file.sourcePath,
         targetPath: file.targetPath,
-        contents: file.contents,
+        contents: isJavaScriptFile(file.sourcePath)
+          ? rewriteSourceImports(file.contents, file.sourcePath, file.targetPath, sourceToTarget)
+          : file.contents,
       };
     }
     if (useTypeScript) {
@@ -148,7 +150,7 @@ function rewriteRelativeImport(
   let outputSpecifier = path.posix.relative(path.posix.dirname(targetPath), outputTarget);
   if (!outputSpecifier.startsWith(".")) outputSpecifier = `./${outputSpecifier}`;
   if (path.posix.extname(specifier) === "") {
-    outputSpecifier = outputSpecifier.replace(/\.(?:jsx?|tsx?)$/, "");
+    outputSpecifier = outputSpecifier.replace(/\.(?:mjs|cjs|jsx?|tsx?)$/, "");
   }
   return outputSpecifier;
 }
@@ -164,7 +166,7 @@ function rewriteSourceImports(
     source,
     ts.ScriptTarget.Latest,
     true,
-    sourcePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+    getScriptKind(sourcePath),
   );
   const replacements: Array<{ start: number; end: number; value: string }> = [];
 
@@ -206,13 +208,26 @@ function findSourceFile(
 ): string | undefined {
   const candidates = [
     basePath,
-    ...[".tsx", ".ts", ".jsx", ".js"].map((extension) => `${basePath}${extension}`),
-    ...["index.tsx", "index.ts", "index.jsx", "index.js"].map((file) => `${basePath}/${file}`),
+    ...[".tsx", ".ts", ".jsx", ".js", ".mjs", ".cjs"].map((extension) => `${basePath}${extension}`),
+    ...["index.tsx", "index.ts", "index.jsx", "index.js", "index.mjs", "index.cjs"]
+      .map((file) => `${basePath}/${file}`),
   ];
   return candidates.find((candidate) => sourceToTarget.has(candidate));
 }
 
 function isTypeScriptFile(pathName: string): boolean {
   return pathName.endsWith(".tsx") || pathName.endsWith(".ts");
+}
+
+function isJavaScriptFile(pathName: string): boolean {
+  return [".jsx", ".js", ".mjs", ".cjs"].some((extension) => pathName.endsWith(extension));
+}
+
+function getScriptKind(pathName: string): ts.ScriptKind {
+  const extension = path.posix.extname(pathName).toLowerCase();
+  if (extension === ".tsx") return ts.ScriptKind.TSX;
+  if (extension === ".jsx") return ts.ScriptKind.JSX;
+  if ([".js", ".mjs", ".cjs"].includes(extension)) return ts.ScriptKind.JS;
+  return ts.ScriptKind.TS;
 }
 

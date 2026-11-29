@@ -41,6 +41,15 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
 
   const { config } = await readConfig(projectRoot, command.options.configPath);
   const registryRoot = command.options.registry ?? config.registry;
+  if (
+    command.command === "add"
+    && !isDefaultRegistryRoot(registryRoot)
+    && !command.options.trustRegistry
+  ) {
+    throw new Error(
+      `The configured registry is not the pinned Reigns registry. Review it and pass --trust-registry to install from "${registryRoot}".`,
+    );
+  }
   const registryClient = new StaticRegistryClient(registryRoot, runtime.fetcher);
   const registry = await registryClient.load();
 
@@ -51,7 +60,8 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
   if (command.command === "info") {
     const item = registry.items.find((candidate) => candidate.id === command.componentId);
     if (!item) throw new Error(`Unknown component "${command.componentId}". Run "reigns-ui list" to see available IDs.`);
-    write(formatComponentInfo(item, config.docsBaseUrl));
+    const dependencyVersions = resolveDependencyVersions([item]);
+    write(formatComponentInfo(item, dependencyVersions, config.docsBaseUrl));
     return;
   }
 
@@ -73,14 +83,19 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
   }
 
   const plan = await planFiles(project.root, files);
-  const dependencies = [...new Set(components.flatMap((component) => component.dependencies))];
+  const dependencyVersions = resolveDependencyVersions(components);
+  const dependencies = Object.keys(dependencyVersions);
   const missingDependencies = getMissingDependencies(dependencies, project.packageJson, project.root);
+  const missingDependencySpecs = missingDependencies.map((dependency) => (
+    `${dependency}@${dependencyVersions[dependency]}`
+  ));
   const stylingRequirements = [...new Set(components.flatMap((component) => component.styling))];
   const conflicts = plan.filter((file) => file.exists);
 
   write(formatInstallationPreview({
     componentName: components[components.length - 1].name,
     componentId: components[components.length - 1].id,
+    registryRoot,
     framework: project.framework,
     typescript: settings.typescript,
     packageManager: settings.packageManager,
@@ -88,6 +103,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
     stylingRequirements,
     plan,
     dependencies,
+    dependencyVersions,
     missingDependencies,
     warnings: project.warnings,
   }));
@@ -111,14 +127,16 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
   }
 
   if (missingDependencies.length > 0) {
-    write(`Installing dependencies: ${missingDependencies.join(", ")}`);
+    write(`Installing dependencies without lifecycle scripts: ${missingDependencySpecs.join(", ")}`);
     (runtime.dependencyInstaller ?? installDependencies)(
       settings.packageManager,
-      missingDependencies,
+      missingDependencySpecs,
       project.root,
     );
   } else if (dependencies.length > 0) {
-    write(`Dependencies already installed: ${dependencies.join(", ")}`);
+    write(`Dependencies already installed: ${dependencies.map((dependency) => (
+      `${dependency}@${dependencyVersions[dependency]}`
+    )).join(", ")}`);
   }
 
   const result = await installFiles(project.root, plan, conflictPolicy);
@@ -235,21 +253,27 @@ function formatComponentInfo(
     name: string;
     description: string;
     dependencies: string[];
+    dependencyVersions: Record<string, string>;
     files: Array<{ path: string; target: string }>;
-    install: string;
     documentation: { route: string };
   },
+  dependencyVersions: Record<string, string>,
   docsBaseUrl?: string,
 ): string {
   const docsUrl = docsBaseUrl ? new URL(item.documentation.route, ensureTrailingSlash(docsBaseUrl)).href : undefined;
+  const dependencyCommand = item.dependencies.length
+    ? `npm install ${item.dependencies.map((dependency) => `${dependency}@${dependencyVersions[dependency]}`).join(" ")}`
+    : "none";
   return [
     `Component: ${item.name} (${item.id})`,
     item.description,
-    `Dependencies: ${item.dependencies.length ? item.dependencies.join(", ") : "none"}`,
+    `Dependencies: ${item.dependencies.length
+      ? item.dependencies.map((dependency) => `${dependency}@${dependencyVersions[dependency]}`).join(", ")
+      : "none"}`,
     "Files:",
     ...item.files.map((file) => `  ${file.path} -> ${file.target}`),
     `Install: npx reigns-ui add ${item.id}`,
-    `Dependency command: ${item.install}`,
+    `Dependency command: ${dependencyCommand}`,
     docsUrl ? `Documentation: ${docsUrl}` : `Documentation route: ${item.documentation.route} (configure docsBaseUrl for an absolute URL)`,
   ].join("\n");
 }
@@ -257,6 +281,7 @@ function formatComponentInfo(
 interface PreviewOptions {
   componentName: string;
   componentId: string;
+  registryRoot: string;
   framework: string;
   typescript: boolean;
   packageManager: string;
@@ -264,6 +289,7 @@ interface PreviewOptions {
   stylingRequirements: string[];
   plan: Array<{ targetPath: string; exists: boolean }>;
   dependencies: string[];
+  dependencyVersions: Record<string, string>;
   missingDependencies: string[];
   warnings: string[];
 }
@@ -272,7 +298,7 @@ function formatInstallationPreview(options: PreviewOptions): string {
   const dependencies = options.dependencies.length === 0
     ? "  none"
     : options.dependencies.map((dependency) => (
-      `  ${options.missingDependencies.includes(dependency) ? "[install]" : "[present]"} ${dependency}`
+      `  ${options.missingDependencies.includes(dependency) ? "[install]" : "[present]"} ${dependency}@${options.dependencyVersions[dependency]}`
     )).join("\n");
   const files = options.plan.map((file) => (
     `  ${file.exists ? "[conflict]" : "[create]"} ${file.targetPath}`
@@ -287,6 +313,7 @@ function formatInstallationPreview(options: PreviewOptions): string {
   return [
     "Reigns CLI — installation preview",
     `Component: ${options.componentName} (${options.componentId})`,
+    `Registry: ${options.registryRoot}`,
     `Project: ${options.framework}`,
     `Language: ${options.typescript ? "TypeScript" : "JavaScript"}`,
     `Package manager: ${options.packageManager}`,
@@ -298,6 +325,33 @@ function formatInstallationPreview(options: PreviewOptions): string {
     styleNote,
     warningNote,
   ].filter(Boolean).join("\n");
+}
+
+function resolveDependencyVersions(components: Awaited<ReturnType<typeof resolveComponentTree>>): Record<string, string> {
+  const versions = new Map<string, string>();
+  for (const component of components) {
+    for (const dependency of component.dependencies) {
+      const version = component.dependencyVersions[dependency];
+      const existingVersion = versions.get(dependency);
+      if (existingVersion && existingVersion !== version) {
+        throw new Error(
+          `Registry components require conflicting versions of "${dependency}" (${existingVersion} and ${version}).`,
+        );
+      }
+      versions.set(dependency, version);
+    }
+  }
+  return Object.fromEntries(versions);
+}
+
+function isDefaultRegistryRoot(value: string): boolean {
+  try {
+    const candidate = new URL(value.endsWith("/") ? value : `${value}/`);
+    const expected = new URL(`${DEFAULT_REGISTRY_URL}/`);
+    return candidate.href === expected.href;
+  } catch {
+    return false;
+  }
 }
 
 function formatInstallationSummary(written: string[], skipped: string[], componentsDirectory: string): string {

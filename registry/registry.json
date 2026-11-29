@@ -61,6 +61,7 @@
         "route": "/components/animated-button"
       },
       "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
       "files": [
         {
@@ -69,7 +70,7 @@
           "type": "registry:component"
         }
       ],
-      "install": "npm install motion",
+      "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "AnimatedButton",
         "importPath": "@/components/ui/animated-button"
@@ -178,6 +179,7 @@
         "route": "/components/text-reveal"
       },
       "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
       "files": [
         {
@@ -186,7 +188,7 @@
           "type": "registry:component"
         }
       ],
-      "install": "npm install motion",
+      "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "TextReveal",
         "importPath": "@/components/ui/text-reveal"
@@ -269,6 +271,7 @@
         "route": "/components/glow-border-card"
       },
       "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
       "files": [
         {
@@ -277,7 +280,7 @@
           "type": "registry:component"
         }
       ],
-      "install": "npm install motion",
+      "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "GlowCard",
         "importPath": "@/components/ui/glow-card"

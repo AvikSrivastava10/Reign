@@ -12,6 +12,11 @@ export interface PlannedFile extends PreparedFile {
   exists: boolean;
 }
 
+export interface PackageInstallInvocation {
+  args: string[];
+  env?: Record<string, string>;
+}
+
 export function getMissingDependencies(
   dependencies: string[],
   packageJson: Record<string, unknown>,
@@ -37,11 +42,26 @@ export function getMissingDependencies(
 export function getPackageInstallArguments(
   packageManager: PackageManager,
   dependencies: string[],
+  yarnMajor = 1,
 ): string[] {
-  if (dependencies.some((dependency) => !isPackageName(dependency))) {
-    throw new Error("Refusing to pass an invalid package name to the package manager.");
+  if (dependencies.some((dependency) => !isExactPackageSpec(dependency))) {
+    throw new Error("Refusing to pass an unpinned or invalid package spec to the package manager.");
   }
-  return [packageManager === "npm" ? "install" : "add", ...dependencies];
+  if (packageManager === "yarn" && yarnMajor >= 2) {
+    return ["add", ...dependencies];
+  }
+  return [packageManager === "npm" ? "install" : "add", "--ignore-scripts", ...dependencies];
+}
+
+export function getPackageInstallInvocation(
+  packageManager: PackageManager,
+  dependencies: string[],
+  yarnMajor = 1,
+): PackageInstallInvocation {
+  const args = getPackageInstallArguments(packageManager, dependencies, yarnMajor);
+  return packageManager === "yarn" && yarnMajor >= 2
+    ? { args, env: { YARN_ENABLE_SCRIPTS: "false" } }
+    : { args };
 }
 
 export function installDependencies(
@@ -50,10 +70,12 @@ export function installDependencies(
   projectRoot: string,
 ): void {
   if (dependencies.length === 0) return;
-  const args = getPackageInstallArguments(packageManager, dependencies);
-  const result = spawnSync(packageManager, args, {
+  const yarnMajor = packageManager === "yarn" ? getYarnMajorVersion(projectRoot) : 1;
+  const invocation = getPackageInstallInvocation(packageManager, dependencies, yarnMajor);
+  const result = spawnSync(packageManager, invocation.args, {
     cwd: projectRoot,
     encoding: "utf8",
+    env: { ...process.env, ...invocation.env },
     shell: process.platform === "win32",
     stdio: "inherit",
   });
@@ -63,6 +85,26 @@ export function installDependencies(
   if (result.status !== 0) {
     throw new Error(`${packageManager} dependency installation failed with exit code ${result.status ?? "unknown"}.`);
   }
+}
+
+function getYarnMajorVersion(projectRoot: string): number {
+  const result = spawnSync("yarn", ["--version"], {
+    cwd: projectRoot,
+    encoding: "utf8",
+    shell: process.platform === "win32",
+    timeout: 10_000,
+  });
+  if (result.error) {
+    throw new Error(`Could not determine Yarn version: ${result.error.message}`);
+  }
+  if (result.status !== 0) {
+    throw new Error(`Could not determine Yarn version; command exited with code ${result.status ?? "unknown"}.`);
+  }
+  const major = result.stdout.trim().match(/^(\d+)(?:\.|$)/)?.[1];
+  if (!major || Number(major) < 1) {
+    throw new Error(`Unsupported Yarn version output "${result.stdout.trim()}".`);
+  }
+  return Number(major);
 }
 
 export async function planFiles(
@@ -153,6 +195,15 @@ export async function installFiles(
 
 function isPackageName(value: string): boolean {
   return /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(value);
+}
+
+function isExactPackageSpec(value: string): boolean {
+  const separator = value.lastIndexOf("@");
+  if (separator <= 0) return false;
+  const name = value.slice(0, separator);
+  const version = value.slice(separator + 1);
+  return isPackageName(name)
+    && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.test(version);
 }
 
 function recordKeys(value: unknown): string[] {

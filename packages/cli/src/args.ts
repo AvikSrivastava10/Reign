@@ -7,6 +7,7 @@ export interface CliOptions {
   componentsDirectory?: string;
   packageManager?: PackageManager;
   typescript?: boolean;
+  trustRegistry: boolean;
   yes: boolean;
   overwrite: boolean;
   skipConflicts: boolean;
@@ -32,11 +33,12 @@ export const helpText = `Reigns CLI
 Usage:
   reigns-ui list [--registry <url>]
   reigns-ui info <component> [--registry <url>]
-  reigns-ui add <component> [--yes] [--overwrite | --skip-conflicts]
+  reigns-ui add <component> [--yes] [--trust-registry] [--overwrite | --skip-conflicts]
   reigns-ui init
 
 Options:
   --registry <url>          Static registry root or file:// directory
+  --trust-registry          Allow add from a non-default registry
   --config <path>           Configuration file (default: reigns.json)
   --components-dir <path>   Override the component destination directory
   --package-manager <name>  npm, pnpm, yarn, or bun
@@ -87,6 +89,7 @@ export function parseArgs(argv: string[]): ParsedCommand {
     }
 
     if (optionName === "-y" || optionName === "--yes") options.yes = true;
+    else if (optionName === "--trust-registry") options.trustRegistry = true;
     else if (optionName === "--overwrite") options.overwrite = true;
     else if (optionName === "--skip-conflicts") options.skipConflicts = true;
     else if (optionName === "--typescript") options.typescript = true;
@@ -100,6 +103,9 @@ export function parseArgs(argv: string[]): ParsedCommand {
   }
 
   const command = commandArgument as Exclude<CliCommand, "help">;
+  if (options.trustRegistry && command !== "add") {
+    throw new Error('Option "--trust-registry" is only valid for the add command.');
+  }
   if ((command === "add" || command === "info") && positionals.length !== 1) {
     throw new Error(`Command "${command}" requires exactly one component identifier.`);
   }
@@ -117,6 +123,7 @@ export function parseArgs(argv: string[]): ParsedCommand {
 function createDefaultOptions(): CliOptions {
   return {
     yes: false,
+    trustRegistry: false,
     overwrite: false,
     skipConflicts: false,
   };

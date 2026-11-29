@@ -4,11 +4,12 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { configSchema, readConfig } from "../src/config.js";
+import { configSchema, DEFAULT_REGISTRY_URL, readConfig } from "../src/config.js";
 import { runCli } from "../src/cli.js";
 import { parseArgs } from "../src/args.js";
 import {
   getMissingDependencies,
+  getPackageInstallInvocation,
   getPackageInstallArguments,
   installFiles,
   planFiles,
@@ -26,10 +27,12 @@ test("argument parsing validates commands, flags, and identifiers", () => {
   assert.deepEqual(parseArgs(["add", "animated-button", "--yes"]).options.yes, true);
   assert.deepEqual(parseArgs(["add", "glow-border-card", "--overwrite"]).componentId, "glow-border-card");
   assert.equal(parseArgs(["list"]).command, "list");
+  assert.equal(parseArgs(["add", "animated-button", "--trust-registry"]).options.trustRegistry, true);
   assert.throws(() => parseArgs(["add"]), /exactly one component identifier/);
   assert.throws(() => parseArgs(["add", "animated-button", "--overwrite", "--skip-conflicts"]), /Choose either/);
   assert.throws(() => parseArgs(["list", "animated-button"]), /does not accept/);
   assert.throws(() => parseArgs(["add", "animated-button", "--package-manager", "unknown"]), /Unsupported package manager/);
+  assert.throws(() => parseArgs(["list", "--trust-registry"]), /only valid for the add command/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -38,7 +41,9 @@ test("configuration parsing supplies defaults and rejects unsafe directories", a
   assert.equal(missing.exists, false);
   assert.equal(missing.config.version, 1);
   assert.equal(missing.config.packageManager, undefined);
+  assert.match(missing.config.registry, /\/[0-9a-f]{40}$/);
   assert.equal(configSchema.safeParse({ componentsDirectory: "../outside" }).success, false);
+  await assert.rejects(readConfig(project, "../outside.json"), /Unsafe configuration path/);
   await writeFile(join(project, "reigns.json"), JSON.stringify({ version: 1, registry: "file:///tmp/", extra: true }));
   await assert.rejects(readConfig(project), /Invalid reigns.json configuration/);
 });
@@ -79,6 +84,14 @@ test("project detection recognizes Vite JavaScript projects and package-manager 
   assert.equal(detected.componentsDirectory, "src/components/ui");
 });
 
+test("project detection does not mistake a non-React Vite app for a React project", async (t) => {
+  const project = await createTempProject(t);
+  await writeFile(join(project, "package.json"), JSON.stringify({ dependencies: { vite: "7.0.0" } }));
+  await writeFile(join(project, "vite.config.ts"), "export default {}; ");
+
+  assert.equal((await detectProject(project)).framework, "Unknown");
+});
+
 test("local registry transport validates metadata, resolves IDs, and reads only declared source paths", async (t) => {
   const client = new StaticRegistryClient(repositoryRegistry);
   const registry = await client.load();
@@ -114,6 +127,7 @@ test("local registry transport validates metadata, resolves IDs, and reads only 
     write: (message) => infoOutput.push(message),
   });
   assert.match(infoOutput.join("\n"), /Install: npx reigns-ui add animated-button/);
+  assert.match(infoOutput.join("\n"), /Dependency command: npm install motion@14\.14\.0/);
   assert.match(infoOutput.join("\n"), /Documentation route: \/components\/animated-button/);
 
   const invalidRoot = await createTempProject(t);
@@ -133,6 +147,42 @@ test("remote registry requests are rooted and network failures are surfaced", as
   await assert.rejects(client.load(), /HTTP 404/);
   assert.equal(requestedUrl, "https://registry.example/reigns/registry/registry.json");
   assert.throws(() => new StaticRegistryClient("http://registry.example/reigns"), /HTTPS/);
+});
+
+test("the pinned legacy registry snapshot receives its known exact dependency versions", async (t) => {
+  const project = await createTempProject(t);
+  await writeFile(join(project, "package.json"), JSON.stringify({ dependencies: { react: "19.3.0" } }));
+  const currentRegistry = await new StaticRegistryClient(repositoryRegistry).load();
+  const legacyRegistry = {
+    ...currentRegistry,
+    items: currentRegistry.items.map(({ dependencyVersions, ...item }) => {
+      assert.ok(dependencyVersions);
+      return item;
+    }),
+  };
+  const registryBase = new URL(`${DEFAULT_REGISTRY_URL}/`);
+  const output: string[] = [];
+  const installedDependencies: string[] = [];
+  const fetcher: typeof fetch = async (input) => {
+    const url = new URL(String(input));
+    const relativePath = decodeURIComponent(url.pathname.slice(registryBase.pathname.length));
+    const contents = relativePath === "registry/registry.json"
+      ? JSON.stringify(legacyRegistry)
+      : await readFile(resolve(repositoryRoot, ...relativePath.split("/")), "utf8");
+    return new Response(contents, { status: 200 });
+  };
+
+  await runCli(["add", "animated-button", "--yes"], {
+    cwd: project,
+    isTTY: false,
+    fetcher,
+    write: (message) => output.push(message),
+    dependencyInstaller: (_manager, dependencies) => installedDependencies.push(...dependencies),
+  });
+
+  assert.deepEqual(installedDependencies, ["motion@14.14.0"]);
+  assert.match(output.join("\n"), /motion@14\.14\.0/);
+  assert.match(output.join("\n"), /Installation complete/);
 });
 
 test("remote source downloads stop at the streaming size limit", async () => {
@@ -157,11 +207,18 @@ test("dependency detection and package manager commands are explicit", async (t)
     getMissingDependencies(["motion", "lucide-react"], { dependencies: { motion: "^14.0.0" } }, project),
     ["lucide-react"],
   );
-  assert.deepEqual(getPackageInstallArguments("npm", ["motion"]), ["install", "motion"]);
-  assert.deepEqual(getPackageInstallArguments("pnpm", ["motion"]), ["add", "motion"]);
-  assert.deepEqual(getPackageInstallArguments("yarn", ["motion"]), ["add", "motion"]);
-  assert.deepEqual(getPackageInstallArguments("bun", ["motion"]), ["add", "motion"]);
-  assert.throws(() => getPackageInstallArguments("npm", ["bad;command"]), /invalid package name/);
+  const pinnedMotion = ["motion@14.14.0"];
+  assert.deepEqual(getPackageInstallArguments("npm", pinnedMotion), ["install", "--ignore-scripts", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("pnpm", pinnedMotion), ["add", "--ignore-scripts", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("yarn", pinnedMotion), ["add", "--ignore-scripts", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("bun", pinnedMotion), ["add", "--ignore-scripts", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallArguments("yarn", pinnedMotion, 4), ["add", ...pinnedMotion]);
+  assert.deepEqual(getPackageInstallInvocation("yarn", pinnedMotion, 4), {
+    args: ["add", ...pinnedMotion],
+    env: { YARN_ENABLE_SCRIPTS: "false" },
+  });
+  assert.throws(() => getPackageInstallArguments("npm", ["motion"]), /unpinned or invalid/);
+  assert.throws(() => getPackageInstallArguments("npm", ["bad;command@1.2.3"]), /unpinned or invalid package spec/);
 });
 
 test("destination paths reject traversal and identify existing files safely", async (t) => {
@@ -241,6 +298,28 @@ test("TypeScript projects keep source types and remap declared relative imports"
   assert.match(prepared[0].contents, /export interface WidgetProps/);
 });
 
+test("JavaScript registry sources remap relative imports and reject undeclared files", async () => {
+  const files = [
+    { path: "registry/widget.js", target: "components/ui/widget.js", type: "registry:component" as const },
+    { path: "registry/shared/value.js", target: "components/ui/nested/value.js", type: "registry:component" as const },
+  ];
+  const sources: Record<string, string> = {
+    "registry/widget.js": 'import { value } from "./shared/value"; export const Widget = () => value;\n',
+    "registry/shared/value.js": "export const value = 'ready';\n",
+  };
+  const prepared = await prepareFiles(files, "src/components/ui", false, async (file) => sources[file]);
+  assert.match(prepared[0].contents, /from "\.\/nested\/value"/);
+  await assert.rejects(
+    prepareFiles(
+      [files[0]],
+      "src/components/ui",
+      false,
+      async () => 'import { missing } from "./missing"; export const Widget = () => missing;',
+    ),
+    /not declared in the component's registry files/,
+  );
+});
+
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   await writeFile(join(project, "package.json"), JSON.stringify({
@@ -253,7 +332,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
   const output: string[] = [];
   const installedDependencies: string[] = [];
   await runCli(
-    ["add", "animated-button", "--yes", "--registry", repositoryRegistry],
+    ["add", "animated-button", "--yes", "--registry", repositoryRegistry, "--trust-registry"],
     {
       cwd: project,
       isTTY: false,
@@ -267,9 +346,10 @@ test("CLI installs components into a temporary JavaScript React project", async 
   assert.match(installedSource, /export function AnimatedButton/);
   assert.doesNotMatch(installedSource, /AnimatedButtonProps/);
   assert.doesNotMatch(installedSource, /@\/components\/|@\/lib\//);
-  assert.deepEqual(installedDependencies, ["motion"]);
+  assert.deepEqual(installedDependencies, ["motion@14.14.0"]);
   assert.match(output.join("\n"), /React with Vite/);
   assert.match(output.join("\n"), /Tailwind CSS utility classes/);
+  assert.match(output.join("\n"), /lifecycle scripts/);
   assert.match(output.join("\n"), /Installation complete/);
 });
 
@@ -284,7 +364,7 @@ test("CLI conflict options never overwrite silently and can safely skip existing
   let dependencyInstallCalls = 0;
 
   await assert.rejects(
-    runCli(["add", "animated-button", "--yes", "--registry", repositoryRegistry], {
+    runCli(["add", "animated-button", "--yes", "--registry", repositoryRegistry, "--trust-registry"], {
       cwd: project,
       isTTY: false,
       write: () => undefined,
@@ -295,7 +375,7 @@ test("CLI conflict options never overwrite silently and can safely skip existing
   assert.equal(await readFile(destination, "utf8"), "custom source");
   assert.equal(dependencyInstallCalls, 0);
 
-  await runCli(["add", "animated-button", "--yes", "--skip-conflicts", "--registry", repositoryRegistry], {
+  await runCli(["add", "animated-button", "--yes", "--skip-conflicts", "--registry", repositoryRegistry, "--trust-registry"], {
     cwd: project,
     isTTY: false,
     write: (message) => output.push(message),
@@ -312,13 +392,29 @@ test("dependency installation failure leaves component files untouched", async (
   await mkdir(join(project, "src"), { recursive: true });
 
   await assert.rejects(
-    runCli(["add", "animated-button", "--yes", "--registry", repositoryRegistry], {
+    runCli(["add", "animated-button", "--yes", "--registry", repositoryRegistry, "--trust-registry"], {
       cwd: project,
       isTTY: false,
       write: () => undefined,
       dependencyInstaller: () => { throw new Error("simulated dependency failure"); },
     }),
     /simulated dependency failure/,
+  );
+  await assert.rejects(access(join(project, "src", "components", "ui", "animated-button.jsx")));
+});
+
+test("custom registries require explicit trust before component installation", async (t) => {
+  const project = await createTempProject(t);
+  await writeFile(join(project, "package.json"), JSON.stringify({ dependencies: { react: "^19.0.0" } }));
+  await mkdir(join(project, "src"), { recursive: true });
+
+  await assert.rejects(
+    runCli(["add", "animated-button", "--yes", "--registry", repositoryRegistry], {
+      cwd: project,
+      isTTY: false,
+      write: () => undefined,
+    }),
+    /pass --trust-registry/,
   );
   await assert.rejects(access(join(project, "src", "components", "ui", "animated-button.jsx")));
 });

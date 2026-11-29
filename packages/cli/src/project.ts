@@ -56,7 +56,7 @@ export function detectFramework(
   root: string,
   dependencies: Record<string, string>,
 ): ProjectFramework {
-  if (dependencies.next || hasAnyFile(root, ["next.config.js", "next.config.mjs", "next.config.ts"])) {
+  if (dependencies.next) {
     if (isDirectory(resolve(root, "src", "app")) || isDirectory(resolve(root, "app"))) {
       return "Next.js App Router";
     }
@@ -65,9 +65,9 @@ export function detectFramework(
     }
     return "Next.js";
   }
-  if (dependencies.vite || hasAnyFile(root, ["vite.config.js", "vite.config.ts", "vite.config.mjs", "vite.config.mts"])) {
-    return "React with Vite";
-  }
+  const hasVite = dependencies.vite
+    || hasAnyFile(root, ["vite.config.js", "vite.config.ts", "vite.config.mjs", "vite.config.mts"]);
+  if (hasVite) return dependencies.react ? "React with Vite" : "Unknown";
   if (dependencies.react) return "React";
   return "Unknown";
 }

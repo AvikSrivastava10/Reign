@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+const packageNamePattern = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
+const exactVersionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+
 const textControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
@@ -124,6 +127,7 @@ const componentSchema = z.object({
     route: z.string().min(1),
   }),
   dependencies: z.array(z.string()),
+  dependencyVersions: z.record(z.string().regex(packageNamePattern), z.string().regex(exactVersionPattern)),
   registryDependencies: z.array(z.string()),
   files: z.array(z.object({
     path: relativePathSchema,
@@ -177,11 +181,23 @@ export const registrySchema = z.object({
       });
     }
 
-    if (!item.dependencies.every((dependency) => /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(dependency))) {
+    if (!item.dependencies.every((dependency) => packageNamePattern.test(dependency))) {
       context.addIssue({
         code: "custom",
         path: ["items", index, "dependencies"],
         message: "Dependencies must be valid npm package names.",
+      });
+    }
+
+    const dependencyNames = new Set(item.dependencies);
+    if (
+      item.dependencies.some((dependency) => !item.dependencyVersions[dependency])
+      || Object.keys(item.dependencyVersions).some((dependency) => !dependencyNames.has(dependency))
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "dependencyVersions"],
+        message: "Every dependency must have exactly one pinned version, with no unused version entries.",
       });
     }
 

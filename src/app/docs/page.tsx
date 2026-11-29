@@ -87,6 +87,7 @@ export default function DocsPage() {
                 tags: registryExample.tags,
                 status: registryExample.status,
                 dependencies: registryExample.dependencies,
+                dependencyVersions: registryExample.dependencyVersions,
                 files: registryExample.files,
                 documentation: registryExample.documentation,
                 preview: registryExample.preview,

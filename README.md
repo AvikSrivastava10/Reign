@@ -64,14 +64,14 @@ Run `npx reigns-ui init` in a React project to create a `reigns.json` configurat
 ```json
 {
   "version": 1,
-  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/main",
+  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/8d23ff80a55ddc52d11e2823fbbe81631d37645d",
   "componentsDirectory": "src/components/ui",
   "typescript": true,
   "packageManager": "npm"
 }
 ```
 
-The CLI also supports `list`, `info`, `--registry`, `--components-dir`, `--package-manager`, `--typescript`, and `--javascript`. See [the CLI README](./packages/cli/README.md) for all options and current publishing limitations.
+The default registry is pinned to a Git commit. Installing from a different registry requires the explicit `--trust-registry` option. Registry dependencies are pinned to exact versions, and the CLI disables package lifecycle scripts during automatic installs. See [the CLI README](./packages/cli/README.md) for all options and current publishing limitations.
 
 All three initial components use [Motion](https://motion.dev/) and Tailwind CSS. Component pages include interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, props, dependencies, and source.
 

@@ -13,7 +13,7 @@ reigns-ui add animated-button
 reigns-ui init
 ```
 
-`add` detects a React project, prints the target files and required dependencies, and asks for confirmation before installing. It installs missing declared npm dependencies and copies only files declared in the registry. Tailwind requirements are reported, but Tailwind is not installed or configured automatically.
+`add` detects a React project, prints the registry source, target files, and exact dependency versions, and asks for confirmation before installing. The built-in registry URL is pinned to a Git commit. Installing from a custom or project-configured registry requires explicitly passing `--trust-registry`; inspect and trust that source before doing so. The CLI installs dependencies with package lifecycle scripts disabled and copies only files declared in the registry. If a dependency requires a lifecycle script, review and run it yourself after installation. Tailwind requirements are reported, but Tailwind is not installed or configured automatically.
 
 For non-interactive use, `--yes` confirms the install. Existing files still require an explicit policy:
 
@@ -29,6 +29,7 @@ Other options:
 | Option | Description |
 | --- | --- |
 | `--registry <url>` | Override the static HTTPS registry root; `file://` roots are supported for local development. |
+| `--trust-registry` | Required by `add` when using a non-default registry, including one configured in `reigns.json`. |
 | `--config <path>` | Select a config file (default: `reigns.json`). |
 | `--components-dir <path>` | Override the project-relative component destination. |
 | `--package-manager <name>` | Select `npm`, `pnpm`, `yarn`, or `bun`. |
@@ -46,7 +47,7 @@ Run `reigns-ui init` from a React project to create `reigns.json`. It detects th
 ```json
 {
   "version": 1,
-  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/main",
+  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/8d23ff80a55ddc52d11e2823fbbe81631d37645d",
   "componentsDirectory": "src/components/ui",
   "typescript": true,
   "packageManager": "npm",
@@ -66,7 +67,7 @@ npm run cli -- list
 npm run test:cli
 ```
 
-Registry sources are fetched as static files; the CLI does not execute downloaded source. Registry metadata and paths are validated before use, and file writes are staged so a failed install does not leave a partial component set. Local `file://` registries support tests and development.
+Registry sources are fetched as static files; the CLI does not execute downloaded component source. Registry metadata and paths are validated before use, component dependency versions must be pinned, and automatic package installs disable lifecycle scripts. File writes are staged so a failed install does not leave a partial component set. Local `file://` registries support tests and development; adding from them requires `--trust-registry`.
 
 ## Publishing
 
