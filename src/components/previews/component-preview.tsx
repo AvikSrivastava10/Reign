@@ -2,9 +2,19 @@
 
 import type { RegistryItem } from "@/lib/registry-schema";
 import type { PlaygroundValues } from "@/lib/playground-code";
+import { AnimatedAccordion } from "@/registry/components/animated-accordion";
+import { AnimatedCounter } from "@/registry/components/animated-counter";
 import { AnimatedButton } from "@/registry/components/animated-button";
+import { AnimatedTabs } from "@/registry/components/animated-tabs";
+import { AuroraBackground } from "@/registry/components/aurora-background";
 import { GlowCard } from "@/registry/components/glow-card";
+import { MagneticButton } from "@/registry/components/magnetic-button";
+import { ProgressLoader } from "@/registry/components/progress-loader";
+import { RippleButton } from "@/registry/components/ripple-button";
+import { SpotlightCard } from "@/registry/components/spotlight-card";
 import { TextReveal } from "@/registry/components/text-reveal";
+import { TiltCard } from "@/registry/components/tilt-card";
+import { TypewriterText } from "@/registry/components/typewriter-text";
 import { getDefaultPlaygroundValues } from "@/lib/playground-code";
 
 interface ComponentPreviewProps {
@@ -12,6 +22,7 @@ interface ComponentPreviewProps {
   values?: PlaygroundValues;
   background?: "dark" | "light" | "grid";
   onAction?: () => void;
+  onValueChange?: (value: string) => void;
 }
 
 function stringValue(values: PlaygroundValues, name: string, fallback: string): string {
@@ -38,6 +49,7 @@ export function ComponentPreview({
   values = getDefaultPlaygroundValues(item),
   background = item.preview.defaultBackground,
   onAction,
+  onValueChange,
 }: ComponentPreviewProps) {
   switch (item.preview.component) {
     case "animated-button":
@@ -52,6 +64,31 @@ export function ComponentPreview({
         >
           {stringValue(values, "children", "Button")}
         </AnimatedButton>
+      );
+    case "magnetic-button":
+      return (
+        <MagneticButton
+          disabled={booleanValue(values, "disabled", false)}
+          onClick={onAction}
+          strength={numberValue(values, "strength", 12)}
+          variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
+          className={background === "light" ? "!bg-lime-600 !text-white" : ""}
+        >
+          {stringValue(values, "children", "Come a little closer")}
+        </MagneticButton>
+      );
+    case "ripple-button":
+      return (
+        <RippleButton
+          disabled={booleanValue(values, "disabled", false)}
+          onClick={onAction}
+          rippleColor={stringValue(values, "rippleColor", "#ffffff")}
+          size={oneOf(stringValue(values, "size", "md"), ["sm", "md", "lg"] as const, "md")}
+          variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
+          className={background === "light" ? "!bg-lime-600 !text-white" : ""}
+        >
+          {stringValue(values, "children", "Make a ripple")}
+        </RippleButton>
       );
     case "text-reveal":
       return (
@@ -76,6 +113,29 @@ export function ComponentPreview({
           trigger={oneOf(stringValue(values, "trigger", "in-view"), ["in-view", "immediate"] as const, "in-view")}
         />
       );
+    case "typewriter-text":
+      return (
+        <TypewriterText
+          className={`text-xl font-medium leading-relaxed tracking-tight ${background === "light" ? "text-[#171b15]" : "text-white"}`}
+          cursor={booleanValue(values, "cursor", true)}
+          speed={numberValue(values, "speed", 34)}
+          text={stringValue(values, "text", "")}
+        />
+      );
+    case "animated-counter":
+      return (
+        <div className="flex items-baseline gap-1">
+          <AnimatedCounter
+            ariaLabel={`${stringValue(values, "prefix", "")}${numberValue(values, "value", 68)}${stringValue(values, "suffix", "%")}`}
+            className="font-mono text-5xl font-semibold tracking-tight text-lime-300"
+            decimals={numberValue(values, "decimals", 0)}
+            duration={numberValue(values, "duration", 1.2)}
+            prefix={stringValue(values, "prefix", "")}
+            suffix={stringValue(values, "suffix", "%")}
+            value={numberValue(values, "value", 68)}
+          />
+        </div>
+      );
     case "glow-border-card":
       return (
         <GlowCard
@@ -88,6 +148,70 @@ export function ComponentPreview({
             {stringValue(values, "children", "Card content")}
           </div>
         </GlowCard>
+      );
+    case "spotlight-card":
+      return (
+        <SpotlightCard
+          className="w-full max-w-sm"
+          intensity={numberValue(values, "intensity", 0.35)}
+          radius={numberValue(values, "radius", 20)}
+          spotlightColor={stringValue(values, "spotlightColor", "#c6ff7a")}
+          spotlightSize={numberValue(values, "spotlightSize", 240)}
+        >
+          <div className="component-preview-card-content">{stringValue(values, "children", "Follow the light.")}</div>
+        </SpotlightCard>
+      );
+    case "tilt-card":
+      return (
+        <TiltCard
+          className="w-full max-w-sm"
+          maxTilt={numberValue(values, "maxTilt", 10)}
+          scale={numberValue(values, "scale", 1.03)}
+        >
+          <div className="component-preview-card-content">{stringValue(values, "children", "A different perspective.")}</div>
+        </TiltCard>
+      );
+    case "aurora-background":
+      return (
+        <AuroraBackground
+          className="w-full max-w-xl p-8"
+          colorA={stringValue(values, "colorA", "#4f46e5")}
+          colorB={stringValue(values, "colorB", "#0ea5a4")}
+          intensity={numberValue(values, "intensity", 0.65)}
+          speed={numberValue(values, "speed", 28)}
+        >
+          <p className="m-0 text-lg font-medium">Find your north.</p>
+          <p className="mb-0 mt-2 text-sm text-slate-200">A quiet field of moving color.</p>
+        </AuroraBackground>
+      );
+    case "animated-tabs":
+      return (
+        <AnimatedTabs
+          ariaLabel="Preview content"
+          defaultValue={stringValue(values, "defaultValue", "overview")}
+          key={stringValue(values, "defaultValue", "overview")}
+          onValueChange={onValueChange}
+          variant={oneOf(stringValue(values, "variant", "pill"), ["pill", "underline"] as const, "pill")}
+        />
+      );
+    case "progress-loader":
+      return (
+        <ProgressLoader
+          color={stringValue(values, "color", "#c6ff7a")}
+          label={stringValue(values, "label", "Progress")}
+          showValue={booleanValue(values, "showValue", true)}
+          value={numberValue(values, "value", 64)}
+        />
+      );
+    case "animated-accordion":
+      return (
+        <AnimatedAccordion
+          defaultOpen={booleanValue(values, "defaultOpen", false)}
+          key={String(booleanValue(values, "defaultOpen", false))}
+          title={stringValue(values, "title", "Installation details")}
+        >
+          {stringValue(values, "children", "Components are copied into your project; source stays editable.")}
+        </AnimatedAccordion>
       );
   }
 }

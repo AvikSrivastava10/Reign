@@ -114,7 +114,21 @@ const componentSchema = z.object({
   status: z.enum(["stable", "beta", "planned"]),
   styling: z.array(z.string().min(1)),
   preview: z.object({
-    component: z.enum(["animated-button", "text-reveal", "glow-border-card"]),
+    component: z.enum([
+      "animated-button",
+      "magnetic-button",
+      "ripple-button",
+      "text-reveal",
+      "typewriter-text",
+      "animated-counter",
+      "glow-border-card",
+      "spotlight-card",
+      "tilt-card",
+      "aurora-background",
+      "animated-tabs",
+      "progress-loader",
+      "animated-accordion",
+    ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
     defaultViewport: z.enum(["desktop", "tablet", "mobile"]),
@@ -150,8 +164,18 @@ const componentSchema = z.object({
 
 const supportedControlNames = {
   "animated-button": ["children", "variant", "size", "motionIntensity", "disabled"],
+  "magnetic-button": ["children", "strength", "variant", "disabled"],
+  "ripple-button": ["children", "variant", "size", "rippleColor", "disabled"],
   "text-reveal": ["text", "duration", "delay", "stagger", "direction", "align", "trigger"],
+  "typewriter-text": ["text", "speed", "cursor"],
+  "animated-counter": ["value", "duration", "prefix", "suffix", "decimals"],
   "glow-border-card": ["children", "glowColor", "glowIntensity", "radius"],
+  "spotlight-card": ["children", "spotlightColor", "intensity", "spotlightSize", "radius"],
+  "tilt-card": ["children", "maxTilt", "scale"],
+  "aurora-background": ["children", "colorA", "colorB", "intensity", "speed"],
+  "animated-tabs": ["defaultValue", "variant"],
+  "progress-loader": ["value", "label", "color", "showValue"],
+  "animated-accordion": ["title", "children", "defaultOpen"],
 } as const;
 
 export const registrySchema = z.object({

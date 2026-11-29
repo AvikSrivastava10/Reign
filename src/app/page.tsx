@@ -87,11 +87,11 @@ export default function Home() {
         <div className="section-container">
           <div className="section-heading-row">
             <div>
-              <span className="eyebrow"><span className="eyebrow-dot" /> THE STARTING SET</span>
-              <h2>Three good places<br /><span>to begin.</span></h2>
+              <span className="eyebrow"><span className="eyebrow-dot" /> THE COMPONENT COLLECTION</span>
+              <h2>Thoughtful motion,<br /><span>one piece at a time.</span></h2>
             </div>
             <div className="section-heading-aside">
-              <p>Not a hundred things you don’t need. Just a few carefully made pieces, ready for your codebase.</p>
+              <p>Start with what your interface needs today. Each component is ready to copy, adapt, and make your own.</p>
               <Link className="inline-link" href="/components">Browse all components <ArrowUpRight aria-hidden="true" size={14} /></Link>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function Home() {
                 <div className="home-card-preview"><ComponentPreview item={item} /></div>
                 <div className="home-card-meta">
                   <div>
-                    <span>{item.category} / 0{index + 1}</span>
+                    <span>{item.category} / {String(index + 1).padStart(2, "0")}</span>
                     <h3><Link href={item.documentation.route}>{item.name}</Link></h3>
                   </div>
                   <Link aria-label={`View ${item.name}`} className="round-arrow" href={item.documentation.route}>
@@ -145,7 +145,7 @@ export default function Home() {
             <Link className="text-link" href="/docs">How installation works <ArrowRight aria-hidden="true" size={14} /></Link>
           </div>
           <GlowCard className="install-card">
-            <div className="install-card-top"><span><i /> READY WHEN YOU ARE</span><span>01 — 03</span></div>
+            <div className="install-card-top"><span><i /> READY WHEN YOU ARE</span><span>{String(registryItems.length).padStart(2, "0")} COMPONENTS</span></div>
             <div className="install-command"><span className="command-sign">$</span> npx reigns-ui add animated-button</div>
             <div className="install-file">
               <span className="file-icon"><Boxes aria-hidden="true" size={16} /></span>

@@ -321,6 +321,555 @@
           "description": "Native div attributes are forwarded."
         }
       ]
+    },
+    {
+      "id": "magnetic-button",
+      "name": "Magnetic Button",
+      "type": "registry:component",
+      "description": "A pointer-aware button that gently follows the cursor with a spring response.",
+      "category": "Buttons",
+      "tags": ["button", "magnetic", "motion"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "magnetic-button",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Button text", "type": "text", "defaultValue": "Come a little closer" },
+          { "name": "strength", "label": "Magnetic strength", "type": "slider", "defaultValue": 12, "min": 0, "max": 32, "step": 1 },
+          {
+            "name": "variant",
+            "label": "Variant",
+            "type": "segmented",
+            "defaultValue": "solid",
+            "options": [
+              { "label": "Solid", "value": "solid" },
+              { "label": "Outline", "value": "outline" }
+            ]
+          },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/magnetic-button" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/magnetic-button.tsx",
+          "target": "components/ui/magnetic-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "MagneticButton",
+        "importPath": "@/components/ui/magnetic-button"
+      },
+      "accessibility": "Uses a native button, forwards native button props, and disables pointer movement when reduced motion is requested.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Button label or content." },
+        { "name": "strength", "type": "number", "default": "12", "description": "Maximum pointer-follow distance in pixels, clamped to 32." },
+        { "name": "variant", "type": "\"solid\" | \"outline\"", "default": "\"solid\"", "description": "Visual treatment of the button." },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": "Native disabled behavior; also suppresses pointer movement." },
+        { "name": "className", "type": "string", "description": "Additional Tailwind classes." },
+        { "name": "…button props", "type": "ComponentProps<typeof motion.button>", "description": "Native button attributes and Motion props are forwarded." }
+      ]
+    },
+    {
+      "id": "ripple-button",
+      "name": "Ripple Button",
+      "type": "registry:component",
+      "description": "A tactile action button with a contained ripple that starts at the pointer.",
+      "category": "Buttons",
+      "tags": ["button", "ripple", "interaction"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "ripple-button",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Button text", "type": "text", "defaultValue": "Make a ripple" },
+          {
+            "name": "variant",
+            "label": "Variant",
+            "type": "segmented",
+            "defaultValue": "solid",
+            "options": [
+              { "label": "Solid", "value": "solid" },
+              { "label": "Outline", "value": "outline" }
+            ]
+          },
+          {
+            "name": "size",
+            "label": "Size",
+            "type": "segmented",
+            "defaultValue": "md",
+            "options": [
+              { "label": "Small", "value": "sm" },
+              { "label": "Medium", "value": "md" },
+              { "label": "Large", "value": "lg" }
+            ]
+          },
+          { "name": "rippleColor", "label": "Ripple color", "type": "color", "defaultValue": "#ffffff" },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/ripple-button" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/ripple-button.tsx",
+          "target": "components/ui/ripple-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "RippleButton",
+        "importPath": "@/components/ui/ripple-button"
+      },
+      "accessibility": "Uses a native button and native disabled behavior. The decorative ripple is hidden from assistive technology and omitted when reduced motion is requested.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Button label or content." },
+        { "name": "variant", "type": "\"solid\" | \"outline\"", "default": "\"solid\"", "description": "Visual treatment of the button." },
+        { "name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "default": "\"md\"", "description": "Controls the button's dimensions." },
+        { "name": "rippleColor", "type": "string", "default": "\"#ffffff\"", "description": "CSS color used by the decorative ripple." },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": "Native disabled behavior." },
+        { "name": "className", "type": "string", "description": "Additional Tailwind classes." },
+        { "name": "…button props", "type": "ComponentProps<typeof motion.button>", "description": "Native button attributes and Motion props are forwarded." }
+      ]
+    },
+    {
+      "id": "typewriter-text",
+      "name": "Typewriter Text",
+      "type": "registry:component",
+      "description": "Reveals text one character at a time with an optional blinking cursor.",
+      "category": "Text",
+      "tags": ["text", "typewriter", "reveal"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "typewriter-text",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "text", "label": "Text", "type": "text", "defaultValue": "Ideas, with a little motion.", "maxLength": 120 },
+          { "name": "speed", "label": "Character interval", "type": "slider", "defaultValue": 34, "min": 12, "max": 120, "step": 1 },
+          { "name": "cursor", "label": "Show cursor", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/typewriter-text" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/typewriter-text.tsx",
+          "target": "components/ui/typewriter-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "TypewriterText",
+        "importPath": "@/components/ui/typewriter-text"
+      },
+      "accessibility": "The complete string is exposed to assistive technology while the changing visual text and cursor are hidden; reduced motion shows the full text immediately.",
+      "props": [
+        { "name": "text", "type": "string", "description": "Text to reveal and the complete accessible label." },
+        { "name": "className", "type": "string", "default": "\"\"", "description": "Additional classes on the text wrapper." },
+        { "name": "speed", "type": "number", "default": "34", "description": "Interval between characters in milliseconds, with a 12ms minimum." },
+        { "name": "cursor", "type": "boolean", "default": "true", "description": "Whether to show the decorative blinking cursor." }
+      ]
+    },
+    {
+      "id": "animated-counter",
+      "name": "Animated Counter",
+      "type": "registry:component",
+      "description": "Counts smoothly to a numeric value with locale-aware formatting.",
+      "category": "Data",
+      "tags": ["counter", "number", "motion"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-counter",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "value", "label": "Target value", "type": "slider", "defaultValue": 68, "min": 0, "max": 10000, "step": 1 },
+          { "name": "duration", "label": "Duration", "type": "slider", "defaultValue": 1.2, "min": 0, "max": 3, "step": 0.1 },
+          { "name": "prefix", "label": "Prefix", "type": "text", "defaultValue": "" },
+          { "name": "suffix", "label": "Suffix", "type": "text", "defaultValue": "%" },
+          { "name": "decimals", "label": "Decimal places", "type": "slider", "defaultValue": 0, "min": 0, "max": 6, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-counter" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-counter.tsx",
+          "target": "components/ui/animated-counter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedCounter",
+        "importPath": "@/components/ui/animated-counter"
+      },
+      "accessibility": "Uses a semantic output element with a complete, stable accessible value; the animated digits are hidden from assistive technology and settle immediately for reduced motion.",
+      "props": [
+        { "name": "value", "type": "number", "description": "Target number to display." },
+        { "name": "duration", "type": "number", "default": "1.2", "description": "Count animation duration in seconds." },
+        { "name": "prefix", "type": "string", "default": "\"\"", "description": "Text before the formatted number." },
+        { "name": "suffix", "type": "string", "default": "\"\"", "description": "Text after the formatted number." },
+        { "name": "decimals", "type": "number", "default": "0", "description": "Fraction digits, clamped to the range 0–6." },
+        { "name": "ariaLabel", "type": "string", "description": "Optional accessible value override." },
+        { "name": "className", "type": "string", "description": "Classes on the output element." },
+        { "name": "…output props", "type": "OutputHTMLAttributes<HTMLOutputElement>", "description": "Native output attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "spotlight-card",
+      "name": "Spotlight Card",
+      "type": "registry:component",
+      "description": "A card with a soft spotlight that tracks pointer movement across its surface.",
+      "category": "Cards",
+      "tags": ["card", "spotlight", "pointer"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "spotlight-card",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Follow the light." },
+          { "name": "spotlightColor", "label": "Spotlight color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "intensity", "label": "Intensity", "type": "slider", "defaultValue": 0.35, "min": 0, "max": 1, "step": 0.05 },
+          { "name": "spotlightSize", "label": "Spotlight size", "type": "slider", "defaultValue": 240, "min": 40, "max": 480, "step": 10 },
+          { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 20, "min": 0, "max": 48, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/spotlight-card" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/spotlight-card.tsx",
+          "target": "components/ui/spotlight-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "SpotlightCard",
+        "importPath": "@/components/ui/spotlight-card"
+      },
+      "accessibility": "The pointer-following spotlight is decorative and hidden from assistive technology; content remains in normal document flow and reduced motion disables pointer tracking.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Card content." },
+        { "name": "spotlightColor", "type": "string", "default": "\"#c6ff7a\"", "description": "CSS color used by the radial spotlight." },
+        { "name": "intensity", "type": "number", "default": "0.35", "description": "Maximum opacity of the spotlight, clamped from 0 to 1." },
+        { "name": "spotlightSize", "type": "number", "default": "240", "description": "Spotlight diameter in pixels, with a 40px minimum." },
+        { "name": "radius", "type": "number", "default": "20", "description": "Outer corner radius in pixels." },
+        { "name": "className", "type": "string", "description": "Additional classes on the outer card." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "tilt-card",
+      "name": "Tilt Card",
+      "type": "registry:component",
+      "description": "Adds restrained perspective tilt and scale based on pointer position.",
+      "category": "Cards",
+      "tags": ["card", "tilt", "pointer"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "tilt-card",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Card content", "type": "text", "defaultValue": "A different perspective." },
+          { "name": "maxTilt", "label": "Maximum tilt", "type": "slider", "defaultValue": 10, "min": 0, "max": 30, "step": 1 },
+          { "name": "scale", "label": "Hover scale", "type": "slider", "defaultValue": 1.03, "min": 0.95, "max": 1.15, "step": 0.01 }
+        ]
+      },
+      "documentation": { "route": "/components/tilt-card" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/tilt-card.tsx",
+          "target": "components/ui/tilt-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "TiltCard",
+        "importPath": "@/components/ui/tilt-card"
+      },
+      "accessibility": "Pointer-driven transforms are decorative; content stays in normal document flow and all tilt and scale changes are disabled for reduced motion.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Card content." },
+        { "name": "maxTilt", "type": "number", "default": "10", "description": "Maximum tilt angle in degrees, clamped to 30." },
+        { "name": "scale", "type": "number", "default": "1.03", "description": "Hover scale, clamped from 0.95 to 1.15." },
+        { "name": "className", "type": "string", "description": "Additional classes on the card." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "aurora-background",
+      "name": "Aurora Background",
+      "type": "registry:component",
+      "description": "A soft, continuously shifting field of color for focused content.",
+      "category": "Backgrounds",
+      "tags": ["background", "aurora", "ambient"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "aurora-background",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Content", "type": "text", "defaultValue": "A little color, a lot of atmosphere." },
+          { "name": "colorA", "label": "First color", "type": "color", "defaultValue": "#4f46e5" },
+          { "name": "colorB", "label": "Second color", "type": "color", "defaultValue": "#0ea5a4" },
+          { "name": "intensity", "label": "Intensity", "type": "slider", "defaultValue": 0.65, "min": 0, "max": 1, "step": 0.05 },
+          { "name": "speed", "label": "Cycle duration", "type": "slider", "defaultValue": 28, "min": 8, "max": 60, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/aurora-background" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/aurora-background.tsx",
+          "target": "components/ui/aurora-background.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AuroraBackground",
+        "importPath": "@/components/ui/aurora-background"
+      },
+      "accessibility": "The animated color layer is decorative and hidden from assistive technology; reduced motion presents a static background.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Content placed above the decorative background." },
+        { "name": "colorA", "type": "string", "default": "\"#4f46e5\"", "description": "First CSS gradient color." },
+        { "name": "colorB", "type": "string", "default": "\"#0ea5a4\"", "description": "Second CSS gradient color." },
+        { "name": "intensity", "type": "number", "default": "0.65", "description": "Background opacity, clamped from 0 to 1." },
+        { "name": "speed", "type": "number", "default": "28", "description": "Animation cycle duration in seconds, with an 8 second minimum." },
+        { "name": "className", "type": "string", "description": "Additional classes on the background container." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-tabs",
+      "name": "Animated Tabs",
+      "type": "registry:component",
+      "description": "Keyboard-accessible tabs with an animated active indicator and panel transition.",
+      "category": "Navigation",
+      "tags": ["tabs", "navigation", "motion"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-tabs",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "defaultValue",
+            "label": "Selected tab",
+            "type": "segmented",
+            "defaultValue": "overview",
+            "options": [
+              { "label": "Overview", "value": "overview" },
+              { "label": "Activity", "value": "activity" },
+              { "label": "Settings", "value": "settings" }
+            ]
+          },
+          {
+            "name": "variant",
+            "label": "Variant",
+            "type": "segmented",
+            "defaultValue": "pill",
+            "options": [
+              { "label": "Pill", "value": "pill" },
+              { "label": "Underline", "value": "underline" }
+            ]
+          }
+        ]
+      },
+      "documentation": { "route": "/components/animated-tabs" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-tabs.tsx",
+          "target": "components/ui/animated-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedTabs",
+        "importPath": "@/components/ui/animated-tabs"
+      },
+      "accessibility": "Implements the tablist, tab, and tabpanel patterns with roving focus and Arrow, Home, and End key navigation; transitions are reduced when requested.",
+      "props": [
+        { "name": "items", "type": "readonly AnimatedTabItem[]", "description": "Tabs with unique values, labels, and panel content; defaults to three example tabs." },
+        { "name": "value", "type": "string", "description": "Selected tab value for controlled usage." },
+        { "name": "defaultValue", "type": "string", "description": "Initial tab value for uncontrolled usage." },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": "Called when the selected tab changes." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Content sections\"", "description": "Accessible name for the tab list." },
+        { "name": "variant", "type": "\"pill\" | \"underline\"", "default": "\"pill\"", "description": "Visual treatment of the selected tab." },
+        { "name": "className", "type": "string", "description": "Additional classes on the root container." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "progress-loader",
+      "name": "Progress Loader",
+      "type": "registry:component",
+      "description": "A configurable progress indicator with accessible numeric status.",
+      "category": "Feedback",
+      "tags": ["progress", "loader", "status"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "progress-loader",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
+          { "name": "label", "label": "Label", "type": "text", "defaultValue": "Progress" },
+          { "name": "color", "label": "Fill color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "showValue", "label": "Show percentage", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/progress-loader" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/progress-loader.tsx",
+          "target": "components/ui/progress-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "ProgressLoader",
+        "importPath": "@/components/ui/progress-loader"
+      },
+      "accessibility": "Exposes a labeled progressbar with minimum, maximum, current value, and value text; the animated fill is hidden from assistive technology.",
+      "props": [
+        { "name": "value", "type": "number", "description": "Progress value, clamped from 0 to 100." },
+        { "name": "label", "type": "string", "default": "\"Progress\"", "description": "Accessible name and visible label." },
+        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "CSS fill color." },
+        { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to show the visible percentage." },
+        { "name": "className", "type": "string", "description": "Additional classes on the root container." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-accordion",
+      "name": "Animated Accordion",
+      "type": "registry:component",
+      "description": "A single expandable content section with reduced-motion-aware transitions.",
+      "category": "Disclosure",
+      "tags": ["accordion", "disclosure", "motion"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-accordion",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "title", "label": "Title", "type": "text", "defaultValue": "Installation details" },
+          { "name": "children", "label": "Panel content", "type": "text", "defaultValue": "Components are copied into your project; source stays editable." },
+          { "name": "defaultOpen", "label": "Open by default", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/animated-accordion" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-accordion.tsx",
+          "target": "components/ui/animated-accordion.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedAccordion",
+        "importPath": "@/components/ui/animated-accordion"
+      },
+      "accessibility": "Uses a native button with synchronized expanded state and a labeled region; a closed panel is hidden from assistive technology and inert to interaction.",
+      "props": [
+        { "name": "title", "type": "string", "description": "Visible heading and accessible name for the trigger." },
+        { "name": "children", "type": "ReactNode", "description": "Content shown in the expandable panel." },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Whether the panel starts expanded." },
+        { "name": "className", "type": "string", "description": "Additional classes on the root container." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+      ]
     }
   ]
 }

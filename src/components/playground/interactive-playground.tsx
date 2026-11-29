@@ -158,6 +158,7 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
                       background={background}
                       item={item}
                       onAction={() => setActionCount((count) => count + 1)}
+                      onValueChange={(value) => updateValue("defaultValue", value)}
                       values={values}
                     />
                   </div>
