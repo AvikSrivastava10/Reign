@@ -29,10 +29,12 @@ function formatControlAttribute(control: PlaygroundControl, value: PlaygroundVal
 
 export function createUsageCode(item: RegistryItem, values: PlaygroundValues): string {
   const childControl = item.playground.controls.find((control) => control.name === "children");
-  const attributes = item.playground.controls
+  const exampleAttributes = Object.entries(item.usage.exampleProps ?? {})
+    .map(([name, value]) => `${name}={${JSON.stringify(value)}}`);
+  const controlAttributes = item.playground.controls
     .filter((control) => control !== childControl)
-    .map((control) => `${control.name}=${formatControlAttribute(control, getValue(control, values))}`)
-    .join(" ");
+    .map((control) => `${control.name}=${formatControlAttribute(control, getValue(control, values))}`);
+  const attributes = [...exampleAttributes, ...controlAttributes].join(" ");
   const importLine = `import { ${item.usage.importName} } from "${item.usage.importPath}";`;
 
   if (!childControl) {

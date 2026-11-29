@@ -22,8 +22,8 @@ export function AuroraBackground({
   ...props
 }: AuroraBackgroundProps) {
   const reduceMotion = useReducedMotion();
-  const opacity = Math.max(0, Math.min(intensity, 1));
-  const duration = Math.max(8, speed);
+  const opacity = Number.isFinite(intensity) ? Math.max(0, Math.min(intensity, 1)) : 0.65;
+  const duration = Number.isFinite(speed) ? Math.max(8, Math.min(speed, 120)) : 28;
 
   return (
     <div

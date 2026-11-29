@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useSyncExternalStore } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
 export type AnimatedButtonProps = Omit<
@@ -13,6 +14,18 @@ export type AnimatedButtonProps = Omit<
   motionIntensity?: "subtle" | "balanced" | "expressive";
 };
 
+function subscribeToNothing() {
+  return () => {};
+}
+
+function getClientSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function AnimatedButton({
   children,
   className = "",
@@ -23,6 +36,8 @@ export function AnimatedButton({
   ...props
 }: AnimatedButtonProps) {
   const reduceMotion = useReducedMotion();
+  const isMounted = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
+  const hasReducedMotion = isMounted && reduceMotion === true;
   const hoverMotion = {
     subtle: { y: -1, scale: 1.005 },
     balanced: { y: -2, scale: 1.015 },
@@ -38,8 +53,8 @@ export function AnimatedButton({
     <motion.button
       type="button"
       disabled={disabled}
-      whileHover={reduceMotion || disabled ? undefined : hoverMotion}
-      whileTap={reduceMotion || disabled ? undefined : { scale: motionIntensity === "subtle" ? 0.99 : 0.97 }}
+      whileHover={hasReducedMotion || disabled ? undefined : hoverMotion}
+      whileTap={hasReducedMotion || disabled ? undefined : { scale: motionIntensity === "subtle" ? 0.99 : 0.97 }}
       transition={{ type: "spring", stiffness: 420, damping: 22 }}
       className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] disabled:cursor-not-allowed disabled:opacity-45 ${
         variant === "solid"

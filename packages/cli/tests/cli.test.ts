@@ -364,6 +364,8 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "ripple-button",
     "typewriter-text",
     "blur-text",
+    "animated-dock",
+    "animated-toast",
     "animated-counter",
     "spotlight-card",
     "tilt-card",

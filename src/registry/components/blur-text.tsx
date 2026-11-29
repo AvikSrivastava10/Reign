@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useSyncExternalStore } from "react";
 
 export type BlurTextDirection = "up" | "down" | "left" | "right";
 export type BlurTextTrigger = "in-view" | "immediate";
@@ -21,6 +22,18 @@ const directionOffset: Record<BlurTextDirection, { x: number; y: number }> = {
   right: { x: -12, y: 0 },
 };
 
+function subscribeToNothing() {
+  return () => {};
+}
+
+function getClientSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function BlurText({
   text,
   className = "",
@@ -30,19 +43,21 @@ export function BlurText({
   trigger = "in-view",
 }: BlurTextProps) {
   const reduceMotion = useReducedMotion();
+  const isMounted = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
+  const hasReducedMotion = isMounted && reduceMotion === true;
   const offset = directionOffset[direction];
   const words = text.split(/\s+/).filter(Boolean);
 
   return (
     <motion.p
       className={className}
-      initial={reduceMotion ? false : "hidden"}
-      animate={reduceMotion || trigger === "immediate" ? "visible" : undefined}
-      whileInView={trigger === "in-view" && !reduceMotion ? "visible" : undefined}
+      initial={hasReducedMotion ? false : "hidden"}
+      animate={hasReducedMotion || trigger === "immediate" ? "visible" : undefined}
+      whileInView={trigger === "in-view" && !hasReducedMotion ? "visible" : undefined}
       viewport={{ once: true, amount: 0.25 }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: reduceMotion ? 0 : Math.max(0, stagger) } },
+        visible: { transition: { staggerChildren: hasReducedMotion ? 0 : Math.max(0, stagger) } },
       }}
     >
       <span className="sr-only">{text}</span>
@@ -59,7 +74,7 @@ export function BlurText({
                 filter: "blur(0px)",
                 x: 0,
                 y: 0,
-                transition: { duration: reduceMotion ? 0 : Math.max(0, duration), ease: "easeOut" },
+                transition: { duration: hasReducedMotion ? 0 : Math.max(0, duration), ease: "easeOut" },
               },
             }}
           >

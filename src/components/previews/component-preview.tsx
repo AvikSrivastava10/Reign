@@ -1,12 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import type { RegistryItem } from "@/lib/registry-schema";
 import type { PlaygroundValues } from "@/lib/playground-code";
+import { AnimatedDock } from "@/registry/components/animated-dock";
 import { AnimatedAccordion } from "@/registry/components/animated-accordion";
 import { AnimatedCounter } from "@/registry/components/animated-counter";
 import { AnimatedButton } from "@/registry/components/animated-button";
+import { AnimatedToast } from "@/registry/components/animated-toast";
 import { AnimatedTabs } from "@/registry/components/animated-tabs";
 import { AuroraBackground } from "@/registry/components/aurora-background";
+import type { AnimatedDockItem } from "@/registry/components/animated-dock";
 import { GlowCard } from "@/registry/components/glow-card";
 import { MagneticButton } from "@/registry/components/magnetic-button";
 import { BlurText } from "@/registry/components/blur-text";
@@ -44,6 +48,76 @@ function booleanValue(values: PlaygroundValues, name: string, fallback: boolean)
 
 function oneOf<T extends string>(value: string, options: readonly T[], fallback: T): T {
   return options.find((option) => option === value) ?? fallback;
+}
+
+function isDockItem(value: unknown): value is AnimatedDockItem {
+  if (typeof value !== "object" || value === null) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.label === "string" && typeof item.href === "string" && typeof item.icon === "string";
+}
+
+function getDockItems(item: RegistryItem): AnimatedDockItem[] {
+  const items = item.usage.exampleProps?.items;
+  if (!Array.isArray(items) || !items.every(isDockItem)) {
+    throw new Error(`The "${item.id}" registry example must define valid dock items.`);
+  }
+  return items;
+}
+
+function AnimatedToastPreview({
+  values,
+  background,
+  onAction,
+}: {
+  values: PlaygroundValues;
+  background: "dark" | "light" | "grid";
+  onAction?: () => void;
+}) {
+  const [showToast, setShowToast] = useState(true);
+  const [toastInstance, setToastInstance] = useState(0);
+
+  return (
+    <div
+      className={`relative flex min-h-48 w-full max-w-sm items-center justify-center overflow-hidden rounded-xl border border-dashed p-6 ${
+        background === "light"
+          ? "border-black/15 bg-white text-[#171b15]"
+          : "border-white/15 bg-slate-950 text-white"
+      }`}
+    >
+      <button
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#c6ff7a] px-5 text-sm font-semibold tracking-[-0.01em] text-[#12200b] transition-colors hover:bg-[#d4ff9b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] motion-reduce:transition-none"
+        type="button"
+        onClick={() => {
+          setShowToast(true);
+          setToastInstance((current) => current + 1);
+          onAction?.();
+        }}
+      >
+        {showToast ? "Restart notification" : "Show notification"}
+      </button>
+      {showToast && (
+        <AnimatedToast
+          className="!absolute"
+          duration={numberValue(values, "duration", 5000)}
+          key={[
+            stringValue(values, "message", "Changes saved successfully."),
+            stringValue(values, "variant", "success"),
+            numberValue(values, "duration", 5000),
+            stringValue(values, "position", "bottom-right"),
+            toastInstance,
+          ].join(":")}
+          message={stringValue(values, "message", "Changes saved successfully.")}
+          onDismiss={() => setShowToast(false)}
+          position={oneOf(
+            stringValue(values, "position", "bottom-right"),
+            ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"] as const,
+            "bottom-right",
+          )}
+          variant={oneOf(stringValue(values, "variant", "success"), ["success", "info", "warning", "error"] as const, "success")}
+        />
+      )}
+    </div>
+  );
 }
 
 export function ComponentPreview({
@@ -213,6 +287,7 @@ export function ComponentPreview({
         <TiltCard
           className="w-full max-w-sm"
           maxTilt={numberValue(values, "maxTilt", 10)}
+          perspective={numberValue(values, "perspective", 900)}
           scale={numberValue(values, "scale", 1.03)}
         >
           <div className="component-preview-card-content">{stringValue(values, "children", "A different perspective.")}</div>
@@ -241,6 +316,16 @@ export function ComponentPreview({
           variant={oneOf(stringValue(values, "variant", "pill"), ["pill", "underline"] as const, "pill")}
         />
       );
+    case "animated-dock":
+      return (
+        <AnimatedDock
+          items={getDockItems(item)}
+          magnification={numberValue(values, "magnification", 1.4)}
+          showLabels={booleanValue(values, "showLabels", true)}
+        />
+      );
+    case "animated-toast":
+      return <AnimatedToastPreview background={background} onAction={onAction} values={values} />;
     case "progress-loader":
       return (
         <ProgressLoader

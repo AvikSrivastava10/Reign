@@ -582,7 +582,7 @@
           { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Follow the light." },
           { "name": "spotlightColor", "label": "Spotlight color", "type": "color", "defaultValue": "#c6ff7a" },
           { "name": "intensity", "label": "Intensity", "type": "slider", "defaultValue": 0.35, "min": 0, "max": 1, "step": 0.05 },
-          { "name": "spotlightSize", "label": "Spotlight size", "type": "slider", "defaultValue": 240, "min": 40, "max": 480, "step": 10 },
+          { "name": "spotlightSize", "label": "Spotlight radius", "type": "slider", "defaultValue": 240, "min": 40, "max": 480, "step": 10 },
           { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 20, "min": 0, "max": 48, "step": 1 }
         ]
       },
@@ -602,15 +602,15 @@
         "importName": "SpotlightCard",
         "importPath": "@/components/ui/spotlight-card"
       },
-      "accessibility": "The pointer-following spotlight is decorative and hidden from assistive technology; content remains in normal document flow and reduced motion disables pointer tracking.",
+      "accessibility": "The pointer-following spotlight is decorative and hidden from assistive technology; content remains in normal document flow, reduced motion disables pointer tracking, and touch pointers use a static card.",
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Card content." },
         { "name": "spotlightColor", "type": "string", "default": "\"#c6ff7a\"", "description": "CSS color used by the radial spotlight." },
         { "name": "intensity", "type": "number", "default": "0.35", "description": "Maximum opacity of the spotlight, clamped from 0 to 1." },
-        { "name": "spotlightSize", "type": "number", "default": "240", "description": "Spotlight diameter in pixels, with a 40px minimum." },
-        { "name": "radius", "type": "number", "default": "20", "description": "Outer corner radius in pixels." },
+        { "name": "spotlightSize", "type": "number", "default": "240", "description": "Radial spotlight radius in pixels, with a 40px minimum." },
+        { "name": "radius", "type": "number", "default": "20", "description": "Outer corner radius in pixels, clamped from 0 to 96." },
         { "name": "className", "type": "string", "description": "Additional classes on the outer card." },
-        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+        { "name": "…div props", "type": "ComponentProps<typeof motion.div>", "description": "Native div attributes and Motion props are forwarded." }
       ]
     },
     {
@@ -633,6 +633,7 @@
         "controls": [
           { "name": "children", "label": "Card content", "type": "text", "defaultValue": "A different perspective." },
           { "name": "maxTilt", "label": "Maximum tilt", "type": "slider", "defaultValue": 10, "min": 0, "max": 30, "step": 1 },
+          { "name": "perspective", "label": "Perspective", "type": "slider", "defaultValue": 900, "min": 200, "max": 2000, "step": 100 },
           { "name": "scale", "label": "Hover scale", "type": "slider", "defaultValue": 1.03, "min": 0.95, "max": 1.15, "step": 0.01 }
         ]
       },
@@ -656,6 +657,7 @@
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Card content." },
         { "name": "maxTilt", "type": "number", "default": "10", "description": "Maximum tilt angle in degrees, clamped to 30." },
+        { "name": "perspective", "type": "number", "default": "900", "description": "Perspective distance in pixels, clamped from 200 to 2000." },
         { "name": "scale", "type": "number", "default": "1.03", "description": "Hover scale, clamped from 0.95 to 1.15." },
         { "name": "className", "type": "string", "description": "Additional classes on the card." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
@@ -708,7 +710,7 @@
         { "name": "colorA", "type": "string", "default": "\"#4f46e5\"", "description": "First CSS gradient color." },
         { "name": "colorB", "type": "string", "default": "\"#0ea5a4\"", "description": "Second CSS gradient color." },
         { "name": "intensity", "type": "number", "default": "0.65", "description": "Background opacity, clamped from 0 to 1." },
-        { "name": "speed", "type": "number", "default": "28", "description": "Animation cycle duration in seconds, with an 8 second minimum." },
+        { "name": "speed", "type": "number", "default": "28", "description": "Animation cycle duration in seconds, clamped from 8 to 120." },
         { "name": "className", "type": "string", "description": "Additional classes on the background container." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
       ]
@@ -1012,6 +1014,136 @@
         { "name": "duration", "type": "number", "default": "0.5", "description": "Duration in seconds for each word." },
         { "name": "stagger", "type": "number", "default": "0.04", "description": "Delay in seconds between words." },
         { "name": "trigger", "type": "\"in-view\" | \"immediate\"", "default": "\"in-view\"", "description": "Reveal when visible or immediately after mount." }
+      ]
+    },
+    {
+      "id": "animated-dock",
+      "name": "Animated Dock",
+      "type": "registry:component",
+      "description": "A compact, keyboard-friendly navigation dock with springy magnification.",
+      "category": "Navigation",
+      "tags": ["navigation", "dock", "magnification"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-dock",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "magnification", "label": "Magnification", "type": "slider", "defaultValue": 1.4, "min": 1, "max": 1.8, "step": 0.05 },
+          { "name": "showLabels", "label": "Show labels", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/animated-dock" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-dock.tsx",
+          "target": "components/ui/animated-dock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedDock",
+        "importPath": "@/components/ui/animated-dock",
+        "exampleProps": {
+          "items": [
+            { "label": "Home", "href": "/", "icon": "H" },
+            { "label": "Components", "href": "/components", "icon": "C" },
+            { "label": "Docs", "href": "/docs", "icon": "D" }
+          ]
+        }
+      },
+      "accessibility": "Uses labeled navigation links with normal Tab access and arrow, Home, and End keyboard navigation; magnification is disabled for reduced motion.",
+      "props": [
+        { "name": "items", "type": "readonly AnimatedDockItem[]", "description": "Navigation links with labels, hrefs, and ReactNode icons." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Quick navigation\"", "description": "Accessible name for the navigation landmark." },
+        { "name": "magnification", "type": "number", "default": "1.4", "description": "Active item scale, clamped from 1 to 1.8." },
+        { "name": "showLabels", "type": "boolean", "default": "true", "description": "Whether item labels are shown visually; accessible names remain available when hidden." },
+        { "name": "className", "type": "string", "description": "Additional classes on the navigation container." },
+        { "name": "…nav props", "type": "ComponentProps<\"nav\">", "description": "Native nav attributes and handlers are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-toast",
+      "name": "Animated Toast",
+      "type": "registry:component",
+      "description": "A dismissible, auto-closing notification with accessible status and alert variants.",
+      "category": "Feedback",
+      "tags": ["toast", "notification", "feedback"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-toast",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "message", "label": "Message", "type": "text", "defaultValue": "Changes saved successfully.", "maxLength": 120 },
+          {
+            "name": "variant",
+            "label": "Variant",
+            "type": "segmented",
+            "defaultValue": "success",
+            "options": [
+              { "label": "Success", "value": "success" },
+              { "label": "Info", "value": "info" },
+              { "label": "Warning", "value": "warning" },
+              { "label": "Error", "value": "error" }
+            ]
+          },
+          { "name": "duration", "label": "Duration (0 stays open)", "type": "slider", "defaultValue": 5000, "min": 0, "max": 10000, "step": 500 },
+          {
+            "name": "position",
+            "label": "Position",
+            "type": "segmented",
+            "defaultValue": "bottom-right",
+            "options": [
+              { "label": "Top left", "value": "top-left" },
+              { "label": "Top center", "value": "top-center" },
+              { "label": "Top right", "value": "top-right" },
+              { "label": "Bottom left", "value": "bottom-left" },
+              { "label": "Bottom center", "value": "bottom-center" },
+              { "label": "Bottom right", "value": "bottom-right" }
+            ]
+          }
+        ]
+      },
+      "documentation": { "route": "/components/animated-toast" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-toast.tsx",
+          "target": "components/ui/animated-toast.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedToast",
+        "importPath": "@/components/ui/animated-toast"
+      },
+      "accessibility": "Success and info messages use a polite status; warning and error messages use an assertive alert. A labeled dismiss button is provided, and reduced motion removes entrance and exit movement.",
+      "props": [
+        { "name": "message", "type": "ReactNode", "description": "Notification content." },
+        { "name": "variant", "type": "\"success\" | \"info\" | \"warning\" | \"error\"", "default": "\"info\"", "description": "Visual treatment and live-region urgency." },
+        { "name": "duration", "type": "number", "default": "5000", "description": "Auto-dismiss delay in milliseconds; zero disables auto-dismiss." },
+        { "name": "position", "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", "default": "\"bottom-right\"", "description": "Viewport position for the notification." },
+        { "name": "onDismiss", "type": "() => void", "description": "Called once when the toast is dismissed manually or by its timer." },
+        { "name": "className", "type": "string", "description": "Additional classes on the fixed toast container." },
+        { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\" | \"role\">", "description": "Native div attributes are forwarded." }
       ]
     }
   ]

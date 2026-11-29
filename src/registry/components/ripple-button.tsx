@@ -2,9 +2,21 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, MouseEvent, MouseEventHandler, ReactNode } from "react";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
 type Ripple = { id: number; left: number; top: number; diameter: number };
+
+function subscribeToNothing() {
+  return () => {};
+}
+
+function getClientSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 export interface RippleButtonProps extends Omit<
   ComponentProps<typeof motion.button>,
@@ -28,6 +40,8 @@ export function RippleButton({
   ...props
 }: RippleButtonProps) {
   const reduceMotion = useReducedMotion();
+  const isMounted = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
+  const hasReducedMotion = isMounted && reduceMotion === true;
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const nextId = useRef(0);
   const sizeClasses = {
@@ -37,7 +51,7 @@ export function RippleButton({
   }[size];
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
-    if (!reduceMotion) {
+    if (!hasReducedMotion) {
       const bounds = event.currentTarget.getBoundingClientRect();
       const diameter = Math.max(bounds.width, bounds.height) * 2;
       const pointerX = event.detail === 0 ? bounds.width / 2 : event.clientX - bounds.left;
@@ -65,7 +79,7 @@ export function RippleButton({
       disabled={disabled}
       onClick={handleClick}
       type="button"
-      whileTap={reduceMotion || disabled ? undefined : { scale: 0.98 }}
+      whileTap={hasReducedMotion || disabled ? undefined : { scale: 0.98 }}
     >
       {ripples.map((ripple) => (
         <motion.span

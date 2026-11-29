@@ -2,6 +2,11 @@ import { z } from "zod";
 
 const packageNamePattern = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
 const exactVersionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+const dockExampleItemsSchema = z.array(z.object({
+  label: z.string().min(1),
+  href: z.string().min(1),
+  icon: z.string().min(1),
+})).min(1);
 
 const textControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
@@ -131,6 +136,8 @@ const componentSchema = z.object({
       "animated-tabs",
       "progress-loader",
       "animated-accordion",
+      "animated-dock",
+      "animated-toast",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -155,6 +162,7 @@ const componentSchema = z.object({
   usage: z.object({
     importName: z.string().regex(/^[A-Z][A-Za-z0-9]*$/),
     importPath: z.string().startsWith("@/"),
+    exampleProps: z.record(z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/), z.unknown()).optional(),
   }),
   props: z.array(z.object({
     name: z.string().min(1),
@@ -176,11 +184,13 @@ const supportedControlNames = {
   "animated-counter": ["value", "duration", "prefix", "suffix", "decimals"],
   "glow-border-card": ["children", "glowColor", "glowIntensity", "radius"],
   "spotlight-card": ["children", "spotlightColor", "intensity", "spotlightSize", "radius"],
-  "tilt-card": ["children", "maxTilt", "scale"],
+  "tilt-card": ["children", "maxTilt", "perspective", "scale"],
   "aurora-background": ["children", "colorA", "colorB", "intensity", "speed"],
   "animated-tabs": ["defaultValue", "variant"],
   "progress-loader": ["value", "label", "color", "showValue"],
   "animated-accordion": ["title", "children", "defaultOpen"],
+  "animated-dock": ["magnification", "showLabels"],
+  "animated-toast": ["message", "variant", "duration", "position"],
 } as const;
 
 export const registrySchema = z.object({
@@ -276,6 +286,25 @@ export const registrySchema = z.object({
         });
       }
     });
+    Object.keys(item.usage.exampleProps ?? {}).forEach((name) => {
+      if (controlNames.has(name)) {
+        context.addIssue({
+          code: "custom",
+          path: ["items", index, "usage", "exampleProps", name],
+          message: `Example prop "${name}" must not duplicate a playground control.`,
+        });
+      }
+    });
+    if (
+      item.preview.component === "animated-dock"
+      && !dockExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Animated Dock examples must include at least one valid label, href, and icon.",
+      });
+    }
 
     if (!itemIds.has(item.preview.component)) {
       context.addIssue({
