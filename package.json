@@ -9,6 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate:registry": "tsx scripts/validate-registry.ts",
+    "cli:build": "npm --prefix packages/cli run build",
+    "cli": "node packages/cli/bin/reigns-ui.js",
+    "test:cli": "tsx --test packages/cli/tests/cli.test.ts",
     "predev": "npm run validate:registry",
     "prebuild": "npm run validate:registry"
   },

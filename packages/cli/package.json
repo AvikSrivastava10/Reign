@@ -1,0 +1,25 @@
+{
+  "name": "reigns-ui",
+  "version": "0.1.0",
+  "description": "Install Reigns animated React components into your project",
+  "type": "module",
+  "bin": {
+    "reigns-ui": "./bin/reigns-ui.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "typescript": "^5.0.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

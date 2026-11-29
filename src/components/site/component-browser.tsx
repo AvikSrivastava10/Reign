@@ -95,7 +95,7 @@ export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
                 </div>
                 <p>{item.description}</p>
                 <div className="card-install-row">
-                  <code>{item.install}</code>
+                  <code>npx reigns-ui add {item.id}</code>
                   <Sparkles aria-hidden="true" size={14} />
                 </div>
               </div>

@@ -9,7 +9,17 @@ npm install
 npm run dev
 ```
 
-The site runs at [http://localhost:3000](http://localhost:3000). Run `npm run lint`, `npm run typecheck`, `npm run validate:registry`, and `npm run build` before submitting changes. Registry validation also runs before development and production builds.
+The site runs at [http://localhost:3000](http://localhost:3000). Before submitting changes, run:
+
+```bash
+npm run lint
+npm run typecheck
+npm run validate:registry
+npm run test:cli
+npm run build
+```
+
+Registry validation also runs before development and production builds.
 
 ## Project structure
 
@@ -20,25 +30,54 @@ src/
     playground/             Metadata-driven controls and preview/code tabs
     previews/               Website-only adapters around installable source
     site/                   Navigation, browsing, and documentation UI
-  lib/registry-schema.ts    Zod schema, inferred types, and metadata rules
+  lib/registry-schema.ts    Shared Zod schema, inferred types, and metadata rules
   lib/registry.ts           Validated registry access (server-only)
   lib/playground-code.ts    Defaults and live usage/install code generation
   registry/components/      Standalone installable React source
 registry/registry.json      shadcn-compatible component manifest
-scripts/validate-registry.ts CLI validation for metadata and install paths
+packages/cli/                TypeScript CLI package and tests
+scripts/validate-registry.ts Registry metadata and install-path validation
 ```
 
-The website's preview adapters are separate from the installable source. `registry/registry.json` drives browsing, docs, preview configuration, and playground controls. Component metadata is parsed against the shared Zod schema before it is used.
+`registry/registry.json` drives browsing, docs, preview configuration, playground controls, and CLI installs. The website's preview adapters are separate from installable source, and registry metadata is validated against the shared schema.
 
-## Installing a component
+## Installing components
 
-The registry CLI is not released yet. For now, install the component's listed dependencies, then copy its source from `src/registry/components/` to the destination shown on its documentation page. Each component page includes the complete source, props, dependencies, and a usage example.
+The CLI is prepared for npm publishing but is not published yet. From this checkout, you can build it and list components:
 
-All three initial components use [Motion](https://motion.dev/) and Tailwind CSS. Their detail pages expose interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, and source. Components honor reduced-motion preferences where applicable.
+```bash
+npm run cli:build
+npm run cli -- list
+npm run cli -- info animated-button
+```
+
+After the package is published, the intended install command will be:
+
+```bash
+npx reigns-ui add animated-button
+```
+
+The CLI detects the React project, previews destination files and dependencies, asks before changing files, and handles conflicts explicitly. `--yes` confirms installation but does not silently overwrite existing files; choose `--overwrite` or `--skip-conflicts` when needed. It installs declared npm dependencies but does not configure Tailwind for you.
+
+Run `npx reigns-ui init` in a React project to create a `reigns.json` configuration. For example:
+
+```json
+{
+  "version": 1,
+  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/main",
+  "componentsDirectory": "src/components/ui",
+  "typescript": true,
+  "packageManager": "npm"
+}
+```
+
+The CLI also supports `list`, `info`, `--registry`, `--components-dir`, `--package-manager`, `--typescript`, and `--javascript`. See [the CLI README](./packages/cli/README.md) for all options and current publishing limitations.
+
+All three initial components use [Motion](https://motion.dev/) and Tailwind CSS. Component pages include interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, props, dependencies, and source.
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add validated metadata and playground controls to `registry/registry.json`, extend the preview adapter in `src/components/previews/component-preview.tsx`, and run `npm run validate:registry`.
+Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add validated metadata and playground controls to `registry/registry.json`, extend the preview adapter in `src/components/previews/component-preview.tsx`, and run the validation, CLI tests, lint, typecheck, and production build.
 
 ## License
 

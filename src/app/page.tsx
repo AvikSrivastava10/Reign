@@ -146,7 +146,7 @@ export default function Home() {
           </div>
           <GlowCard className="install-card">
             <div className="install-card-top"><span><i /> READY WHEN YOU ARE</span><span>01 — 03</span></div>
-            <div className="install-command"><span className="command-sign">$</span> npm install motion</div>
+            <div className="install-command"><span className="command-sign">$</span> npx reigns-ui add animated-button</div>
             <div className="install-file">
               <span className="file-icon"><Boxes aria-hidden="true" size={16} /></span>
               <div><strong>animated-button.tsx</strong><small>src/registry/components/</small></div>

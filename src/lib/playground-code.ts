@@ -36,8 +36,5 @@ export function createUsageCode(item: RegistryItem, values: PlaygroundValues): s
 }
 
 export function createInstallationCode(item: RegistryItem): string {
-  const copyInstructions = item.files
-    .map((file) => `# Copy ${file.path} to ${file.target}`)
-    .join("\n");
-  return `${item.install}\n\n${copyInstructions}`;
+  return `npx reigns-ui add ${item.id}`;
 }

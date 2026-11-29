@@ -109,8 +109,9 @@ const componentSchema = z.object({
   category: z.string().min(1),
   tags: z.array(z.string().min(1)).min(1),
   status: z.enum(["stable", "beta", "planned"]),
+  styling: z.array(z.string().min(1)),
   preview: z.object({
-    component: z.enum(["animated-button", "text-reveal", "glow-card"]),
+    component: z.enum(["animated-button", "text-reveal", "glow-border-card"]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
     defaultViewport: z.enum(["desktop", "tablet", "mobile"]),
@@ -146,7 +147,7 @@ const componentSchema = z.object({
 const supportedControlNames = {
   "animated-button": ["children", "variant", "size", "motionIntensity", "disabled"],
   "text-reveal": ["text", "duration", "delay", "stagger", "direction", "align", "trigger"],
-  "glow-card": ["children", "glowColor", "glowIntensity", "radius"],
+  "glow-border-card": ["children", "glowColor", "glowIntensity", "radius"],
 } as const;
 
 export const registrySchema = z.object({

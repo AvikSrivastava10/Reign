@@ -13,7 +13,7 @@ const guides = [
   {
     icon: Package,
     title: "Installation",
-    description: "Add the motion dependency and copy only the components you need.",
+    description: "Install only the components and dependencies your project needs.",
     href: "#installation",
   },
   {
@@ -65,18 +65,18 @@ export default function DocsPage() {
               <span className="section-index">01</span>
               <div><h2>Installation</h2><p>Components are copied into your codebase, so you stay in control.</p></div>
             </div>
-            <CodePanel code="npm install motion" label="Install the animation runtime" language="bash" />
+            <CodePanel code={`npx reigns-ui add ${registryExample.id}`} label="Add Animated Button" language="bash" />
             <div className="prose-block">
-              <h3>Copy a component</h3>
-              <p>Choose a component from the collection and copy its source file into your project. Reigns components use Tailwind utility classes and do not require a separate package import from this repository.</p>
-              <p>Each component page lists its exact source path, suggested destination, required npm dependencies, props, and complete source.</p>
+              <h3>Initialize or inspect</h3>
+              <p>Run <code>npx reigns-ui init</code> to create project configuration. Use <code>npx reigns-ui list</code> to browse components or <code>npx reigns-ui info animated-button</code> to inspect files, dependencies, and documentation.</p>
+              <p>The CLI detects your framework, language, package manager, and component directory. Review its installation preview before it writes files or installs dependencies.</p>
             </div>
           </section>
 
           <section className="docs-section" id="registry">
             <div className="docs-section-heading">
               <span className="section-index">02</span>
-              <div><h2>Registry format</h2><p>A small manifest with the details a future installer needs.</p></div>
+              <div><h2>Registry format</h2><p>A validated manifest shared by the website and installer.</p></div>
             </div>
             <CodePanel
               code={JSON.stringify({
@@ -97,8 +97,13 @@ export default function DocsPage() {
               language="json"
             />
             <div className="prose-block">
-              <h3>CLI-ready, not CLI-dependent</h3>
-              <p>The metadata uses a shadcn-compatible item shape. A future installer can resolve source paths, detect existing targets, and install listed npm dependencies without coupling the website to those files.</p>
+              <h3>CLI and website share one source</h3>
+              <p>The metadata uses a shadcn-compatible item shape. The CLI validates the same manifest, resolves only declared source files and dependencies, and never executes downloaded component source.</p>
+              <CodePanel
+                code={"npx reigns-ui list\nnpx reigns-ui info animated-button\nnpx reigns-ui add animated-button\nnpx reigns-ui init"}
+                label="CLI commands"
+                language="bash"
+              />
               <Link className="inline-doc-link" href="/components">Explore all {registryItems.length} components <ArrowRight aria-hidden="true" size={14} /></Link>
             </div>
           </section>

@@ -1,0 +1,73 @@
+# Reigns CLI
+
+`reigns-ui` installs individual Reigns React components into a project as editable source. The registry metadata identifies each component's source files, dependencies, styling requirements, and documentation route.
+
+> The package is not published to npm yet. The commands below can be exercised from the repository with `npm run cli -- <command>` after installing the repository dependencies.
+
+## Commands
+
+```bash
+reigns-ui list
+reigns-ui info animated-button
+reigns-ui add animated-button
+reigns-ui init
+```
+
+`add` detects a React project, prints the target files and required dependencies, and asks for confirmation before installing. It installs missing declared npm dependencies and copies only files declared in the registry. Tailwind requirements are reported, but Tailwind is not installed or configured automatically.
+
+For non-interactive use, `--yes` confirms the install. Existing files still require an explicit policy:
+
+```bash
+reigns-ui add animated-button --yes --skip-conflicts
+reigns-ui add animated-button --yes --overwrite
+```
+
+Do not pass both conflict options. Without a TTY, a conflicting install stops unless one policy is selected.
+
+Other options:
+
+| Option | Description |
+| --- | --- |
+| `--registry <url>` | Override the static HTTPS registry root; `file://` roots are supported for local development. |
+| `--config <path>` | Select a config file (default: `reigns.json`). |
+| `--components-dir <path>` | Override the project-relative component destination. |
+| `--package-manager <name>` | Select `npm`, `pnpm`, `yarn`, or `bun`. |
+| `--typescript` | Keep TypeScript source in a JavaScript project. |
+| `--javascript` | Transpile TypeScript components to JSX in a JavaScript project. |
+| `--yes`, `-y` | Skip the install confirmation; does not resolve file conflicts. |
+| `--overwrite` | Replace existing regular files. |
+| `--skip-conflicts` | Leave existing files unchanged. |
+| `--help`, `-h` | Show command help. |
+
+## Project configuration
+
+Run `reigns-ui init` from a React project to create `reigns.json`. It detects the framework, components directory, TypeScript usage, and package manager. Existing configuration is never overwritten.
+
+```json
+{
+  "version": 1,
+  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reigns/main",
+  "componentsDirectory": "src/components/ui",
+  "typescript": true,
+  "packageManager": "npm",
+  "docsBaseUrl": "https://example.com"
+}
+```
+
+`componentsDirectory` must be a normalized path relative to the project root. CLI flags override their matching configuration values.
+
+## Development
+
+From the repository root:
+
+```bash
+npm run cli:build
+npm run cli -- list
+npm run test:cli
+```
+
+Registry sources are fetched as static files; the CLI does not execute downloaded source. Registry metadata and paths are validated before use, and file writes are staged so a failed install does not leave a partial component set. Local `file://` registries support tests and development.
+
+## Publishing
+
+The package has a `reigns-ui` executable and builds the shared registry schema into `dist`. Before publishing, verify the package contents with `npm pack --dry-run` from `packages/cli`, configure npm publishing access, and confirm the registry's raw GitHub URL is publicly available.

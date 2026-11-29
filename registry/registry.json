@@ -11,6 +11,7 @@
       "category": "Buttons",
       "tags": ["button", "action", "motion"],
       "status": "stable",
+      "styling": ["tailwind"],
       "preview": {
         "component": "animated-button",
         "backgrounds": ["dark", "light", "grid"],
@@ -124,6 +125,7 @@
       "category": "Text",
       "tags": ["text", "reveal", "motion"],
       "status": "stable",
+      "styling": ["tailwind"],
       "preview": {
         "component": "text-reveal",
         "backgrounds": ["dark", "light", "grid"],
@@ -240,15 +242,16 @@
       ]
     },
     {
-      "id": "glow-card",
+      "id": "glow-border-card",
       "name": "Glow Border Card",
       "type": "registry:component",
       "description": "A quiet surface with a soft, color-customizable halo on hover.",
       "category": "Cards",
       "tags": ["card", "surface", "glow"],
       "status": "stable",
+      "styling": ["tailwind"],
       "preview": {
-        "component": "glow-card",
+        "component": "glow-border-card",
         "backgrounds": ["dark", "light", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
@@ -263,7 +266,7 @@
         ]
       },
       "documentation": {
-        "route": "/components/glow-card"
+        "route": "/components/glow-border-card"
       },
       "dependencies": ["motion"],
       "registryDependencies": [],

@@ -76,7 +76,7 @@ export function ComponentPreview({
           trigger={oneOf(stringValue(values, "trigger", "in-view"), ["in-view", "immediate"] as const, "in-view")}
         />
       );
-    case "glow-card":
+    case "glow-border-card":
       return (
         <GlowCard
           className="w-full max-w-sm"

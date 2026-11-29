@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, PackageCheck, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { InteractivePlayground } from "@/components/playground/interactive-playground";
 import { getRegistryItem, registryItems } from "@/lib/registry";
 
@@ -11,13 +11,17 @@ interface ComponentPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const routeAliases: Record<string, string> = {
+  "glow-card": "glow-border-card",
+};
+
 export function generateStaticParams() {
   return registryItems.map((item) => ({ slug: item.id }));
 }
 
 export async function generateMetadata({ params }: ComponentPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
+  const item = getRegistryItem(routeAliases[slug] ?? slug);
 
   return item
     ? { title: item.name, description: item.description }
@@ -26,7 +30,10 @@ export async function generateMetadata({ params }: ComponentPageProps): Promise<
 
 export default async function ComponentDetailPage({ params }: ComponentPageProps) {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
+  const canonicalSlug = routeAliases[slug] ?? slug;
+  if (canonicalSlug !== slug) redirect(`/components/${canonicalSlug}`);
+
+  const item = getRegistryItem(canonicalSlug);
 
   if (!item) notFound();
 
