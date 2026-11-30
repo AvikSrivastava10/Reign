@@ -1145,6 +1145,194 @@
         { "name": "className", "type": "string", "description": "Additional classes on the fixed toast container." },
         { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\" | \"role\">", "description": "Native div attributes are forwarded." }
       ]
+    },
+    {
+      "id": "animated-tooltip",
+      "name": "Animated Tooltip",
+      "type": "registry:component",
+      "description": "A concise hint that appears on pointer hover or keyboard focus.",
+      "category": "Overlays",
+      "tags": ["tooltip", "overlay", "accessibility"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-tooltip",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Trigger label", "type": "text", "defaultValue": "Hover or focus me", "maxLength": 48 },
+          { "name": "content", "label": "Tooltip content", "type": "text", "defaultValue": "A small hint, exactly when you need it.", "maxLength": 120 },
+          {
+            "name": "side",
+            "label": "Placement",
+            "type": "segmented",
+            "defaultValue": "top",
+            "options": [
+              { "label": "Top", "value": "top" },
+              { "label": "Right", "value": "right" },
+              { "label": "Bottom", "value": "bottom" },
+              { "label": "Left", "value": "left" }
+            ]
+          },
+          { "name": "delay", "label": "Open delay", "type": "slider", "defaultValue": 300, "min": 0, "max": 1000, "step": 50 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-tooltip" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-tooltip.tsx",
+          "target": "components/ui/animated-tooltip.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedTooltip",
+        "importPath": "@/components/ui/animated-tooltip"
+      },
+      "accessibility": "Uses a native button trigger with an associated tooltip description; the tooltip opens on focus as well as pointer hover and respects reduced motion.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Label rendered inside the native button trigger." },
+        { "name": "content", "type": "ReactNode", "description": "Short descriptive content shown in the tooltip." },
+        { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"top\"", "description": "Tooltip placement relative to the trigger." },
+        { "name": "delay", "type": "number", "default": "300", "description": "Pointer-hover delay in milliseconds, clamped from 0 to 2000." },
+        { "name": "…button props", "type": "Omit<ComponentProps<\"button\">, \"children\" | \"aria-describedby\">", "description": "Native button attributes and handlers are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-popover",
+      "name": "Animated Popover",
+      "type": "registry:component",
+      "description": "A compact, dismissible panel anchored to an interactive trigger.",
+      "category": "Overlays",
+      "tags": ["popover", "overlay", "disclosure"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-popover",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "trigger", "label": "Trigger label", "type": "text", "defaultValue": "Open details", "maxLength": 48 },
+          { "name": "content", "label": "Popover content", "type": "text", "defaultValue": "A compact panel for secondary details and actions.", "maxLength": 140 },
+          {
+            "name": "side",
+            "label": "Placement",
+            "type": "segmented",
+            "defaultValue": "bottom",
+            "options": [
+              { "label": "Top", "value": "top" },
+              { "label": "Right", "value": "right" },
+              { "label": "Bottom", "value": "bottom" },
+              { "label": "Left", "value": "left" }
+            ]
+          },
+          {
+            "name": "align",
+            "label": "Alignment",
+            "type": "segmented",
+            "defaultValue": "start",
+            "options": [
+              { "label": "Start", "value": "start" },
+              { "label": "Center", "value": "center" },
+              { "label": "End", "value": "end" }
+            ]
+          }
+        ]
+      },
+      "documentation": { "route": "/components/animated-popover" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-popover.tsx",
+          "target": "components/ui/animated-popover.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedPopover",
+        "importPath": "@/components/ui/animated-popover"
+      },
+      "accessibility": "Exposes a native button with synchronized expanded state and a labeled non-modal dialog; Escape closes the panel and returns focus to its trigger.",
+      "props": [
+        { "name": "trigger", "type": "ReactNode", "description": "Content displayed in the native popover trigger." },
+        { "name": "content", "type": "ReactNode", "description": "Panel content displayed while the popover is open." },
+        { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"bottom\"", "description": "Panel placement relative to its trigger." },
+        { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"start\"", "description": "Panel alignment along the selected side." },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": "Called when the popover opens or closes." },
+        { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\">", "description": "Native wrapper attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "command-palette",
+      "name": "Command Palette",
+      "type": "registry:component",
+      "description": "A searchable command dialog with keyboard navigation and a global shortcut.",
+      "category": "Navigation",
+      "tags": ["command", "search", "navigation"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "command-palette",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "triggerLabel", "label": "Trigger label", "type": "text", "defaultValue": "Search commands", "maxLength": 48 },
+          { "name": "placeholder", "label": "Search placeholder", "type": "text", "defaultValue": "Search commands...", "maxLength": 64 },
+          { "name": "shortcut", "label": "Enable Ctrl/⌘ K shortcut", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/command-palette" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/command-palette.tsx",
+          "target": "components/ui/command-palette.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "CommandPalette",
+        "importPath": "@/components/ui/command-palette",
+        "exampleProps": {
+          "items": [
+            { "id": "home", "label": "Go to home", "description": "Return to the landing page", "keywords": "home start" },
+            { "id": "components", "label": "Browse components", "description": "Explore the component catalog", "keywords": "components library catalog" },
+            { "id": "docs", "label": "Open documentation", "description": "Read the usage guide", "keywords": "docs help guide" }
+          ]
+        }
+      },
+      "accessibility": "Provides an accessible modal dialog and combobox/listbox semantics, keyboard result navigation, focus trapping and restoration, Escape handling, and Ctrl/⌘ K activation.",
+      "props": [
+        { "name": "items", "type": "readonly CommandPaletteItem[]", "description": "Commands with unique IDs, searchable labels, descriptions, keywords, and optional selection callbacks." },
+        { "name": "placeholder", "type": "string", "default": "\"Search commands...\"", "description": "Placeholder for the command search field." },
+        { "name": "emptyMessage", "type": "string", "default": "\"No matching commands.\"", "description": "Message displayed when filtering finds no commands." },
+        { "name": "triggerLabel", "type": "string", "default": "\"Search commands\"", "description": "Accessible text for the palette trigger button." },
+        { "name": "shortcut", "type": "boolean", "default": "true", "description": "Whether to show and enable the Ctrl/⌘ K shortcut." },
+        { "name": "onSelect", "type": "(item: CommandPaletteItem) => void", "description": "Called with the selected command." },
+        { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\">", "description": "Native wrapper attributes are forwarded." }
+      ]
     }
   ]
 }

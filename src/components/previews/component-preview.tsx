@@ -7,10 +7,14 @@ import { AnimatedDock } from "@/registry/components/animated-dock";
 import { AnimatedAccordion } from "@/registry/components/animated-accordion";
 import { AnimatedCounter } from "@/registry/components/animated-counter";
 import { AnimatedButton } from "@/registry/components/animated-button";
+import { AnimatedPopover } from "@/registry/components/animated-popover";
 import { AnimatedToast } from "@/registry/components/animated-toast";
+import { AnimatedTooltip } from "@/registry/components/animated-tooltip";
 import { AnimatedTabs } from "@/registry/components/animated-tabs";
 import { AuroraBackground } from "@/registry/components/aurora-background";
 import type { AnimatedDockItem } from "@/registry/components/animated-dock";
+import { CommandPalette } from "@/registry/components/command-palette";
+import type { CommandPaletteItem } from "@/registry/components/command-palette";
 import { GlowCard } from "@/registry/components/glow-card";
 import { MagneticButton } from "@/registry/components/magnetic-button";
 import { BlurText } from "@/registry/components/blur-text";
@@ -60,6 +64,23 @@ function getDockItems(item: RegistryItem): AnimatedDockItem[] {
   const items = item.usage.exampleProps?.items;
   if (!Array.isArray(items) || !items.every(isDockItem)) {
     throw new Error(`The "${item.id}" registry example must define valid dock items.`);
+  }
+  return items;
+}
+
+function isCommandPaletteItem(value: unknown): value is CommandPaletteItem {
+  if (typeof value !== "object" || value === null) return false;
+  const command = value as Record<string, unknown>;
+  return typeof command.id === "string"
+    && typeof command.label === "string"
+    && (command.description === undefined || typeof command.description === "string")
+    && (command.keywords === undefined || typeof command.keywords === "string");
+}
+
+function getCommandPaletteItems(item: RegistryItem): CommandPaletteItem[] {
+  const items = item.usage.exampleProps?.items;
+  if (!Array.isArray(items) || !items.every(isCommandPaletteItem)) {
+    throw new Error(`The "${item.id}" registry example must define valid command items.`);
   }
   return items;
 }
@@ -116,6 +137,44 @@ function AnimatedToastPreview({
           variant={oneOf(stringValue(values, "variant", "success"), ["success", "info", "warning", "error"] as const, "success")}
         />
       )}
+    </div>
+  );
+}
+
+function CommandPalettePreview({
+  item,
+  values,
+  background,
+  onAction,
+}: {
+  item: RegistryItem;
+  values: PlaygroundValues;
+  background: "dark" | "light" | "grid";
+  onAction?: () => void;
+}) {
+  const [selectedCommand, setSelectedCommand] = useState("");
+
+  return (
+    <div
+      className={`flex min-h-64 w-full flex-col items-center justify-center gap-5 rounded-xl border border-dashed p-6 ${
+        background === "light"
+          ? "border-black/15 bg-white text-[#171b15]"
+          : "border-white/15 bg-slate-950 text-white"
+      }`}
+    >
+      <CommandPalette
+        items={getCommandPaletteItems(item)}
+        onSelect={(command) => {
+          setSelectedCommand(command.label);
+          onAction?.();
+        }}
+        placeholder={stringValue(values, "placeholder", "Search commands...")}
+        shortcut={booleanValue(values, "shortcut", true)}
+        triggerLabel={stringValue(values, "triggerLabel", "Search commands")}
+      />
+      <p aria-live="polite" className={`m-0 text-xs ${background === "light" ? "text-black/50" : "text-white/45"}`}>
+        {selectedCommand ? `Selected: ${selectedCommand}` : "Open the palette and try a command."}
+      </p>
     </div>
   );
 }
@@ -326,6 +385,28 @@ export function ComponentPreview({
       );
     case "animated-toast":
       return <AnimatedToastPreview background={background} onAction={onAction} values={values} />;
+    case "animated-tooltip":
+      return (
+        <AnimatedTooltip
+          content={stringValue(values, "content", "A small hint, exactly when you need it.")}
+          delay={numberValue(values, "delay", 300)}
+          side={oneOf(stringValue(values, "side", "top"), ["top", "right", "bottom", "left"] as const, "top")}
+          className={background === "light" ? "!border-black/15 !bg-black/[0.03] !text-[#171b15]" : ""}
+        >
+          {stringValue(values, "children", "Hover or focus me")}
+        </AnimatedTooltip>
+      );
+    case "animated-popover":
+      return (
+        <AnimatedPopover
+          align={oneOf(stringValue(values, "align", "start"), ["start", "center", "end"] as const, "start")}
+          content={stringValue(values, "content", "A compact panel for secondary details and actions.")}
+          side={oneOf(stringValue(values, "side", "bottom"), ["top", "right", "bottom", "left"] as const, "bottom")}
+          trigger={stringValue(values, "trigger", "Open details")}
+        />
+      );
+    case "command-palette":
+      return <CommandPalettePreview background={background} item={item} onAction={onAction} values={values} />;
     case "progress-loader":
       return (
         <ProgressLoader

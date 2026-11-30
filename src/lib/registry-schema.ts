@@ -7,6 +7,17 @@ const dockExampleItemsSchema = z.array(z.object({
   href: z.string().min(1),
   icon: z.string().min(1),
 })).min(1);
+const commandPaletteExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  description: z.string().optional(),
+  keywords: z.string().optional(),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "Command example IDs must be unique." });
+  }
+});
 
 const textControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
@@ -138,6 +149,9 @@ const componentSchema = z.object({
       "animated-accordion",
       "animated-dock",
       "animated-toast",
+      "animated-tooltip",
+      "animated-popover",
+      "command-palette",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -191,6 +205,9 @@ const supportedControlNames = {
   "animated-accordion": ["title", "children", "defaultOpen"],
   "animated-dock": ["magnification", "showLabels"],
   "animated-toast": ["message", "variant", "duration", "position"],
+  "animated-tooltip": ["children", "content", "side", "delay"],
+  "animated-popover": ["trigger", "content", "side", "align"],
+  "command-palette": ["triggerLabel", "placeholder", "shortcut"],
 } as const;
 
 export const registrySchema = z.object({
@@ -303,6 +320,16 @@ export const registrySchema = z.object({
         code: "custom",
         path: ["items", index, "usage", "exampleProps", "items"],
         message: "Animated Dock examples must include at least one valid label, href, and icon.",
+      });
+    }
+    if (
+      item.preview.component === "command-palette"
+      && !commandPaletteExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Command Palette examples must include unique IDs and non-empty labels.",
       });
     }
 

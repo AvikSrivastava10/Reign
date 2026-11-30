@@ -19,6 +19,7 @@ import { detectProject } from "../src/project.js";
 import { resolveComponentTree, StaticRegistryClient } from "../src/registry.js";
 import { prepareFiles } from "../src/source-transform.js";
 import type { PreparedFile } from "../src/source-transform.js";
+import { registrySchema } from "../../../src/lib/registry-schema.js";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
@@ -135,6 +136,21 @@ test("local registry transport validates metadata, resolves IDs, and reads only 
   await writeFile(join(invalidRoot, "registry", "registry.json"), JSON.stringify({ items: [] }));
   const invalidClient = new StaticRegistryClient(pathToFileURL(`${invalidRoot}${sep}`).href);
   await assert.rejects(invalidClient.load(), /Registry metadata is invalid/);
+});
+
+test("Command Palette registry examples reject duplicate command IDs", async () => {
+  const registry = registrySchema.parse(JSON.parse(
+    await readFile(join(repositoryRoot, "registry", "registry.json"), "utf8"),
+  ));
+  const commandPalette = registry.items.find((item) => item.id === "command-palette");
+  assert.ok(commandPalette);
+  const exampleItems = commandPalette.usage.exampleProps?.items;
+  assert.ok(Array.isArray(exampleItems));
+  const firstItem = exampleItems[0] as Record<string, unknown>;
+  const secondItem = exampleItems[1] as Record<string, unknown>;
+  secondItem.id = firstItem.id;
+
+  assert.equal(registrySchema.safeParse(registry).success, false);
 });
 
 test("remote registry requests are rooted and network failures are surfaced", async () => {
@@ -366,6 +382,9 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "blur-text",
     "animated-dock",
     "animated-toast",
+    "animated-tooltip",
+    "animated-popover",
+    "command-palette",
     "animated-counter",
     "spotlight-card",
     "tilt-card",
