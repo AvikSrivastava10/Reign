@@ -838,7 +838,7 @@
       "id": "animated-accordion",
       "name": "Animated Accordion",
       "type": "registry:component",
-      "description": "A single expandable content section with reduced-motion-aware transitions.",
+      "description": "A smooth single- or multi-open accordion with accessible controls and animated content panels.",
       "category": "Disclosure",
       "tags": ["accordion", "disclosure", "motion"],
       "status": "stable",
@@ -852,9 +852,23 @@
       },
       "playground": {
         "controls": [
-          { "name": "title", "label": "Title", "type": "text", "defaultValue": "Installation details" },
-          { "name": "children", "label": "Panel content", "type": "text", "defaultValue": "Components are copied into your project; source stays editable." },
-          { "name": "defaultOpen", "label": "Open by default", "type": "toggle", "defaultValue": false }
+          {
+            "name": "mode",
+            "label": "Open behavior",
+            "type": "segmented",
+            "defaultValue": "single",
+            "options": [
+              { "label": "Single", "value": "single" },
+              { "label": "Multiple", "value": "multiple" }
+            ]
+          },
+          {
+            "name": "defaultOpen",
+            "label": "Start expanded",
+            "type": "toggle",
+            "defaultValue": false,
+            "description": "Opens the first item in single mode or all items in multiple mode."
+          }
         ]
       },
       "documentation": { "route": "/components/animated-accordion" },
@@ -871,13 +885,24 @@
       "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "AnimatedAccordion",
-        "importPath": "@/components/ui/animated-accordion"
+        "importPath": "@/components/ui/animated-accordion",
+        "exampleProps": {
+          "items": [
+            { "id": "installation", "title": "Installation details", "content": "Components are copied into your project and remain fully editable." },
+            { "id": "accessibility", "title": "Keyboard accessible", "content": "Each section uses a native button with synchronized expanded state and a labeled content region." },
+            { "id": "custom-content", "title": "Custom content", "content": "Pass any React content, including links, code, or nested components." }
+          ]
+        }
       },
-      "accessibility": "Uses a native button with synchronized expanded state and a labeled region; a closed panel is hidden from assistive technology and inert to interaction.",
+      "accessibility": "Uses native buttons with synchronized expanded state, unique labeled regions, disabled-item support, and closed panels that are inert and hidden from assistive technology. Standard Tab, Enter, and Space behavior is preserved.",
       "props": [
         { "name": "title", "type": "string", "description": "Visible heading and accessible name for the trigger." },
         { "name": "children", "type": "ReactNode", "description": "Content shown in the expandable panel." },
-        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Whether the panel starts expanded." },
+        { "name": "items", "type": "readonly AnimatedAccordionItem[]", "description": "Optional items with unique IDs, titles, React content, and disabled state; when omitted the legacy title/children panel is used." },
+        { "name": "mode", "type": "\"single\" | \"multiple\"", "default": "\"single\"", "description": "Whether opening an item closes other items." },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Whether items start expanded; single mode opens only the first item." },
+        { "name": "defaultOpenItems", "type": "readonly string[]", "description": "IDs of individual items to open initially; takes precedence over defaultOpen." },
+        { "name": "onOpenChange", "type": "(openItems: readonly string[]) => void", "description": "Called with the open item IDs after interaction." },
         { "name": "className", "type": "string", "description": "Additional classes on the root container." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
       ]
@@ -1150,7 +1175,7 @@
       "id": "animated-tooltip",
       "name": "Animated Tooltip",
       "type": "registry:component",
-      "description": "A concise hint that appears on pointer hover or keyboard focus.",
+      "description": "A viewport-aware tooltip that opens on hover or focus and avoids clipping near screen edges.",
       "category": "Overlays",
       "tags": ["tooltip", "overlay", "accessibility"],
       "status": "stable",
@@ -1178,7 +1203,8 @@
               { "label": "Left", "value": "left" }
             ]
           },
-          { "name": "delay", "label": "Open delay", "type": "slider", "defaultValue": 300, "min": 0, "max": 1000, "step": 50 }
+          { "name": "delay", "label": "Open delay", "type": "slider", "defaultValue": 300, "min": 0, "max": 1000, "step": 50 },
+          { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 140, "min": 0, "max": 400, "step": 20 }
         ]
       },
       "documentation": { "route": "/components/animated-tooltip" },
@@ -1197,12 +1223,13 @@
         "importName": "AnimatedTooltip",
         "importPath": "@/components/ui/animated-tooltip"
       },
-      "accessibility": "Uses a native button trigger with an associated tooltip description; the tooltip opens on focus as well as pointer hover and respects reduced motion.",
+      "accessibility": "Uses a native button trigger with an associated tooltip description; opens on focus and pointer hover, dismisses when focus and pointer leave, portals outside clipping containers, and respects reduced motion.",
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Label rendered inside the native button trigger." },
         { "name": "content", "type": "ReactNode", "description": "Short descriptive content shown in the tooltip." },
         { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"top\"", "description": "Tooltip placement relative to the trigger." },
         { "name": "delay", "type": "number", "default": "300", "description": "Pointer-hover delay in milliseconds, clamped from 0 to 2000." },
+        { "name": "duration", "type": "number", "default": "140", "description": "Enter and exit animation duration in milliseconds, clamped from 0 to 1000." },
         { "name": "…button props", "type": "Omit<ComponentProps<\"button\">, \"children\" | \"aria-describedby\">", "description": "Native button attributes and handlers are forwarded." }
       ]
     },
@@ -1490,6 +1517,63 @@
         { "name": "disabled", "type": "boolean", "default": "false", "description": "Disables interaction and form submission." },
         { "name": "className", "type": "string", "description": "Additional Tailwind classes for the slider container." },
         { "name": "…input props", "type": "Omit<ComponentProps<\"input\">, \"type\" | \"value\" | \"defaultValue\" | \"onChange\" | \"className\" | \"min\" | \"max\" | \"step\">", "description": "Other native range and form attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "command-menu",
+      "name": "Command Menu",
+      "type": "registry:component",
+      "description": "A searchable, keyboard-first command popup with optional groups and clear selection feedback.",
+      "category": "Navigation",
+      "tags": ["command", "menu", "search", "keyboard"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "command-menu",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "triggerLabel", "label": "Trigger label", "type": "text", "defaultValue": "Open commands", "maxLength": 48 },
+          { "name": "placeholder", "label": "Search placeholder", "type": "text", "defaultValue": "Filter commands...", "maxLength": 64 }
+        ]
+      },
+      "documentation": { "route": "/components/command-menu" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/command-menu.tsx",
+          "target": "components/ui/command-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "CommandMenu",
+        "importPath": "@/components/ui/command-menu",
+        "exampleProps": {
+          "items": [
+            { "id": "new-file", "label": "Create new file", "description": "Start with an empty document", "keywords": "new create", "group": "File" },
+            { "id": "duplicate", "label": "Duplicate view", "description": "Copy this view", "keywords": "copy clone", "group": "File" },
+            { "id": "preferences", "label": "Preferences", "description": "Adjust workspace settings", "keywords": "settings options", "group": "Workspace", "separatorBefore": true },
+            { "id": "help", "label": "Keyboard shortcuts", "description": "Review available commands", "keywords": "help keys", "group": "Workspace" }
+          ]
+        }
+      },
+      "accessibility": "Uses a labeled non-modal dialog with combobox/listbox semantics, active-descendant keyboard navigation, disabled-item handling, Escape dismissal, outside-click closing, and focus restoration after selection.",
+      "props": [
+        { "name": "items", "type": "readonly CommandMenuItem[]", "description": "Commands with unique IDs, optional descriptions, keywords, groups, separators, disabled state, and selection callbacks." },
+        { "name": "trigger", "type": "ReactNode", "description": "Optional custom trigger content; triggerLabel remains its accessible dialog name." },
+        { "name": "triggerLabel", "type": "string", "default": "\"Open commands\"", "description": "Accessible name for the trigger and command dialog." },
+        { "name": "placeholder", "type": "string", "default": "\"Filter commands...\"", "description": "Search input placeholder." },
+        { "name": "emptyMessage", "type": "string", "default": "\"No matching commands.\"", "description": "Message displayed when the search has no matches." },
+        { "name": "onSelect", "type": "(item: CommandMenuItem) => void", "description": "Called after an enabled command is selected." },
+        { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\" | \"onSelect\">", "description": "Native wrapper attributes are forwarded." }
       ]
     }
   ]

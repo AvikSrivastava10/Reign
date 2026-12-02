@@ -351,7 +351,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
   const output: string[] = [];
   const installedDependencies: string[] = [];
   await runCli(
-    ["add", "animated-button", "--yes", "--registry", repositoryRegistry, "--trust-registry"],
+    ["add", "command-menu", "--yes", "--registry", repositoryRegistry, "--trust-registry"],
     {
       cwd: project,
       isTTY: false,
@@ -360,11 +360,9 @@ test("CLI installs components into a temporary JavaScript React project", async 
     },
   );
 
-  const installedPath = join(project, "src", "components", "ui", "animated-button.jsx");
-  const installedSource = await readFile(installedPath, "utf8");
-  assert.match(installedSource, /export function AnimatedButton/);
-  assert.doesNotMatch(installedSource, /AnimatedButtonProps/);
-  assert.doesNotMatch(installedSource, /@\/components\/|@\/lib\//);
+  const commandMenuSource = await readFile(join(project, "src", "components", "ui", "command-menu.jsx"), "utf8");
+  assert.match(commandMenuSource, /export function CommandMenu/);
+  assert.doesNotMatch(commandMenuSource, /CommandMenuProps|@\/components\/|@\/lib\//);
   assert.deepEqual(installedDependencies, ["motion@14.14.0"]);
   assert.match(output.join("\n"), /React with Vite/);
   assert.match(output.join("\n"), /Tailwind CSS utility classes/);
@@ -395,6 +393,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "animated-checkbox",
     "animated-switch",
     "animated-slider",
+    "command-menu",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",

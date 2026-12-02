@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { createPortal } from "react-dom";
 import type { ComponentProps, FocusEvent, PointerEvent, ReactNode } from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 export type AnimatedTooltipSide = "top" | "right" | "bottom" | "left";
 
@@ -14,20 +15,59 @@ export interface AnimatedTooltipProps extends Omit<
   content: ReactNode;
   side?: AnimatedTooltipSide;
   delay?: number;
+  duration?: number;
 }
 
-const sideClasses: Record<AnimatedTooltipSide, string> = {
-  top: "bottom-full left-1/2 mb-2 -translate-x-1/2",
-  right: "left-full top-1/2 ml-2 -translate-y-1/2",
-  bottom: "left-1/2 top-full mt-2 -translate-x-1/2",
-  left: "right-full top-1/2 mr-2 -translate-y-1/2",
+interface TooltipPosition {
+  left: number;
+  top: number;
+  side: AnimatedTooltipSide;
+}
+
+const oppositeSide: Record<AnimatedTooltipSide, AnimatedTooltipSide> = {
+  top: "bottom",
+  right: "left",
+  bottom: "top",
+  left: "right",
 };
+
+function getTooltipPosition(
+  trigger: DOMRect,
+  tooltip: DOMRect,
+  preferredSide: AnimatedTooltipSide,
+): TooltipPosition {
+  const gap = 10;
+  const margin = 8;
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const fits = (side: AnimatedTooltipSide) => {
+    if (side === "top") return trigger.top >= tooltip.height + gap + margin;
+    if (side === "bottom") return viewportHeight - trigger.bottom >= tooltip.height + gap + margin;
+    if (side === "left") return trigger.left >= tooltip.width + gap + margin;
+    return viewportWidth - trigger.right >= tooltip.width + gap + margin;
+  };
+  const side = fits(preferredSide) ? preferredSide : fits(oppositeSide[preferredSide]) ? oppositeSide[preferredSide] : preferredSide;
+  let left = trigger.left + (trigger.width - tooltip.width) / 2;
+  let top = trigger.top + (trigger.height - tooltip.height) / 2;
+
+  if (side === "top") top = trigger.top - tooltip.height - gap;
+  if (side === "bottom") top = trigger.bottom + gap;
+  if (side === "left") left = trigger.left - tooltip.width - gap;
+  if (side === "right") left = trigger.right + gap;
+
+  return {
+    left: Math.max(margin, Math.min(left, viewportWidth - tooltip.width - margin)),
+    top: Math.max(margin, Math.min(top, viewportHeight - tooltip.height - margin)),
+    side,
+  };
+}
 
 export function AnimatedTooltip({
   children,
   className = "",
   content,
   delay = 300,
+  duration = 140,
   onBlur,
   onFocus,
   onPointerEnter,
@@ -38,11 +78,15 @@ export function AnimatedTooltip({
 }: AnimatedTooltipProps) {
   const reduceMotion = useReducedMotion();
   const tooltipId = useId();
-  const [isOpen, setIsOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const tooltip = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerInside = useRef(false);
   const focusInside = useRef(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [position, setPosition] = useState<TooltipPosition | null>(null);
   const delayMs = Number.isFinite(delay) ? Math.min(2000, Math.max(0, delay)) : 300;
+  const durationMs = Number.isFinite(duration) ? Math.min(1000, Math.max(0, duration)) : 140;
 
   function clearTimer() {
     if (timer.current !== null) {
@@ -51,16 +95,38 @@ export function AnimatedTooltip({
     }
   }
 
-  useEffect(() => () => {
-    if (timer.current !== null) clearTimeout(timer.current);
-  }, []);
+  useEffect(() => () => clearTimer(), []);
+
+  useLayoutEffect(() => {
+    if (!isOpen || !trigger.current || !tooltip.current) return;
+
+    function updatePosition() {
+      if (!trigger.current || !tooltip.current) return;
+      setPosition(getTooltipPosition(
+        trigger.current.getBoundingClientRect(),
+        tooltip.current.getBoundingClientRect(),
+        side,
+      ));
+    }
+
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [content, isOpen, side]);
 
   function handlePointerEnter(event: PointerEvent<HTMLButtonElement>) {
     onPointerEnter?.(event);
     if (event.pointerType === "touch") return;
     pointerInside.current = true;
     clearTimer();
-    timer.current = setTimeout(() => setIsOpen(true), delayMs);
+    timer.current = setTimeout(() => {
+      setPosition(null);
+      setIsOpen(true);
+    }, delayMs);
   }
 
   function handlePointerLeave(event: PointerEvent<HTMLButtonElement>) {
@@ -68,13 +134,17 @@ export function AnimatedTooltip({
     if (event.pointerType === "touch") return;
     pointerInside.current = false;
     clearTimer();
-    if (!focusInside.current) setIsOpen(false);
+    if (!focusInside.current) {
+      setIsOpen(false);
+      setPosition(null);
+    }
   }
 
   function handleFocus(event: FocusEvent<HTMLButtonElement>) {
     onFocus?.(event);
     focusInside.current = true;
     clearTimer();
+    setPosition(null);
     setIsOpen(true);
   }
 
@@ -84,11 +154,37 @@ export function AnimatedTooltip({
     if (!pointerInside.current) {
       clearTimer();
       setIsOpen(false);
+      setPosition(null);
     }
   }
 
+  const tooltipElement = (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.span
+          animate={{ opacity: position ? 1 : 0, scale: 1 }}
+          className="pointer-events-none fixed z-[140] w-max max-w-[min(18rem,calc(100vw-1rem))] rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white shadow-xl shadow-black/30"
+          data-side={position?.side ?? side}
+          exit={{ opacity: 0, scale: 0.96 }}
+          id={tooltipId}
+          initial={{ opacity: 0, scale: 0.96 }}
+          ref={tooltip}
+          role="tooltip"
+          style={{
+            left: position?.left ?? 0,
+            top: position?.top ?? 0,
+            visibility: position ? "visible" : "hidden",
+          }}
+          transition={{ duration: reduceMotion ? 0 : durationMs / 1000, ease: "easeOut" }}
+        >
+          {content}
+        </motion.span>
+      )}
+    </AnimatePresence>
+  );
+
   return (
-    <span className="relative inline-flex">
+    <>
       <button
         {...buttonProps}
         aria-describedby={isOpen ? tooltipId : undefined}
@@ -97,25 +193,12 @@ export function AnimatedTooltip({
         onFocus={handleFocus}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
+        ref={trigger}
         type={type}
       >
         {children}
       </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.span
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            className={`pointer-events-none absolute z-30 w-max max-w-56 rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white shadow-xl shadow-black/30 ${sideClasses[side]}`}
-            exit={{ opacity: 0, scale: 0.96, y: reduceMotion ? 0 : 2 }}
-            id={tooltipId}
-            initial={{ opacity: 0, scale: 0.96, y: 4 }}
-            role="tooltip"
-            transition={{ duration: reduceMotion ? 0 : 0.14, ease: "easeOut" }}
-          >
-            {content}
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </span>
+      {typeof document !== "undefined" && createPortal(tooltipElement, document.body)}
+    </>
   );
 }

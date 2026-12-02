@@ -18,6 +18,31 @@ const commandPaletteExampleItemsSchema = z.array(z.object({
     context.addIssue({ code: "custom", message: "Command example IDs must be unique." });
   }
 });
+const accordionExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  content: z.string(),
+  disabled: z.boolean().optional(),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "Accordion example IDs must be unique." });
+  }
+});
+const commandMenuExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  description: z.string().optional(),
+  keywords: z.string().optional(),
+  group: z.string().optional(),
+  separatorBefore: z.boolean().optional(),
+  disabled: z.boolean().optional(),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "Command menu example IDs must be unique." });
+  }
+});
 
 const textControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
@@ -152,6 +177,7 @@ const componentSchema = z.object({
       "animated-tooltip",
       "animated-popover",
       "command-palette",
+      "command-menu",
       "animated-checkbox",
       "animated-switch",
       "animated-slider",
@@ -205,15 +231,16 @@ const supportedControlNames = {
   "aurora-background": ["children", "colorA", "colorB", "intensity", "speed"],
   "animated-tabs": ["defaultValue", "variant"],
   "progress-loader": ["value", "label", "color", "showValue"],
-  "animated-accordion": ["title", "children", "defaultOpen"],
+  "animated-accordion": ["title", "children", "defaultOpen", "mode"],
   "animated-dock": ["magnification", "showLabels"],
   "animated-toast": ["message", "variant", "duration", "position"],
-  "animated-tooltip": ["children", "content", "side", "delay"],
+  "animated-tooltip": ["children", "content", "side", "delay", "duration"],
   "animated-popover": ["trigger", "content", "side", "align"],
   "command-palette": ["triggerLabel", "placeholder", "shortcut"],
   "animated-checkbox": ["label", "defaultChecked", "disabled"],
   "animated-switch": ["label", "defaultChecked", "disabled"],
   "animated-slider": ["label", "min", "max", "step", "defaultValue", "accentColor", "showValue", "disabled"],
+  "command-menu": ["triggerLabel", "placeholder"],
 } as const;
 
 export const registrySchema = z.object({
@@ -336,6 +363,26 @@ export const registrySchema = z.object({
         code: "custom",
         path: ["items", index, "usage", "exampleProps", "items"],
         message: "Command Palette examples must include unique IDs and non-empty labels.",
+      });
+    }
+    if (
+      item.preview.component === "animated-accordion"
+      && !accordionExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Animated Accordion examples must include unique IDs, titles, and string content.",
+      });
+    }
+    if (
+      item.preview.component === "command-menu"
+      && !commandMenuExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Command Menu examples must include unique IDs and non-empty labels.",
       });
     }
 
