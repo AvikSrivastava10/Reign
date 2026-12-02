@@ -392,6 +392,9 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "animated-tabs",
     "progress-loader",
     "animated-accordion",
+    "animated-checkbox",
+    "animated-switch",
+    "animated-slider",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
@@ -406,9 +409,11 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const componentsDirectory = (await detectProject(project)).componentsDirectory;
   const installedDependencies: string[] = [];
+  const expectedDependencies: string[] = [];
   for (const id of ids) {
     const item = registry.items.find((candidate) => candidate.id === id);
     assert.ok(item, `Expected registry entry for ${id}`);
+    expectedDependencies.push(...item.dependencies.map((dependency) => `${dependency}@${item.dependencyVersions[dependency]}`));
     await runCli(
       ["add", id, "--yes", "--registry", repositoryRegistry, "--trust-registry"],
       {
@@ -426,7 +431,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
       assert.doesNotMatch(installedSource, /@\/components\/|@\/lib\//, `${id} should not depend on site aliases`);
     }
   }
-  assert.deepEqual(installedDependencies, Array(ids.length).fill("motion@14.14.0"));
+  assert.deepEqual(installedDependencies, expectedDependencies);
 });
 
 test("CLI conflict options never overwrite silently and can safely skip existing files", async (t) => {

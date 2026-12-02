@@ -152,6 +152,9 @@ const componentSchema = z.object({
       "animated-tooltip",
       "animated-popover",
       "command-palette",
+      "animated-checkbox",
+      "animated-switch",
+      "animated-slider",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -208,6 +211,9 @@ const supportedControlNames = {
   "animated-tooltip": ["children", "content", "side", "delay"],
   "animated-popover": ["trigger", "content", "side", "align"],
   "command-palette": ["triggerLabel", "placeholder", "shortcut"],
+  "animated-checkbox": ["label", "defaultChecked", "disabled"],
+  "animated-switch": ["label", "defaultChecked", "disabled"],
+  "animated-slider": ["label", "min", "max", "step", "defaultValue", "accentColor", "showValue", "disabled"],
 } as const;
 
 export const registrySchema = z.object({

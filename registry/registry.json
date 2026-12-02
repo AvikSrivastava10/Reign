@@ -1333,6 +1333,164 @@
         { "name": "onSelect", "type": "(item: CommandPaletteItem) => void", "description": "Called with the selected command." },
         { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\">", "description": "Native wrapper attributes are forwarded." }
       ]
+    },
+    {
+      "id": "animated-checkbox",
+      "name": "Animated Checkbox",
+      "type": "registry:component",
+      "description": "A tactile checkbox with a crisp checkmark reveal and native form behavior.",
+      "category": "Forms",
+      "tags": ["checkbox", "form", "input"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-checkbox",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Label", "type": "text", "defaultValue": "Keep me signed in", "maxLength": 48 },
+          { "name": "defaultChecked", "label": "Checked by default", "type": "toggle", "defaultValue": false },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/animated-checkbox" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-checkbox.tsx",
+          "target": "components/ui/animated-checkbox.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npx reigns-ui add animated-checkbox",
+      "usage": {
+        "importName": "AnimatedCheckbox",
+        "importPath": "@/components/ui/animated-checkbox"
+      },
+      "accessibility": "Uses a native checkbox input with label association, form attributes, keyboard interaction, focus-visible styling, disabled semantics, and reduced-motion-aware transitions.",
+      "props": [
+        { "name": "label", "type": "string", "description": "Visible text associated with the checkbox input." },
+        { "name": "checked", "type": "boolean", "description": "Controlled checked state." },
+        { "name": "defaultChecked", "type": "boolean", "default": "false", "description": "Initial checked state when used uncontrolled." },
+        { "name": "onCheckedChange", "type": "(checked: boolean) => void", "description": "Called whenever the checked state changes." },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": "Disables interaction and form submission." },
+        { "name": "className", "type": "string", "description": "Additional Tailwind classes for the label wrapper." },
+        { "name": "…input props", "type": "Omit<ComponentProps<\"input\">, \"type\" | \"checked\" | \"defaultChecked\" | \"onChange\" | \"className\">", "description": "Other native checkbox attributes and form behavior are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-switch",
+      "name": "Animated Switch",
+      "type": "registry:component",
+      "description": "A keyboard-ready switch with a smooth thumb glide and native checkbox form behavior.",
+      "category": "Forms",
+      "tags": ["switch", "toggle", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-switch",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Label", "type": "text", "defaultValue": "Enable notifications", "maxLength": 48 },
+          { "name": "defaultChecked", "label": "On by default", "type": "toggle", "defaultValue": true },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/animated-switch" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-switch.tsx",
+          "target": "components/ui/animated-switch.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npx reigns-ui add animated-switch",
+      "usage": {
+        "importName": "AnimatedSwitch",
+        "importPath": "@/components/ui/animated-switch"
+      },
+      "accessibility": "Uses a native checkbox with switch semantics, label association, keyboard interaction, focus-visible styling, disabled behavior, and reduced-motion-aware transitions.",
+      "props": [
+        { "name": "label", "type": "string", "description": "Visible text associated with the switch input." },
+        { "name": "checked", "type": "boolean", "description": "Controlled on/off state." },
+        { "name": "defaultChecked", "type": "boolean", "default": "false", "description": "Initial state when used uncontrolled." },
+        { "name": "onCheckedChange", "type": "(checked: boolean) => void", "description": "Called whenever the on/off state changes." },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": "Disables interaction and form submission." },
+        { "name": "className", "type": "string", "description": "Additional Tailwind classes for the label wrapper." },
+        { "name": "…input props", "type": "Omit<ComponentProps<\"input\">, \"type\" | \"role\" | \"checked\" | \"defaultChecked\" | \"onChange\" | \"className\">", "description": "Other native checkbox attributes and form behavior are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-slider",
+      "name": "Animated Slider",
+      "type": "registry:component",
+      "description": "A precise range control with a live value readout and fluid interaction feedback.",
+      "category": "Forms",
+      "tags": ["slider", "range", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": {
+        "component": "animated-slider",
+        "backgrounds": ["dark", "light", "grid"],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Label", "type": "text", "defaultValue": "Intensity", "maxLength": 32 },
+          { "name": "defaultValue", "label": "Initial value", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
+          { "name": "max", "label": "Maximum", "type": "number", "defaultValue": 100, "min": 100, "max": 200, "step": 10 },
+          { "name": "accentColor", "label": "Accent color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "showValue", "label": "Show value", "type": "toggle", "defaultValue": true },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/animated-slider" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/animated-slider.tsx",
+          "target": "components/ui/animated-slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "npx reigns-ui add animated-slider",
+      "usage": {
+        "importName": "AnimatedSlider",
+        "importPath": "@/components/ui/animated-slider"
+      },
+      "accessibility": "Uses a native range input with an associated label, keyboard-operable range semantics, visible focus indication, disabled behavior, and a live output value.",
+      "props": [
+        { "name": "label", "type": "string", "description": "Visible and accessible label for the range input." },
+        { "name": "min", "type": "number", "default": "0", "description": "Minimum allowed value." },
+        { "name": "max", "type": "number", "default": "100", "description": "Maximum allowed value; invalid ranges are normalized safely." },
+        { "name": "step", "type": "number", "default": "1", "description": "Increment between selectable values." },
+        { "name": "value", "type": "number", "description": "Controlled current value." },
+        { "name": "defaultValue", "type": "number", "default": "50", "description": "Initial value when used uncontrolled." },
+        { "name": "onValueChange", "type": "(value: number) => void", "description": "Called with the numeric value after user interaction." },
+        { "name": "accentColor", "type": "string", "default": "\"#c6ff7a\"", "description": "Track fill and thumb accent color." },
+        { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to display the current numeric value." },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": "Disables interaction and form submission." },
+        { "name": "className", "type": "string", "description": "Additional Tailwind classes for the slider container." },
+        { "name": "…input props", "type": "Omit<ComponentProps<\"input\">, \"type\" | \"value\" | \"defaultValue\" | \"onChange\" | \"className\" | \"min\" | \"max\" | \"step\">", "description": "Other native range and form attributes are forwarded." }
+      ]
     }
   ]
 }

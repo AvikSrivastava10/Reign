@@ -7,7 +7,10 @@ import { AnimatedDock } from "@/registry/components/animated-dock";
 import { AnimatedAccordion } from "@/registry/components/animated-accordion";
 import { AnimatedCounter } from "@/registry/components/animated-counter";
 import { AnimatedButton } from "@/registry/components/animated-button";
+import { AnimatedCheckbox } from "@/registry/components/animated-checkbox";
 import { AnimatedPopover } from "@/registry/components/animated-popover";
+import { AnimatedSlider } from "@/registry/components/animated-slider";
+import { AnimatedSwitch } from "@/registry/components/animated-switch";
 import { AnimatedToast } from "@/registry/components/animated-toast";
 import { AnimatedTooltip } from "@/registry/components/animated-tooltip";
 import { AnimatedTabs } from "@/registry/components/animated-tabs";
@@ -364,6 +367,44 @@ export function ComponentPreview({
           <p className="m-0 text-lg font-medium">Find your north.</p>
           <p className="mb-0 mt-2 text-sm text-slate-200">A quiet field of moving color.</p>
         </AuroraBackground>
+      );
+    case "animated-checkbox":
+      return (
+        <AnimatedCheckbox
+          key={String(booleanValue(values, "defaultChecked", false))}
+          defaultChecked={booleanValue(values, "defaultChecked", false)}
+          disabled={booleanValue(values, "disabled", false)}
+          label={stringValue(values, "label", "Keep me signed in")}
+          onCheckedChange={() => onAction?.()}
+          className={background === "light" ? "text-slate-900" : "text-white"}
+        />
+      );
+    case "animated-switch":
+      return (
+        <AnimatedSwitch
+          key={String(booleanValue(values, "defaultChecked", false))}
+          defaultChecked={booleanValue(values, "defaultChecked", false)}
+          disabled={booleanValue(values, "disabled", false)}
+          label={stringValue(values, "label", "Enable notifications")}
+          onCheckedChange={() => onAction?.()}
+          className={background === "light" ? "text-slate-900" : "text-white"}
+        />
+      );
+    case "animated-slider":
+      return (
+        <AnimatedSlider
+          accentColor={stringValue(values, "accentColor", "#c6ff7a")}
+          defaultValue={numberValue(values, "defaultValue", 64)}
+          disabled={booleanValue(values, "disabled", false)}
+          key={[numberValue(values, "defaultValue", 64), numberValue(values, "max", 100)].join(":")}
+          label={stringValue(values, "label", "Intensity")}
+          max={numberValue(values, "max", 100)}
+          min={numberValue(values, "min", 0)}
+          onValueChange={() => onAction?.()}
+          showValue={booleanValue(values, "showValue", true)}
+          step={numberValue(values, "step", 1)}
+          className={background === "light" ? "text-slate-900" : "text-white"}
+        />
       );
     case "animated-tabs":
       return (
