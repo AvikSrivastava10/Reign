@@ -1814,6 +1814,153 @@
         { "name": "tone", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Text colors for dark or light preview surfaces." },
         { "name": "…nav props", "type": "ComponentProps<\"nav\">", "description": "Native navigation attributes and classes are forwarded." }
       ]
+    },
+    {
+      "id": "animated-metric-card",
+      "name": "Animated Metric Card",
+      "type": "registry:component",
+      "description": "A compact metric card with an animated, locale-aware value and optional change indicator.",
+      "category": "Data",
+      "tags": ["metric", "number", "analytics", "dashboard"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-metric-card", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "title", "label": "Metric title", "type": "text", "defaultValue": "Monthly active users", "maxLength": 48 },
+          { "name": "description", "label": "Description", "type": "text", "defaultValue": "Compared with the previous period", "maxLength": 72 },
+          { "name": "value", "label": "Value", "type": "number", "defaultValue": 12840, "min": 0, "max": 1000000, "step": 10 },
+          { "name": "format", "label": "Number format", "type": "select", "defaultValue": "compact", "options": [
+            { "label": "Compact", "value": "compact" },
+            { "label": "Number", "value": "number" },
+            { "label": "Currency", "value": "currency" },
+            { "label": "Percent", "value": "percent" }
+          ] },
+          { "name": "currency", "label": "Currency code", "type": "text", "defaultValue": "USD", "maxLength": 3 },
+          { "name": "change", "label": "Change (%)", "type": "number", "defaultValue": 12.8, "min": -100, "max": 100, "step": 0.1 },
+          { "name": "trend", "label": "Trend", "type": "segmented", "defaultValue": "positive", "options": [
+            { "label": "Up", "value": "positive" },
+            { "label": "Down", "value": "negative" },
+            { "label": "Flat", "value": "neutral" }
+          ] },
+          { "name": "duration", "label": "Count duration", "type": "slider", "defaultValue": 1.1, "min": 0, "max": 3, "step": 0.1 },
+          { "name": "decimals", "label": "Decimal places", "type": "slider", "defaultValue": 0, "min": 0, "max": 3, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-metric-card" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-metric-card.tsx", "target": "components/ui/animated-metric-card.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedMetricCard", "importPath": "@/components/ui/animated-metric-card" },
+      "accessibility": "Uses a semantic article and screen-reader-only output for the final formatted metric. The value animation honors the user's reduced-motion preference.",
+      "props": [
+        { "name": "title", "type": "string", "description": "Short label for the metric." },
+        { "name": "value", "type": "number", "description": "Numeric value to animate toward." },
+        { "name": "description", "type": "string", "description": "Optional secondary context below the title." },
+        { "name": "change", "type": "number", "description": "Optional change percentage displayed with a trend indicator." },
+        { "name": "trend", "type": "\"positive\" | \"negative\" | \"neutral\"", "description": "Controls the change indicator tone; inferred from change when omitted." },
+        { "name": "format", "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"", "default": "\"number\"", "description": "Locale-aware number display format." },
+        { "name": "currency", "type": "string", "default": "\"USD\"", "description": "Three-letter currency code used with currency format." },
+        { "name": "duration", "type": "number", "default": "1.1", "description": "Value animation duration in seconds." },
+        { "name": "decimals", "type": "number", "default": "0", "description": "Maximum displayed fraction digits, clamped to 0–6." },
+        { "name": "prefix / suffix / icon", "type": "string / ReactNode", "description": "Optional value adornments and a decorative icon." },
+        { "name": "…article props", "type": "ComponentProps<\"article\">", "description": "Native article attributes and class names are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-bar-chart",
+      "name": "Animated Bar Chart",
+      "type": "registry:component",
+      "description": "A responsive SVG bar chart for positive and negative values, with vertical and horizontal layouts.",
+      "category": "Data",
+      "tags": ["chart", "bar", "analytics", "visualization"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-bar-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Mon\", \"value\": 34 },\n  { \"label\": \"Tue\", \"value\": 58 },\n  { \"label\": \"Wed\", \"value\": 42 },\n  { \"label\": \"Thu\", \"value\": 76 },\n  { \"label\": \"Fri\", \"value\": 61 },\n  { \"label\": \"Sat\", \"value\": 89 },\n  { \"label\": \"Sun\", \"value\": 68 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 900 },
+          { "name": "orientation", "label": "Orientation", "type": "segmented", "defaultValue": "vertical", "options": [
+            { "label": "Vertical", "value": "vertical" },
+            { "label": "Horizontal", "value": "horizontal" }
+          ] },
+          { "name": "color", "label": "Bar color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "maxValue", "label": "Axis maximum", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
+          { "name": "showGrid", "label": "Show grid", "type": "toggle", "defaultValue": true },
+          { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": false },
+          { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 0.7, "min": 0, "max": 2, "step": 0.1 },
+          { "name": "gap", "label": "Bar gap", "type": "slider", "defaultValue": 14, "min": 2, "max": 28, "step": 1 },
+          { "name": "cornerRadius", "label": "Corner radius", "type": "slider", "defaultValue": 5, "min": 0, "max": 14, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-bar-chart" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-bar-chart.tsx", "target": "components/ui/animated-bar-chart.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedBarChart", "importPath": "@/components/ui/animated-bar-chart" },
+      "accessibility": "Provides an accessible SVG title and a screen-reader-only textual summary for every plotted value. Reduced-motion preferences disable bar entrance animation.",
+      "props": [
+        { "name": "data", "type": "readonly AnimatedBarChartPoint[]", "description": "Data points with string labels and finite numeric values; at most 24 points are rendered." },
+        { "name": "orientation", "type": "\"vertical\" | \"horizontal\"", "default": "\"vertical\"", "description": "Bar direction." },
+        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "Bar fill color." },
+        { "name": "duration", "type": "number", "default": "0.7", "description": "Entrance animation duration in seconds." },
+        { "name": "maxValue", "type": "number", "description": "Optional positive axis maximum; data outside the domain expands it automatically." },
+        { "name": "showGrid / showValues", "type": "boolean", "description": "Toggles grid guides and numeric labels." },
+        { "name": "gap / cornerRadius", "type": "number", "description": "Bar spacing and corner radius." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Bar chart\"", "description": "Accessible chart title." },
+        { "name": "…figure props", "type": "ComponentProps<\"figure\">", "description": "Native figure attributes and classes are forwarded." }
+      ]
+    },
+    {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "type": "registry:component",
+      "description": "A compact, responsive SVG trend line with optional area fill and data-point markers.",
+      "category": "Data",
+      "tags": ["sparkline", "chart", "trend", "analytics"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "sparkline", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "data", "label": "Values (JSON)", "type": "json", "format": "numbers", "defaultValue": "[18, 24, 21, 33, 29, 42, 38, 51, 47, 62]", "description": "Enter a finite numeric array.", "maxLength": 600 },
+          { "name": "trend", "label": "Trend color", "type": "select", "defaultValue": "auto", "options": [
+            { "label": "Automatic", "value": "auto" },
+            { "label": "Positive", "value": "positive" },
+            { "label": "Negative", "value": "negative" },
+            { "label": "Neutral", "value": "neutral" }
+          ] },
+          { "name": "positiveColor", "label": "Positive color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "negativeColor", "label": "Negative color", "type": "color", "defaultValue": "#ff8c8c" },
+          { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 2.5, "min": 1, "max": 6, "step": 0.5 },
+          { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
+          { "name": "area", "label": "Show area", "type": "toggle", "defaultValue": true },
+          { "name": "showEndpoint", "label": "Show endpoint", "type": "toggle", "defaultValue": true },
+          { "name": "showMinMax", "label": "Mark minimum and maximum", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/sparkline" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/sparkline.tsx", "target": "components/ui/sparkline.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "Sparkline", "importPath": "@/components/ui/sparkline" },
+      "accessibility": "The SVG exposes an accessible label containing the number of values and the start and end values. The line animation respects reduced-motion preferences.",
+      "props": [
+        { "name": "data", "type": "readonly number[]", "description": "Finite numeric values, up to 100 points." },
+        { "name": "color", "type": "string", "description": "Optional explicit line color; when omitted, trend colors are used." },
+        { "name": "positiveColor / negativeColor / neutralColor", "type": "string", "default": "\"#c6ff7a\" / \"#ff8c8c\" / \"#94a3b8\"", "description": "Line color for inferred or selected trend direction." },
+        { "name": "trend", "type": "\"auto\" | \"positive\" | \"negative\" | \"neutral\"", "default": "\"auto\"", "description": "Selects the positive or negative color, with automatic direction inferred from endpoints." },
+        { "name": "strokeWidth / duration", "type": "number", "default": "2.5 / 0.9", "description": "Line width and draw duration in seconds." },
+        { "name": "area / showEndpoint / showMinMax", "type": "boolean", "description": "Toggles the area fill and endpoint or extrema markers." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Sparkline trend\"", "description": "Accessible chart label." },
+        { "name": "…div props", "type": "ComponentProps<\"div\">", "description": "Native div attributes and classes are forwarded." }
+      ]
     }
   ]
 }

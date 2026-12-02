@@ -19,7 +19,8 @@ import { detectProject } from "../src/project.js";
 import { resolveComponentTree, StaticRegistryClient } from "../src/registry.js";
 import { prepareFiles } from "../src/source-transform.js";
 import type { PreparedFile } from "../src/source-transform.js";
-import { registrySchema } from "../../../src/lib/registry-schema.js";
+import { parseJsonControlValue, registrySchema } from "../../../src/lib/registry-schema.js";
+import { createUsageCode, getDefaultPlaygroundValues } from "../../../src/lib/playground-code.js";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
@@ -34,6 +35,26 @@ test("argument parsing validates commands, flags, and identifiers", () => {
   assert.throws(() => parseArgs(["list", "animated-button"]), /does not accept/);
   assert.throws(() => parseArgs(["add", "animated-button", "--package-manager", "unknown"]), /Unsupported package manager/);
   assert.throws(() => parseArgs(["list", "--trust-registry"]), /only valid for the add command/);
+});
+
+test("JSON playground data is validated and generated usage falls back to safe defaults", async () => {
+  const parsedPoints = parseJsonControlValue('[{"label":"Apr","value":42}]', "points");
+  assert.deepEqual(parsedPoints, [{ label: "Apr", value: 42 }]);
+  assert.equal(parseJsonControlValue('[{"label":"Apr","value":"NaN"}]', "points"), null);
+  assert.equal(parseJsonControlValue("[1, null]", "numbers"), null);
+
+  const registry = registrySchema.parse(JSON.parse(await readFile(join(repositoryRoot, "registry", "registry.json"), "utf8")));
+  const chart = registry.items.find((item) => item.id === "animated-bar-chart");
+  assert.ok(chart);
+
+  const validValues = getDefaultPlaygroundValues(chart);
+  validValues.data = '[{"label":"Apr","value":42}]';
+  assert.match(createUsageCode(chart, validValues), /data=\{\[\{"label":"Apr","value":42\}\]\}/);
+
+  const invalidValues = { ...validValues, data: '[{"label":"Apr","value":"NaN"}]' };
+  const fallbackCode = createUsageCode(chart, invalidValues);
+  assert.match(fallbackCode, /data=\{\[\{"label":"Mon","value":34\}/);
+  assert.doesNotMatch(fallbackCode, /"value":"NaN"/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {

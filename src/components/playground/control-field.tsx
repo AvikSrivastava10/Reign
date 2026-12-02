@@ -1,6 +1,6 @@
 "use client";
 
-import type { PlaygroundControl, PlaygroundValue } from "@/lib/registry-schema";
+import { parseJsonControlValue, type PlaygroundControl, type PlaygroundValue } from "@/lib/registry-schema";
 
 interface ControlFieldProps {
   control: PlaygroundControl;
@@ -15,6 +15,8 @@ function displayNumber(value: number): string {
 export function ControlField({ control, value, onChange }: ControlFieldProps) {
   const controlId = `playground-${control.name}`;
   const descriptionId = `${controlId}-description`;
+  const invalidJson = control.type === "json"
+    && parseJsonControlValue(String(value), control.format) === null;
 
   return (
     <div className="playground-control">
@@ -48,6 +50,28 @@ export function ControlField({ control, value, onChange }: ControlFieldProps) {
             value={String(value)}
           />
         )
+      )}
+
+      {control.type === "json" && (
+        <>
+          <textarea
+            aria-describedby={invalidJson
+              ? [control.description ? descriptionId : "", `${controlId}-error`].filter(Boolean).join(" ")
+              : control.description ? descriptionId : undefined}
+            aria-invalid={invalidJson || undefined}
+            className="control-input control-textarea"
+            id={controlId}
+            maxLength={control.maxLength}
+            onChange={(event) => onChange(event.currentTarget.value)}
+            spellCheck={false}
+            value={String(value)}
+          />
+          {invalidJson && (
+            <span className="control-help" id={`${controlId}-error`} role="alert">
+              Enter a JSON array matching the described data shape. The preview and snippet use the default data until this is valid.
+            </span>
+          )}
+        </>
       )}
 
       {(control.type === "number" || control.type === "slider") && (

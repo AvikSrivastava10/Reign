@@ -6,6 +6,9 @@ import type { PlaygroundValues } from "@/lib/playground-code";
 import { AnimatedDock } from "@/registry/components/animated-dock";
 import { AnimatedAccordion } from "@/registry/components/animated-accordion";
 import { AnimatedCounter } from "@/registry/components/animated-counter";
+import { AnimatedMetricCard } from "@/registry/components/animated-metric-card";
+import { AnimatedBarChart, type AnimatedBarChartPoint } from "@/registry/components/animated-bar-chart";
+import { Sparkline } from "@/registry/components/sparkline";
 import { AnimatedButton } from "@/registry/components/animated-button";
 import { AnimatedCheckbox } from "@/registry/components/animated-checkbox";
 import { AnimatedBreadcrumbs } from "@/registry/components/animated-breadcrumbs";
@@ -65,6 +68,42 @@ function booleanValue(values: PlaygroundValues, name: string, fallback: boolean)
 
 function oneOf<T extends string>(value: string, options: readonly T[], fallback: T): T {
   return options.find((option) => option === value) ?? fallback;
+}
+
+function parseJsonArray<T>(
+  values: PlaygroundValues,
+  name: string,
+  fallback: readonly T[],
+  isItem: (value: unknown) => value is T,
+): T[] {
+  const raw = stringValue(values, name, "");
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.every(isItem)) return parsed;
+  } catch {
+    return [...fallback];
+  }
+  return [...fallback];
+}
+
+function isAnimatedBarChartPoint(value: unknown): value is AnimatedBarChartPoint {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const point = value as Record<string, unknown>;
+  return typeof point.label === "string" && typeof point.value === "number" && Number.isFinite(point.value);
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function getExampleArray<T>(
+  item: RegistryItem,
+  name: string,
+  fallback: readonly T[],
+  isItem: (value: unknown) => value is T,
+): T[] {
+  const value = item.usage.exampleProps?.[name];
+  return Array.isArray(value) && value.every(isItem) ? value : [...fallback];
 }
 
 function isDockItem(value: unknown): value is AnimatedDockItem {
@@ -640,5 +679,68 @@ export function ComponentPreview({
           onOpenChange={() => onAction?.()}
         />
       );
+    case "animated-metric-card":
+      return (
+        <AnimatedMetricCard
+          change={numberValue(values, "change", 12.8)}
+          currency={stringValue(values, "currency", "USD")}
+          decimals={numberValue(values, "decimals", 0)}
+          description={stringValue(values, "description", "Compared with the previous period")}
+          duration={numberValue(values, "duration", 1.1)}
+          format={oneOf(stringValue(values, "format", "compact"), ["number", "currency", "percent", "compact"] as const, "compact")}
+          title={stringValue(values, "title", "Monthly active users")}
+          trend={oneOf(stringValue(values, "trend", "positive"), ["positive", "negative", "neutral"] as const, "positive")}
+          value={numberValue(values, "value", 12840)}
+          className={background === "light" ? "!border-black/10 !bg-white !text-slate-950" : ""}
+        />
+      );
+    case "animated-bar-chart": {
+      const fallback = getExampleArray(item, "data", [
+        { label: "Mon", value: 34 },
+        { label: "Tue", value: 58 },
+        { label: "Wed", value: 42 },
+        { label: "Thu", value: 76 },
+        { label: "Fri", value: 61 },
+        { label: "Sat", value: 89 },
+        { label: "Sun", value: 68 },
+      ], isAnimatedBarChartPoint);
+      return (
+        <AnimatedBarChart
+          ariaLabel="Weekly activity"
+          color={stringValue(values, "color", "#c6ff7a")}
+          cornerRadius={numberValue(values, "cornerRadius", 5)}
+          data={parseJsonArray(values, "data", fallback, isAnimatedBarChartPoint)}
+          duration={numberValue(values, "duration", 0.7)}
+          gap={numberValue(values, "gap", 14)}
+          maxValue={numberValue(values, "maxValue", 100)}
+          orientation={oneOf(stringValue(values, "orientation", "vertical"), ["vertical", "horizontal"] as const, "vertical")}
+          showGrid={booleanValue(values, "showGrid", true)}
+          showValues={booleanValue(values, "showValues", false)}
+          className={background === "light" ? "text-slate-900" : "text-slate-100"}
+        />
+      );
+    }
+    case "sparkline": {
+      const fallback = getExampleArray(item, "data", [18, 24, 21, 33, 29, 42, 38, 51, 47, 62], isFiniteNumber);
+      return (
+        <div className="w-full max-w-sm rounded-xl border border-white/10 bg-slate-950 p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs text-slate-400">Weekly activity</span>
+            <span className="text-sm font-semibold text-slate-100">+18.6%</span>
+          </div>
+          <Sparkline
+            area={booleanValue(values, "area", true)}
+            data={parseJsonArray(values, "data", fallback, isFiniteNumber)}
+            duration={numberValue(values, "duration", 0.9)}
+            negativeColor={stringValue(values, "negativeColor", "#ff8c8c")}
+            positiveColor={stringValue(values, "positiveColor", "#c6ff7a")}
+            showEndpoint={booleanValue(values, "showEndpoint", true)}
+            showMinMax={booleanValue(values, "showMinMax", false)}
+            strokeWidth={numberValue(values, "strokeWidth", 2.5)}
+            trend={oneOf(stringValue(values, "trend", "auto"), ["auto", "positive", "negative", "neutral"] as const, "auto")}
+          />
+        </div>
+      );
+    }
   }
 }

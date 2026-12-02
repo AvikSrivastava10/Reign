@@ -1,4 +1,4 @@
-import type { PlaygroundControl, PlaygroundValue, RegistryItem } from "./registry-schema";
+import { parseJsonControlValue, type PlaygroundControl, type PlaygroundValue, type RegistryItem } from "./registry-schema";
 
 export type PlaygroundValues = Record<string, PlaygroundValue>;
 
@@ -20,6 +20,12 @@ function formatAttribute(value: PlaygroundValue): string {
 }
 
 function formatControlAttribute(control: PlaygroundControl, value: PlaygroundValue): string {
+  if (control.type === "json") {
+    const parsed = parseJsonControlValue(String(value), control.format)
+      ?? parseJsonControlValue(control.defaultValue, control.format)
+      ?? [];
+    return `{${JSON.stringify(parsed)}}`;
+  }
   if (control.type === "text" && control.multiline) {
     const phrases = String(value).split(/\r?\n/).map((phrase) => phrase.trim()).filter(Boolean);
     return `{${JSON.stringify(phrases)}}`;

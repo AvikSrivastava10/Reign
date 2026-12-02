@@ -48,6 +48,35 @@ const breadcrumbExampleItemsSchema = z.array(z.object({
   href: z.string().min(1).optional(),
 })).min(1);
 
+export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments";
+
+function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
+  if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+
+  const item = value as Record<string, unknown>;
+  const validColor = (color: unknown) => color === undefined
+    || (typeof color === "string" && /^#[\da-fA-F]{6}$/.test(color));
+  const hasLabelAndValue = typeof item.label === "string"
+    && item.label.trim().length > 0
+    && typeof item.value === "number"
+    && Number.isFinite(item.value);
+
+  if (format === "points") return hasLabelAndValue;
+  return hasLabelAndValue && validColor(item.color);
+}
+
+export function parseJsonControlValue(value: string, format: JsonControlFormat): unknown[] | null {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) && parsed.every((item) => isJsonControlItem(item, format))
+      ? parsed
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 const textControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
@@ -57,6 +86,27 @@ const textControl = z.object({
   placeholder: z.string().optional(),
   multiline: z.boolean().optional(),
   maxLength: z.number().int().positive().optional(),
+});
+
+const jsonControl = z.object({
+  name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
+  label: z.string().min(1),
+  type: z.literal("json"),
+  format: z.enum(["numbers", "points", "comparisons", "segments"]),
+  defaultValue: z.string(),
+  description: z.string().optional(),
+  maxLength: z.number().int().positive().optional(),
+}).superRefine((control, context) => {
+  if (control.maxLength !== undefined && control.defaultValue.length > control.maxLength) {
+    context.addIssue({ code: "custom", path: ["defaultValue"], message: "Default JSON must fit within maxLength." });
+  }
+  if (parseJsonControlValue(control.defaultValue, control.format) === null) {
+    context.addIssue({
+      code: "custom",
+      path: ["defaultValue"],
+      message: `Default JSON must be an array of valid ${control.format}.`,
+    });
+  }
 });
 
 const numericControl = z.object({
@@ -100,6 +150,7 @@ const optionControl = z.object({
 
 export const playgroundControlSchema = z.discriminatedUnion("type", [
   textControl,
+  jsonControl,
   numericControl,
   colorControl,
   toggleControl,
@@ -191,6 +242,13 @@ const componentSchema = z.object({
       "gradient-text",
       "animated-modal",
       "animated-breadcrumbs",
+      "animated-metric-card",
+      "animated-bar-chart",
+      "sparkline",
+      "circular-statistics",
+      "animated-line-chart",
+      "comparison-progress-bar",
+      "animated-donut-chart",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -257,6 +315,13 @@ const supportedControlNames = {
   "gradient-text": ["children", "fromColor", "toColor", "direction", "speed", "animated"],
   "animated-modal": ["title", "description", "children", "triggerLabel"],
   "animated-breadcrumbs": ["ariaLabel", "separator"],
+  "animated-metric-card": ["value", "title", "description", "change", "trend", "format", "currency", "duration", "decimals"],
+  "animated-bar-chart": ["data", "orientation", "color", "duration", "maxValue", "showGrid", "showValues", "gap", "cornerRadius"],
+  "sparkline": ["data", "positiveColor", "negativeColor", "duration", "strokeWidth", "area", "showEndpoint", "showMinMax", "trend"],
+  "circular-statistics": ["value", "size", "strokeWidth", "color", "trackColor", "startAngle", "centerLabel", "showValue", "label"],
+  "animated-line-chart": ["data", "color", "duration", "showGrid", "showArea", "showPoints", "strokeWidth", "label"],
+  "comparison-progress-bar": ["items", "maxValue", "showValues", "showLegend", "duration", "label"],
+  "animated-donut-chart": ["data", "size", "thickness", "startAngle", "centerLabel", "showLegend", "duration"],
 } as const;
 
 export const registrySchema = z.object({
