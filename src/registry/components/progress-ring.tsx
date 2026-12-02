@@ -1,7 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { HTMLAttributes } from "react";
+import { motion } from "motion/react";
+import { useSyncExternalStore, type HTMLAttributes } from "react";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function useReducedMotionPreference() {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false,
+  );
+}
 
 export interface ProgressRingProps extends HTMLAttributes<HTMLDivElement> {
   value?: number;
@@ -30,7 +46,7 @@ export function ProgressRing({
   className = "",
   ...divProps
 }: ProgressRingProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPreference();
   const diameter = Number.isFinite(size) ? Math.min(240, Math.max(32, size)) : 88;
   const stroke = Number.isFinite(strokeWidth)
     ? Math.min(diameter / 2, Math.max(1, strokeWidth))

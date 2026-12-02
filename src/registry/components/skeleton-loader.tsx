@@ -1,7 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ComponentProps, CSSProperties } from "react";
+import { motion } from "motion/react";
+import { useSyncExternalStore, type ComponentProps, type CSSProperties } from "react";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function useReducedMotionPreference() {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false,
+  );
+}
 
 export type SkeletonShape = "text" | "circle" | "rectangle" | "custom";
 
@@ -26,7 +42,7 @@ export function SkeletonLoader({
   style,
   ...divProps
 }: SkeletonLoaderProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPreference();
   const dimensions: Record<SkeletonShape, { width: CSSProperties["width"]; height: CSSProperties["height"] }> = {
     text: { width: "100%", height: "0.9rem" },
     circle: { width: "3rem", height: "3rem" },

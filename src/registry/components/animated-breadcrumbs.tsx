@@ -1,7 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ComponentProps, ReactNode } from "react";
+import { motion } from "motion/react";
+import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function useReducedMotionPreference() {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false,
+  );
+}
 
 export interface AnimatedBreadcrumbItem {
   label: string;
@@ -22,7 +38,7 @@ export function AnimatedBreadcrumbs({
   "aria-label": ariaLabel = "Breadcrumb",
   ...navProps
 }: AnimatedBreadcrumbsProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPreference();
 
   return (
     <nav {...navProps} aria-label={ariaLabel} className={className}>

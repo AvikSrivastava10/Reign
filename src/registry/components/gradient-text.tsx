@@ -1,7 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ComponentProps, ReactNode } from "react";
+import { motion } from "motion/react";
+import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function useReducedMotionPreference() {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false,
+  );
+}
 
 export type GradientTextDirection = "horizontal" | "vertical" | "diagonal";
 
@@ -31,7 +47,7 @@ export function GradientText({
   style,
   ...spanProps
 }: GradientTextProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPreference();
   const shouldAnimate = animated && !reduceMotion;
   const duration = Number.isFinite(speed) ? Math.min(30, Math.max(1, speed)) : 4;
 
