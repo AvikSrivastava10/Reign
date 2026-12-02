@@ -341,32 +341,48 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
+  const componentExports = [
+    ["copy-button", "CopyButton"],
+    ["progress-ring", "ProgressRing"],
+    ["skeleton-loader", "SkeletonLoader"],
+    ["gradient-text", "GradientText"],
+    ["animated-modal", "AnimatedModal"],
+    ["animated-breadcrumbs", "AnimatedBreadcrumbs"],
+  ] as const;
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },
   }));
   await mkdir(join(project, "src"), { recursive: true });
+  await mkdir(join(project, "node_modules", "motion"), { recursive: true });
   await writeFile(join(project, "vite.config.ts"), "export default {};");
 
   const output: string[] = [];
   const installedDependencies: string[] = [];
-  await runCli(
-    ["add", "command-menu", "--yes", "--registry", repositoryRegistry, "--trust-registry"],
-    {
-      cwd: project,
-      isTTY: false,
-      write: (message) => output.push(message),
-      dependencyInstaller: (_manager, dependencies) => installedDependencies.push(...dependencies),
-    },
-  );
+  for (const [id] of componentExports) {
+    await runCli(
+      ["add", id, "--yes", "--registry", repositoryRegistry, "--trust-registry"],
+      {
+        cwd: project,
+        isTTY: false,
+        write: (message) => output.push(message),
+        dependencyInstaller: (_manager, dependencies) => installedDependencies.push(...dependencies),
+      },
+    );
+  }
 
-  const commandMenuSource = await readFile(join(project, "src", "components", "ui", "command-menu.jsx"), "utf8");
-  assert.match(commandMenuSource, /export function CommandMenu/);
-  assert.doesNotMatch(commandMenuSource, /CommandMenuProps|@\/components\/|@\/lib\//);
-  assert.deepEqual(installedDependencies, ["motion@14.14.0"]);
+  for (const [id, exportName] of componentExports) {
+    const installedSource = await readFile(join(project, "src", "components", "ui", `${id}.jsx`), "utf8");
+    assert.match(installedSource, new RegExp(`export function ${exportName}`), `${id} should install as JavaScript JSX`);
+    assert.doesNotMatch(
+      installedSource,
+      /\b(?:CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs)Props\b|@\/components\/|@\/lib\//,
+      `${id} should be transpiled and alias-free`,
+    );
+  }
+  assert.deepEqual(installedDependencies, []);
   assert.match(output.join("\n"), /React with Vite/);
   assert.match(output.join("\n"), /Tailwind CSS utility classes/);
-  assert.match(output.join("\n"), /lifecycle scripts/);
   assert.match(output.join("\n"), /Installation complete/);
 });
 
@@ -394,6 +410,12 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "animated-switch",
     "animated-slider",
     "command-menu",
+    "copy-button",
+    "progress-ring",
+    "skeleton-loader",
+    "gradient-text",
+    "animated-modal",
+    "animated-breadcrumbs",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",

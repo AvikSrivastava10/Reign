@@ -1,0 +1,54 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import type { ComponentProps, CSSProperties } from "react";
+
+export type SkeletonShape = "text" | "circle" | "rectangle" | "custom";
+
+export interface SkeletonLoaderProps extends Omit<
+  ComponentProps<typeof motion.div>,
+  "animate" | "children" | "initial" | "transition" | "aria-hidden"
+> {
+  shape?: SkeletonShape;
+  width?: CSSProperties["width"];
+  height?: CSSProperties["height"];
+  radius?: CSSProperties["borderRadius"];
+  speed?: number;
+}
+
+export function SkeletonLoader({
+  shape = "rectangle",
+  width,
+  height,
+  radius,
+  speed = 1.5,
+  className = "",
+  style,
+  ...divProps
+}: SkeletonLoaderProps) {
+  const reduceMotion = useReducedMotion();
+  const dimensions: Record<SkeletonShape, { width: CSSProperties["width"]; height: CSSProperties["height"] }> = {
+    text: { width: "100%", height: "0.9rem" },
+    circle: { width: "3rem", height: "3rem" },
+    rectangle: { width: "12rem", height: "7rem" },
+    custom: { width: "100%", height: "4rem" },
+  };
+  const duration = Number.isFinite(speed) ? Math.min(5, Math.max(0.5, speed)) : 1.5;
+
+  return (
+    <motion.div
+      {...divProps}
+      animate={reduceMotion ? { opacity: 0.55 } : { opacity: [0.42, 0.78, 0.42] }}
+      aria-hidden="true"
+      className={`shrink-0 bg-slate-400/30 ${className}`}
+      initial={false}
+      style={{
+        width: width ?? dimensions[shape].width,
+        height: height ?? dimensions[shape].height,
+        borderRadius: radius ?? (shape === "circle" ? "9999px" : shape === "text" ? "0.35rem" : "0.8rem"),
+        ...style,
+      }}
+      transition={{ duration: reduceMotion ? 0 : duration, ease: "easeInOut", repeat: reduceMotion ? 0 : Infinity }}
+    />
+  );
+}

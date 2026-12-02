@@ -8,6 +8,9 @@ import { AnimatedAccordion } from "@/registry/components/animated-accordion";
 import { AnimatedCounter } from "@/registry/components/animated-counter";
 import { AnimatedButton } from "@/registry/components/animated-button";
 import { AnimatedCheckbox } from "@/registry/components/animated-checkbox";
+import { AnimatedBreadcrumbs } from "@/registry/components/animated-breadcrumbs";
+import type { AnimatedBreadcrumbItem } from "@/registry/components/animated-breadcrumbs";
+import { AnimatedModal } from "@/registry/components/animated-modal";
 import { AnimatedPopover } from "@/registry/components/animated-popover";
 import { AnimatedSlider } from "@/registry/components/animated-slider";
 import { AnimatedSwitch } from "@/registry/components/animated-switch";
@@ -21,12 +24,16 @@ import { CommandMenu } from "@/registry/components/command-menu";
 import type { CommandMenuItem } from "@/registry/components/command-menu";
 import { CommandPalette } from "@/registry/components/command-palette";
 import type { CommandPaletteItem } from "@/registry/components/command-palette";
+import { CopyButton } from "@/registry/components/copy-button";
+import { GradientText } from "@/registry/components/gradient-text";
 import { GlowCard } from "@/registry/components/glow-card";
 import { MagneticButton } from "@/registry/components/magnetic-button";
 import { BlurText } from "@/registry/components/blur-text";
 import { ProgressLoader } from "@/registry/components/progress-loader";
+import { ProgressRing } from "@/registry/components/progress-ring";
 import { RippleButton } from "@/registry/components/ripple-button";
 import { ShimmerButton } from "@/registry/components/shimmer-button";
+import { SkeletonLoader } from "@/registry/components/skeleton-loader";
 import { SpotlightCard } from "@/registry/components/spotlight-card";
 import { TextReveal } from "@/registry/components/text-reveal";
 import { TiltCard } from "@/registry/components/tilt-card";
@@ -125,6 +132,21 @@ function getCommandMenuItems(item: RegistryItem): CommandMenuItem[] {
   const items = item.usage.exampleProps?.items;
   if (!Array.isArray(items) || !items.every(isCommandMenuItem)) {
     throw new Error(`The "${item.id}" registry example must define valid command menu items.`);
+  }
+  return items;
+}
+
+function isBreadcrumbItem(value: unknown): value is AnimatedBreadcrumbItem {
+  if (typeof value !== "object" || value === null) return false;
+  const breadcrumb = value as Record<string, unknown>;
+  return typeof breadcrumb.label === "string"
+    && (breadcrumb.href === undefined || typeof breadcrumb.href === "string");
+}
+
+function getBreadcrumbItems(item: RegistryItem): AnimatedBreadcrumbItem[] {
+  const items = item.usage.exampleProps?.items;
+  if (!Array.isArray(items) || !items.every(isBreadcrumbItem)) {
+    throw new Error(`The "${item.id}" registry example must define valid breadcrumb items.`);
   }
   return items;
 }
@@ -529,6 +551,76 @@ export function ComponentPreview({
       return <CommandPalettePreview background={background} item={item} onAction={onAction} values={values} />;
     case "command-menu":
       return <CommandMenuPreview background={background} item={item} onAction={onAction} values={values} />;
+    case "copy-button":
+      return (
+        <CopyButton
+          errorLabel={stringValue(values, "errorLabel", "Copy failed")}
+          label={stringValue(values, "label", "Copy")}
+          onCopy={() => onAction?.()}
+          successDuration={numberValue(values, "successDuration", 1400)}
+          successLabel={stringValue(values, "successLabel", "Copied")}
+          text={stringValue(values, "text", "Install with npm install motion@14.14.0")}
+          className={background === "light" ? "!border-black/15 !bg-black/[0.03] !text-slate-900 hover:!bg-black/[0.07]" : ""}
+        />
+      );
+    case "progress-ring":
+      return (
+        <ProgressRing
+          color={stringValue(values, "color", "#c6ff7a")}
+          indeterminate={booleanValue(values, "indeterminate", false)}
+          label={stringValue(values, "label", "Progress")}
+          showValue={booleanValue(values, "showValue", true)}
+          size={numberValue(values, "size", 88)}
+          speed={numberValue(values, "speed", 1.4)}
+          strokeWidth={numberValue(values, "strokeWidth", 7)}
+          trackColor={stringValue(values, "trackColor", "rgba(255,255,255,0.12)")}
+          valueColor={background === "light" ? "#171b15" : "#ffffff"}
+          value={numberValue(values, "value", 64)}
+        />
+      );
+    case "skeleton-loader":
+      return (
+        <SkeletonLoader
+          shape={oneOf(stringValue(values, "shape", "rectangle"), ["text", "circle", "rectangle", "custom"] as const, "rectangle")}
+          speed={numberValue(values, "speed", 1.5)}
+          className={background === "light" ? "bg-slate-400/55" : ""}
+        />
+      );
+    case "gradient-text":
+      return (
+        <GradientText
+          animated={booleanValue(values, "animated", true)}
+          direction={oneOf(stringValue(values, "direction", "horizontal"), ["horizontal", "vertical", "diagonal"] as const, "horizontal")}
+          fromColor={stringValue(values, "fromColor", "#c6ff7a")}
+          speed={numberValue(values, "speed", 4)}
+          toColor={stringValue(values, "toColor", "#7de3ff")}
+          className="text-3xl font-semibold tracking-tight"
+        >
+          {stringValue(values, "children", "Color in motion.")}
+        </GradientText>
+      );
+    case "animated-modal":
+      return (
+        <AnimatedModal
+          description={stringValue(values, "description", "A focused surface for a small, important decision.")}
+          title={stringValue(values, "title", "A little more detail")}
+          triggerLabel={stringValue(values, "triggerLabel", "Open dialog")}
+          onOpenChange={(open) => {
+            if (open) onAction?.();
+          }}
+        >
+          {stringValue(values, "children", "Use this space for a concise message, a small form, or a focused confirmation.")}
+        </AnimatedModal>
+      );
+    case "animated-breadcrumbs":
+      return (
+        <AnimatedBreadcrumbs
+          aria-label={stringValue(values, "ariaLabel", "Breadcrumb")}
+          items={getBreadcrumbItems(item)}
+          separator={stringValue(values, "separator", "/")}
+          tone={background === "light" ? "light" : "dark"}
+        />
+      );
     case "progress-loader":
       return (
         <ProgressLoader

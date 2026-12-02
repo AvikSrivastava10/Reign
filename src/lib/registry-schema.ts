@@ -43,6 +43,10 @@ const commandMenuExampleItemsSchema = z.array(z.object({
     context.addIssue({ code: "custom", message: "Command menu example IDs must be unique." });
   }
 });
+const breadcrumbExampleItemsSchema = z.array(z.object({
+  label: z.string().min(1),
+  href: z.string().min(1).optional(),
+})).min(1);
 
 const textControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
@@ -181,6 +185,12 @@ const componentSchema = z.object({
       "animated-checkbox",
       "animated-switch",
       "animated-slider",
+      "copy-button",
+      "progress-ring",
+      "skeleton-loader",
+      "gradient-text",
+      "animated-modal",
+      "animated-breadcrumbs",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -241,6 +251,12 @@ const supportedControlNames = {
   "animated-switch": ["label", "defaultChecked", "disabled"],
   "animated-slider": ["label", "min", "max", "step", "defaultValue", "accentColor", "showValue", "disabled"],
   "command-menu": ["triggerLabel", "placeholder"],
+  "copy-button": ["text", "successDuration", "label", "successLabel", "errorLabel"],
+  "progress-ring": ["value", "size", "strokeWidth", "color", "trackColor", "label", "showValue", "indeterminate", "speed"],
+  "skeleton-loader": ["shape", "width", "height", "radius", "speed"],
+  "gradient-text": ["children", "fromColor", "toColor", "direction", "speed", "animated"],
+  "animated-modal": ["title", "description", "children", "triggerLabel"],
+  "animated-breadcrumbs": ["ariaLabel", "separator"],
 } as const;
 
 export const registrySchema = z.object({
@@ -383,6 +399,16 @@ export const registrySchema = z.object({
         code: "custom",
         path: ["items", index, "usage", "exampleProps", "items"],
         message: "Command Menu examples must include unique IDs and non-empty labels.",
+      });
+    }
+    if (
+      item.preview.component === "animated-breadcrumbs"
+      && !breadcrumbExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Animated Breadcrumbs examples must include at least one labeled item.",
       });
     }
 

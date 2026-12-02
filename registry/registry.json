@@ -1575,6 +1575,245 @@
         { "name": "onSelect", "type": "(item: CommandMenuItem) => void", "description": "Called after an enabled command is selected." },
         { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\" | \"onSelect\">", "description": "Native wrapper attributes are forwarded." }
       ]
+    },
+    {
+      "id": "copy-button",
+      "name": "Copy Button",
+      "type": "registry:component",
+      "description": "Copies supplied text with animated success and failure feedback.",
+      "category": "Feedback",
+      "tags": ["copy", "clipboard", "feedback"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "copy-button", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "text", "label": "Text to copy", "type": "text", "defaultValue": "npm install motion@14.14.0", "maxLength": 120 },
+          { "name": "label", "label": "Default label", "type": "text", "defaultValue": "Copy", "maxLength": 24 },
+          { "name": "successLabel", "label": "Success label", "type": "text", "defaultValue": "Copied", "maxLength": 24 },
+          { "name": "errorLabel", "label": "Failure label", "type": "text", "defaultValue": "Copy failed", "maxLength": 24 },
+          { "name": "successDuration", "label": "Feedback duration", "type": "slider", "defaultValue": 1500, "min": 250, "max": 5000, "step": 250 }
+        ]
+      },
+      "documentation": { "route": "/components/copy-button" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/copy-button.tsx", "target": "components/ui/copy-button.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "CopyButton", "importPath": "@/components/ui/copy-button" },
+      "accessibility": "Uses a native button and live status, preserves keyboard activation, and never reports success when clipboard access fails.",
+      "props": [
+        { "name": "text", "type": "string", "description": "Text copied to the clipboard." },
+        { "name": "label", "type": "string", "default": "\"Copy\"", "description": "Idle button label." },
+        { "name": "successLabel", "type": "string", "default": "\"Copied\"", "description": "Label shown after a successful copy." },
+        { "name": "errorLabel", "type": "string", "default": "\"Copy failed\"", "description": "Label shown when clipboard access fails." },
+        { "name": "successDuration", "type": "number", "default": "1400", "description": "Milliseconds before feedback resets." },
+        { "name": "onCopy", "type": "() => void", "description": "Called after text has been copied successfully." },
+        { "name": "onCopyError", "type": "(error: unknown) => void", "description": "Called when the clipboard API is unavailable or rejects." },
+        { "name": "…button props", "type": "ComponentProps<\"button\">", "description": "Native button attributes and click handler are forwarded." }
+      ]
+    },
+    {
+      "id": "progress-ring",
+      "name": "Progress Ring",
+      "type": "registry:component",
+      "description": "A customizable circular progress indicator with determinate and indeterminate modes.",
+      "category": "Feedback",
+      "tags": ["progress", "ring", "loading"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "progress-ring", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
+          { "name": "size", "label": "Size", "type": "slider", "defaultValue": 88, "min": 48, "max": 160, "step": 8 },
+          { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 7, "min": 1, "max": 15, "step": 1 },
+          { "name": "color", "label": "Progress color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Progress", "maxLength": 36 },
+          { "name": "showValue", "label": "Show percentage", "type": "toggle", "defaultValue": true },
+          { "name": "indeterminate", "label": "Indeterminate mode", "type": "toggle", "defaultValue": false },
+          { "name": "speed", "label": "Indeterminate speed", "type": "slider", "defaultValue": 1.4, "min": 0.6, "max": 5, "step": 0.2 }
+        ]
+      },
+      "documentation": { "route": "/components/progress-ring" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/progress-ring.tsx", "target": "components/ui/progress-ring.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "ProgressRing", "importPath": "@/components/ui/progress-ring" },
+      "accessibility": "Provides labeled progressbar semantics; indeterminate mode omits numeric value attributes and the SVG is decorative.",
+      "props": [
+        { "name": "value", "type": "number", "default": "64", "description": "Determinate progress from 0 to 100." },
+        { "name": "size", "type": "number", "default": "88", "description": "Rendered ring size in pixels, clamped from 32 to 240." },
+        { "name": "strokeWidth", "type": "number", "default": "7", "description": "Ring stroke width in pixels." },
+        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "Progress stroke color." },
+        { "name": "trackColor", "type": "string", "default": "\"rgba(255,255,255,0.12)\"", "description": "Background track color." },
+        { "name": "valueColor", "type": "string", "default": "\"#ffffff\"", "description": "Center percentage text color." },
+        { "name": "label", "type": "string", "default": "\"Progress\"", "description": "Accessible progressbar label." },
+        { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to show the numeric percentage." },
+        { "name": "indeterminate", "type": "boolean", "default": "false", "description": "Show an animated arc when progress is unknown." },
+        { "name": "speed", "type": "number", "default": "1.4", "description": "Indeterminate animation cycle in seconds." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native wrapper attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "skeleton-loader",
+      "name": "Skeleton Loader",
+      "type": "registry:component",
+      "description": "A reduced-motion-aware placeholder for text, media, and custom loading layouts.",
+      "category": "Feedback",
+      "tags": ["skeleton", "loading", "placeholder"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "skeleton-loader", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "shape", "label": "Shape", "type": "segmented", "defaultValue": "rectangle", "options": [
+            { "label": "Text", "value": "text" },
+            { "label": "Circle", "value": "circle" },
+            { "label": "Rectangle", "value": "rectangle" },
+            { "label": "Custom", "value": "custom" }
+          ] },
+          { "name": "speed", "label": "Pulse speed", "type": "slider", "defaultValue": 1.5, "min": 0.5, "max": 5, "step": 0.5 }
+        ]
+      },
+      "documentation": { "route": "/components/skeleton-loader" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/skeleton-loader.tsx", "target": "components/ui/skeleton-loader.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "SkeletonLoader", "importPath": "@/components/ui/skeleton-loader" },
+      "accessibility": "The placeholder is hidden from assistive technology and becomes static when reduced motion is requested; pair it with an accessible loading status.",
+      "props": [
+        { "name": "shape", "type": "\"text\" | \"circle\" | \"rectangle\" | \"custom\"", "default": "\"rectangle\"", "description": "Preset geometry for the placeholder." },
+        { "name": "width", "type": "CSSProperties[\"width\"]", "description": "CSS width override." },
+        { "name": "height", "type": "CSSProperties[\"height\"]", "description": "CSS height override." },
+        { "name": "radius", "type": "CSSProperties[\"borderRadius\"]", "description": "Corner radius override." },
+        { "name": "speed", "type": "number", "default": "1.5", "description": "Pulse cycle in seconds, clamped from 0.5 to 5." },
+        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native wrapper attributes and styles are forwarded." }
+      ]
+    },
+    {
+      "id": "gradient-text",
+      "name": "Gradient Text",
+      "type": "registry:component",
+      "description": "Adds a configurable, animated color field to any inline text.",
+      "category": "Text",
+      "tags": ["gradient", "typography", "text"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "gradient-text", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Text", "type": "text", "defaultValue": "Color in motion.", "maxLength": 72 },
+          { "name": "fromColor", "label": "First color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "toColor", "label": "Second color", "type": "color", "defaultValue": "#7de3ff" },
+          { "name": "direction", "label": "Direction", "type": "segmented", "defaultValue": "horizontal", "options": [
+            { "label": "Horizontal", "value": "horizontal" },
+            { "label": "Vertical", "value": "vertical" },
+            { "label": "Diagonal", "value": "diagonal" }
+          ] },
+          { "name": "speed", "label": "Animation speed", "type": "slider", "defaultValue": 4, "min": 1, "max": 12, "step": 1 },
+          { "name": "animated", "label": "Animate gradient", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/gradient-text" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/gradient-text.tsx", "target": "components/ui/gradient-text.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "GradientText", "importPath": "@/components/ui/gradient-text" },
+      "accessibility": "Keeps its text in the accessibility tree and renders a static gradient when animation is disabled or reduced motion is preferred.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Text or inline content displayed with the gradient." },
+        { "name": "fromColor", "type": "string", "default": "\"#c6ff7a\"", "description": "Starting gradient color." },
+        { "name": "toColor", "type": "string", "default": "\"#7de3ff\"", "description": "Ending gradient color." },
+        { "name": "direction", "type": "\"horizontal\" | \"vertical\" | \"diagonal\"", "default": "\"horizontal\"", "description": "Gradient angle." },
+        { "name": "speed", "type": "number", "default": "4", "description": "Animation cycle in seconds, clamped from 1 to 30." },
+        { "name": "animated", "type": "boolean", "default": "true", "description": "Whether to move the gradient when motion is allowed." },
+        { "name": "…span props", "type": "ComponentProps<\"span\">", "description": "Native span attributes and custom classes are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-modal",
+      "name": "Animated Modal",
+      "type": "registry:component",
+      "description": "A focused, keyboard-accessible dialog with animated entrance and dismissal.",
+      "category": "Overlays",
+      "tags": ["modal", "dialog", "overlay"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-modal", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "triggerLabel", "label": "Trigger label", "type": "text", "defaultValue": "Open dialog", "maxLength": 40 },
+          { "name": "title", "label": "Dialog title", "type": "text", "defaultValue": "A little more detail", "maxLength": 56 },
+          { "name": "description", "label": "Description", "type": "text", "defaultValue": "A focused surface for a small, important decision.", "maxLength": 120 },
+          { "name": "children", "label": "Dialog content", "type": "text", "defaultValue": "Use this space for a concise message, a small form, or a focused confirmation.", "multiline": true, "maxLength": 240 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-modal" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-modal.tsx", "target": "components/ui/animated-modal.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedModal", "importPath": "@/components/ui/animated-modal" },
+      "accessibility": "Uses a labeled modal dialog with focus capture, Tab-key wrapping, Escape and backdrop dismissal, background scroll locking, focus restoration, and reduced-motion-aware transitions.",
+      "props": [
+        { "name": "title", "type": "string", "description": "Visible dialog title and accessible name." },
+        { "name": "description", "type": "string", "description": "Optional explanatory text associated with the dialog." },
+        { "name": "children", "type": "ReactNode", "description": "Dialog content." },
+        { "name": "triggerLabel", "type": "string", "default": "\"Open dialog\"", "description": "Accessible label for the trigger button." },
+        { "name": "closeLabel", "type": "string", "default": "\"Close dialog\"", "description": "Accessible label for the close button." },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Initial open state for uncontrolled usage." },
+        { "name": "open", "type": "boolean", "description": "Controlled open state." },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": "Called when the trigger or dismissal changes open state." }
+      ]
+    },
+    {
+      "id": "animated-breadcrumbs",
+      "name": "Animated Breadcrumbs",
+      "type": "registry:component",
+      "description": "A compact, animated breadcrumb trail with semantic current-page support.",
+      "category": "Navigation",
+      "tags": ["breadcrumbs", "navigation", "links"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-breadcrumbs", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "ariaLabel", "label": "Navigation label", "type": "text", "defaultValue": "Breadcrumb", "maxLength": 40 },
+          { "name": "separator", "label": "Separator", "type": "text", "defaultValue": "/", "maxLength": 4 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-breadcrumbs" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-breadcrumbs.tsx", "target": "components/ui/animated-breadcrumbs.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedBreadcrumbs",
+        "importPath": "@/components/ui/animated-breadcrumbs",
+        "exampleProps": { "items": [
+          { "label": "Home", "href": "/" },
+          { "label": "Components", "href": "/components" },
+          { "label": "Feedback" }
+        ] }
+      },
+      "accessibility": "Renders a labeled navigation landmark, ordered list, links for ancestor pages, a current item with aria-current=\"page\", and decorative separators hidden from assistive technology.",
+      "props": [
+        { "name": "items", "type": "readonly AnimatedBreadcrumbItem[]", "description": "Ordered labels and optional hrefs; the final item is rendered as the current page." },
+        { "name": "separator", "type": "ReactNode", "default": "\"/\"", "description": "Decorative separator between breadcrumb items." },
+        { "name": "aria-label", "type": "string", "default": "\"Breadcrumb\"", "description": "Accessible name for the navigation landmark." },
+        { "name": "tone", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Text colors for dark or light preview surfaces." },
+        { "name": "…nav props", "type": "ComponentProps<\"nav\">", "description": "Native navigation attributes and classes are forwarded." }
+      ]
     }
   ]
 }
