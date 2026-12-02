@@ -1961,6 +1961,166 @@
         { "name": "ariaLabel", "type": "string", "default": "\"Sparkline trend\"", "description": "Accessible chart label." },
         { "name": "…div props", "type": "ComponentProps<\"div\">", "description": "Native div attributes and classes are forwarded." }
       ]
+    },
+    {
+      "id": "circular-statistics",
+      "name": "Circular Statistics Indicator",
+      "type": "registry:component",
+      "description": "A multi-ring circular display for comparing up to three related statistics at a glance.",
+      "category": "Data",
+      "tags": ["statistics", "circular", "metrics", "analytics"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "circular-statistics", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "data", "label": "Statistics (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Focus\", \"value\": 74, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Energy\", \"value\": 58, \"color\": \"#7de3ff\" },\n  { \"label\": \"Balance\", \"value\": 86, \"color\": \"#c29bff\" }\n]", "description": "Use up to three { label, value, color? } entries.", "maxLength": 700 },
+          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Weekly statistics", "maxLength": 48 },
+          { "name": "centerLabel", "label": "Center label", "type": "text", "defaultValue": "Weekly", "maxLength": 14 },
+          { "name": "maxValue", "label": "Maximum value", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
+          { "name": "size", "label": "Size", "type": "slider", "defaultValue": 168, "min": 96, "max": 240, "step": 8 },
+          { "name": "strokeWidth", "label": "Ring width", "type": "slider", "defaultValue": 8, "min": 2, "max": 12, "step": 1 },
+          { "name": "trackColor", "label": "Track color", "type": "color", "defaultValue": "#334155" },
+          { "name": "startAngle", "label": "Start angle", "type": "slider", "defaultValue": -90, "min": -180, "max": 180, "step": 15 },
+          { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": true },
+          { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 0.8, "min": 0, "max": 2, "step": 0.1 }
+        ]
+      },
+      "documentation": { "route": "/components/circular-statistics" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/circular-statistics.tsx", "target": "components/ui/circular-statistics.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "CircularStatistics", "importPath": "@/components/ui/circular-statistics" },
+      "accessibility": "Uses an accessible SVG title, a screen-reader-only summary, and a text legend that does not rely on color alone. Reduced-motion preferences disable ring animation.",
+      "props": [
+        { "name": "data", "type": "readonly CircularStatistic[]", "description": "Up to three labeled values with optional hexadecimal colors, rendered as concentric rings." },
+        { "name": "maxValue", "type": "number", "default": "100", "description": "Value represented by a complete ring." },
+        { "name": "size / strokeWidth", "type": "number", "default": "168 / 8", "description": "Overall SVG size and ring thickness." },
+        { "name": "trackColor", "type": "string", "default": "\"rgba(255,255,255,0.12)\"", "description": "Color of unfilled ring tracks." },
+        { "name": "startAngle", "type": "number", "default": "-90", "description": "Rotation angle in degrees." },
+        { "name": "centerLabel", "type": "string", "default": "\"Stats\"", "description": "Short centered label." },
+        { "name": "showValues / duration", "type": "boolean / number", "description": "Toggles legend percentages and sets animation duration in seconds." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Circular statistics\"", "description": "Accessible SVG and figure label." },
+        { "name": "…figure props", "type": "ComponentProps<\"figure\">", "description": "Native figure attributes and classes are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-line-chart",
+      "name": "Animated Line Chart",
+      "type": "registry:component",
+      "description": "A responsive SVG line chart with an optional area fill, grid, and animated data points.",
+      "category": "Data",
+      "tags": ["line", "chart", "analytics", "visualization"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-line-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Jan\", \"value\": 24 },\n  { \"label\": \"Feb\", \"value\": 38 },\n  { \"label\": \"Mar\", \"value\": 31 },\n  { \"label\": \"Apr\", \"value\": 57 },\n  { \"label\": \"May\", \"value\": 49 },\n  { \"label\": \"Jun\", \"value\": 72 },\n  { \"label\": \"Jul\", \"value\": 66 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 800 },
+          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Monthly activity", "maxLength": 48 },
+          { "name": "color", "label": "Line color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 3, "min": 1, "max": 6, "step": 0.5 },
+          { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
+          { "name": "showGrid", "label": "Show grid", "type": "toggle", "defaultValue": true },
+          { "name": "showArea", "label": "Show area", "type": "toggle", "defaultValue": true },
+          { "name": "showPoints", "label": "Show points", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/animated-line-chart" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-line-chart.tsx", "target": "components/ui/animated-line-chart.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedLineChart", "importPath": "@/components/ui/animated-line-chart" },
+      "accessibility": "Includes an accessible SVG title and a screen-reader-only text summary of all plotted values. Draw and point animations respect reduced-motion preferences.",
+      "props": [
+        { "name": "data", "type": "readonly AnimatedLineChartPoint[]", "description": "Ordered points with labels and finite values; up to 40 are rendered." },
+        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "Line and point color." },
+        { "name": "duration", "type": "number", "default": "0.9", "description": "Line draw duration in seconds." },
+        { "name": "showGrid / showArea / showPoints", "type": "boolean", "description": "Toggles grid guides, area fill, and point markers." },
+        { "name": "strokeWidth", "type": "number", "default": "3", "description": "Line stroke width." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Line chart\"", "description": "Accessible chart title." },
+        { "name": "…figure props", "type": "ComponentProps<\"figure\">", "description": "Native figure attributes and classes are forwarded." }
+      ]
+    },
+    {
+      "id": "comparison-progress-bar",
+      "name": "Comparison Progress Bar",
+      "type": "registry:component",
+      "description": "A stacked set of labeled progress tracks for comparing completion or performance across categories.",
+      "category": "Data",
+      "tags": ["comparison", "progress", "metrics", "analytics"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "comparison-progress-bar", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "items", "label": "Comparisons (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Design\", \"value\": 82, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Engineering\", \"value\": 67, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 91, \"color\": \"#c29bff\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 700 },
+          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Project completion", "maxLength": 48 },
+          { "name": "maxValue", "label": "Maximum value", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
+          { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": true },
+          { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 0.6, "min": 0, "max": 2, "step": 0.1 }
+        ]
+      },
+      "documentation": { "route": "/components/comparison-progress-bar" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/comparison-progress-bar.tsx", "target": "components/ui/comparison-progress-bar.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "ComparisonProgressBar", "importPath": "@/components/ui/comparison-progress-bar" },
+      "accessibility": "Each row exposes a labeled progressbar with its numeric range and value text. The fill animations respect reduced-motion preferences.",
+      "props": [
+        { "name": "items", "type": "readonly ComparisonProgressItem[]", "description": "Up to 12 labeled, non-negative values with optional hexadecimal colors." },
+        { "name": "maxValue", "type": "number", "default": "100", "description": "Maximum represented by a full track." },
+        { "name": "showValues", "type": "boolean", "default": "true", "description": "Shows the percentage beside each label." },
+        { "name": "duration", "type": "number", "default": "0.65", "description": "Fill animation duration in seconds." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Comparison progress\"", "description": "Accessible group label." },
+        { "name": "…div props", "type": "ComponentProps<\"div\">", "description": "Native div attributes and classes are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-donut-chart",
+      "name": "Animated Donut Chart",
+      "type": "registry:component",
+      "description": "A segmented, animated SVG donut chart with an optional legend and centered label.",
+      "category": "Data",
+      "tags": ["donut", "chart", "segments", "analytics"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-donut-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "data", "label": "Segments (JSON)", "type": "json", "format": "segments", "defaultValue": "[\n  { \"label\": \"Product\", \"value\": 42, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Services\", \"value\": 28, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 18, \"color\": \"#c29bff\" },\n  { \"label\": \"Other\", \"value\": 12, \"color\": \"#ff9f87\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 800 },
+          { "name": "centerLabel", "label": "Center label", "type": "text", "defaultValue": "Share", "maxLength": 14 },
+          { "name": "size", "label": "Size", "type": "slider", "defaultValue": 180, "min": 120, "max": 260, "step": 10 },
+          { "name": "thickness", "label": "Ring thickness", "type": "slider", "defaultValue": 22, "min": 8, "max": 50, "step": 2 },
+          { "name": "startAngle", "label": "Start angle", "type": "slider", "defaultValue": -90, "min": -180, "max": 180, "step": 15 },
+          { "name": "showLegend", "label": "Show legend", "type": "toggle", "defaultValue": true },
+          { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.8, "min": 0, "max": 2, "step": 0.1 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-donut-chart" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-donut-chart.tsx", "target": "components/ui/animated-donut-chart.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedDonutChart", "importPath": "@/components/ui/animated-donut-chart" },
+      "accessibility": "Includes an accessible SVG title and a screen-reader-only summary of segment proportions; the optional legend pairs each color with a text label. Reduced-motion preferences disable segment animations.",
+      "props": [
+        { "name": "data", "type": "readonly DonutChartSegment[]", "description": "Up to 12 labeled, non-negative segments with optional hexadecimal colors." },
+        { "name": "size / thickness", "type": "number", "default": "176 / 22", "description": "SVG dimensions and ring thickness." },
+        { "name": "startAngle", "type": "number", "default": "-90", "description": "Rotation angle in degrees." },
+        { "name": "centerLabel", "type": "string", "default": "\"Share\"", "description": "Short label shown in the center." },
+        { "name": "showLegend", "type": "boolean", "default": "true", "description": "Shows segment labels and percentages." },
+        { "name": "duration", "type": "number", "default": "0.85", "description": "Segment draw duration in seconds." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Donut chart\"", "description": "Accessible chart title." },
+        { "name": "…figure props", "type": "ComponentProps<\"figure\">", "description": "Native figure attributes and classes are forwarded." }
+      ]
     }
   ]
 }

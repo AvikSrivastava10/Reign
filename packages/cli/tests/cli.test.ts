@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
@@ -41,7 +42,9 @@ test("JSON playground data is validated and generated usage falls back to safe d
   const parsedPoints = parseJsonControlValue('[{"label":"Apr","value":42}]', "points");
   assert.deepEqual(parsedPoints, [{ label: "Apr", value: 42 }]);
   assert.equal(parseJsonControlValue('[{"label":"Apr","value":"NaN"}]', "points"), null);
+  assert.equal(parseJsonControlValue('[{"label":"Apr","value":42,"extra":true}]', "points"), null);
   assert.equal(parseJsonControlValue("[1, null]", "numbers"), null);
+  assert.equal(parseJsonControlValue('[{"label":"Bad","value":-1}]', "segments"), null);
 
   const registry = registrySchema.parse(JSON.parse(await readFile(join(repositoryRoot, "registry", "registry.json"), "utf8")));
   const chart = registry.items.find((item) => item.id === "animated-bar-chart");
@@ -369,6 +372,13 @@ test("CLI installs components into a temporary JavaScript React project", async 
     ["gradient-text", "GradientText"],
     ["animated-modal", "AnimatedModal"],
     ["animated-breadcrumbs", "AnimatedBreadcrumbs"],
+    ["animated-metric-card", "AnimatedMetricCard"],
+    ["animated-bar-chart", "AnimatedBarChart"],
+    ["sparkline", "Sparkline"],
+    ["circular-statistics", "CircularStatistics"],
+    ["animated-line-chart", "AnimatedLineChart"],
+    ["comparison-progress-bar", "ComparisonProgressBar"],
+    ["animated-donut-chart", "AnimatedDonutChart"],
   ] as const;
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
@@ -397,7 +407,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
     assert.match(installedSource, new RegExp(`export function ${exportName}`), `${id} should install as JavaScript JSX`);
     assert.doesNotMatch(
       installedSource,
-      /\b(?:CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs)Props\b|@\/components\/|@\/lib\//,
+      /\b(?:CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart)Props\b|@\/components\/|@\/lib\//,
       `${id} should be transpiled and alias-free`,
     );
   }
@@ -408,7 +418,8 @@ test("CLI installs components into a temporary JavaScript React project", async 
 });
 
 test("CLI installs each new catalog component into a temporary TypeScript React project", async (t) => {
-  const project = await createTempProject(t);
+  const project = await mkdtemp(join(repositoryRoot, ".reigns-typecheck-"));
+  t.after(() => rm(project, { recursive: true, force: true }));
   const ids = [
     "magnetic-button",
     "shimmer-button",
@@ -437,6 +448,13 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "gradient-text",
     "animated-modal",
     "animated-breadcrumbs",
+    "animated-metric-card",
+    "animated-bar-chart",
+    "sparkline",
+    "circular-statistics",
+    "animated-line-chart",
+    "comparison-progress-bar",
+    "animated-donut-chart",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
@@ -474,6 +492,31 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     }
   }
   assert.deepEqual(installedDependencies, expectedDependencies);
+
+  const newComponentFiles = [
+    "animated-metric-card",
+    "animated-bar-chart",
+    "sparkline",
+    "circular-statistics",
+    "animated-line-chart",
+    "comparison-progress-bar",
+    "animated-donut-chart",
+  ].map((id) => join(project, componentsDirectory, `${id}.tsx`));
+  execFileSync(process.execPath, [
+    resolve(repositoryRoot, "node_modules", "typescript", "bin", "tsc"),
+    "--noEmit",
+    "--strict",
+    "--skipLibCheck",
+    "--target",
+    "es2020",
+    "--jsx",
+    "react-jsx",
+    "--module",
+    "esnext",
+    "--moduleResolution",
+    "bundler",
+    ...newComponentFiles,
+  ], { cwd: project, stdio: "pipe" });
 });
 
 test("CLI conflict options never overwrite silently and can safely skip existing files", async (t) => {

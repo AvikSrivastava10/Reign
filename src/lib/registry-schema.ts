@@ -57,13 +57,18 @@ function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   const item = value as Record<string, unknown>;
   const validColor = (color: unknown) => color === undefined
     || (typeof color === "string" && /^#[\da-fA-F]{6}$/.test(color));
-  const hasLabelAndValue = typeof item.label === "string"
-    && item.label.trim().length > 0
-    && typeof item.value === "number"
-    && Number.isFinite(item.value);
-
-  if (format === "points") return hasLabelAndValue;
-  return hasLabelAndValue && validColor(item.color);
+  const allowedKeys = format === "points" ? ["label", "value"] : ["label", "value", "color"];
+  if (!Object.keys(item).every((key) => allowedKeys.includes(key))) return false;
+  if (
+    typeof item.label !== "string"
+    || item.label.trim().length === 0
+    || typeof item.value !== "number"
+    || !Number.isFinite(item.value)
+  ) {
+    return false;
+  }
+  if (format === "points") return true;
+  return item.value >= 0 && validColor(item.color);
 }
 
 export function parseJsonControlValue(value: string, format: JsonControlFormat): unknown[] | null {
@@ -318,9 +323,9 @@ const supportedControlNames = {
   "animated-metric-card": ["value", "title", "description", "change", "trend", "format", "currency", "duration", "decimals"],
   "animated-bar-chart": ["data", "orientation", "color", "duration", "maxValue", "showGrid", "showValues", "gap", "cornerRadius"],
   "sparkline": ["data", "positiveColor", "negativeColor", "duration", "strokeWidth", "area", "showEndpoint", "showMinMax", "trend"],
-  "circular-statistics": ["value", "size", "strokeWidth", "color", "trackColor", "startAngle", "centerLabel", "showValue", "label"],
+  "circular-statistics": ["data", "maxValue", "size", "strokeWidth", "trackColor", "startAngle", "centerLabel", "showValues", "duration", "label"],
   "animated-line-chart": ["data", "color", "duration", "showGrid", "showArea", "showPoints", "strokeWidth", "label"],
-  "comparison-progress-bar": ["items", "maxValue", "showValues", "showLegend", "duration", "label"],
+  "comparison-progress-bar": ["items", "maxValue", "showValues", "duration", "label"],
   "animated-donut-chart": ["data", "size", "thickness", "startAngle", "centerLabel", "showLegend", "duration"],
 } as const;
 

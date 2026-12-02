@@ -9,6 +9,10 @@ import { AnimatedCounter } from "@/registry/components/animated-counter";
 import { AnimatedMetricCard } from "@/registry/components/animated-metric-card";
 import { AnimatedBarChart, type AnimatedBarChartPoint } from "@/registry/components/animated-bar-chart";
 import { Sparkline } from "@/registry/components/sparkline";
+import { CircularStatistics, type CircularStatistic } from "@/registry/components/circular-statistics";
+import { AnimatedLineChart, type AnimatedLineChartPoint } from "@/registry/components/animated-line-chart";
+import { ComparisonProgressBar, type ComparisonProgressItem } from "@/registry/components/comparison-progress-bar";
+import { AnimatedDonutChart, type DonutChartSegment } from "@/registry/components/animated-donut-chart";
 import { AnimatedButton } from "@/registry/components/animated-button";
 import { AnimatedCheckbox } from "@/registry/components/animated-checkbox";
 import { AnimatedBreadcrumbs } from "@/registry/components/animated-breadcrumbs";
@@ -94,6 +98,24 @@ function isAnimatedBarChartPoint(value: unknown): value is AnimatedBarChartPoint
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
+}
+
+function isCircularStatistic(value: unknown): value is CircularStatistic {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const statistic = value as Record<string, unknown>;
+  return typeof statistic.label === "string"
+    && typeof statistic.value === "number"
+    && Number.isFinite(statistic.value)
+    && statistic.value >= 0
+    && (statistic.color === undefined || (typeof statistic.color === "string" && /^#[\da-fA-F]{6}$/.test(statistic.color)));
+}
+
+function isComparisonItem(value: unknown): value is ComparisonProgressItem {
+  return isCircularStatistic(value);
+}
+
+function isDonutSegment(value: unknown): value is DonutChartSegment {
+  return isCircularStatistic(value);
 }
 
 function getExampleArray<T>(
@@ -740,6 +762,90 @@ export function ComponentPreview({
             trend={oneOf(stringValue(values, "trend", "auto"), ["auto", "positive", "negative", "neutral"] as const, "auto")}
           />
         </div>
+      );
+    }
+    case "circular-statistics": {
+      const fallback = getExampleArray(item, "data", [
+        { label: "Focus", value: 74, color: "#c6ff7a" },
+        { label: "Energy", value: 58, color: "#7de3ff" },
+        { label: "Balance", value: 86, color: "#c29bff" },
+      ], isCircularStatistic);
+      return (
+        <CircularStatistics
+          ariaLabel={stringValue(values, "label", "Weekly statistics")}
+          centerLabel={stringValue(values, "centerLabel", "Weekly")}
+          data={parseJsonArray(values, "data", fallback, isCircularStatistic)}
+          duration={numberValue(values, "duration", 0.8)}
+          maxValue={numberValue(values, "maxValue", 100)}
+          showValues={booleanValue(values, "showValues", true)}
+          size={numberValue(values, "size", 168)}
+          startAngle={numberValue(values, "startAngle", -90)}
+          strokeWidth={numberValue(values, "strokeWidth", 8)}
+          trackColor={stringValue(values, "trackColor", "#334155")}
+          className={background === "light" ? "text-slate-900" : ""}
+        />
+      );
+    }
+    case "animated-line-chart": {
+      const fallback = getExampleArray(item, "data", [
+        { label: "Jan", value: 24 },
+        { label: "Feb", value: 38 },
+        { label: "Mar", value: 31 },
+        { label: "Apr", value: 57 },
+        { label: "May", value: 49 },
+        { label: "Jun", value: 72 },
+        { label: "Jul", value: 66 },
+      ], (value): value is AnimatedLineChartPoint => isAnimatedBarChartPoint(value));
+      return (
+        <AnimatedLineChart
+          ariaLabel={stringValue(values, "label", "Monthly activity")}
+          color={stringValue(values, "color", "#c6ff7a")}
+          data={parseJsonArray(values, "data", fallback, (value): value is AnimatedLineChartPoint => isAnimatedBarChartPoint(value))}
+          duration={numberValue(values, "duration", 0.9)}
+          showArea={booleanValue(values, "showArea", true)}
+          showGrid={booleanValue(values, "showGrid", true)}
+          showPoints={booleanValue(values, "showPoints", true)}
+          strokeWidth={numberValue(values, "strokeWidth", 3)}
+          className={background === "light" ? "text-slate-900" : "text-slate-100"}
+        />
+      );
+    }
+    case "comparison-progress-bar": {
+      const fallback = getExampleArray(item, "items", [
+        { label: "Design", value: 82, color: "#c6ff7a" },
+        { label: "Engineering", value: 67, color: "#7de3ff" },
+        { label: "Research", value: 91, color: "#c29bff" },
+      ], isComparisonItem);
+      return (
+        <ComparisonProgressBar
+          ariaLabel={stringValue(values, "label", "Project completion")}
+          duration={numberValue(values, "duration", 0.65)}
+          items={parseJsonArray(values, "items", fallback, isComparisonItem)}
+          maxValue={numberValue(values, "maxValue", 100)}
+          showValues={booleanValue(values, "showValues", true)}
+          className={background === "light" ? "text-slate-900" : ""}
+        />
+      );
+    }
+    case "animated-donut-chart": {
+      const fallback = getExampleArray(item, "data", [
+        { label: "Product", value: 42, color: "#c6ff7a" },
+        { label: "Services", value: 28, color: "#7de3ff" },
+        { label: "Research", value: 18, color: "#c29bff" },
+        { label: "Other", value: 12, color: "#ff9f87" },
+      ], isDonutSegment);
+      return (
+        <AnimatedDonutChart
+          ariaLabel="Revenue distribution"
+          centerLabel={stringValue(values, "centerLabel", "Share")}
+          data={parseJsonArray(values, "data", fallback, isDonutSegment)}
+          duration={numberValue(values, "duration", 0.85)}
+          showLegend={booleanValue(values, "showLegend", true)}
+          size={numberValue(values, "size", 176)}
+          startAngle={numberValue(values, "startAngle", -90)}
+          thickness={numberValue(values, "thickness", 22)}
+          className={background === "light" ? "text-slate-900" : ""}
+        />
       );
     }
   }
