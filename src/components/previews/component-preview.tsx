@@ -900,7 +900,7 @@ export function ComponentPreview({
     case "animated-breadcrumbs":
       return (
         <AnimatedBreadcrumbs
-          aria-label={stringValue(values, "ariaLabel", "Breadcrumb")}
+          ariaLabel={stringValue(values, "ariaLabel", "Breadcrumb")}
           items={getBreadcrumbItems(item)}
           separator={stringValue(values, "separator", "/")}
           tone={background === "light" ? "light" : "dark"}
@@ -996,7 +996,7 @@ export function ComponentPreview({
       ], isCircularStatistic);
       return (
         <CircularStatistics
-          ariaLabel={stringValue(values, "label", "Weekly statistics")}
+          ariaLabel={stringValue(values, "ariaLabel", "Weekly statistics")}
           centerLabel={stringValue(values, "centerLabel", "Weekly")}
           data={parseJsonArray(values, "data", fallback, isCircularStatistic)}
           duration={numberValue(values, "duration", 0.8)}
@@ -1022,7 +1022,7 @@ export function ComponentPreview({
       ], (value): value is AnimatedLineChartPoint => isAnimatedBarChartPoint(value));
       return (
         <AnimatedLineChart
-          ariaLabel={stringValue(values, "label", "Monthly activity")}
+          ariaLabel={stringValue(values, "ariaLabel", "Monthly activity")}
           color={stringValue(values, "color", "#c6ff7a")}
           data={parseJsonArray(values, "data", fallback, (value): value is AnimatedLineChartPoint => isAnimatedBarChartPoint(value))}
           duration={numberValue(values, "duration", 0.9)}
@@ -1042,7 +1042,7 @@ export function ComponentPreview({
       ], isComparisonItem);
       return (
         <ComparisonProgressBar
-          ariaLabel={stringValue(values, "label", "Project completion")}
+          ariaLabel={stringValue(values, "ariaLabel", "Project completion")}
           duration={numberValue(values, "duration", 0.65)}
           items={parseJsonArray(values, "items", fallback, isComparisonItem)}
           maxValue={numberValue(values, "maxValue", 100)}

@@ -49,19 +49,29 @@ export function AnimatedToast({
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const dismissed = useRef(false);
+  const timeoutRef = useRef<number | null>(null);
   const durationMs = Number.isFinite(duration) ? Math.max(0, duration) : 5000;
 
   const dismiss = useCallback(() => {
     if (dismissed.current) return;
     dismissed.current = true;
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     setVisible(false);
     onDismiss?.();
   }, [onDismiss]);
 
   useEffect(() => {
     if (durationMs === 0) return;
-    const timeout = window.setTimeout(dismiss, durationMs);
-    return () => window.clearTimeout(timeout);
+    timeoutRef.current = window.setTimeout(dismiss, durationMs);
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
   }, [dismiss, durationMs]);
 
   const isUrgent = variant === "warning" || variant === "error";

@@ -28,20 +28,22 @@ export interface AnimatedBreadcrumbsProps extends Omit<ComponentProps<"nav">, "c
   items: readonly AnimatedBreadcrumbItem[];
   separator?: ReactNode;
   tone?: "dark" | "light";
+  ariaLabel?: string;
 }
 
 export function AnimatedBreadcrumbs({
+  ariaLabel,
   items,
   separator = "/",
   tone = "dark",
   className = "",
-  "aria-label": ariaLabel = "Breadcrumb",
+  "aria-label": ariaLabelAttribute,
   ...navProps
 }: AnimatedBreadcrumbsProps) {
   const reduceMotion = useReducedMotionPreference();
 
   return (
-    <nav {...navProps} aria-label={ariaLabel} className={className}>
+    <nav {...navProps} aria-label={ariaLabel ?? ariaLabelAttribute ?? "Breadcrumb"} className={className}>
       <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-sm">
         {items.map((item, index) => {
           const current = index === items.length - 1;

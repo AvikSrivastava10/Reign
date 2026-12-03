@@ -54,12 +54,14 @@ export function ImageComparisonSlider({
       className={`relative isolate aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 ${className ?? ""}`}
       {...props}
     >
+      {/* eslint-disable-next-line @next/next/no-img-element -- Keep this installable in standard React projects. */}
       <img
         alt={afterAlt}
         className="absolute inset-0 size-full select-none object-cover"
         draggable={false}
         src={afterSrc}
       />
+      {/* eslint-disable-next-line @next/next/no-img-element -- Keep this installable in standard React projects. */}
       <img
         alt={beforeAlt}
         className="absolute inset-0 size-full select-none object-cover"

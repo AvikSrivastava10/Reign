@@ -1810,7 +1810,7 @@
       "props": [
         { "name": "items", "type": "readonly AnimatedBreadcrumbItem[]", "description": "Ordered labels and optional hrefs; the final item is rendered as the current page." },
         { "name": "separator", "type": "ReactNode", "default": "\"/\"", "description": "Decorative separator between breadcrumb items." },
-        { "name": "aria-label", "type": "string", "default": "\"Breadcrumb\"", "description": "Accessible name for the navigation landmark." },
+        { "name": "ariaLabel / aria-label", "type": "string", "default": "\"Breadcrumb\"", "description": "Accessible name for the navigation landmark." },
         { "name": "tone", "type": "\"dark\" | \"light\"", "default": "\"dark\"", "description": "Text colors for dark or light preview surfaces." },
         { "name": "…nav props", "type": "ComponentProps<\"nav\">", "description": "Native navigation attributes and classes are forwarded." }
       ]
@@ -1975,7 +1975,7 @@
       "playground": {
         "controls": [
           { "name": "data", "label": "Statistics (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Focus\", \"value\": 74, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Energy\", \"value\": 58, \"color\": \"#7de3ff\" },\n  { \"label\": \"Balance\", \"value\": 86, \"color\": \"#c29bff\" }\n]", "description": "Use up to three { label, value, color? } entries.", "maxLength": 700 },
-          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Weekly statistics", "maxLength": 48 },
+          { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Weekly statistics", "maxLength": 48 },
           { "name": "centerLabel", "label": "Center label", "type": "text", "defaultValue": "Weekly", "maxLength": 14 },
           { "name": "maxValue", "label": "Maximum value", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
           { "name": "size", "label": "Size", "type": "slider", "defaultValue": 168, "min": 96, "max": 240, "step": 8 },
@@ -2019,7 +2019,7 @@
       "playground": {
         "controls": [
           { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Jan\", \"value\": 24 },\n  { \"label\": \"Feb\", \"value\": 38 },\n  { \"label\": \"Mar\", \"value\": 31 },\n  { \"label\": \"Apr\", \"value\": 57 },\n  { \"label\": \"May\", \"value\": 49 },\n  { \"label\": \"Jun\", \"value\": 72 },\n  { \"label\": \"Jul\", \"value\": 66 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 800 },
-          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Monthly activity", "maxLength": 48 },
+          { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Monthly activity", "maxLength": 48 },
           { "name": "color", "label": "Line color", "type": "color", "defaultValue": "#c6ff7a" },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 3, "min": 1, "max": 6, "step": 0.5 },
           { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
@@ -2059,7 +2059,7 @@
       "playground": {
         "controls": [
           { "name": "items", "label": "Comparisons (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Design\", \"value\": 82, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Engineering\", \"value\": 67, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 91, \"color\": \"#c29bff\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 700 },
-          { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Project completion", "maxLength": 48 },
+          { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Project completion", "maxLength": 48 },
           { "name": "maxValue", "label": "Maximum value", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
           { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": true },
           { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 0.6, "min": 0, "max": 2, "step": 0.1 }
@@ -2382,10 +2382,10 @@
       "files": [{ "path": "src/registry/components/animated-carousel.tsx", "target": "components/ui/animated-carousel.tsx", "type": "registry:component" }],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedCarousel", "importPath": "@/components/ui/animated-carousel" },
-      "accessibility": "Provides carousel and slide announcements, labeled previous/next and pagination controls, arrow-key navigation, and pauses autoplay while hovered or focused. Autoplay is disabled for reduced-motion preferences.",
+      "accessibility": "Provides carousel and slide announcements, labeled previous/next and pagination controls, and arrow-key navigation. Automatic rotation pauses on hover and keyboard interaction, can be paused or restarted explicitly, and is disabled for reduced-motion preferences.",
       "props": [
         { "name": "slides", "type": "readonly ReactNode[]", "description": "Slide content; each slide may contain arbitrary React elements." },
-        { "name": "autoplay / interval", "type": "boolean / number", "default": "false / 4000", "description": "Enables timed advancement and sets its interval in milliseconds." },
+        { "name": "autoplay / interval", "type": "boolean / number", "default": "false / 4000", "description": "Enables timed advancement and sets its interval in milliseconds; the component provides a pause/restart control." },
         { "name": "loop", "type": "boolean", "default": "true", "description": "Wraps navigation from the first and last slides." },
         { "name": "showIndicators", "type": "boolean", "default": "true", "description": "Shows labeled buttons to navigate directly to a slide." }
       ]

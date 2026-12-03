@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { configSchema, DEFAULT_REGISTRY_URL, readConfig } from "../src/config.js";
@@ -417,37 +417,11 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
-  const componentExports = [
-    ["animated-input", "AnimatedInput"],
-    ["floating-label-input", "FloatingLabelInput"],
-    ["animated-select", "AnimatedSelect"],
-    ["searchable-select", "SearchableSelect"],
-    ["combobox", "Combobox"],
-    ["multi-select", "MultiSelect"],
-    ["otp-input", "OtpInput"],
-    ["password-input", "PasswordInput"],
-    ["copy-button", "CopyButton"],
-    ["progress-ring", "ProgressRing"],
-    ["skeleton-loader", "SkeletonLoader"],
-    ["gradient-text", "GradientText"],
-    ["animated-modal", "AnimatedModal"],
-    ["animated-breadcrumbs", "AnimatedBreadcrumbs"],
-    ["animated-metric-card", "AnimatedMetricCard"],
-    ["animated-bar-chart", "AnimatedBarChart"],
-    ["sparkline", "Sparkline"],
-    ["circular-statistics", "CircularStatistics"],
-    ["animated-line-chart", "AnimatedLineChart"],
-    ["comparison-progress-bar", "ComparisonProgressBar"],
-    ["animated-donut-chart", "AnimatedDonutChart"],
-    ["animated-timeline", "AnimatedTimeline"],
-    ["image-comparison-slider", "ImageComparisonSlider"],
-    ["infinite-marquee", "InfiniteMarquee"],
-    ["floating-action-menu", "FloatingActionMenu"],
-    ["resizable-panels", "ResizablePanels"],
-    ["animated-list", "AnimatedList"],
-    ["animated-carousel", "AnimatedCarousel"],
-    ["staggered-grid", "StaggeredGrid"],
-  ] as const;
+  const registry = await new StaticRegistryClient(repositoryRegistry).load();
+  assert.equal(registry.items.length, 53);
+  const componentExports = registry.items.map(
+    (item) => [item.id, item.usage.importName] as const,
+  );
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },
@@ -458,7 +432,9 @@ test("CLI installs components into a temporary JavaScript React project", async 
 
   const output: string[] = [];
   const installedDependencies: string[] = [];
-  const sharedDependencyComponents = new Set(["floating-label-input", "searchable-select", "combobox", "multi-select", "password-input"]);
+  const sharedDependencyComponents = new Set(
+    registry.items.filter((item) => item.registryDependencies.length > 0).map((item) => item.id),
+  );
   for (const [id] of componentExports) {
     await runCli(
       [
@@ -480,13 +456,24 @@ test("CLI installs components into a temporary JavaScript React project", async 
   }
 
   for (const [id, exportName] of componentExports) {
-    const installedSource = await readFile(join(project, "src", "components", "ui", `${id}.jsx`), "utf8");
-    assert.match(installedSource, new RegExp(`export (?:function|const) ${exportName}`), `${id} should install as JavaScript JSX`);
-    assert.doesNotMatch(
-      installedSource,
-      /\b(?:AnimatedInputProps|FloatingLabelInputProps|AnimatedSelectProps|AnimatedSelectOption|SearchableSelectProps|ComboboxProps|MultiSelectProps|OtpInputProps|OtpPattern|PasswordInputProps|CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart|AnimatedTimeline|ImageComparisonSlider|InfiniteMarquee|FloatingActionMenu|ResizablePanels|AnimatedList|AnimatedCarousel|StaggeredGrid)Props?\b|@\/components\/|@\/lib\//,
-      `${id} should be transpiled and alias-free`,
-    );
+    const item = registry.items.find((candidate) => candidate.id === id);
+    assert.ok(item, `Expected registry entry for ${id}`);
+    for (const [index, file] of item.files.entries()) {
+      const target = basename(file.target).replace(/\.tsx?$/, ".jsx");
+      const installedSource = await readFile(join(project, "src", "components", "ui", target), "utf8");
+      assert.doesNotMatch(
+        installedSource,
+        /\bexport\s+(?:interface|type)\s|\b(?:AnimatedInputProps|FloatingLabelInputProps|AnimatedSelectProps|AnimatedSelectOption|SearchableSelectProps|ComboboxProps|MultiSelectProps|OtpInputProps|OtpPattern|PasswordInputProps)\b|@\/components\/|@\/lib\//,
+        `${id} should be transpiled and alias-free`,
+      );
+      if (index === 0) {
+        assert.match(
+          installedSource,
+          new RegExp(`export (?:function|const) ${exportName}`),
+          `${id} should install as JavaScript JSX`,
+        );
+      }
+    }
   }
   assert.match(
     await readFile(join(project, "src", "components", "ui", "floating-label-input.jsx"), "utf8"),
@@ -517,58 +504,9 @@ test("CLI installs components into a temporary JavaScript React project", async 
 test("CLI installs each new catalog component into a temporary TypeScript React project", async (t) => {
   const project = await mkdtemp(join(repositoryRoot, ".reigns-typecheck-"));
   t.after(() => rm(project, { recursive: true, force: true }));
-  const ids = [
-    "magnetic-button",
-    "shimmer-button",
-    "ripple-button",
-    "typewriter-text",
-    "blur-text",
-    "animated-dock",
-    "animated-toast",
-    "animated-tooltip",
-    "animated-popover",
-    "command-palette",
-    "animated-counter",
-    "spotlight-card",
-    "tilt-card",
-    "aurora-background",
-    "animated-tabs",
-    "progress-loader",
-    "animated-accordion",
-    "animated-checkbox",
-    "animated-switch",
-    "animated-slider",
-    "command-menu",
-    "copy-button",
-    "progress-ring",
-    "skeleton-loader",
-    "gradient-text",
-    "animated-modal",
-    "animated-breadcrumbs",
-    "animated-metric-card",
-    "animated-bar-chart",
-    "sparkline",
-    "circular-statistics",
-    "animated-line-chart",
-    "comparison-progress-bar",
-    "animated-donut-chart",
-    "animated-timeline",
-    "image-comparison-slider",
-    "infinite-marquee",
-    "floating-action-menu",
-    "resizable-panels",
-    "animated-list",
-    "animated-carousel",
-    "staggered-grid",
-    "animated-input",
-    "floating-label-input",
-    "animated-select",
-    "searchable-select",
-    "combobox",
-    "multi-select",
-    "otp-input",
-    "password-input",
-  ];
+  const registry = await new StaticRegistryClient(repositoryRegistry).load();
+  const ids = registry.items.map((item) => item.id);
+  assert.equal(ids.length, 53);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },
@@ -579,7 +517,6 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     compilerOptions: { jsx: "react-jsx" },
   }));
 
-  const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const componentsDirectory = (await detectProject(project)).componentsDirectory;
   const installedDependencies: string[] = [];
   const expectedDependencies: string[] = [];
@@ -621,23 +558,22 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   }
   assert.deepEqual(installedDependencies, expectedDependencies);
 
-  const newComponentFiles = [
-    "animated-metric-card",
-    "animated-bar-chart",
-    "sparkline",
-    "circular-statistics",
-    "animated-line-chart",
-    "comparison-progress-bar",
-    "animated-donut-chart",
-    "animated-timeline",
-    "image-comparison-slider",
-    "infinite-marquee",
-    "floating-action-menu",
-    "resizable-panels",
-    "animated-list",
-    "animated-carousel",
-    "staggered-grid",
-  ].map((id) => join(project, componentsDirectory, `${id}.tsx`));
+  const usageDirectory = join(project, "src");
+  const usageFile = join(usageDirectory, "registry-usage.tsx");
+  const usageExamples = registry.items.map((item) => {
+    const target = join(project, componentsDirectory, basename(item.files[0].target).replace(/\.tsx?$/, ""));
+    const localImport = `./${relative(usageDirectory, target).split(sep).join("/")}`;
+    const usage = createUsageCode(item, getDefaultPlaygroundValues(item));
+    return usage.replace(
+      `from "${item.usage.importPath}";`,
+      `from "${localImport}";`,
+    );
+  });
+  await writeFile(usageFile, usageExamples.join("\n\n"), "utf8");
+
+  const newComponentFiles = [...new Set(
+    registry.items.flatMap((item) => item.files.map((file) => basename(file.target))),
+  )].map((target) => join(project, componentsDirectory, target));
   execFileSync(process.execPath, [
     resolve(repositoryRoot, "node_modules", "typescript", "bin", "tsc"),
     "--noEmit",
@@ -652,7 +588,8 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "--moduleResolution",
     "bundler",
     ...newComponentFiles,
-  ], { cwd: project, stdio: "pipe" });
+    usageFile,
+  ], { cwd: project, stdio: "inherit" });
 });
 
 test("CLI conflict options never overwrite silently and can safely skip existing files", async (t) => {

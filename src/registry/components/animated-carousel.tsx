@@ -27,11 +27,13 @@ export function AnimatedCarousel({
 }: AnimatedCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, Math.min(initialIndex, slides.length - 1)));
   const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const rotationControlRef = useRef<HTMLButtonElement>(null);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
   const safeIndex = Math.max(0, Math.min(activeIndex, slides.length - 1));
+  const isPlaying = autoplay && !isPaused;
 
   const goTo = (nextIndex: number) => {
     if (slides.length === 0) return;
@@ -45,9 +47,9 @@ export function AnimatedCarousel({
   useEffect(() => {
     if (
       !autoplay
+      || !isPlaying
       || prefersReducedMotion
       || hovered
-      || focused
       || slides.length < 2
       || (!loop && safeIndex === slides.length - 1)
     ) {
@@ -59,7 +61,7 @@ export function AnimatedCarousel({
       setActiveIndex((current) => loop ? (current + 1) % slides.length : Math.min(current + 1, slides.length - 1));
     }, Math.max(500, Number.isFinite(interval) ? interval : 4000));
     return () => window.clearInterval(timer);
-  }, [autoplay, focused, hovered, interval, loop, prefersReducedMotion, safeIndex, slides.length]);
+  }, [autoplay, hovered, interval, isPlaying, loop, prefersReducedMotion, safeIndex, slides.length]);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse") return;
@@ -84,10 +86,11 @@ export function AnimatedCarousel({
       aria-label={ariaLabel}
       aria-roledescription="carousel"
       className={`w-full rounded-2xl border border-white/10 bg-slate-950 p-4 text-slate-100 ${className ?? ""}`}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+      onFocus={(event) => {
+        if (!(event.target instanceof HTMLButtonElement && event.target === rotationControlRef.current)) {
+          setIsPaused(true);
+        }
       }}
-      onFocus={() => setFocused(true)}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -127,6 +130,18 @@ export function AnimatedCarousel({
         </AnimatePresence>
       </div>
       <div className="mt-4 flex items-center justify-between gap-3">
+        {autoplay && !prefersReducedMotion && (
+          <button
+            ref={rotationControlRef}
+            aria-label={isPlaying ? "Pause automatic slide rotation" : "Start automatic slide rotation"}
+            aria-pressed={isPlaying}
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#c6ff7a]/50 hover:text-[#c6ff7a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+            onClick={() => setIsPaused((paused) => !paused)}
+            type="button"
+          >
+            {isPlaying ? "Pause" : "Play"}
+          </button>
+        )}
         <button
           aria-label="Previous slide"
           className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#c6ff7a]/50 hover:text-[#c6ff7a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
