@@ -72,6 +72,16 @@ test("JSON playground data is validated and generated usage falls back to safe d
     null,
   );
   assert.deepEqual(
+    parseJsonControlValue('[{"id":"row-1","name":"Alex","active":true}]', "grid-rows"),
+    [{ id: "row-1", name: "Alex", active: true }],
+  );
+  assert.equal(parseJsonControlValue('[{"id":"same"},{"id":"same"}]', "grid-rows"), null);
+  assert.deepEqual(
+    parseJsonControlValue('[{"id":"name","field":"name","operator":"contains","value":"Alex"}]', "filter-conditions"),
+    [{ id: "name", field: "name", operator: "contains", value: "Alex" }],
+  );
+  assert.equal(parseJsonControlValue('[{"id":"bad","field":"name","operator":"invalid","value":""}]', "filter-conditions"), null);
+  assert.deepEqual(
     parseJsonControlValue('[{"id":"todo","title":"To do","cards":[{"id":"card","title":"Work"}]}]', "kanban-columns"),
     [{ id: "todo", title: "To do", cards: [{ id: "card", title: "Work" }] }],
   );
@@ -126,6 +136,32 @@ test("JSON playground data is validated and generated usage falls back to safe d
   const multiSelectValues = getDefaultPlaygroundValues(multiSelect);
   multiSelectValues.defaultValue = '["product"]';
   assert.match(createUsageCode(multiSelect, multiSelectValues), /defaultValue=\{\["product"\]\}/);
+
+  const virtualTable = registry.items.find((item) => item.id === "virtualized-data-table");
+  assert.ok(virtualTable);
+  const virtualTableValues = getDefaultPlaygroundValues(virtualTable);
+  virtualTableValues.rowHeight = 48;
+  assert.match(createUsageCode(virtualTable, virtualTableValues), /rowHeight=\{48\}/);
+
+  const editableGrid = registry.items.find((item) => item.id === "editable-data-grid");
+  assert.ok(editableGrid);
+  const editableGridValues = getDefaultPlaygroundValues(editableGrid);
+  editableGridValues.rows = '[{"id":"alex","name":"Alex edited","role":"Design"}]';
+  assert.match(createUsageCode(editableGrid, editableGridValues), /rows=\{\[\{"id":"alex","name":"Alex edited","role":"Design"\}\]\}/);
+
+  const columnMenu = registry.items.find((item) => item.id === "column-visibility-menu");
+  assert.ok(columnMenu);
+  const columnMenuValues = getDefaultPlaygroundValues(columnMenu);
+  columnMenuValues.visibleColumns = '["name","status"]';
+  assert.match(createUsageCode(columnMenu, columnMenuValues), /visibleColumns=\{\["name","status"\]\}/);
+
+  const filterBuilder = registry.items.find((item) => item.id === "advanced-filter-builder");
+  assert.ok(filterBuilder);
+  const filterBuilderValues = getDefaultPlaygroundValues(filterBuilder);
+  filterBuilderValues.conditions = '[{"id":"team-filter","field":"team","operator":"equals","value":"design"}]';
+  filterBuilderValues.conjunction = "or";
+  assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conditions=\{\[\{"id":"team-filter","field":"team","operator":"equals","value":"design"\}\]\}/);
+  assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conjunction="or"/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -434,7 +470,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 61);
+  assert.equal(registry.items.length, 65);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -522,7 +558,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 61);
+  assert.equal(ids.length, 65);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },

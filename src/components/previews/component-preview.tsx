@@ -65,6 +65,10 @@ import { MultiSelect } from "@/registry/components/multi-select";
 import { OtpInput } from "@/registry/components/otp-input";
 import { PasswordInput } from "@/registry/components/password-input";
 import { DataTable, type DataTableColumn } from "@/registry/components/data-table";
+import { VirtualizedDataTable, type VirtualizedDataTableColumn } from "@/registry/components/virtualized-data-table";
+import { EditableDataGrid, type EditableDataGridColumn } from "@/registry/components/editable-data-grid";
+import { ColumnVisibilityMenu, type ColumnVisibilityOption } from "@/registry/components/column-visibility-menu";
+import { AdvancedFilterBuilder, type FilterCondition, type FilterField } from "@/registry/components/advanced-filter-builder";
 import { FileUploadDropzone } from "@/registry/components/file-upload-dropzone";
 import { DragAndDropList } from "@/registry/components/drag-and-drop-list";
 import { KanbanBoard, type KanbanColumn } from "@/registry/components/kanban-board";
@@ -169,6 +173,45 @@ function isDataTableColumn(value: unknown): value is DataTableColumn<Record<stri
   return typeof column.key === "string"
     && typeof column.header === "string"
     && (column.sortable === undefined || typeof column.sortable === "boolean");
+}
+
+function isVirtualizedDataTableColumn(value: unknown): value is VirtualizedDataTableColumn<Record<string, unknown>> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const column = value as Record<string, unknown>;
+  return typeof column.key === "string"
+    && typeof column.header === "string"
+    && (column.sortable === undefined || typeof column.sortable === "boolean");
+}
+
+function isEditableDataGridColumn(value: unknown): value is EditableDataGridColumn<Record<string, unknown>> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const column = value as Record<string, unknown>;
+  return typeof column.key === "string"
+    && typeof column.header === "string"
+    && (column.editable === undefined || typeof column.editable === "boolean");
+}
+
+function isColumnVisibilityOption(value: unknown): value is ColumnVisibilityOption {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const option = value as Record<string, unknown>;
+  return typeof option.id === "string" && typeof option.label === "string";
+}
+
+function isFilterField(value: unknown): value is FilterField {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const field = value as Record<string, unknown>;
+  return typeof field.id === "string"
+    && typeof field.label === "string"
+    && ["text", "number", "date", "select"].includes(String(field.type));
+}
+
+function isFilterCondition(value: unknown): value is FilterCondition {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const condition = value as Record<string, unknown>;
+  return typeof condition.id === "string"
+    && typeof condition.field === "string"
+    && typeof condition.operator === "string"
+    && typeof condition.value === "string";
 }
 
 function isTableRow(value: unknown): value is Record<string, unknown> {
@@ -1334,6 +1377,115 @@ export function ComponentPreview({
           searchQuery={stringValue(values, "searchQuery", "")}
           selectable={booleanValue(values, "selectable", true)}
           selectedRowIds={selectedRowIds}
+        />
+      );
+    }
+    case "virtualized-data-table": {
+      const columns = getExampleArray(item, "columns", [
+        { key: "name", header: "Name" },
+        { key: "team", header: "Team" },
+      ], isVirtualizedDataTableColumn);
+      const rows = getExampleArray(item, "rows", [
+        { id: "member-01", name: "Alex Morgan", team: "Design" },
+        { id: "member-02", name: "Casey Chen", team: "Engineering" },
+        { id: "member-03", name: "Jordan Lee", team: "Product" },
+        { id: "member-04", name: "Taylor Reed", team: "Research" },
+        { id: "member-05", name: "Sam Rivera", team: "Engineering" },
+        { id: "member-06", name: "Morgan Park", team: "Design" },
+        { id: "member-07", name: "Riley Kim", team: "Product" },
+        { id: "member-08", name: "Jamie Patel", team: "Research" },
+        { id: "member-09", name: "Avery Brooks", team: "Design" },
+        { id: "member-10", name: "Drew Wilson", team: "Engineering" },
+        { id: "member-11", name: "Skyler Gray", team: "Product" },
+        { id: "member-12", name: "Quinn Davis", team: "Research" },
+      ], isTableRow);
+      return (
+        <VirtualizedDataTable
+          ariaLabel={getExampleString(item, "ariaLabel", "Team directory")}
+          className={background === "light" ? "[&_input]:!bg-white [&_input]:!text-slate-900 [&_th]:!bg-slate-100 [&_th]:!text-slate-600 [&_td]:!text-slate-700 [&_tr]:!border-slate-200 [&_button]:!text-slate-700" : ""}
+          height={numberValue(values, "height", 252)}
+          onSearchQueryChange={(query) => onControlChange?.("searchQuery", query)}
+          pageSize={numberValue(values, "pageSize", rows.length)}
+          rowHeight={numberValue(values, "rowHeight", 42)}
+          rows={rows}
+          searchQuery={stringValue(values, "searchQuery", "")}
+          columns={columns}
+        />
+      );
+    }
+    case "editable-data-grid": {
+      const columns = getExampleArray(item, "columns", [
+        { key: "name", header: "Name", editor: { type: "text" as const } },
+        { key: "role", header: "Role", editor: { type: "select" as const, options: [
+          { value: "Design", label: "Design" },
+          { value: "Engineering", label: "Engineering" },
+          { value: "Product", label: "Product" },
+        ] } },
+      ], isEditableDataGridColumn);
+      const fallbackRows = getExampleArray(item, "rows", [
+        { id: "alex", name: "Alex Morgan", role: "Design" },
+        { id: "casey", name: "Casey Chen", role: "Engineering" },
+        { id: "jordan", name: "Jordan Lee", role: "Product" },
+      ], isTableRow);
+      const rows = parseFormattedArray(values, "rows", fallbackRows, "grid-rows", isTableRow);
+      const selectedRowIds = parseFormattedArray(values, "selectedRowIds", [], "strings", isNonEmptyString);
+      return (
+        <EditableDataGrid
+          ariaLabel={getExampleString(item, "ariaLabel", "Editable team directory")}
+          className={background === "light" ? "[&_th]:!bg-slate-100 [&_th]:!text-slate-600 [&_td]:!text-slate-700 [&_tr]:!border-slate-200 [&_button]:!text-slate-700" : ""}
+          columns={columns}
+          rows={rows}
+          onRowsChange={(next) => onControlChange?.("rows", JSON.stringify(next))}
+          onSelectedRowIdsChange={(ids) => onControlChange?.("selectedRowIds", JSON.stringify(ids))}
+          selectedRowIds={selectedRowIds}
+        />
+      );
+    }
+    case "column-visibility-menu": {
+      const columns = getExampleArray(item, "columns", [
+        { id: "name", label: "Name" },
+        { id: "role", label: "Role" },
+        { id: "status", label: "Status" },
+      ], isColumnVisibilityOption);
+      const visibleColumns = parseFormattedArray(
+        values,
+        "visibleColumns",
+        columns.map((column) => column.id),
+        "strings",
+        isNonEmptyString,
+      );
+      return (
+        <ColumnVisibilityMenu
+          ariaLabel={getExampleString(item, "ariaLabel", "Team table columns")}
+          columns={columns}
+          visibleColumns={visibleColumns}
+          onVisibleColumnsChange={(next) => onControlChange?.("visibleColumns", JSON.stringify(next))}
+        />
+      );
+    }
+    case "advanced-filter-builder": {
+      const fallbackFields: FilterField[] = [
+        { id: "name", label: "Name", type: "text" },
+        { id: "team", label: "Team", type: "select", options: [
+          { value: "design", label: "Design" },
+          { value: "engineering", label: "Engineering" },
+          { value: "product", label: "Product" },
+        ] },
+        { id: "active", label: "Active projects", type: "number" },
+      ];
+      const fields = getExampleArray(item, "fields", fallbackFields, isFilterField);
+      const fallbackConditions: FilterCondition[] = [];
+      const conditions = parseFormattedArray(values, "conditions", fallbackConditions, "filter-conditions", isFilterCondition);
+      return (
+        <AdvancedFilterBuilder
+          ariaLabel={getExampleString(item, "ariaLabel", "Project filters")}
+          className={background === "light" ? "[&_section]:!border-slate-200 [&_section]:!bg-slate-50 [&_p]:!text-slate-700 [&_select]:!border-slate-300 [&_select]:!bg-white [&_select]:!text-slate-800 [&_input]:!border-slate-300 [&_input]:!bg-white [&_input]:!text-slate-800 [&_button]:!text-slate-700" : ""}
+          conjunction={oneOf(stringValue(values, "conjunction", "and"), ["and", "or"] as const, "and")}
+          conditions={conditions}
+          fields={fields}
+          onConditionsChange={(next) => onControlChange?.("conditions", JSON.stringify(next))}
+          onConjunctionChange={(next) => onControlChange?.("conjunction", next)}
+          onApply={() => onAction?.()}
         />
       );
     }

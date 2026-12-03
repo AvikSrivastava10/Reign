@@ -161,7 +161,7 @@ function isKanbanColumn(value: unknown, ids: Set<string>): boolean {
   });
 }
 
-export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns";
+export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns" | "grid-rows" | "filter-conditions";
 
 function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
@@ -204,6 +204,45 @@ export function parseJsonControlValue(value: string, format: JsonControlFormat):
   try {
     const parsed: unknown = JSON.parse(value);
     if (!Array.isArray(parsed)) return null;
+    if (format === "grid-rows") {
+      const valid = parsed.every((row) =>
+        typeof row === "object"
+        && row !== null
+        && !Array.isArray(row)
+        && Object.entries(row).every(([key, cell]) =>
+          key.length > 0
+          && (cell === null || ["string", "number", "boolean"].includes(typeof cell))
+          && (typeof cell !== "number" || Number.isFinite(cell)),
+        )
+        && (row.id === undefined || typeof row.id === "string"),
+      );
+      if (!valid) return null;
+      const ids = parsed.flatMap((row) =>
+        typeof row === "object" && row !== null && !Array.isArray(row) && typeof row.id === "string"
+          ? [row.id]
+          : [],
+      );
+      return new Set(ids).size === ids.length ? parsed : null;
+    }
+    if (format === "filter-conditions") {
+      const operators = ["contains", "equals", "not-equals", "starts-with", "greater-than", "less-than"];
+      const valid = parsed.every((condition) =>
+        typeof condition === "object"
+        && condition !== null
+        && !Array.isArray(condition)
+        && Object.keys(condition).every((key) => ["id", "field", "operator", "value"].includes(key))
+        && typeof condition.id === "string"
+        && condition.id.trim().length > 0
+        && typeof condition.field === "string"
+        && condition.field.trim().length > 0
+        && typeof condition.operator === "string"
+        && operators.includes(condition.operator)
+        && typeof condition.value === "string",
+      );
+      if (!valid) return null;
+      const ids = parsed.map((condition) => (condition as { id: string }).id);
+      return new Set(ids).size === ids.length ? parsed : null;
+    }
     if (format === "tree-items") {
       const ids = new Set<string>();
       return parsed.length > 0 && parsed.every((item) => isTreeItem(item, ids)) ? parsed : null;
@@ -240,7 +279,7 @@ const jsonControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
   type: z.literal("json"),
-  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns"]),
+  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns", "grid-rows", "filter-conditions"]),
   defaultValue: z.string(),
   description: z.string().optional(),
   maxLength: z.number().int().positive().optional(),
@@ -413,6 +452,10 @@ const componentSchema = z.object({
       "date-picker",
       "animated-stepper",
       "pagination",
+      "virtualized-data-table",
+      "editable-data-grid",
+      "column-visibility-menu",
+      "advanced-filter-builder",
       "animated-input",
       "floating-label-input",
       "animated-select",
@@ -503,6 +546,10 @@ const supportedControlNames = {
   "animated-carousel": ["slides", "initialIndex", "autoplay", "interval", "loop", "showIndicators"],
   "staggered-grid": ["items", "minItemWidth", "gap", "duration", "stagger"],
   "data-table": ["searchQuery", "pageSize", "page", "selectable", "selectedRowIds", "loading", "searchable"],
+  "virtualized-data-table": ["searchQuery", "rowHeight", "height", "pageSize"],
+  "editable-data-grid": ["rows", "selectedRowIds"],
+  "column-visibility-menu": ["visibleColumns"],
+  "advanced-filter-builder": ["conditions", "conjunction"],
   "file-upload-dropzone": ["accept", "multiple", "maxSize", "uploading", "uploadProgress"],
   "drag-and-drop-list": ["items"],
   "kanban-board": ["columns"],

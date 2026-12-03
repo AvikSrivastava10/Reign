@@ -3020,6 +3020,203 @@
         { "name": "showFirstLast", "type": "boolean", "default": "true", "description": "Shows first- and last-page shortcuts." },
         { "name": "onPageChange / ariaLabel / className", "type": "callback / string / string", "description": "Page change callback, navigation name, and optional styling." }
       ]
+    },
+    {
+      "id": "virtualized-data-table",
+      "name": "Virtualized Data Table",
+      "type": "registry:component",
+      "description": "A searchable, sortable table that renders only visible rows for long datasets.",
+      "category": "Data",
+      "tags": ["table", "virtualized", "data", "performance"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "virtualized-data-table", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "searchQuery", "label": "Search rows", "type": "text", "defaultValue": "", "maxLength": 48 },
+          { "name": "pageSize", "label": "Rows per page", "type": "slider", "defaultValue": 24, "min": 12, "max": 30, "step": 6 },
+          { "name": "rowHeight", "label": "Row height", "type": "slider", "defaultValue": 42, "min": 30, "max": 60, "step": 6 },
+          { "name": "height", "label": "Viewport height", "type": "slider", "defaultValue": 252, "min": 180, "max": 360, "step": 18 }
+        ]
+      },
+      "documentation": { "route": "/components/virtualized-data-table" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/virtualized-data-table.tsx", "target": "components/ui/virtualized-data-table.tsx", "type": "registry:component" }],
+      "install": "No additional dependencies required.",
+      "usage": {
+        "importName": "VirtualizedDataTable",
+        "importPath": "@/components/ui/virtualized-data-table",
+        "exampleProps": {
+          "ariaLabel": "Team directory",
+          "columns": [{ "key": "name", "header": "Name" }, { "key": "team", "header": "Team" }],
+          "rows": [
+            { "id": "member-01", "name": "Alex Morgan", "team": "Design" },
+            { "id": "member-02", "name": "Casey Chen", "team": "Engineering" },
+            { "id": "member-03", "name": "Jordan Lee", "team": "Product" },
+            { "id": "member-04", "name": "Taylor Reed", "team": "Research" },
+            { "id": "member-05", "name": "Sam Rivera", "team": "Engineering" },
+            { "id": "member-06", "name": "Morgan Park", "team": "Design" },
+            { "id": "member-07", "name": "Riley Kim", "team": "Product" },
+            { "id": "member-08", "name": "Jamie Patel", "team": "Research" },
+            { "id": "member-09", "name": "Avery Brooks", "team": "Design" },
+            { "id": "member-10", "name": "Drew Wilson", "team": "Engineering" },
+            { "id": "member-11", "name": "Skyler Gray", "team": "Product" },
+            { "id": "member-12", "name": "Quinn Davis", "team": "Research" },
+            { "id": "member-13", "name": "Emery Blake", "team": "Design" },
+            { "id": "member-14", "name": "Parker Ellis", "team": "Engineering" },
+            { "id": "member-15", "name": "Rowan Bennett", "team": "Product" },
+            { "id": "member-16", "name": "Finley Adams", "team": "Research" },
+            { "id": "member-17", "name": "Harper Flores", "team": "Design" },
+            { "id": "member-18", "name": "Cameron Shaw", "team": "Engineering" },
+            { "id": "member-19", "name": "Dakota Price", "team": "Product" },
+            { "id": "member-20", "name": "Reese Coleman", "team": "Research" },
+            { "id": "member-21", "name": "Sage Perry", "team": "Design" },
+            { "id": "member-22", "name": "Kendall Ross", "team": "Engineering" },
+            { "id": "member-23", "name": "Charlie West", "team": "Product" },
+            { "id": "member-24", "name": "Robin Young", "team": "Research" }
+          ]
+        }
+      },
+      "accessibility": "Uses native table semantics, labeled search and pagination controls, keyboard-operable sorting, loading status, and a configurable scroll viewport.",
+      "props": [
+        { "name": "columns / rows", "type": "readonly VirtualizedDataTableColumn<T>[] / readonly T[]", "description": "Column definitions and the complete row collection." },
+        { "name": "height / rowHeight / overscan", "type": "number", "default": "360 / 42 / 4", "description": "Scroll viewport height, estimated row height, and extra rows rendered beyond the viewport." },
+        { "name": "page / pageSize", "type": "number", "default": "1 / 100", "description": "Current page and maximum rows in each page." },
+        { "name": "searchQuery / onSearchQueryChange", "type": "string / callback", "description": "Optional controlled search value and change callback." },
+        { "name": "getRowId / loading / ariaLabel", "type": "callback / boolean / string", "description": "Stable row identity, loading state, and accessible table name." }
+      ]
+    },
+    {
+      "id": "editable-data-grid",
+      "name": "Editable Data Grid",
+      "type": "registry:component",
+      "description": "An accessible grid for inline text, number, and select editing with validation and keyboard navigation.",
+      "category": "Data",
+      "tags": ["grid", "editable", "data", "forms"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "editable-data-grid", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "rows", "label": "Grid rows", "type": "json", "format": "grid-rows", "defaultValue": "[{\"id\":\"alex\",\"name\":\"Alex Morgan\",\"role\":\"Design\"},{\"id\":\"casey\",\"name\":\"Casey Chen\",\"role\":\"Engineering\"},{\"id\":\"jordan\",\"name\":\"Jordan Lee\",\"role\":\"Product\"}]" },
+          { "name": "selectedRowIds", "label": "Selected rows", "type": "json", "format": "strings", "defaultValue": "[]" }
+        ]
+      },
+      "documentation": { "route": "/components/editable-data-grid" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/editable-data-grid.tsx", "target": "components/ui/editable-data-grid.tsx", "type": "registry:component" }],
+      "install": "No additional dependencies required.",
+      "usage": {
+        "importName": "EditableDataGrid",
+        "importPath": "@/components/ui/editable-data-grid",
+        "exampleProps": {
+          "ariaLabel": "Editable team directory",
+          "columns": [
+            { "key": "name", "header": "Name", "editor": { "type": "text" } },
+            { "key": "role", "header": "Role", "editor": { "type": "select", "options": [
+              { "value": "Design", "label": "Design" },
+              { "value": "Engineering", "label": "Engineering" },
+              { "value": "Product", "label": "Product" }
+            ] } }
+          ]
+        }
+      },
+      "accessibility": "Provides grid row and cell semantics, labeled row selection and edit controls, validation announcements, and keyboard-operated cell navigation.",
+      "props": [
+        { "name": "columns", "type": "readonly EditableDataGridColumn<T>[]", "description": "Column labels, editability, editor types, validation constraints, and select options." },
+        { "name": "rows / defaultRows", "type": "readonly T[]", "description": "Controlled row data or initial internal row data." },
+        { "name": "onRowsChange", "type": "(rows: T[]) => void", "description": "Receives edited rows; update controlled data in the parent." },
+        { "name": "selectedRowIds / onSelectedRowIdsChange", "type": "readonly string[] / callback", "description": "Optional controlled selection state." },
+        { "name": "getRowId / ariaLabel / className", "type": "callback / string / string", "description": "Stable row identifiers, accessible name, and optional styling." }
+      ]
+    },
+    {
+      "id": "column-visibility-menu",
+      "name": "Column Visibility Menu",
+      "type": "registry:component",
+      "description": "A searchable, animated menu for choosing which data columns are visible.",
+      "category": "Data",
+      "tags": ["columns", "visibility", "table", "menu"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "column-visibility-menu", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "visibleColumns", "label": "Visible columns", "type": "json", "format": "strings", "defaultValue": "[\"name\",\"role\",\"status\"]" }
+        ]
+      },
+      "documentation": { "route": "/components/column-visibility-menu" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/column-visibility-menu.tsx", "target": "components/ui/column-visibility-menu.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "ColumnVisibilityMenu",
+        "importPath": "@/components/ui/column-visibility-menu",
+        "exampleProps": {
+          "ariaLabel": "Team table columns",
+          "columns": [{ "id": "name", "label": "Name" }, { "id": "role", "label": "Role" }, { "id": "status", "label": "Status" }]
+        }
+      },
+      "accessibility": "Uses a labeled trigger and dialog, native searchable input and checkboxes, keyboard dismissal, and focus restoration to the trigger.",
+      "props": [
+        { "name": "columns", "type": "readonly ColumnVisibilityOption[]", "description": "Stable column IDs and user-facing labels." },
+        { "name": "visibleColumns / defaultVisibleColumns", "type": "readonly string[]", "description": "Controlled visible column IDs or the initial uncontrolled selection." },
+        { "name": "onVisibleColumnsChange", "type": "(visibleColumns: string[]) => void", "description": "Called when the selected column IDs change." },
+        { "name": "ariaLabel / className", "type": "string / string", "description": "Accessible dialog name and optional styling." }
+      ]
+    },
+    {
+      "id": "advanced-filter-builder",
+      "name": "Advanced Filter Builder",
+      "type": "registry:component",
+      "description": "Compose typed filter conditions with AND/OR logic and apply or reset them.",
+      "category": "Data",
+      "tags": ["filter", "query", "data", "forms"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "advanced-filter-builder", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "conditions", "label": "Filter conditions", "type": "json", "format": "filter-conditions", "defaultValue": "[]" },
+          { "name": "conjunction", "label": "Condition matching", "type": "segmented", "defaultValue": "and", "options": [{ "label": "Match all", "value": "and" }, { "label": "Match any", "value": "or" }] }
+        ]
+      },
+      "documentation": { "route": "/components/advanced-filter-builder" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/advanced-filter-builder.tsx", "target": "components/ui/advanced-filter-builder.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AdvancedFilterBuilder",
+        "importPath": "@/components/ui/advanced-filter-builder",
+        "exampleProps": {
+          "ariaLabel": "Project filters",
+          "fields": [
+            { "id": "name", "label": "Name", "type": "text" },
+            { "id": "team", "label": "Team", "type": "select", "options": [
+              { "value": "design", "label": "Design" },
+              { "value": "engineering", "label": "Engineering" },
+              { "value": "product", "label": "Product" }
+            ] },
+            { "id": "active", "label": "Active projects", "type": "number" }
+          ]
+        }
+      },
+      "accessibility": "Uses labeled form controls, announced apply feedback, keyboard-operable condition management, and reduced-motion-aware condition transitions.",
+      "props": [
+        { "name": "fields", "type": "readonly FilterField[]", "description": "Available text, number, date, and select fields with optional choices." },
+        { "name": "conditions / defaultConditions", "type": "readonly FilterCondition[]", "description": "Controlled conditions or the initial condition group." },
+        { "name": "conjunction / defaultConjunction", "type": "\"and\" | \"or\"", "default": "\"and\"", "description": "Whether all conditions or any condition must match." },
+        { "name": "onApply", "type": "(group: FilterGroup) => void", "description": "Receives the filter group when the user applies it." },
+        { "name": "onConditionsChange / onReset", "type": "callbacks", "description": "Condition updates and reset notification." }
+      ]
     }
   ]
 }
