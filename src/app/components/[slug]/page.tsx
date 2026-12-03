@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { InteractivePlayground } from "@/components/playground/interactive-playground";
 import { getRegistryItem, registryItems } from "@/lib/registry";
+import { getCanonicalUrl } from "@/lib/site-url";
 
 interface ComponentPageProps {
   params: Promise<{ slug: string }>;
@@ -22,9 +23,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ComponentPageProps): Promise<Metadata> {
   const { slug } = await params;
   const item = getRegistryItem(routeAliases[slug] ?? slug);
+  const canonicalUrl = getCanonicalUrl(`/components/${routeAliases[slug] ?? slug}`);
 
   return item
-    ? { title: item.name, description: item.description }
+    ? {
+        title: item.name,
+        description: item.description,
+        alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
+      }
     : { title: "Component not found" };
 }
 

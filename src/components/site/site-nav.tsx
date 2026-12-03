@@ -16,13 +16,13 @@ export function SiteNav() {
   return (
     <header className="site-nav">
       <div className="site-nav-inner">
-        <Link aria-label="Reigns home" className="brand" href="/">
+        <Link aria-label="Reign home" className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">
             <span />
             <span />
             <span />
           </span>
-          <span>reigns<span className="brand-period">.</span></span>
+          <span>reign<span className="brand-period">.</span></span>
         </Link>
 
         <nav aria-label="Main navigation" className="desktop-nav">
@@ -35,7 +35,7 @@ export function SiteNav() {
 
         <div className="nav-actions">
           <a
-            aria-label="Reigns on GitHub"
+            aria-label="Reign on GitHub"
             className="github-link"
             href="https://github.com/AvikSrivastava10/Reigns"
             rel="noreferrer"

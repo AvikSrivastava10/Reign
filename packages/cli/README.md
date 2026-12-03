@@ -1,6 +1,6 @@
-# Reigns CLI
+# Reign CLI
 
-`reigns-ui` installs individual Reigns React components into a project as editable source. The registry metadata identifies each component's source files, dependencies, styling requirements, and documentation route.
+`reigns-ui` installs individual Reign React components into a project as editable source. The registry metadata identifies each component's source files, dependencies, styling requirements, and documentation route.
 
 > The package is not published to npm yet. The commands below can be exercised from the repository with `npm run cli -- <command>` after installing the repository dependencies.
 

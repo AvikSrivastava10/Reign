@@ -3,10 +3,14 @@ import { ArrowRight, BookOpen, Braces, Package, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { CodePanel } from "@/components/site/code-panel";
 import { registryItems } from "@/lib/registry";
+import { getCanonicalUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Documentation",
-  description: "Learn how to use, install, and contribute to Reigns UI.",
+  description: "Learn how to use, install, and contribute to Reign.",
+  alternates: {
+    canonical: getCanonicalUrl("/docs") ?? undefined,
+  },
 };
 
 const guides = [
@@ -38,7 +42,7 @@ export default function DocsPage() {
       <section className="page-heading">
         <span className="eyebrow"><BookOpen aria-hidden="true" size={13} /> THE FIELD GUIDE</span>
         <h1>Good motion<br /><span>starts with intent.</span></h1>
-        <p>Everything you need to bring Reigns components into your project and make them your own.</p>
+        <p>Everything you need to bring Reign components into your project and make them your own.</p>
       </section>
 
       <div className="docs-layout">

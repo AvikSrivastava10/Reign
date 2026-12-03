@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ComponentBrowser } from "@/components/site/component-browser";
 import { registryItems } from "@/lib/registry";
+import { getCanonicalUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Components",
-  description: "Browse the Reigns collection of animated React components.",
+  description: "Browse the Reign collection of animated React components.",
+  alternates: {
+    canonical: getCanonicalUrl("/components") ?? undefined,
+  },
 };
 
 export default function ComponentsPage() {

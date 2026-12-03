@@ -1,6 +1,6 @@
-# Reigns
+# Reign
 
-Reigns is an open-source collection of animated React components. Components are shipped as readable source files so teams can install, inspect, and adapt only what they need.
+Reign is an open-source collection of animated React components. Components are shipped as readable source files so teams can install, inspect, and adapt only what they need.
 
 ## Getting started
 
@@ -44,11 +44,11 @@ scripts/validate-registry.ts Registry metadata and install-path validation
 
 ## Deploying on Vercel
 
-The site uses the standard Next.js App Router build and is ready to import into Vercel from the repository root. Use Node.js 20.9 or newer, keep the detected Next.js framework preset and default install/output settings, and use `npm run build` as the build command. No `vercel.json` overrides or application environment variables are currently required.
+Import this repository into Vercel from the repository root. Use Node.js 20.9 or newer, keep the detected Next.js framework preset and default install/output settings, and use `npm run build` as the build command. No `vercel.json` overrides or application secrets are required.
 
 The build validates the registry and statically generates the component detail routes, including their source views. Keep the default Next.js server output; do not enable static export. To verify a production build locally, run `npm run validate:registry`, `npm run build`, then `npm run start`.
 
-The site has page metadata and a crawlable `robots.txt`. A canonical base URL and sitemap are intentionally not configured until the production domain is assigned; add them using that verified domain rather than a placeholder.
+Canonical URLs and the sitemap use `VERCEL_PROJECT_PRODUCTION_URL` when Vercel's system environment variables are enabled. For another host, set `NEXT_PUBLIC_SITE_URL` to the verified HTTPS origin before building. The `.env.example` file documents this optional setting; leave it blank for local development. Without either value, the app omits canonical and sitemap URLs rather than publishing localhost or an invented domain. Vercel preview deployments point canonical metadata to the production domain.
 
 ## Installing components
 

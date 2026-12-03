@@ -1,11 +1,19 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, GitBranch, Layers3, MoveUpRight, Sparkles, WandSparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedButton } from "@/registry/components/animated-button";
 import { GlowCard } from "@/registry/components/glow-card";
 import { TextReveal } from "@/registry/components/text-reveal";
 import { ComponentPreview } from "@/components/previews/component-preview";
 import { registryItems } from "@/lib/registry";
+import { getCanonicalUrl } from "@/lib/site-url";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: getCanonicalUrl("/") ?? undefined,
+  },
+};
 
 const categoryDetails: Record<string, { detail: string; icon: LucideIcon }> = {
   Buttons: { detail: "Actions with a little momentum", icon: MoveUpRight },
@@ -141,7 +149,7 @@ export default function Home() {
           <div className="installation-copy">
             <span className="eyebrow"><span className="eyebrow-dot" /> YOUR CODE, YOUR RULES</span>
             <h2>Keep the source.<br /><span>Make it yours.</span></h2>
-            <p>Reigns components are designed to live in your project. No black boxes, no runtime dependency on our site. Just the code you choose and the freedom to change it.</p>
+            <p>Reign components are designed to live in your project. No black boxes, no runtime dependency on our site. Just the code you choose and the freedom to change it.</p>
             <Link className="text-link" href="/docs">How installation works <ArrowRight aria-hidden="true" size={14} /></Link>
           </div>
           <GlowCard className="install-card">
@@ -177,7 +185,7 @@ export default function Home() {
           <div className="contribute-copy">
             <span className="eyebrow"><span className="eyebrow-dot" /> BUILT IN THE OPEN</span>
             <h2>Good things get<br /><span>better together.</span></h2>
-            <p>Reigns is early by design. Explore the source, share an idea, or help shape what comes next.</p>
+            <p>Reign is early by design. Explore the source, share an idea, or help shape what comes next.</p>
           </div>
           <a className="contribute-button" href="https://github.com/AvikSrivastava10/Reigns" rel="noreferrer" target="_blank">
             Visit the repository <ArrowUpRight aria-hidden="true" size={15} />
@@ -186,7 +194,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="home-bottom-note"><span>REIGNS / 2026</span><span>DESIGNED TO FEEL RIGHT <span className="bottom-note-dot" /></span></div>
+      <div className="home-bottom-note"><span>REIGN / 2026</span><span>DESIGNED TO FEEL RIGHT <span className="bottom-note-dot" /></span></div>
     </main>
   );
 }

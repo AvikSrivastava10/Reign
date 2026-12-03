@@ -28,7 +28,7 @@ const valueOptions = new Set([
 
 const packageManagers = new Set<PackageManager>(["npm", "pnpm", "yarn", "bun"]);
 
-export const helpText = `Reigns CLI
+export const helpText = `Reign CLI
 
 Usage:
   reigns-ui list [--registry <url>]

@@ -47,7 +47,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
     && !command.options.trustRegistry
   ) {
     throw new Error(
-      `The configured registry is not the pinned Reigns registry. Review it and pass --trust-registry to install from "${registryRoot}".`,
+      `The configured registry is not the pinned Reign registry. Review it and pass --trust-registry to install from "${registryRoot}".`,
     );
   }
   const registryClient = new StaticRegistryClient(registryRoot, runtime.fetcher);
@@ -240,7 +240,7 @@ async function prompt(message: string, runtime: CliRuntime): Promise<string> {
 
 function formatComponentList(items: Array<{ id: string; name: string; description: string; category: string }>): string {
   return [
-    "Available Reigns components",
+    "Available Reign components",
     ...items.map((item) => `${item.id.padEnd(22)} ${item.name} — ${item.category}\n${"".padEnd(24)}${item.description}`),
   ].join("\n");
 }
@@ -309,7 +309,7 @@ function formatInstallationPreview(options: PreviewOptions): string {
     : "";
 
   return [
-    "Reigns CLI — installation preview",
+    "Reign CLI — installation preview",
     `Component: ${options.componentName} (${options.componentId})`,
     `Registry: ${options.registryRoot}`,
     `Project: ${options.framework}`,
@@ -370,7 +370,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
     await runCli(argv);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`Reigns CLI: ${message}`);
+    console.error(`Reign CLI: ${message}`);
     process.exitCode = 1;
   }
 }

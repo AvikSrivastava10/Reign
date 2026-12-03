@@ -2,24 +2,26 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  applicationName: "Reigns",
+  applicationName: "Reign",
+  metadataBase: getSiteUrl(),
   title: {
-    default: "Reigns — Animated React Components",
-    template: "%s — Reigns",
+    default: "Reign — Animated React Components",
+    template: "%s — Reign",
   },
   description: "Considered React components for the moments that make an interface feel unmistakably alive.",
   openGraph: {
-    title: "Reigns — Animated React Components",
+    title: "Reign — Animated React Components",
     description: "Thoughtful React components with motion built into the moment.",
-    siteName: "Reigns",
+    siteName: "Reign",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Reigns — Animated React Components",
+    title: "Reign — Animated React Components",
     description: "Thoughtful React components with motion built into the moment.",
   },
   robots: {
