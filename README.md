@@ -42,6 +42,14 @@ scripts/validate-registry.ts Registry metadata and install-path validation
 
 `registry/registry.json` drives browsing, docs, preview configuration, playground controls, and CLI installs. The website's preview adapters are separate from installable source, and registry metadata is validated against the shared schema.
 
+## Deploying on Vercel
+
+The site uses the standard Next.js App Router build and is ready to import into Vercel from the repository root. Use Node.js 20.9 or newer, keep the detected Next.js framework preset and default install/output settings, and use `npm run build` as the build command. No `vercel.json` overrides or application environment variables are currently required.
+
+The build validates the registry and statically generates the component detail routes, including their source views. Keep the default Next.js server output; do not enable static export. To verify a production build locally, run `npm run validate:registry`, `npm run build`, then `npm run start`.
+
+The site has page metadata and a crawlable `robots.txt`. A canonical base URL and sitemap are intentionally not configured until the production domain is assigned; add them using that verified domain rather than a placeholder.
+
 ## Installing components
 
 The CLI is prepared for npm publishing but is not published yet. From this checkout, you can build it and list components:

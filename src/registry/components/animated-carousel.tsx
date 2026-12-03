@@ -135,7 +135,7 @@ export function AnimatedCarousel({
             ref={rotationControlRef}
             aria-label={isPlaying ? "Pause automatic slide rotation" : "Start automatic slide rotation"}
             aria-pressed={isPlaying}
-            className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#c6ff7a]/50 hover:text-[#c6ff7a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#60a5fa]/50 hover:text-[#60a5fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
             onClick={() => setIsPaused((paused) => !paused)}
             type="button"
           >
@@ -144,7 +144,7 @@ export function AnimatedCarousel({
         )}
         <button
           aria-label="Previous slide"
-          className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#c6ff7a]/50 hover:text-[#c6ff7a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+          className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#60a5fa]/50 hover:text-[#60a5fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
           disabled={!loop && safeIndex === 0}
           onClick={() => goTo(safeIndex - 1)}
           type="button"
@@ -158,8 +158,8 @@ export function AnimatedCarousel({
                 key={index}
                 aria-current={index === safeIndex ? "true" : undefined}
                 aria-label={`Go to slide ${index + 1}`}
-                className={`size-2.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none ${
-                  index === safeIndex ? "bg-[#c6ff7a]" : "bg-white/25 hover:bg-white/50"
+                className={`size-2.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] motion-reduce:transition-none ${
+                  index === safeIndex ? "bg-[#60a5fa]" : "bg-white/25 hover:bg-white/50"
                 }`}
                 onClick={() => goTo(index)}
                 type="button"
@@ -169,7 +169,7 @@ export function AnimatedCarousel({
         )}
         <button
           aria-label="Next slide"
-          className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#c6ff7a]/50 hover:text-[#c6ff7a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+          className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:border-[#60a5fa]/50 hover:text-[#60a5fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
           disabled={!loop && safeIndex === slides.length - 1}
           onClick={() => goTo(safeIndex + 1)}
           type="button"

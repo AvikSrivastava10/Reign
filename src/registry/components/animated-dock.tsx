@@ -82,7 +82,7 @@ export function AnimatedDock({
             >
               <a
                 aria-label={item.label}
-                className="flex min-w-14 flex-col items-center gap-1 rounded-xl px-2 py-2 text-xs text-slate-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300"
+                className="flex min-w-14 flex-col items-center gap-1 rounded-xl px-2 py-2 text-xs text-slate-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                 data-dock-item
                 href={item.href}
                 onBlur={() => setActiveIndex(null)}
@@ -90,7 +90,7 @@ export function AnimatedDock({
               >
                 <span
                   aria-hidden="true"
-                  className="flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-base font-semibold text-lime-200"
+                  className="flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-base font-semibold text-blue-200"
                 >
                   {item.icon}
                 </span>

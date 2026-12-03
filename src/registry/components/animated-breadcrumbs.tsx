@@ -61,7 +61,7 @@ export function AnimatedBreadcrumbs({
               {current ? (
                 <span aria-current="page" className={`font-medium ${tone === "light" ? "text-slate-950" : "text-white"}`}>{item.label}</span>
               ) : item.href ? (
-                <a className={`transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 ${tone === "light" ? "text-slate-600 hover:text-slate-950" : "text-white/55 hover:text-white"}`} href={item.href}>
+                <a className={`transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${tone === "light" ? "text-slate-600 hover:text-slate-950" : "text-white/55 hover:text-white"}`} href={item.href}>
                   {item.label}
                 </a>
               ) : (

@@ -63,6 +63,22 @@ test("JSON playground data is validated and generated usage falls back to safe d
   );
   assert.equal(parseJsonControlValue('[{"value":"same","label":"One"},{"value":"same","label":"Two"}]', "select-options"), null);
   assert.equal(parseJsonControlValue('[{"value":"ca","label":"Canada","disabled":"false"}]', "select-options"), null);
+  assert.deepEqual(
+    parseJsonControlValue('[{"id":"root","label":"Root","children":[{"id":"child","label":"Child"}]}]', "tree-items"),
+    [{ id: "root", label: "Root", children: [{ id: "child", label: "Child" }] }],
+  );
+  assert.equal(
+    parseJsonControlValue('[{"id":"same","label":"First"},{"id":"same","label":"Second"}]', "tree-items"),
+    null,
+  );
+  assert.deepEqual(
+    parseJsonControlValue('[{"id":"todo","title":"To do","cards":[{"id":"card","title":"Work"}]}]', "kanban-columns"),
+    [{ id: "todo", title: "To do", cards: [{ id: "card", title: "Work" }] }],
+  );
+  assert.equal(
+    parseJsonControlValue('[{"id":"todo","title":"To do","cards":[{"id":"same","title":"First"}]},{"id":"doing","title":"Doing","cards":[{"id":"same","title":"Second"}]}]', "kanban-columns"),
+    null,
+  );
   assert.equal(findNextEnabledOption([
     { value: "a", label: "A" },
     { value: "b", label: "B", disabled: true },
@@ -418,7 +434,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 53);
+  assert.equal(registry.items.length, 61);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -506,7 +522,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 53);
+  assert.equal(ids.length, 61);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },

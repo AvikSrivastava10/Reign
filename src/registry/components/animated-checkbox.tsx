@@ -47,7 +47,7 @@ export function AnimatedCheckbox({
       />
       <span
         aria-hidden="true"
-        className="grid size-5 shrink-0 place-items-center rounded-md border border-current/25 bg-current/[0.04] text-[#12200b] transition-[background-color,border-color,transform] duration-200 group-hover:border-current/45 peer-checked:scale-105 peer-checked:border-[#c6ff7a] peer-checked:bg-[#c6ff7a] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+        className="grid size-5 shrink-0 place-items-center rounded-md border border-current/25 bg-current/[0.04] text-[#07182e] transition-[background-color,border-color,transform] duration-200 group-hover:border-current/45 peer-checked:scale-105 peer-checked:border-[#60a5fa] peer-checked:bg-[#60a5fa] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
       >
         <svg
           className={`size-3.5 transition-[opacity,transform] duration-150 motion-reduce:transition-none ${isChecked ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}

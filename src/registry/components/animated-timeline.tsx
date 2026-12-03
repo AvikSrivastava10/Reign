@@ -27,8 +27,8 @@ const defaultItems: readonly AnimatedTimelineItem[] = [
 ];
 
 const statusStyles = {
-  completed: "border-[#c6ff7a] bg-[#c6ff7a] text-[#12200b]",
-  current: "border-[#c6ff7a] bg-slate-950 text-[#c6ff7a] ring-4 ring-[#c6ff7a]/15",
+  completed: "border-emerald-300 bg-emerald-300 text-slate-950",
+  current: "border-[#60a5fa] bg-slate-950 text-[#60a5fa] ring-4 ring-[#60a5fa]/15",
   upcoming: "border-white/20 bg-slate-950 text-slate-500",
 } as const;
 

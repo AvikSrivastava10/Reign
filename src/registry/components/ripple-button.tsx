@@ -71,9 +71,9 @@ export function RippleButton({
   return (
     <motion.button
       {...props}
-      className={`relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300 disabled:cursor-not-allowed disabled:opacity-50 ${sizeClasses} ${
+      className={`relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 ${sizeClasses} ${
         variant === "solid"
-          ? "bg-lime-300 text-slate-950 hover:bg-lime-200"
+          ? "bg-blue-300 text-slate-950 hover:bg-blue-200"
           : "border border-white/20 bg-white/5 text-white hover:bg-white/10"
       } ${className}`}
       disabled={disabled}

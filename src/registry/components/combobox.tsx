@@ -125,7 +125,7 @@ export function Combobox({
         aria-controls={open ? listboxId : undefined}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="h-12 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-500 focus:border-lime-300/70 focus:ring-4 focus:ring-lime-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none"
+        className="h-12 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-500 focus:border-blue-300/70 focus:ring-4 focus:ring-blue-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none"
         disabled={disabled}
         id={inputId}
         onBlur={handleBlur}
@@ -155,7 +155,7 @@ export function Combobox({
                     option.disabled
                       ? "cursor-not-allowed text-slate-600"
                       : index === activeIndex
-                        ? "cursor-pointer bg-lime-300/10 text-lime-100"
+                        ? "cursor-pointer bg-blue-300/10 text-blue-100"
                         : "cursor-pointer text-slate-200 hover:bg-white/[0.06]"
                   }`}
                   id={`${listboxId}-option-${index}`}

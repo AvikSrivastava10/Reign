@@ -32,9 +32,9 @@ export function ShimmerButton({
   return (
     <motion.button
       {...props}
-      className={`group/shimmer relative isolate inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`group/shimmer relative isolate inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 ${
         variant === "solid"
-          ? "bg-lime-300 text-slate-950 hover:bg-lime-200"
+          ? "bg-blue-300 text-slate-950 hover:bg-blue-200"
           : "border border-white/20 bg-white/5 text-white hover:bg-white/10"
       } ${className}`}
       disabled={disabled}

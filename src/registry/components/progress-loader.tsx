@@ -13,7 +13,7 @@ export interface ProgressLoaderProps extends HTMLAttributes<HTMLDivElement> {
 export function ProgressLoader({
   value,
   label = "Progress",
-  color = "#c6ff7a",
+  color = "#60a5fa",
   showValue = true,
   className = "",
   ...props

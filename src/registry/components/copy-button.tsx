@@ -103,7 +103,7 @@ export function CopyButton({
     <>
       <button
         {...buttonProps}
-        className={`inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-lime-300 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${className}`}
+        className={`inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${className}`}
         disabled={disabled}
         onClick={handleClick}
         type={buttonProps.type ?? "button"}

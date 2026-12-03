@@ -59,7 +59,7 @@ export const AnimatedInput = forwardRef<HTMLInputElement, AnimatedInputProps>(
       ? Boolean(error)
       : ariaInvalid === true || ariaInvalid === "true";
     const baseInputClassName = [
-      "h-12 w-full min-w-0 rounded-xl border bg-slate-950/70 px-4 text-sm text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-500 focus:border-lime-300/70 focus:bg-slate-950 focus:ring-4 focus:ring-lime-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none",
+      "h-12 w-full min-w-0 rounded-xl border bg-slate-950/70 px-4 text-sm text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-500 focus:border-blue-300/70 focus:bg-slate-950 focus:ring-4 focus:ring-blue-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none",
       leadingElement ? "pl-11" : "",
       trailingElement ? "pr-11" : "",
       invalid ? "border-rose-400/70 focus:border-rose-300 focus:ring-rose-300/10" : "border-white/10",
@@ -97,7 +97,7 @@ export const AnimatedInput = forwardRef<HTMLInputElement, AnimatedInputProps>(
           {labelMode === "floating" ? (
             <label
               className={[
-                "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 transition-[top,transform,font-size,color] duration-200 peer-focus:top-2.5 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-lime-200 peer-not-placeholder-shown:top-2.5 peer-not-placeholder-shown:translate-y-0 peer-not-placeholder-shown:text-xs motion-reduce:transition-none",
+                "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 transition-[top,transform,font-size,color] duration-200 peer-focus:top-2.5 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-blue-200 peer-not-placeholder-shown:top-2.5 peer-not-placeholder-shown:translate-y-0 peer-not-placeholder-shown:text-xs motion-reduce:transition-none",
                 leadingElement ? "left-11" : "",
                 labelClassName,
               ].filter(Boolean).join(" ")}

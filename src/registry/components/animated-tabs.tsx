@@ -81,7 +81,7 @@ export function AnimatedTabs({
             <button
               aria-controls={`${instanceId}-panel`}
               aria-selected={selected}
-              className={`relative isolate min-h-10 rounded-lg px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 ${
+              className={`relative isolate min-h-10 rounded-lg px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
                 selected ? "text-slate-950" : "text-slate-300 hover:text-white"
               } ${variant === "underline" ? "rounded-none" : ""}`}
               id={`${instanceId}-tab-${index}`}
@@ -94,7 +94,7 @@ export function AnimatedTabs({
               {selected && (
                 <motion.span
                   aria-hidden="true"
-                  className={`absolute inset-0 -z-10 ${variant === "pill" ? "rounded-lg bg-lime-300" : "top-auto h-0.5 bg-lime-300"}`}
+                  className={`absolute inset-0 -z-10 ${variant === "pill" ? "rounded-lg bg-blue-300" : "top-auto h-0.5 bg-blue-300"}`}
                   layoutId={`${instanceId}-indicator`}
                   transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 38 }}
                 />

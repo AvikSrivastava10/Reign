@@ -96,7 +96,7 @@ export function ImageComparisonSlider({
         aria-label={ariaLabel}
         aria-orientation={isVertical ? "vertical" : "horizontal"}
         aria-valuetext={`${Math.round(currentPosition)}% before image visible`}
-        className={`group absolute z-30 m-0 opacity-0 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#c6ff7a] ${
+        className={`group absolute z-30 m-0 opacity-0 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#60a5fa] ${
           isVertical ? "cursor-ns-resize" : "cursor-ew-resize"
         } ${
           isVertical ? "inset-y-0 left-1/2 h-full w-8 -translate-x-1/2" : "inset-x-0 top-1/2 h-8 w-full -translate-y-1/2"

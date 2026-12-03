@@ -184,7 +184,7 @@ export function CommandPalette({
       className={`inline-flex flex-col items-center gap-3 ${className}`}
     >
       <button
-        className="inline-flex min-h-12 items-center gap-4 rounded-full border border-white/15 bg-white/[0.045] px-5 text-sm font-medium text-white shadow-lg shadow-black/10 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] motion-reduce:transition-none"
+        className="inline-flex min-h-12 items-center gap-4 rounded-full border border-white/15 bg-white/[0.045] px-5 text-sm font-medium text-white shadow-lg shadow-black/10 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6] motion-reduce:transition-none"
         onClick={() => openPalette(trigger.current)}
         ref={trigger}
         type="button"
@@ -255,7 +255,7 @@ export function CommandPalette({
                   />
                   <button
                     aria-label="Close command palette"
-                    className="rounded-md border border-white/10 px-2 py-1 font-mono text-[10px] text-white/45 hover:text-white focus-visible:outline-2 focus-visible:outline-[#b5f36d]"
+                    className="rounded-md border border-white/10 px-2 py-1 font-mono text-[10px] text-white/45 hover:text-white focus-visible:outline-2 focus-visible:outline-[#3b82f6]"
                     data-palette-focusable
                     onClick={() => closePalette(true)}
                     type="button"

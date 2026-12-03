@@ -156,7 +156,7 @@ export function AnimatedModal({
               </div>
               <button
                 aria-label={closeLabel}
-                className="inline-flex min-h-9 shrink-0 items-center rounded-lg border border-white/10 px-3 text-xs text-white/65 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300"
+                className="inline-flex min-h-9 shrink-0 items-center rounded-lg border border-white/10 px-3 text-xs text-white/65 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                 onClick={() => setOpen(false)}
                 type="button"
               >
@@ -176,7 +176,7 @@ export function AnimatedModal({
         aria-controls={isOpen ? `${instanceId}-dialog` : undefined}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-lime-300"
+        className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-300"
         onClick={() => setOpen(true)}
         type="button"
       >

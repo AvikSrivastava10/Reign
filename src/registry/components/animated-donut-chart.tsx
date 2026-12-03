@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { useId, useSyncExternalStore } from "react";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const palette = ["#c6ff7a", "#7de3ff", "#c29bff", "#ff9f87", "#ffd36e", "#86efac"];
+const palette = ["#60a5fa", "#7de3ff", "#c29bff", "#ff9f87", "#ffd36e", "#86efac"];
 
 function subscribeToReducedMotion(onChange: () => void) {
   const query = window.matchMedia(reducedMotionQuery);

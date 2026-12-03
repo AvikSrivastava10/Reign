@@ -70,7 +70,7 @@ export function AnimatedAccordion({
               <button
                 aria-controls={panelId}
                 aria-expanded={open}
-                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-lime-300 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={item.disabled}
                 id={triggerId}
                 onClick={() => toggleItem(item.id)}
@@ -80,7 +80,7 @@ export function AnimatedAccordion({
                 <motion.span
                   aria-hidden="true"
                   animate={{ rotate: open ? 225 : 45 }}
-                  className="h-2 w-2 shrink-0 border-b border-r border-lime-300"
+                  className="h-2 w-2 shrink-0 border-b border-r border-blue-300"
                   transition={{ duration: reduceMotion ? 0 : 0.18 }}
                 />
               </button>

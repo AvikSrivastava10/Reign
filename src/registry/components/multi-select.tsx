@@ -133,21 +133,21 @@ export function MultiSelect({
       <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor={inputId}>
         {label}
       </label>
-      <div className={`flex min-h-12 flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-slate-950/70 px-2.5 py-2 transition-[border-color,box-shadow] duration-200 focus-within:border-lime-300/70 focus-within:ring-4 focus-within:ring-lime-300/10 motion-reduce:transition-none ${disabled ? "opacity-55" : ""}`}>
+      <div className={`flex min-h-12 flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-slate-950/70 px-2.5 py-2 transition-[border-color,box-shadow] duration-200 focus-within:border-blue-300/70 focus-within:ring-4 focus-within:ring-blue-300/10 motion-reduce:transition-none ${disabled ? "opacity-55" : ""}`}>
         {selectedValues.length > 0 ? (
           <div aria-label={`Selected ${label.toLocaleLowerCase()}`} className="flex flex-wrap gap-1.5" role="list">
             {selectedValues.map((selectedValue) => {
               const option = options.find((candidate) => candidate.value === selectedValue);
               return (
                 <span
-                  className="inline-flex items-center gap-1 rounded-lg border border-lime-300/15 bg-lime-300/[0.08] py-1 pl-2.5 pr-1 text-xs text-lime-100"
+                  className="inline-flex items-center gap-1 rounded-lg border border-blue-300/15 bg-blue-300/[0.08] py-1 pl-2.5 pr-1 text-xs text-blue-100"
                   key={selectedValue}
                   role="listitem"
                 >
                   {option?.label ?? selectedValue}
                   <button
                     aria-label={`Remove ${option?.label ?? selectedValue}`}
-                    className="grid size-5 place-items-center rounded text-lime-100/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-lime-300 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+                    className="grid size-5 place-items-center rounded text-blue-100/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
                     disabled={disabled || option?.disabled}
                     onClick={() => removeOption(selectedValue)}
                     type="button"
@@ -205,7 +205,7 @@ export function MultiSelect({
                       optionDisabled
                         ? "cursor-not-allowed text-slate-600"
                         : index === activeIndex
-                          ? "cursor-pointer bg-lime-300/10 text-lime-100"
+                          ? "cursor-pointer bg-blue-300/10 text-blue-100"
                           : "cursor-pointer text-slate-200 hover:bg-white/[0.06]"
                     }`}
                     id={`${listboxId}-option-${index}`}
@@ -217,7 +217,7 @@ export function MultiSelect({
                     role="option"
                   >
                     <span>{option.label}</span>
-                    {isSelected ? <span aria-hidden="true" className="text-lime-300">✓</span> : null}
+                    {isSelected ? <span aria-hidden="true" className="text-blue-300">✓</span> : null}
                   </div>
                 );
               })}

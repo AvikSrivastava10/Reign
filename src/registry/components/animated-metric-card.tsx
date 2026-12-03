@@ -111,7 +111,7 @@ export function AnimatedMetricCard({
           <p className="text-sm font-medium text-slate-400">{title}</p>
           {description && <p className="mt-1 text-xs text-slate-500">{description}</p>}
         </div>
-        {icon && <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-lime-200">{icon}</span>}
+        {icon && <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-blue-200">{icon}</span>}
       </div>
       <div className="mt-7 flex flex-wrap items-baseline gap-1 text-4xl font-semibold tracking-tight tabular-nums">
         <span aria-hidden="true">

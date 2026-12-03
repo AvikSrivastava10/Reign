@@ -97,7 +97,7 @@ export function OtpInput({
             aria-invalid={Boolean(error) || undefined}
             aria-label={`${label}, character ${index + 1} of ${safeLength}`}
             autoComplete={index === 0 ? "one-time-code" : "off"}
-            className={`size-12 rounded-xl border bg-slate-950/70 text-center font-mono text-lg font-semibold text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-lime-300/70 focus:bg-slate-950 focus:ring-4 focus:ring-lime-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none ${
+            className={`size-12 rounded-xl border bg-slate-950/70 text-center font-mono text-lg font-semibold text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-blue-300/70 focus:bg-slate-950 focus:ring-4 focus:ring-blue-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none ${
               error ? "border-rose-400/70" : "border-white/10"
             }`}
             inputMode={pattern === "numeric" ? "numeric" : "text"}

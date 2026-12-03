@@ -47,7 +47,7 @@ function isPoint(point: unknown): point is AnimatedBarChartPoint {
 export function AnimatedBarChart({
   data,
   orientation = "vertical",
-  color = "#c6ff7a",
+  color = "#60a5fa",
   duration = 0.7,
   maxValue,
   showGrid = true,

@@ -13,7 +13,7 @@ export interface GlowCardProps extends HTMLAttributes<HTMLDivElement> {
 export function GlowCard({
   children,
   className = "",
-  glowColor = "#c6ff7a",
+  glowColor = "#60a5fa",
   glowIntensity = 0.75,
   radius = 22,
   style,

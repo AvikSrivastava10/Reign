@@ -126,7 +126,7 @@ export function FloatingActionMenu({
               <motion.button
                 key={item.id}
                 aria-label={showLabels ? undefined : item.label}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-slate-900 px-4 text-sm font-medium text-white shadow-xl transition-colors hover:border-[#c6ff7a]/50 hover:text-[#c6ff7a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff7a] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-slate-900 px-4 text-sm font-medium text-white shadow-xl transition-colors hover:border-[#60a5fa]/50 hover:text-[#60a5fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${
                   showLabels ? "" : "size-11 justify-center px-0"
                 }`}
                 disabled={item.disabled}
@@ -158,7 +158,7 @@ export function FloatingActionMenu({
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={open ? `Close ${label}` : label}
-        className="inline-flex size-14 items-center justify-center rounded-full bg-[#c6ff7a] text-2xl font-light text-[#12200b] shadow-[0_12px_35px_rgba(0,0,0,.32)] transition-colors hover:bg-[#d4ff9b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+        className="inline-flex size-14 items-center justify-center rounded-full bg-[#60a5fa] text-2xl font-light text-[#07182e] shadow-[0_12px_35px_rgba(0,0,0,.32)] transition-colors hover:bg-[#93c5fd] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
         onClick={() => setOpen((current) => !current)}
         type="button"
         whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}

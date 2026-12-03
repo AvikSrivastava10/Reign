@@ -262,7 +262,7 @@
       "playground": {
         "controls": [
           { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Light finds its edge.", "maxLength": 80 },
-          { "name": "glowColor", "label": "Glow color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "glowColor", "label": "Glow color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "glowIntensity", "label": "Glow intensity", "type": "slider", "defaultValue": 0.75, "min": 0, "max": 1, "step": 0.05 },
           { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 22, "min": 0, "max": 48, "step": 1 }
         ]
@@ -295,7 +295,7 @@
         {
           "name": "glowColor",
           "type": "string",
-          "default": "\"#c6ff7a\"",
+          "default": "\"#60a5fa\"",
           "description": "CSS color used by the radial hover glow."
         },
         {
@@ -580,7 +580,7 @@
       "playground": {
         "controls": [
           { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Follow the light." },
-          { "name": "spotlightColor", "label": "Spotlight color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "spotlightColor", "label": "Spotlight color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "intensity", "label": "Intensity", "type": "slider", "defaultValue": 0.35, "min": 0, "max": 1, "step": 0.05 },
           { "name": "spotlightSize", "label": "Spotlight radius", "type": "slider", "defaultValue": 240, "min": 40, "max": 480, "step": 10 },
           { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 20, "min": 0, "max": 48, "step": 1 }
@@ -605,7 +605,7 @@
       "accessibility": "The pointer-following spotlight is decorative and hidden from assistive technology; content remains in normal document flow, reduced motion disables pointer tracking, and touch pointers use a static card.",
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Card content." },
-        { "name": "spotlightColor", "type": "string", "default": "\"#c6ff7a\"", "description": "CSS color used by the radial spotlight." },
+        { "name": "spotlightColor", "type": "string", "default": "\"#60a5fa\"", "description": "CSS color used by the radial spotlight." },
         { "name": "intensity", "type": "number", "default": "0.35", "description": "Maximum opacity of the spotlight, clamped from 0 to 1." },
         { "name": "spotlightSize", "type": "number", "default": "240", "description": "Radial spotlight radius in pixels, with a 40px minimum." },
         { "name": "radius", "type": "number", "default": "20", "description": "Outer corner radius in pixels, clamped from 0 to 96." },
@@ -804,7 +804,7 @@
         "controls": [
           { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
           { "name": "label", "label": "Label", "type": "text", "defaultValue": "Progress" },
-          { "name": "color", "label": "Fill color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "color", "label": "Fill color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "showValue", "label": "Show percentage", "type": "toggle", "defaultValue": true }
         ]
       },
@@ -828,7 +828,7 @@
       "props": [
         { "name": "value", "type": "number", "description": "Progress value, clamped from 0 to 100." },
         { "name": "label", "type": "string", "default": "\"Progress\"", "description": "Accessible name and visible label." },
-        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "CSS fill color." },
+        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "CSS fill color." },
         { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to show the visible percentage." },
         { "name": "className", "type": "string", "description": "Additional classes on the root container." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
@@ -1482,7 +1482,7 @@
           { "name": "label", "label": "Label", "type": "text", "defaultValue": "Intensity", "maxLength": 32 },
           { "name": "defaultValue", "label": "Initial value", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
           { "name": "max", "label": "Maximum", "type": "number", "defaultValue": 100, "min": 100, "max": 200, "step": 10 },
-          { "name": "accentColor", "label": "Accent color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "accentColor", "label": "Accent color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "showValue", "label": "Show value", "type": "toggle", "defaultValue": true },
           { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
         ]
@@ -1512,7 +1512,7 @@
         { "name": "value", "type": "number", "description": "Controlled current value." },
         { "name": "defaultValue", "type": "number", "default": "50", "description": "Initial value when used uncontrolled." },
         { "name": "onValueChange", "type": "(value: number) => void", "description": "Called with the numeric value after user interaction." },
-        { "name": "accentColor", "type": "string", "default": "\"#c6ff7a\"", "description": "Track fill and thumb accent color." },
+        { "name": "accentColor", "type": "string", "default": "\"#60a5fa\"", "description": "Track fill and thumb accent color." },
         { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to display the current numeric value." },
         { "name": "disabled", "type": "boolean", "default": "false", "description": "Disables interaction and form submission." },
         { "name": "className", "type": "string", "description": "Additional Tailwind classes for the slider container." },
@@ -1629,7 +1629,7 @@
           { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
           { "name": "size", "label": "Size", "type": "slider", "defaultValue": 88, "min": 48, "max": 160, "step": 8 },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 7, "min": 1, "max": 15, "step": 1 },
-          { "name": "color", "label": "Progress color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "color", "label": "Progress color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Progress", "maxLength": 36 },
           { "name": "showValue", "label": "Show percentage", "type": "toggle", "defaultValue": true },
           { "name": "indeterminate", "label": "Indeterminate mode", "type": "toggle", "defaultValue": false },
@@ -1648,7 +1648,7 @@
         { "name": "value", "type": "number", "default": "64", "description": "Determinate progress from 0 to 100." },
         { "name": "size", "type": "number", "default": "88", "description": "Rendered ring size in pixels, clamped from 32 to 240." },
         { "name": "strokeWidth", "type": "number", "default": "7", "description": "Ring stroke width in pixels." },
-        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "Progress stroke color." },
+        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Progress stroke color." },
         { "name": "trackColor", "type": "string", "default": "\"rgba(255,255,255,0.12)\"", "description": "Background track color." },
         { "name": "valueColor", "type": "string", "default": "\"#ffffff\"", "description": "Center percentage text color." },
         { "name": "label", "type": "string", "default": "\"Progress\"", "description": "Accessible progressbar label." },
@@ -1709,7 +1709,7 @@
       "playground": {
         "controls": [
           { "name": "children", "label": "Text", "type": "text", "defaultValue": "Color in motion.", "maxLength": 72 },
-          { "name": "fromColor", "label": "First color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "fromColor", "label": "First color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "toColor", "label": "Second color", "type": "color", "defaultValue": "#7de3ff" },
           { "name": "direction", "label": "Direction", "type": "segmented", "defaultValue": "horizontal", "options": [
             { "label": "Horizontal", "value": "horizontal" },
@@ -1730,7 +1730,7 @@
       "accessibility": "Keeps its text in the accessibility tree and renders a static gradient when animation is disabled or reduced motion is preferred.",
       "props": [
         { "name": "children", "type": "ReactNode", "description": "Text or inline content displayed with the gradient." },
-        { "name": "fromColor", "type": "string", "default": "\"#c6ff7a\"", "description": "Starting gradient color." },
+        { "name": "fromColor", "type": "string", "default": "\"#60a5fa\"", "description": "Starting gradient color." },
         { "name": "toColor", "type": "string", "default": "\"#7de3ff\"", "description": "Ending gradient color." },
         { "name": "direction", "type": "\"horizontal\" | \"vertical\" | \"diagonal\"", "default": "\"horizontal\"", "description": "Gradient angle." },
         { "name": "speed", "type": "number", "default": "4", "description": "Animation cycle in seconds, clamped from 1 to 30." },
@@ -1886,7 +1886,7 @@
             { "label": "Vertical", "value": "vertical" },
             { "label": "Horizontal", "value": "horizontal" }
           ] },
-          { "name": "color", "label": "Bar color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "color", "label": "Bar color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "maxValue", "label": "Axis maximum", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
           { "name": "showGrid", "label": "Show grid", "type": "toggle", "defaultValue": true },
           { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": false },
@@ -1906,7 +1906,7 @@
       "props": [
         { "name": "data", "type": "readonly AnimatedBarChartPoint[]", "description": "Data points with string labels and finite numeric values; at most 24 points are rendered." },
         { "name": "orientation", "type": "\"vertical\" | \"horizontal\"", "default": "\"vertical\"", "description": "Bar direction." },
-        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "Bar fill color." },
+        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Bar fill color." },
         { "name": "duration", "type": "number", "default": "0.7", "description": "Entrance animation duration in seconds." },
         { "name": "maxValue", "type": "number", "description": "Optional positive axis maximum; data outside the domain expands it automatically." },
         { "name": "showGrid / showValues", "type": "boolean", "description": "Toggles grid guides and numeric labels." },
@@ -1934,7 +1934,7 @@
             { "label": "Negative", "value": "negative" },
             { "label": "Neutral", "value": "neutral" }
           ] },
-          { "name": "positiveColor", "label": "Positive color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "positiveColor", "label": "Positive color", "type": "color", "defaultValue": "#86efac" },
           { "name": "negativeColor", "label": "Negative color", "type": "color", "defaultValue": "#ff8c8c" },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 2.5, "min": 1, "max": 6, "step": 0.5 },
           { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
@@ -1954,7 +1954,7 @@
       "props": [
         { "name": "data", "type": "readonly number[]", "description": "Finite numeric values, up to 100 points." },
         { "name": "color", "type": "string", "description": "Optional explicit line color; when omitted, trend colors are used." },
-        { "name": "positiveColor / negativeColor / neutralColor", "type": "string", "default": "\"#c6ff7a\" / \"#ff8c8c\" / \"#94a3b8\"", "description": "Line color for inferred or selected trend direction." },
+        { "name": "positiveColor / negativeColor / neutralColor", "type": "string", "default": "\"#86efac\" / \"#ff8c8c\" / \"#94a3b8\"", "description": "Line color for inferred or selected trend direction." },
         { "name": "trend", "type": "\"auto\" | \"positive\" | \"negative\" | \"neutral\"", "default": "\"auto\"", "description": "Selects the positive or negative color, with automatic direction inferred from endpoints." },
         { "name": "strokeWidth / duration", "type": "number", "default": "2.5 / 0.9", "description": "Line width and draw duration in seconds." },
         { "name": "area / showEndpoint / showMinMax", "type": "boolean", "description": "Toggles the area fill and endpoint or extrema markers." },
@@ -1974,7 +1974,7 @@
       "preview": { "component": "circular-statistics", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
-          { "name": "data", "label": "Statistics (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Focus\", \"value\": 74, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Energy\", \"value\": 58, \"color\": \"#7de3ff\" },\n  { \"label\": \"Balance\", \"value\": 86, \"color\": \"#c29bff\" }\n]", "description": "Use up to three { label, value, color? } entries.", "maxLength": 700 },
+          { "name": "data", "label": "Statistics (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Focus\", \"value\": 74, \"color\": \"#60a5fa\" },\n  { \"label\": \"Energy\", \"value\": 58, \"color\": \"#7de3ff\" },\n  { \"label\": \"Balance\", \"value\": 86, \"color\": \"#c29bff\" }\n]", "description": "Use up to three { label, value, color? } entries.", "maxLength": 700 },
           { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Weekly statistics", "maxLength": 48 },
           { "name": "centerLabel", "label": "Center label", "type": "text", "defaultValue": "Weekly", "maxLength": 14 },
           { "name": "maxValue", "label": "Maximum value", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
@@ -2020,7 +2020,7 @@
         "controls": [
           { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Jan\", \"value\": 24 },\n  { \"label\": \"Feb\", \"value\": 38 },\n  { \"label\": \"Mar\", \"value\": 31 },\n  { \"label\": \"Apr\", \"value\": 57 },\n  { \"label\": \"May\", \"value\": 49 },\n  { \"label\": \"Jun\", \"value\": 72 },\n  { \"label\": \"Jul\", \"value\": 66 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 800 },
           { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Monthly activity", "maxLength": 48 },
-          { "name": "color", "label": "Line color", "type": "color", "defaultValue": "#c6ff7a" },
+          { "name": "color", "label": "Line color", "type": "color", "defaultValue": "#60a5fa" },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 3, "min": 1, "max": 6, "step": 0.5 },
           { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
           { "name": "showGrid", "label": "Show grid", "type": "toggle", "defaultValue": true },
@@ -2038,7 +2038,7 @@
       "accessibility": "Includes an accessible SVG title and a screen-reader-only text summary of all plotted values. Draw and point animations respect reduced-motion preferences.",
       "props": [
         { "name": "data", "type": "readonly AnimatedLineChartPoint[]", "description": "Ordered points with labels and finite values; up to 40 are rendered." },
-        { "name": "color", "type": "string", "default": "\"#c6ff7a\"", "description": "Line and point color." },
+        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Line and point color." },
         { "name": "duration", "type": "number", "default": "0.9", "description": "Line draw duration in seconds." },
         { "name": "showGrid / showArea / showPoints", "type": "boolean", "description": "Toggles grid guides, area fill, and point markers." },
         { "name": "strokeWidth", "type": "number", "default": "3", "description": "Line stroke width." },
@@ -2058,7 +2058,7 @@
       "preview": { "component": "comparison-progress-bar", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
-          { "name": "items", "label": "Comparisons (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Design\", \"value\": 82, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Engineering\", \"value\": 67, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 91, \"color\": \"#c29bff\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 700 },
+          { "name": "items", "label": "Comparisons (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Design\", \"value\": 82, \"color\": \"#60a5fa\" },\n  { \"label\": \"Engineering\", \"value\": 67, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 91, \"color\": \"#c29bff\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 700 },
           { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Project completion", "maxLength": 48 },
           { "name": "maxValue", "label": "Maximum value", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
           { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": true },
@@ -2094,7 +2094,7 @@
       "preview": { "component": "animated-donut-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
-          { "name": "data", "label": "Segments (JSON)", "type": "json", "format": "segments", "defaultValue": "[\n  { \"label\": \"Product\", \"value\": 42, \"color\": \"#c6ff7a\" },\n  { \"label\": \"Services\", \"value\": 28, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 18, \"color\": \"#c29bff\" },\n  { \"label\": \"Other\", \"value\": 12, \"color\": \"#ff9f87\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 800 },
+          { "name": "data", "label": "Segments (JSON)", "type": "json", "format": "segments", "defaultValue": "[\n  { \"label\": \"Product\", \"value\": 42, \"color\": \"#60a5fa\" },\n  { \"label\": \"Services\", \"value\": 28, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 18, \"color\": \"#c29bff\" },\n  { \"label\": \"Other\", \"value\": 12, \"color\": \"#ff9f87\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 800 },
           { "name": "centerLabel", "label": "Center label", "type": "text", "defaultValue": "Share", "maxLength": 14 },
           { "name": "size", "label": "Size", "type": "slider", "defaultValue": 180, "min": 120, "max": 260, "step": 10 },
           { "name": "thickness", "label": "Ring thickness", "type": "slider", "defaultValue": 22, "min": 8, "max": 50, "step": 2 },
@@ -2724,6 +2724,301 @@
         { "name": "showPasswordLabel / hidePasswordLabel", "type": "string", "default": "\"Show password\" / \"Hide password\"", "description": "Accessible names for the visibility toggle." },
         { "name": "showStrength / strength / strengthLabel", "type": "boolean / number / string", "description": "Optionally shows an externally computed 0–100 strength level and its label; no password policy is imposed." },
         { "name": "…AnimatedInput props", "type": "PasswordInputProps", "description": "Label, placeholder, validation feedback, disabled state, and native input attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "data-table",
+      "name": "Data Table",
+      "type": "registry:component",
+      "description": "A searchable, sortable, paginated data table with optional row selection and custom cell rendering.",
+      "category": "Data",
+      "tags": ["table", "data", "sorting", "search", "pagination"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "data-table", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "searchQuery", "label": "Search", "type": "text", "defaultValue": "", "maxLength": 48 },
+          { "name": "page", "label": "Page", "type": "slider", "defaultValue": 1, "min": 1, "max": 2, "step": 1 },
+          { "name": "selectedRowIds", "label": "Selected rows", "type": "json", "format": "strings", "defaultValue": "[]" },
+          { "name": "searchable", "label": "Show search", "type": "toggle", "defaultValue": true },
+          { "name": "selectable", "label": "Allow selection", "type": "toggle", "defaultValue": true },
+          { "name": "loading", "label": "Loading state", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/data-table" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/data-table.tsx", "target": "components/ui/data-table.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "DataTable",
+        "importPath": "@/components/ui/data-table",
+        "exampleProps": {
+          "ariaLabel": "Team members",
+          "columns": [
+            { "key": "name", "header": "Name" },
+            { "key": "role", "header": "Role" },
+            { "key": "status", "header": "Status" }
+          ],
+          "rows": [
+            { "id": "alex", "name": "Alex Morgan", "role": "Designer", "status": "Active" },
+            { "id": "casey", "name": "Casey Chen", "role": "Engineer", "status": "Active" },
+            { "id": "jordan", "name": "Jordan Lee", "role": "Product", "status": "Away" },
+            { "id": "taylor", "name": "Taylor Reed", "role": "Research", "status": "Active" },
+            { "id": "sam", "name": "Sam Rivera", "role": "Engineer", "status": "Away" },
+            { "id": "morgan", "name": "Morgan Park", "role": "Designer", "status": "Active" }
+          ],
+          "pageSize": 3
+        }
+      },
+      "accessibility": "Uses native table semantics, labeled search and selection controls, keyboard-operable sort and pagination buttons, and reduced-motion-aware row transitions.",
+      "props": [
+        { "name": "columns", "type": "readonly DataTableColumn<T>[]", "description": "Column keys, visible headers, optional sorting, and optional custom cell renderers." },
+        { "name": "rows", "type": "readonly T[]", "description": "Rows to filter, sort, select, and display." },
+        { "name": "pageSize / page", "type": "number", "default": "8 / 1", "description": "Rows per page and the current page; page can be controlled." },
+        { "name": "searchQuery / onSearchQueryChange", "type": "string / callback", "description": "Optional controlled search value and change callback." },
+        { "name": "selectable / selectedRowIds / onSelectionChange", "type": "boolean / string[] / callback", "description": "Optional controlled row selection." },
+        { "name": "loading / emptyMessage", "type": "boolean / string", "default": "false / No results found.", "description": "Loading and empty-result states." },
+        { "name": "getRowId", "type": "(row: T, index: number) => string", "description": "Returns a stable unique identifier for row selection." }
+      ]
+    },
+    {
+      "id": "file-upload-dropzone",
+      "name": "File Upload Dropzone",
+      "type": "registry:component",
+      "description": "An accessible drag-and-drop file picker with type and size validation, removable selections, and optional upload progress.",
+      "category": "Forms",
+      "tags": ["file", "upload", "dropzone", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "file-upload-dropzone", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "accept", "label": "Accepted file types", "type": "text", "defaultValue": ".png,.jpg,.pdf", "maxLength": 96 },
+          { "name": "multiple", "label": "Allow multiple files", "type": "toggle", "defaultValue": true },
+          { "name": "maxSize", "label": "Maximum size (bytes)", "type": "slider", "defaultValue": 5000000, "min": 1000000, "max": 10000000, "step": 1000000 },
+          { "name": "uploading", "label": "Show upload progress", "type": "toggle", "defaultValue": true },
+          { "name": "uploadProgress", "label": "Progress", "type": "slider", "defaultValue": 42, "min": 0, "max": 100, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/file-upload-dropzone" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/file-upload-dropzone.tsx", "target": "components/ui/file-upload-dropzone.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "FileUploadDropzone", "importPath": "@/components/ui/file-upload-dropzone" },
+      "accessibility": "Provides a native keyboard-operable file picker, labeled selected-file removals, announced validation errors, and progressbar semantics. File selection never claims to upload files by itself.",
+      "props": [
+        { "name": "accept", "type": "string", "description": "Comma-separated file extensions, MIME types, or MIME wildcards." },
+        { "name": "multiple / maxFiles / maxSize", "type": "boolean / number / number", "default": "true / limited by mode / 10485760", "description": "Selection count and per-file size constraints." },
+        { "name": "files / onFilesChange", "type": "readonly File[] / callback", "description": "Optional controlled selection and change callback." },
+        { "name": "uploading / uploadProgress", "type": "boolean / number", "description": "Displays caller-supplied progress from zero to one hundred; no upload transport is included." },
+        { "name": "disabled / ariaLabel / className", "type": "boolean / string / string", "description": "Disables selection or customizes the accessible label and styling." }
+      ]
+    },
+    {
+      "id": "drag-and-drop-list",
+      "name": "Drag-and-Drop List",
+      "type": "registry:component",
+      "description": "A motion-enhanced sortable list with native drag-and-drop, keyboard shortcuts, and touch-friendly move controls.",
+      "category": "Layout",
+      "tags": ["list", "reorder", "drag-and-drop", "layout"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "drag-and-drop-list", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "items", "label": "List items", "type": "json", "format": "list-items", "defaultValue": "[{\"id\":\"tokens\",\"label\":\"Define design tokens\"},{\"id\":\"components\",\"label\":\"Build reusable components\"},{\"id\":\"docs\",\"label\":\"Publish the documentation\"}]" }
+        ]
+      },
+      "documentation": { "route": "/components/drag-and-drop-list" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/drag-and-drop-list.tsx", "target": "components/ui/drag-and-drop-list.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "DragAndDropList", "importPath": "@/components/ui/drag-and-drop-list" },
+      "accessibility": "Uses a labeled ordered list, keyboard-operable move buttons, Alt+Arrow shortcuts on the drag handle, and reduced-motion-aware reorder transitions.",
+      "props": [
+        { "name": "items", "type": "readonly ReorderableListItem[]", "description": "Ordered items with unique IDs and visible labels." },
+        { "name": "onItemsChange", "type": "(items: ReorderableListItem[]) => void", "description": "Receives the reordered array; update controlled items in the parent." },
+        { "name": "ariaLabel / className", "type": "string", "default": "Reorderable list / empty", "description": "Accessible list name and optional styling." }
+      ]
+    },
+    {
+      "id": "kanban-board",
+      "name": "Kanban Board",
+      "type": "registry:component",
+      "description": "A responsive task board with draggable cards, cross-column movement, and accessible add, remove, and reorder actions.",
+      "category": "Data",
+      "tags": ["kanban", "board", "tasks", "drag-and-drop"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "kanban-board", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "columns", "label": "Board columns", "type": "json", "format": "kanban-columns", "defaultValue": "[{\"id\":\"todo\",\"title\":\"To do\",\"cards\":[{\"id\":\"brief\",\"title\":\"Write project brief\",\"description\":\"Align on scope and goals.\"},{\"id\":\"research\",\"title\":\"Review references\"}]},{\"id\":\"doing\",\"title\":\"In progress\",\"cards\":[{\"id\":\"prototype\",\"title\":\"Build first prototype\"}]},{\"id\":\"done\",\"title\":\"Done\",\"cards\":[{\"id\":\"kickoff\",\"title\":\"Kickoff meeting\"}]}]" }
+        ]
+      },
+      "documentation": { "route": "/components/kanban-board" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/kanban-board.tsx", "target": "components/ui/kanban-board.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "KanbanBoard", "importPath": "@/components/ui/kanban-board" },
+      "accessibility": "Provides labeled board columns and cards with keyboard-operable move and remove buttons alongside pointer dragging. Reduced-motion preferences disable layout transitions.",
+      "props": [
+        { "name": "columns", "type": "readonly KanbanColumn[]", "description": "Columns with unique IDs, titles, and ordered cards." },
+        { "name": "onColumnsChange", "type": "(columns: KanbanColumn[]) => void", "description": "Receives the next board state for controlled updates." },
+        { "name": "onAddCard / onCardRemove", "type": "callbacks", "description": "Optional callbacks for adding to a column and removing a card." },
+        { "name": "ariaLabel / className", "type": "string", "default": "Kanban board / empty", "description": "Accessible region name and optional styling." }
+      ]
+    },
+    {
+      "id": "tree-view",
+      "name": "Tree View",
+      "type": "registry:component",
+      "description": "A nested, selectable tree with animated expansion, single or multiple selection, and complete arrow-key navigation.",
+      "category": "Navigation",
+      "tags": ["tree", "navigation", "files", "hierarchy"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "tree-view", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "items", "label": "Tree items", "type": "json", "format": "tree-items", "defaultValue": "[{\"id\":\"src\",\"label\":\"src\",\"children\":[{\"id\":\"app\",\"label\":\"app\",\"children\":[{\"id\":\"page\",\"label\":\"page.tsx\"},{\"id\":\"styles\",\"label\":\"globals.css\"}]},{\"id\":\"components\",\"label\":\"components\",\"children\":[{\"id\":\"button\",\"label\":\"button.tsx\"},{\"id\":\"card\",\"label\":\"card.tsx\"}]}]},{\"id\":\"package\",\"label\":\"package.json\"}]" },
+          { "name": "expandedIds", "label": "Expanded item IDs", "type": "json", "format": "strings", "defaultValue": "[\"src\",\"components\"]" },
+          { "name": "selectedIds", "label": "Selected item IDs", "type": "json", "format": "strings", "defaultValue": "[\"page\"]" },
+          { "name": "selectionMode", "label": "Selection mode", "type": "segmented", "defaultValue": "single", "options": [{ "label": "Single", "value": "single" }, { "label": "Multiple", "value": "multiple" }] }
+        ]
+      },
+      "documentation": { "route": "/components/tree-view" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/tree-view.tsx", "target": "components/ui/tree-view.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "TreeView", "importPath": "@/components/ui/tree-view" },
+      "accessibility": "Uses tree, treeitem, and group semantics with roving focus, arrow/Home/End navigation, Enter/Space selection, and aria-expanded/aria-selected states.",
+      "props": [
+        { "name": "items", "type": "readonly TreeViewItem[]", "description": "Nested items with unique IDs, labels, optional disabled state, icons, and children." },
+        { "name": "expandedIds / selectedIds", "type": "readonly string[]", "description": "Optional controlled expansion and selection state." },
+        { "name": "selectionMode", "type": "\"single\" | \"multiple\"", "default": "\"single\"", "description": "Controls whether one or multiple items can be selected." },
+        { "name": "onExpandedChange / onSelectionChange", "type": "callbacks", "description": "Receives controlled state changes." },
+        { "name": "defaultExpandedIds / defaultSelectedIds / ariaLabel", "type": "string[] / string[] / string", "description": "Initial state and accessible tree name." }
+      ]
+    },
+    {
+      "id": "date-picker",
+      "name": "Date Picker",
+      "type": "registry:component",
+      "description": "A keyboard-navigable calendar date picker with localized labels, date bounds, and disabled-day support.",
+      "category": "Forms",
+      "tags": ["date", "calendar", "picker", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "date-picker", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "value", "label": "Selected date (YYYY-MM-DD)", "type": "text", "defaultValue": "2026-03-15", "maxLength": 10 },
+          { "name": "locale", "label": "Locale", "type": "select", "defaultValue": "en-US", "options": [{ "label": "English (US)", "value": "en-US" }, { "label": "English (UK)", "value": "en-GB" }, { "label": "French", "value": "fr-FR" }] }
+        ]
+      },
+      "documentation": { "route": "/components/date-picker" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/date-picker.tsx", "target": "components/ui/date-picker.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "DatePicker", "importPath": "@/components/ui/date-picker", "exampleProps": { "ariaLabel": "Project deadline" } },
+      "accessibility": "Exposes a calendar grid with labeled weekdays and dates, selected/current date states, keyboard day/week/month navigation, and reduced-motion-aware transitions.",
+      "props": [
+        { "name": "value / defaultValue", "type": "string | null / string", "description": "Selected date as an ISO calendar date (YYYY-MM-DD), controlled or initially uncontrolled." },
+        { "name": "minDate / maxDate", "type": "string", "description": "Optional inclusive ISO date bounds." },
+        { "name": "disabledDates", "type": "readonly string[]", "description": "Specific ISO dates that cannot be selected." },
+        { "name": "locale", "type": "string", "default": "browser locale", "description": "Locale for month and accessible date labels." },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": "Called when an enabled date is selected." }
+      ]
+    },
+    {
+      "id": "animated-stepper",
+      "name": "Animated Stepper",
+      "type": "registry:component",
+      "description": "A navigable multi-step progress indicator with animated completion, vertical or horizontal layouts, and synchronous step validation.",
+      "category": "Navigation",
+      "tags": ["stepper", "progress", "workflow", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-stepper", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "currentStep", "label": "Current step", "type": "slider", "defaultValue": 1, "min": 0, "max": 3, "step": 1 },
+          { "name": "orientation", "label": "Orientation", "type": "segmented", "defaultValue": "horizontal", "options": [{ "label": "Horizontal", "value": "horizontal" }, { "label": "Vertical", "value": "vertical" }] },
+          { "name": "allowStepClick", "label": "Allow step navigation", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/animated-stepper" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-stepper.tsx", "target": "components/ui/animated-stepper.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedStepper",
+        "importPath": "@/components/ui/animated-stepper",
+        "exampleProps": {
+          "steps": [
+            { "id": "details", "title": "Details", "description": "Add the project basics." },
+            { "id": "team", "title": "Team", "description": "Choose who will work on it." },
+            { "id": "review", "title": "Review", "description": "Confirm your selections." },
+            { "id": "launch", "title": "Launch", "description": "Create the workspace." }
+          ]
+        }
+      },
+      "accessibility": "Uses native buttons for step navigation, aria-current for the active step, a polite live region for step content, and reduced-motion-aware progress transitions.",
+      "props": [
+        { "name": "steps", "type": "readonly AnimatedStep[]", "description": "Ordered steps with unique IDs, titles, and optional descriptions." },
+        { "name": "currentStep / defaultStep", "type": "number", "default": "defaultStep: 0", "description": "Zero-based active step, controlled or initially uncontrolled." },
+        { "name": "canProceed", "type": "(currentStep: number, nextStep: number) => boolean", "description": "Optional synchronous validation gate for forward navigation." },
+        { "name": "allowStepClick / orientation", "type": "boolean / \"horizontal\" | \"vertical\"", "default": "true / \"horizontal\"", "description": "Enables navigation to current or prior steps and selects the layout." },
+        { "name": "onStepChange / onComplete", "type": "callbacks", "description": "Receives step changes and completion activation." }
+      ]
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "type": "registry:component",
+      "description": "An animated, accessible pagination control with sibling pages, ellipses, and first/last navigation.",
+      "category": "Navigation",
+      "tags": ["pagination", "navigation", "pages"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "pagination", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "page", "label": "Current page", "type": "slider", "defaultValue": 3, "min": 1, "max": 8, "step": 1 },
+          { "name": "siblingCount", "label": "Visible neighbors", "type": "slider", "defaultValue": 1, "min": 0, "max": 2, "step": 1 },
+          { "name": "showFirstLast", "label": "Show first and last", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/pagination" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/pagination.tsx", "target": "components/ui/pagination.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "Pagination", "importPath": "@/components/ui/pagination", "exampleProps": { "totalPages": 8 } },
+      "accessibility": "Uses a labeled navigation landmark, native buttons, page-specific accessible names, aria-current for the selected page, and reduced-motion-aware active-page transitions.",
+      "props": [
+        { "name": "totalPages", "type": "number", "description": "Number of available pages; values below one are safely treated as one." },
+        { "name": "page / defaultPage", "type": "number", "default": "defaultPage: 1", "description": "Current page, controlled or initially uncontrolled." },
+        { "name": "siblingCount", "type": "number", "default": "1", "description": "Number of adjacent pages shown around the active page." },
+        { "name": "showFirstLast", "type": "boolean", "default": "true", "description": "Shows first- and last-page shortcuts." },
+        { "name": "onPageChange / ariaLabel / className", "type": "callback / string / string", "description": "Page change callback, navigation name, and optional styling." }
       ]
     }
   ]

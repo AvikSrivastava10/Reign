@@ -110,7 +110,7 @@ export function ResizablePanels({
         aria-valuemin={min}
         aria-valuenow={size}
         aria-valuetext={`${Math.round(size)} percent${size === 0 ? ", first panel collapsed" : ""}`}
-        className={`group relative z-10 shrink-0 touch-none bg-white/10 transition-colors hover:bg-[#c6ff7a]/60 focus-visible:bg-[#c6ff7a] focus-visible:outline-none ${
+        className={`group relative z-10 shrink-0 touch-none bg-white/10 transition-colors hover:bg-[#60a5fa]/60 focus-visible:bg-[#60a5fa] focus-visible:outline-none ${
           vertical ? "h-2 w-full cursor-row-resize" : "w-2 cursor-col-resize"
         }`}
         onDoubleClick={() => {

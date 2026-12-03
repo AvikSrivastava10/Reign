@@ -62,7 +62,7 @@ export function PasswordInput({
           <button
             aria-label={visible ? hidePasswordLabel : showPasswordLabel}
             aria-pressed={visible}
-            className="grid size-8 place-items-center rounded-lg text-slate-400 outline-none transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-lime-300 motion-reduce:transition-none"
+            className="grid size-8 place-items-center rounded-lg text-slate-400 outline-none transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-blue-300 motion-reduce:transition-none"
             onClick={toggleVisibility}
             type="button"
           >

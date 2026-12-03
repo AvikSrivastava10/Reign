@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { RegistryItem } from "@/lib/registry-schema";
+import { parseJsonControlValue } from "@/lib/registry-schema";
 import type { PlaygroundValues } from "@/lib/playground-code";
+import type { PlaygroundValue } from "@/lib/registry-schema";
 import { AnimatedDock } from "@/registry/components/animated-dock";
 import { AnimatedAccordion } from "@/registry/components/animated-accordion";
 import { AnimatedCounter } from "@/registry/components/animated-counter";
@@ -62,6 +64,14 @@ import { Combobox } from "@/registry/components/combobox";
 import { MultiSelect } from "@/registry/components/multi-select";
 import { OtpInput } from "@/registry/components/otp-input";
 import { PasswordInput } from "@/registry/components/password-input";
+import { DataTable, type DataTableColumn } from "@/registry/components/data-table";
+import { FileUploadDropzone } from "@/registry/components/file-upload-dropzone";
+import { DragAndDropList } from "@/registry/components/drag-and-drop-list";
+import { KanbanBoard, type KanbanColumn } from "@/registry/components/kanban-board";
+import { TreeView, type TreeViewItem } from "@/registry/components/tree-view";
+import { DatePicker } from "@/registry/components/date-picker";
+import { AnimatedStepper, type AnimatedStep } from "@/registry/components/animated-stepper";
+import { Pagination } from "@/registry/components/pagination";
 import { getDefaultPlaygroundValues } from "@/lib/playground-code";
 
 interface ComponentPreviewProps {
@@ -70,6 +80,7 @@ interface ComponentPreviewProps {
   background?: "dark" | "light" | "grid";
   onAction?: () => void;
   onValueChange?: (value: string) => void;
+  onControlChange?: (name: string, value: PlaygroundValue) => void;
 }
 
 function stringValue(values: PlaygroundValues, name: string, fallback: string): string {
@@ -107,6 +118,19 @@ function parseJsonArray<T>(
   return [...fallback];
 }
 
+function parseFormattedArray<T>(
+  values: PlaygroundValues,
+  name: string,
+  fallback: readonly T[],
+  format: Parameters<typeof parseJsonControlValue>[1],
+  isItem: (value: unknown) => value is T,
+): T[] {
+  const parsed = parseJsonControlValue(stringValue(values, name, ""), format);
+  if (!parsed) return [...fallback];
+  const validItems = parsed.filter(isItem);
+  return validItems.length === parsed.length ? validItems : [...fallback];
+}
+
 function isAnimatedBarChartPoint(value: unknown): value is AnimatedBarChartPoint {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
   const point = value as Record<string, unknown>;
@@ -137,6 +161,44 @@ function isDonutSegment(value: unknown): value is DonutChartSegment {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+function isDataTableColumn(value: unknown): value is DataTableColumn<Record<string, unknown>> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const column = value as Record<string, unknown>;
+  return typeof column.key === "string"
+    && typeof column.header === "string"
+    && (column.sortable === undefined || typeof column.sortable === "boolean");
+}
+
+function isTableRow(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isTreeViewItem(value: unknown): value is TreeViewItem {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === "string"
+    && typeof item.label === "string"
+    && (item.disabled === undefined || typeof item.disabled === "boolean")
+    && (item.children === undefined || (Array.isArray(item.children) && item.children.every(isTreeViewItem)));
+}
+
+function isKanbanColumn(value: unknown): value is KanbanColumn {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const column = value as Record<string, unknown>;
+  return typeof column.id === "string"
+    && typeof column.title === "string"
+    && Array.isArray(column.cards)
+    && column.cards.every((card) =>
+      typeof card === "object"
+      && card !== null
+      && !Array.isArray(card)
+      && typeof card.id === "string"
+      && typeof card.title === "string"
+      && ((card as Record<string, unknown>).description === undefined
+        || typeof (card as Record<string, unknown>).description === "string"),
+    );
 }
 
 function isAnimatedSelectOption(value: unknown): value is AnimatedSelectOption {
@@ -174,6 +236,11 @@ function isAnimatedListItem(value: unknown): value is AnimatedListItem {
 function getExampleString(item: RegistryItem, name: string, fallback: string): string {
   const value = item.usage.exampleProps?.[name];
   return typeof value === "string" ? value : fallback;
+}
+
+function getExampleNumber(item: RegistryItem, name: string, fallback: number): number {
+  const value = item.usage.exampleProps?.[name];
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
 }
 
 function getExampleArray<T>(
@@ -291,7 +358,7 @@ function AnimatedToastPreview({
       }`}
     >
       <button
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#c6ff7a] px-5 text-sm font-semibold tracking-[-0.01em] text-[#12200b] transition-colors hover:bg-[#d4ff9b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] motion-reduce:transition-none"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#60a5fa] px-5 text-sm font-semibold tracking-[-0.01em] text-[#07182e] transition-colors hover:bg-[#93c5fd] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6] motion-reduce:transition-none"
         type="button"
         onClick={() => {
           setShowToast(true);
@@ -407,7 +474,9 @@ export function ComponentPreview({
   background = item.preview.defaultBackground,
   onAction,
   onValueChange,
+  onControlChange,
 }: ComponentPreviewProps) {
+  const previewCardId = useRef(0);
   switch (item.preview.component) {
     case "animated-button":
       return (
@@ -430,7 +499,7 @@ export function ComponentPreview({
           radius={numberValue(values, "radius", 96)}
           strength={numberValue(values, "strength", 12)}
           variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
-          className={background === "light" ? "!bg-lime-600 !text-white" : ""}
+          className={background === "light" ? "!bg-blue-600 !text-white" : ""}
         >
           {stringValue(values, "children", "Come a little closer")}
         </MagneticButton>
@@ -444,7 +513,7 @@ export function ComponentPreview({
           shimmerColor={stringValue(values, "shimmerColor", "#ffffff")}
           speed={numberValue(values, "speed", 1.1)}
           variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
-          className={background === "light" ? "!bg-lime-600 !text-white" : ""}
+          className={background === "light" ? "!bg-blue-600 !text-white" : ""}
         >
           {stringValue(values, "children", "Catch the light")}
         </ShimmerButton>
@@ -457,7 +526,7 @@ export function ComponentPreview({
           rippleColor={stringValue(values, "rippleColor", "#ffffff")}
           size={oneOf(stringValue(values, "size", "md"), ["sm", "md", "lg"] as const, "md")}
           variant={oneOf(stringValue(values, "variant", "solid"), ["solid", "outline"] as const, "solid")}
-          className={background === "light" ? "!bg-lime-600 !text-white" : ""}
+          className={background === "light" ? "!bg-blue-600 !text-white" : ""}
         >
           {stringValue(values, "children", "Make a ripple")}
         </RippleButton>
@@ -529,7 +598,7 @@ export function ComponentPreview({
         <div className="flex items-baseline gap-1">
           <AnimatedCounter
             ariaLabel={`${stringValue(values, "prefix", "")}${numberValue(values, "value", 68)}${stringValue(values, "suffix", "%")}`}
-            className="font-mono text-5xl font-semibold tracking-tight text-lime-300"
+            className="font-mono text-5xl font-semibold tracking-tight text-blue-300"
             decimals={numberValue(values, "decimals", 0)}
             duration={numberValue(values, "duration", 1.2)}
             prefix={stringValue(values, "prefix", "")}
@@ -542,7 +611,7 @@ export function ComponentPreview({
       return (
         <GlowCard
           className="w-full max-w-sm"
-          glowColor={stringValue(values, "glowColor", "#c6ff7a")}
+          glowColor={stringValue(values, "glowColor", "#60a5fa")}
           glowIntensity={numberValue(values, "glowIntensity", 0.75)}
           radius={numberValue(values, "radius", 22)}
         >
@@ -557,7 +626,7 @@ export function ComponentPreview({
           className="w-full max-w-sm"
           intensity={numberValue(values, "intensity", 0.35)}
           radius={numberValue(values, "radius", 20)}
-          spotlightColor={stringValue(values, "spotlightColor", "#c6ff7a")}
+          spotlightColor={stringValue(values, "spotlightColor", "#60a5fa")}
           spotlightSize={numberValue(values, "spotlightSize", 240)}
         >
           <div className="component-preview-card-content">{stringValue(values, "children", "Follow the light.")}</div>
@@ -778,7 +847,7 @@ export function ComponentPreview({
     case "animated-slider":
       return (
         <AnimatedSlider
-          accentColor={stringValue(values, "accentColor", "#c6ff7a")}
+          accentColor={stringValue(values, "accentColor", "#60a5fa")}
           defaultValue={numberValue(values, "defaultValue", 64)}
           disabled={booleanValue(values, "disabled", false)}
           key={[numberValue(values, "defaultValue", 64), numberValue(values, "max", 100)].join(":")}
@@ -851,7 +920,7 @@ export function ComponentPreview({
     case "progress-ring":
       return (
         <ProgressRing
-          color={stringValue(values, "color", "#c6ff7a")}
+          color={stringValue(values, "color", "#60a5fa")}
           indeterminate={booleanValue(values, "indeterminate", false)}
           label={stringValue(values, "label", "Progress")}
           showValue={booleanValue(values, "showValue", true)}
@@ -876,7 +945,7 @@ export function ComponentPreview({
         <GradientText
           animated={booleanValue(values, "animated", true)}
           direction={oneOf(stringValue(values, "direction", "horizontal"), ["horizontal", "vertical", "diagonal"] as const, "horizontal")}
-          fromColor={stringValue(values, "fromColor", "#c6ff7a")}
+          fromColor={stringValue(values, "fromColor", "#60a5fa")}
           speed={numberValue(values, "speed", 4)}
           toColor={stringValue(values, "toColor", "#7de3ff")}
           className="text-3xl font-semibold tracking-tight"
@@ -909,7 +978,7 @@ export function ComponentPreview({
     case "progress-loader":
       return (
         <ProgressLoader
-          color={stringValue(values, "color", "#c6ff7a")}
+          color={stringValue(values, "color", "#60a5fa")}
           label={stringValue(values, "label", "Progress")}
           showValue={booleanValue(values, "showValue", true)}
           value={numberValue(values, "value", 64)}
@@ -953,7 +1022,7 @@ export function ComponentPreview({
       return (
         <AnimatedBarChart
           ariaLabel="Weekly activity"
-          color={stringValue(values, "color", "#c6ff7a")}
+          color={stringValue(values, "color", "#60a5fa")}
           cornerRadius={numberValue(values, "cornerRadius", 5)}
           data={parseJsonArray(values, "data", fallback, isAnimatedBarChartPoint)}
           duration={numberValue(values, "duration", 0.7)}
@@ -979,7 +1048,7 @@ export function ComponentPreview({
             data={parseJsonArray(values, "data", fallback, isFiniteNumber)}
             duration={numberValue(values, "duration", 0.9)}
             negativeColor={stringValue(values, "negativeColor", "#ff8c8c")}
-            positiveColor={stringValue(values, "positiveColor", "#c6ff7a")}
+            positiveColor={stringValue(values, "positiveColor", "#86efac")}
             showEndpoint={booleanValue(values, "showEndpoint", true)}
             showMinMax={booleanValue(values, "showMinMax", false)}
             strokeWidth={numberValue(values, "strokeWidth", 2.5)}
@@ -990,7 +1059,7 @@ export function ComponentPreview({
     }
     case "circular-statistics": {
       const fallback = getExampleArray(item, "data", [
-        { label: "Focus", value: 74, color: "#c6ff7a" },
+        { label: "Focus", value: 74, color: "#60a5fa" },
         { label: "Energy", value: 58, color: "#7de3ff" },
         { label: "Balance", value: 86, color: "#c29bff" },
       ], isCircularStatistic);
@@ -1023,7 +1092,7 @@ export function ComponentPreview({
       return (
         <AnimatedLineChart
           ariaLabel={stringValue(values, "ariaLabel", "Monthly activity")}
-          color={stringValue(values, "color", "#c6ff7a")}
+          color={stringValue(values, "color", "#60a5fa")}
           data={parseJsonArray(values, "data", fallback, (value): value is AnimatedLineChartPoint => isAnimatedBarChartPoint(value))}
           duration={numberValue(values, "duration", 0.9)}
           showArea={booleanValue(values, "showArea", true)}
@@ -1036,7 +1105,7 @@ export function ComponentPreview({
     }
     case "comparison-progress-bar": {
       const fallback = getExampleArray(item, "items", [
-        { label: "Design", value: 82, color: "#c6ff7a" },
+        { label: "Design", value: 82, color: "#60a5fa" },
         { label: "Engineering", value: 67, color: "#7de3ff" },
         { label: "Research", value: 91, color: "#c29bff" },
       ], isComparisonItem);
@@ -1053,7 +1122,7 @@ export function ComponentPreview({
     }
     case "animated-donut-chart": {
       const fallback = getExampleArray(item, "data", [
-        { label: "Product", value: 42, color: "#c6ff7a" },
+        { label: "Product", value: 42, color: "#60a5fa" },
         { label: "Services", value: 28, color: "#7de3ff" },
         { label: "Research", value: 18, color: "#c29bff" },
         { label: "Other", value: 12, color: "#ff9f87" },
@@ -1123,7 +1192,7 @@ export function ComponentPreview({
             duration={numberValue(values, "duration", 18)}
             gap={numberValue(values, "gap", 24)}
           >
-            <span className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#c6ff7a]/25 bg-[#c6ff7a]/[0.07] px-5 text-sm font-medium text-[#d9ffae]">
+            <span className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#60a5fa]/25 bg-[#60a5fa]/[0.07] px-5 text-sm font-medium text-[#bfdbfe]">
               {stringValue(values, "children", "Motion with room to breathe")}
             </span>
           </InfiniteMarquee>
@@ -1227,6 +1296,176 @@ export function ComponentPreview({
           items={parseJsonArray(values, "items", fallback, isAnimatedListItem)}
           minItemWidth={numberValue(values, "minItemWidth", 150)}
           stagger={numberValue(values, "stagger", 0.06)}
+        />
+      );
+    }
+    case "data-table": {
+      const fallbackColumns: DataTableColumn<Record<string, unknown>>[] = [
+        { key: "name", header: "Name" },
+        { key: "role", header: "Role" },
+        { key: "status", header: "Status" },
+      ];
+      const columns = getExampleArray(item, "columns", fallbackColumns, isDataTableColumn);
+      const rows = getExampleArray(item, "rows", [
+        { name: "Alex Morgan", role: "Designer", status: "Active" },
+        { name: "Casey Chen", role: "Engineer", status: "Active" },
+        { name: "Jordan Lee", role: "Product", status: "Away" },
+        { name: "Taylor Reed", role: "Research", status: "Active" },
+        { name: "Sam Rivera", role: "Engineer", status: "Away" },
+        { name: "Morgan Park", role: "Designer", status: "Active" },
+      ], isTableRow);
+      const selectedRowIds = parseFormattedArray(values, "selectedRowIds", [], "strings", isNonEmptyString);
+      return (
+        <DataTable
+          ariaLabel={getExampleString(item, "ariaLabel", "Team members")}
+          className={background === "light" ? "[&_input]:!bg-white [&_input]:!text-slate-900 [&_th]:!text-slate-500 [&_td]:!text-slate-700 [&_tr]:!border-slate-200 [&_button]:!text-slate-700" : ""}
+          columns={columns}
+          loading={booleanValue(values, "loading", false)}
+          onPageChange={(page) => onControlChange?.("page", page)}
+          onSearchQueryChange={(query) => {
+            onControlChange?.("searchQuery", query);
+            onControlChange?.("page", 1);
+          }}
+          onSelectionChange={(ids) => onControlChange?.("selectedRowIds", JSON.stringify(ids))}
+          page={numberValue(values, "page", 1)}
+          pageSize={numberValue(values, "pageSize", 3)}
+          rows={rows}
+          searchable={booleanValue(values, "searchable", true)}
+          searchQuery={stringValue(values, "searchQuery", "")}
+          selectable={booleanValue(values, "selectable", true)}
+          selectedRowIds={selectedRowIds}
+        />
+      );
+    }
+    case "file-upload-dropzone":
+      return (
+        <FileUploadDropzone
+          accept={stringValue(values, "accept", ".png,.jpg,.pdf")}
+          className={background === "light" ? "[&_p]:!text-slate-700 [&>div]:!border-slate-300 [&>div]:!bg-slate-50 [&_li]:!border-slate-200 [&_li]:!bg-white [&_li_span]:!text-slate-700 [&_button]:!text-blue-700" : ""}
+          maxSize={numberValue(values, "maxSize", 5 * 1024 * 1024)}
+          multiple={booleanValue(values, "multiple", true)}
+          onFilesChange={() => onAction?.()}
+          uploadProgress={numberValue(values, "uploadProgress", 42)}
+          uploading={booleanValue(values, "uploading", true)}
+        />
+      );
+    case "drag-and-drop-list": {
+      const fallback = getExampleArray(item, "items", [
+        { id: "tokens", label: "Define design tokens" },
+        { id: "components", label: "Build reusable components" },
+        { id: "docs", label: "Publish the documentation" },
+      ], isAnimatedListItem);
+      const items = parseFormattedArray(values, "items", fallback, "list-items", isAnimatedListItem);
+      return (
+        <DragAndDropList
+          ariaLabel="Project tasks"
+          className={background === "light" ? "[&_li]:!border-slate-200 [&_li]:!bg-white [&_li_span]:!text-slate-700 [&_button]:!text-slate-500" : ""}
+          items={items}
+          onItemsChange={(next) => onControlChange?.("items", JSON.stringify(next))}
+        />
+      );
+    }
+    case "kanban-board": {
+      const fallback: KanbanColumn[] = [
+        { id: "todo", title: "To do", cards: [{ id: "brief", title: "Write project brief", description: "Align on scope and goals." }, { id: "research", title: "Review references" }] },
+        { id: "doing", title: "In progress", cards: [{ id: "prototype", title: "Build first prototype" }] },
+        { id: "done", title: "Done", cards: [{ id: "kickoff", title: "Kickoff meeting" }] },
+      ];
+      const columns = parseFormattedArray(values, "columns", fallback, "kanban-columns", isKanbanColumn);
+      return (
+        <KanbanBoard
+          ariaLabel="Project workflow"
+          className={background === "light" ? "[&_section]:!border-slate-200 [&_section]:!bg-slate-100 [&_li]:!border-slate-200 [&_li]:!bg-white [&_h3]:!text-slate-800 [&_span]:!text-slate-600 [&_p]:!text-slate-500 [&_button]:!text-slate-600" : ""}
+          columns={columns}
+          onAddCard={(columnId) => {
+            const id = `preview-card-${++previewCardId.current}`;
+            onControlChange?.("columns", JSON.stringify(columns.map((column) =>
+              column.id === columnId
+                ? { ...column, cards: [...column.cards, { id, title: "New task" }] }
+                : column,
+            )));
+          }}
+          onCardRemove={(cardId, columnId) => {
+            onControlChange?.("columns", JSON.stringify(columns.map((column) =>
+              column.id === columnId
+                ? { ...column, cards: column.cards.filter((card) => card.id !== cardId) }
+                : column,
+            )));
+          }}
+          onColumnsChange={(next) => onControlChange?.("columns", JSON.stringify(next))}
+        />
+      );
+    }
+    case "tree-view": {
+      const fallback: TreeViewItem[] = [
+        { id: "src", label: "src", children: [
+          { id: "app", label: "app", children: [{ id: "page", label: "page.tsx" }, { id: "styles", label: "globals.css" }] },
+          { id: "components", label: "components", children: [{ id: "button", label: "button.tsx" }, { id: "card", label: "card.tsx" }] },
+        ] },
+        { id: "package", label: "package.json" },
+      ];
+      const items = parseFormattedArray(values, "items", fallback, "tree-items", isTreeViewItem);
+      const expandedIds = parseFormattedArray(values, "expandedIds", ["src", "components"], "strings", isNonEmptyString);
+      const selectedIds = parseFormattedArray(values, "selectedIds", [], "strings", isNonEmptyString);
+      return (
+        <TreeView
+          ariaLabel="Project files"
+          className={background === "light" ? "[&_li>div]:!text-slate-700 [&_li>div:hover]:!bg-slate-100" : ""}
+          expandedIds={expandedIds}
+          items={items}
+          onExpandedChange={(ids) => onControlChange?.("expandedIds", JSON.stringify(ids))}
+          onSelectionChange={(ids) => onControlChange?.("selectedIds", JSON.stringify(ids))}
+          selectedIds={selectedIds}
+          selectionMode={oneOf(stringValue(values, "selectionMode", "single"), ["single", "multiple"] as const, "single")}
+        />
+      );
+    }
+    case "date-picker": {
+      const selectedValue = stringValue(values, "value", "2026-03-15");
+      return (
+        <DatePicker
+          ariaLabel="Project deadline"
+          className={background === "light" ? "!bg-white !text-slate-900 [&_h2]:!text-slate-900 [&_button]:!text-slate-600 [&_p]:!text-slate-600" : ""}
+          key={selectedValue}
+          locale={oneOf(stringValue(values, "locale", "en-US"), ["en-US", "en-GB", "fr-FR"] as const, "en-US")}
+          onValueChange={(next) => onControlChange?.("value", next)}
+          value={selectedValue || null}
+        />
+      );
+    }
+    case "animated-stepper": {
+      const steps = getExampleArray(item, "steps", [
+        { id: "details", title: "Details", description: "Add the project basics." },
+        { id: "team", title: "Team", description: "Choose who will work on it." },
+        { id: "review", title: "Review", description: "Confirm your selections." },
+        { id: "launch", title: "Launch", description: "Create the workspace." },
+      ], (value): value is AnimatedStep => {
+        if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+        const step = value as Record<string, unknown>;
+        return typeof step.id === "string" && typeof step.title === "string";
+      });
+      return (
+        <AnimatedStepper
+          allowStepClick={booleanValue(values, "allowStepClick", true)}
+          className={background === "light" ? "[&_h3]:!text-slate-900 [&_p]:!text-slate-600 [&_button]:!text-slate-700" : ""}
+          currentStep={numberValue(values, "currentStep", 1)}
+          onStepChange={(step) => onControlChange?.("currentStep", step)}
+          orientation={oneOf(stringValue(values, "orientation", "horizontal"), ["horizontal", "vertical"] as const, "horizontal")}
+          steps={steps}
+        />
+      );
+    }
+    case "pagination": {
+      const totalPages = getExampleNumber(item, "totalPages", 8);
+      return (
+        <Pagination
+          ariaLabel="Component examples"
+          className={background === "light" ? "[&_button]:!text-slate-600" : ""}
+          onPageChange={(page) => onControlChange?.("page", page)}
+          page={numberValue(values, "page", 3)}
+          showFirstLast={booleanValue(values, "showFirstLast", true)}
+          siblingCount={numberValue(values, "siblingCount", 1)}
+          totalPages={totalPages}
         />
       );
     }

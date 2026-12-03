@@ -42,7 +42,7 @@ function isFiniteNumber(value: unknown): value is number {
 export function Sparkline({
   data,
   color,
-  positiveColor = "#c6ff7a",
+  positiveColor = "#86efac",
   negativeColor = "#ff8c8c",
   neutralColor = "#94a3b8",
   trend = "auto",

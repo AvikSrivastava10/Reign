@@ -67,6 +67,40 @@ const listExampleItemsSchema = z.array(z.object({
     context.addIssue({ code: "custom", message: "List item IDs must be unique." });
   }
 });
+const dataTableExampleSchema = z.object({
+  ariaLabel: z.string().min(1).optional(),
+  columns: z.array(z.object({
+    key: z.string().min(1),
+    header: z.string().min(1),
+    sortable: z.boolean().optional(),
+  }).strict()).min(1),
+  pageSize: z.number().int().positive().optional(),
+  rows: z.array(z.record(z.string(), z.unknown())).min(1),
+}).superRefine((example, context) => {
+  const keys = example.columns.map((column) => column.key);
+  if (new Set(keys).size !== keys.length) {
+    context.addIssue({ code: "custom", path: ["columns"], message: "Data table column keys must be unique." });
+  }
+  example.rows.forEach((row, rowIndex) => {
+    if (keys.some((key) => !(key in row))) {
+      context.addIssue({
+        code: "custom",
+        path: ["rows", rowIndex],
+        message: "Every data table row must provide a value for each configured column.",
+      });
+    }
+  });
+});
+const stepperExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().optional(),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "Stepper example IDs must be unique." });
+  }
+});
 const timelineExampleItemsSchema = z.array(z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -80,7 +114,54 @@ const timelineExampleItemsSchema = z.array(z.object({
   }
 });
 
-export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options";
+function isTreeItem(value: unknown, ids: Set<string>): boolean {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  if (!Object.keys(item).every((key) => ["id", "label", "children", "disabled"].includes(key))) return false;
+  if (
+    typeof item.id !== "string"
+    || item.id.trim().length === 0
+    || typeof item.label !== "string"
+    || item.label.trim().length === 0
+    || (item.disabled !== undefined && typeof item.disabled !== "boolean")
+    || ids.has(item.id)
+  ) return false;
+  ids.add(item.id);
+  if (item.children === undefined) return true;
+  return Array.isArray(item.children) && item.children.every((child) => isTreeItem(child, ids));
+}
+
+function isKanbanColumn(value: unknown, ids: Set<string>): boolean {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const column = value as Record<string, unknown>;
+  if (
+    !Object.keys(column).every((key) => ["id", "title", "cards"].includes(key))
+    || typeof column.id !== "string"
+    || column.id.trim().length === 0
+    || typeof column.title !== "string"
+    || column.title.trim().length === 0
+    || !Array.isArray(column.cards)
+    || ids.has(column.id)
+  ) return false;
+  ids.add(column.id);
+  return column.cards.every((value) => {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+    const card = value as Record<string, unknown>;
+    if (
+      !Object.keys(card).every((key) => ["id", "title", "description"].includes(key))
+      || typeof card.id !== "string"
+      || card.id.trim().length === 0
+      || typeof card.title !== "string"
+      || card.title.trim().length === 0
+      || (card.description !== undefined && typeof card.description !== "string")
+      || ids.has(card.id)
+    ) return false;
+    ids.add(card.id);
+    return true;
+  });
+}
+
+export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns";
 
 function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
@@ -122,7 +203,16 @@ function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
 export function parseJsonControlValue(value: string, format: JsonControlFormat): unknown[] | null {
   try {
     const parsed: unknown = JSON.parse(value);
-    if (!Array.isArray(parsed) || !parsed.every((item) => isJsonControlItem(item, format))) return null;
+    if (!Array.isArray(parsed)) return null;
+    if (format === "tree-items") {
+      const ids = new Set<string>();
+      return parsed.length > 0 && parsed.every((item) => isTreeItem(item, ids)) ? parsed : null;
+    }
+    if (format === "kanban-columns") {
+      const ids = new Set<string>();
+      return parsed.length > 0 && parsed.every((item) => isKanbanColumn(item, ids)) ? parsed : null;
+    }
+    if (!parsed.every((item) => isJsonControlItem(item, format))) return null;
     if (format === "list-items" || format === "select-options") {
       const identifiers = parsed.map((item) =>
         format === "list-items" ? (item as { id: string }).id : (item as { value: string }).value,
@@ -150,7 +240,7 @@ const jsonControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
   type: z.literal("json"),
-  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options"]),
+  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns"]),
   defaultValue: z.string(),
   description: z.string().optional(),
   maxLength: z.number().int().positive().optional(),
@@ -315,6 +405,14 @@ const componentSchema = z.object({
       "animated-list",
       "animated-carousel",
       "staggered-grid",
+      "data-table",
+      "file-upload-dropzone",
+      "drag-and-drop-list",
+      "kanban-board",
+      "tree-view",
+      "date-picker",
+      "animated-stepper",
+      "pagination",
       "animated-input",
       "floating-label-input",
       "animated-select",
@@ -404,6 +502,14 @@ const supportedControlNames = {
   "animated-list": ["items", "direction", "duration", "stagger", "gap"],
   "animated-carousel": ["slides", "initialIndex", "autoplay", "interval", "loop", "showIndicators"],
   "staggered-grid": ["items", "minItemWidth", "gap", "duration", "stagger"],
+  "data-table": ["searchQuery", "pageSize", "page", "selectable", "selectedRowIds", "loading", "searchable"],
+  "file-upload-dropzone": ["accept", "multiple", "maxSize", "uploading", "uploadProgress"],
+  "drag-and-drop-list": ["items"],
+  "kanban-board": ["columns"],
+  "tree-view": ["items", "expandedIds", "selectedIds", "selectionMode"],
+  "date-picker": ["value", "minDate", "maxDate", "locale"],
+  "animated-stepper": ["currentStep", "orientation", "allowStepClick"],
+  "pagination": ["totalPages", "page", "siblingCount", "showFirstLast"],
   "animated-input": ["label", "defaultValue", "placeholder", "type", "helperText", "error", "disabled"],
   "floating-label-input": ["label", "defaultValue", "placeholder", "type", "helperText", "error", "disabled"],
   "animated-select": ["label", "options", "defaultValue", "placeholder", "disabled"],
@@ -623,6 +729,47 @@ export const registrySchema = z.object({
         code: "custom",
         path: ["items", index, "usage", "exampleProps", "items"],
         message: "List examples must include unique IDs and non-empty labels.",
+      });
+    }
+    if (
+      item.preview.component === "drag-and-drop-list"
+      && item.usage.exampleProps?.items !== undefined
+      && !listExampleItemsSchema.safeParse(item.usage.exampleProps.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Drag-and-drop list examples must include unique IDs and non-empty labels.",
+      });
+    }
+    if (
+      item.preview.component === "data-table"
+      && !dataTableExampleSchema.safeParse(item.usage.exampleProps).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps"],
+        message: "Data table examples must include unique columns and rows with values for each column.",
+      });
+    }
+    if (
+      item.preview.component === "animated-stepper"
+      && !stepperExampleItemsSchema.safeParse(item.usage.exampleProps?.steps).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "steps"],
+        message: "Stepper examples must include unique IDs and non-empty step titles.",
+      });
+    }
+    if (
+      item.preview.component === "pagination"
+      && (!Number.isInteger(item.usage.exampleProps?.totalPages) || Number(item.usage.exampleProps?.totalPages) < 1)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "totalPages"],
+        message: "Pagination examples must define a positive integer totalPages.",
       });
     }
   });

@@ -188,7 +188,7 @@ export function AnimatedTooltip({
       <button
         {...buttonProps}
         aria-describedby={isOpen ? tooltipId : undefined}
-        className={`inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] motion-reduce:transition-none ${className}`}
+        className={`inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6] motion-reduce:transition-none ${className}`}
         onBlur={handleBlur}
         onFocus={handleFocus}
         onPointerEnter={handlePointerEnter}

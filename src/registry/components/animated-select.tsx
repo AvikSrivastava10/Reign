@@ -169,7 +169,7 @@ export function AnimatedSelect({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-labelledby={`${triggerId}-label`}
-        className={`flex h-12 w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/70 px-4 text-left text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 hover:border-white/20 focus-visible:border-lime-300/70 focus-visible:ring-4 focus-visible:ring-lime-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none ${triggerClassName}`}
+        className={`flex h-12 w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/70 px-4 text-left text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 hover:border-white/20 focus-visible:border-blue-300/70 focus-visible:ring-4 focus-visible:ring-blue-300/10 disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none ${triggerClassName}`}
         disabled={disabled}
         id={triggerId}
         onClick={() => open ? closeMenu(false) : openMenu()}
@@ -201,7 +201,7 @@ export function AnimatedSelect({
                 aria-expanded={open}
                 aria-label={`${label} options`}
                 aria-autocomplete="list"
-                className="mb-1.5 h-10 w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-lime-300/60 focus:ring-2 focus:ring-lime-300/10"
+                className="mb-1.5 h-10 w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-blue-300/60 focus:ring-2 focus:ring-blue-300/10"
                 onChange={(event) => handleSearchChange(event.currentTarget.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={searchPlaceholder}
@@ -220,7 +220,7 @@ export function AnimatedSelect({
                     option.disabled
                       ? "cursor-not-allowed text-slate-600"
                       : index === activeIndex
-                        ? "bg-lime-300/10 text-lime-100"
+                        ? "bg-blue-300/10 text-blue-100"
                         : "text-slate-200 hover:bg-white/[0.06]"
                   }`}
                   id={`${listboxId}-option-${index}`}
@@ -232,7 +232,7 @@ export function AnimatedSelect({
                   role="option"
                 >
                   <span>{option.label}</span>
-                  {option.value === selectedValue ? <span aria-hidden="true" className="text-lime-300">✓</span> : null}
+                  {option.value === selectedValue ? <span aria-hidden="true" className="text-blue-300">✓</span> : null}
                 </div>
               ))}
             </div>

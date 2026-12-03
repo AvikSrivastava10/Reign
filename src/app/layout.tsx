@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
 
 export const metadata: Metadata = {
+  applicationName: "Reigns",
   title: {
     default: "Reigns — Animated React Components",
     template: "%s — Reigns",
@@ -12,7 +13,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Reigns — Animated React Components",
     description: "Thoughtful React components with motion built into the moment.",
+    siteName: "Reigns",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Reigns — Animated React Components",
+    description: "Thoughtful React components with motion built into the moment.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

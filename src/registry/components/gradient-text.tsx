@@ -38,7 +38,7 @@ const directionDegrees: Record<GradientTextDirection, number> = {
 
 export function GradientText({
   children,
-  fromColor = "#c6ff7a",
+  fromColor = "#60a5fa",
   toColor = "#7de3ff",
   direction = "horizontal",
   speed = 4,

@@ -142,7 +142,7 @@ export function CommandMenu({
         aria-controls={isOpen ? `${instanceId}-dialog` : undefined}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-white/15 bg-white/[0.045] px-4 text-sm font-medium text-white shadow-lg shadow-black/10 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f36d] motion-reduce:transition-none"
+        className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-white/15 bg-white/[0.045] px-4 text-sm font-medium text-white shadow-lg shadow-black/10 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6] motion-reduce:transition-none"
         onClick={() => {
           setQuery("");
           setActiveIndex(0);

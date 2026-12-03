@@ -48,11 +48,11 @@ export function AnimatedSwitch({
       />
       <span
         aria-hidden="true"
-        className="relative h-6 w-11 shrink-0 rounded-full bg-current/15 transition-colors duration-200 peer-checked:bg-[#c6ff7a] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#c6ff7a] motion-reduce:transition-none"
+        className="relative h-6 w-11 shrink-0 rounded-full bg-current/15 transition-colors duration-200 peer-checked:bg-[#60a5fa] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
       >
         <span
           className={`absolute left-1 top-1 size-4 rounded-full bg-white shadow-sm transition-[transform,background-color] duration-200 motion-reduce:transition-none ${
-            isChecked ? "translate-x-5 bg-[#12200b]" : "translate-x-0"
+            isChecked ? "translate-x-5 bg-[#07182e]" : "translate-x-0"
           }`}
         />
       </span>

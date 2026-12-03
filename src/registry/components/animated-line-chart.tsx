@@ -44,7 +44,7 @@ function isPoint(point: unknown): point is AnimatedLineChartPoint {
 
 export function AnimatedLineChart({
   data,
-  color = "#c6ff7a",
+  color = "#60a5fa",
   duration = 0.9,
   showGrid = true,
   showArea = true,

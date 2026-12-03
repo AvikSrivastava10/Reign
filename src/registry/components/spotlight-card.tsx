@@ -21,7 +21,7 @@ export function SpotlightCard({
   onPointerLeave,
   onPointerMove,
   radius = 20,
-  spotlightColor = "#c6ff7a",
+  spotlightColor = "#60a5fa",
   spotlightSize = 240,
   style,
   ...props

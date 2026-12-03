@@ -29,7 +29,7 @@ export function AnimatedSlider({
   defaultValue = 50,
   onValueChange,
   onChange,
-  accentColor = "#c6ff7a",
+  accentColor = "#60a5fa",
   showValue = true,
   disabled = false,
   className = "",
@@ -67,7 +67,7 @@ export function AnimatedSlider({
       <input
         {...inputProps}
         aria-label={inputProps["aria-label"] ?? label}
-        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-lime-300 transition-[filter] duration-150 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff7a] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-[#c6ff7a] [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-current [&::-moz-range-thumb]:bg-[#c6ff7a] [&::-moz-range-thumb]:shadow-md [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-full [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-current [&::-webkit-slider-thumb]:bg-[#c6ff7a] [&::-webkit-slider-thumb]:shadow-md"
+        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-blue-300 transition-[filter] duration-150 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60a5fa] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-[#60a5fa] [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-current [&::-moz-range-thumb]:bg-[#60a5fa] [&::-moz-range-thumb]:shadow-md [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-full [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-current [&::-webkit-slider-thumb]:bg-[#60a5fa] [&::-webkit-slider-thumb]:shadow-md"
         disabled={disabled}
         id={inputId}
         max={upperBound}
