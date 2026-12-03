@@ -2121,6 +2121,308 @@
         { "name": "ariaLabel", "type": "string", "default": "\"Donut chart\"", "description": "Accessible chart title." },
         { "name": "…figure props", "type": "ComponentProps<\"figure\">", "description": "Native figure attributes and classes are forwarded." }
       ]
+    },
+    {
+      "id": "animated-timeline",
+      "name": "Animated Timeline",
+      "type": "registry:component",
+      "description": "A responsive chronological timeline with staggered milestones and clear progress states.",
+      "category": "Data",
+      "tags": ["timeline", "milestones", "progress"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-timeline", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "orientation", "label": "Orientation", "type": "select", "defaultValue": "vertical", "options": [{ "label": "Vertical", "value": "vertical" }, { "label": "Horizontal", "value": "horizontal" }] },
+          { "name": "duration", "label": "Entrance duration", "type": "slider", "defaultValue": 0.45, "min": 0, "max": 1.5, "step": 0.05 },
+          { "name": "stagger", "label": "Item stagger", "type": "slider", "defaultValue": 0.1, "min": 0, "max": 0.3, "step": 0.01 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-timeline" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-timeline.tsx", "target": "components/ui/animated-timeline.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedTimeline",
+        "importPath": "@/components/ui/animated-timeline",
+        "exampleProps": {
+          "items": [
+            { "id": "design", "title": "Design approved", "description": "The visual direction is ready.", "date": "May 12", "status": "completed" },
+            { "id": "build", "title": "Development", "description": "Core interactions are in progress.", "date": "May 18", "status": "current" },
+            { "id": "launch", "title": "Launch", "description": "Ship the finished experience.", "date": "May 26", "status": "upcoming" }
+          ]
+        }
+      },
+      "accessibility": "Uses an ordered list with readable milestone titles and statuses. Entrance animations are disabled when reduced motion is preferred.",
+      "props": [
+        { "name": "items", "type": "readonly AnimatedTimelineItem[]", "description": "Ordered milestones with unique IDs, titles, optional descriptions, dates, and progress status." },
+        { "name": "orientation", "type": "\"vertical\" | \"horizontal\"", "default": "\"vertical\"", "description": "Timeline direction; horizontal timelines can scroll when they exceed their container." },
+        { "name": "duration / stagger", "type": "number", "default": "0.45 / 0.1", "description": "Entrance duration in seconds and delay between milestones." },
+        { "name": "ariaLabel", "type": "string", "default": "\"Project timeline\"", "description": "Accessible name for the ordered milestone list." }
+      ]
+    },
+    {
+      "id": "image-comparison-slider",
+      "name": "Image Comparison Slider",
+      "type": "registry:component",
+      "description": "An accessible before-and-after image comparison with a draggable, keyboard-operable divider.",
+      "category": "Media",
+      "tags": ["image", "comparison", "slider", "before-after"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "image-comparison-slider", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "orientation", "label": "Orientation", "type": "segmented", "defaultValue": "horizontal", "options": [{ "label": "Horizontal", "value": "horizontal" }, { "label": "Vertical", "value": "vertical" }] },
+          { "name": "defaultPosition", "label": "Initial divider position", "type": "slider", "defaultValue": 50, "min": 0, "max": 100, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/image-comparison-slider" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/image-comparison-slider.tsx", "target": "components/ui/image-comparison-slider.tsx", "type": "registry:component" }],
+      "install": "No additional dependencies required.",
+      "usage": {
+        "importName": "ImageComparisonSlider",
+        "importPath": "@/components/ui/image-comparison-slider",
+        "exampleProps": {
+          "beforeSrc": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%231a2636'/%3E%3Ccircle cx='430' cy='120' r='80' fill='%23f5c769'/%3E%3Cpath d='M0 360 170 190l120 130 90-90 260 210H0Z' fill='%233c5d64'/%3E%3C/svg%3E",
+          "afterSrc": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%237dd8df'/%3E%3Ccircle cx='430' cy='120' r='80' fill='%23fff0b0'/%3E%3Cpath d='M0 360 170 190l120 130 90-90 260 210H0Z' fill='%233e9a80'/%3E%3C/svg%3E",
+          "beforeAlt": "A muted, unfinished landscape illustration",
+          "afterAlt": "A bright, finished landscape illustration"
+        }
+      },
+      "accessibility": "The divider is a native range input with an accessible label, current value, and keyboard support. Both images receive descriptive alternative text.",
+      "props": [
+        { "name": "beforeSrc / afterSrc", "type": "string", "description": "Image sources for the two comparison states." },
+        { "name": "beforeAlt / afterAlt", "type": "string", "description": "Alternative text describing each image." },
+        { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "Whether the divider moves left-to-right or top-to-bottom." },
+        { "name": "position / defaultPosition", "type": "number", "default": "50", "description": "Controlled or initial percentage of the before image revealed." },
+        { "name": "onPositionChange", "type": "(position: number) => void", "description": "Called as the comparison divider changes." }
+      ]
+    },
+    {
+      "id": "infinite-marquee",
+      "name": "Infinite Marquee",
+      "type": "registry:component",
+      "description": "A seamless, pausable content marquee for horizontal or vertical motion.",
+      "category": "Text",
+      "tags": ["marquee", "ticker", "loop", "motion"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "infinite-marquee", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "children", "label": "Marquee content", "type": "text", "defaultValue": "Motion with room to breathe", "maxLength": 80 },
+          { "name": "direction", "label": "Direction", "type": "select", "defaultValue": "left", "options": [{ "label": "Left", "value": "left" }, { "label": "Right", "value": "right" }, { "label": "Up", "value": "up" }, { "label": "Down", "value": "down" }] },
+          { "name": "duration", "label": "Loop duration", "type": "slider", "defaultValue": 18, "min": 5, "max": 40, "step": 1 },
+          { "name": "gap", "label": "Item gap", "type": "slider", "defaultValue": 24, "min": 8, "max": 64, "step": 4 }
+        ]
+      },
+      "documentation": { "route": "/components/infinite-marquee" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/infinite-marquee.tsx", "target": "components/ui/infinite-marquee.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "InfiniteMarquee", "importPath": "@/components/ui/infinite-marquee" },
+      "accessibility": "Duplicates are hidden and inert for assistive technology and keyboard navigation. Motion pauses on hover or focus and is disabled for reduced-motion preferences.",
+      "props": [
+        { "name": "children", "type": "ReactNode", "description": "Content repeated seamlessly across the moving track." },
+        { "name": "direction", "type": "\"left\" | \"right\" | \"up\" | \"down\"", "default": "\"left\"", "description": "Travel direction; vertical motion should be placed in a height-constrained container." },
+        { "name": "duration", "type": "number", "default": "24", "description": "Seconds per full loop." },
+        { "name": "gap", "type": "number", "default": "24", "description": "Spacing between repeated items in pixels." },
+        { "name": "pauseOnHover / pauseOnFocus", "type": "boolean", "default": "true", "description": "Pauses the track while pointer or keyboard users interact with it." }
+      ]
+    },
+    {
+      "id": "floating-action-menu",
+      "name": "Floating Action Menu",
+      "type": "registry:component",
+      "description": "A compact floating action button that reveals a keyboard-navigable menu of contextual actions.",
+      "category": "Navigation",
+      "tags": ["floating", "actions", "menu", "navigation"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "floating-action-menu", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "position", "label": "Screen position", "type": "select", "defaultValue": "bottom-right", "options": [{ "label": "Bottom right", "value": "bottom-right" }, { "label": "Bottom left", "value": "bottom-left" }, { "label": "Top right", "value": "top-right" }, { "label": "Top left", "value": "top-left" }] },
+          { "name": "direction", "label": "Expand direction", "type": "select", "defaultValue": "up", "options": [{ "label": "Up", "value": "up" }, { "label": "Down", "value": "down" }, { "label": "Left", "value": "left" }, { "label": "Right", "value": "right" }] },
+          { "name": "showLabels", "label": "Show action labels", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/floating-action-menu" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/floating-action-menu.tsx", "target": "components/ui/floating-action-menu.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "FloatingActionMenu",
+        "importPath": "@/components/ui/floating-action-menu",
+        "exampleProps": {
+          "items": [
+            { "id": "compose", "label": "Compose", "icon": "C" },
+            { "id": "share", "label": "Share", "icon": "S" },
+            { "id": "save", "label": "Save", "icon": "B" }
+          ]
+        }
+      },
+      "accessibility": "The trigger exposes expanded/menu semantics. Menu actions support arrow, Home, End, and Escape keys, with focus restoration after dismissal or selection.",
+      "props": [
+        { "name": "items", "type": "readonly FloatingActionMenuItem[]", "description": "Actions with unique IDs, labels, optional icons, disabled state, and selection callbacks." },
+        { "name": "position", "type": "\"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"", "default": "\"bottom-right\"", "description": "Fixed viewport corner for the floating trigger." },
+        { "name": "positioning", "type": "\"fixed\" | \"absolute\"", "default": "\"fixed\"", "description": "Positions the trigger relative to the viewport or a positioned parent." },
+        { "name": "direction", "type": "\"up\" | \"down\" | \"left\" | \"right\"", "default": "\"up\"", "description": "Direction in which actions expand." },
+        { "name": "showLabels", "type": "boolean", "default": "true", "description": "Shows visible labels alongside action icons." },
+        { "name": "onAction", "type": "(item: FloatingActionMenuItem) => void", "description": "Called when an action is selected." }
+      ]
+    },
+    {
+      "id": "resizable-panels",
+      "name": "Resizable Panels",
+      "type": "registry:component",
+      "description": "A two-pane layout with pointer resizing, keyboard controls, and an optional collapsible first panel.",
+      "category": "Layout",
+      "tags": ["panels", "resizable", "layout", "split-pane"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "resizable-panels", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "orientation", "label": "Orientation", "type": "segmented", "defaultValue": "horizontal", "options": [{ "label": "Side by side", "value": "horizontal" }, { "label": "Stacked", "value": "vertical" }] },
+          { "name": "defaultSize", "label": "First panel size", "type": "slider", "defaultValue": 38, "min": 20, "max": 70, "step": 1 },
+          { "name": "minSize", "label": "Minimum panel size", "type": "slider", "defaultValue": 15, "min": 10, "max": 30, "step": 1 },
+          { "name": "collapsible", "label": "Allow collapse", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/resizable-panels" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/resizable-panels.tsx", "target": "components/ui/resizable-panels.tsx", "type": "registry:component" }],
+      "install": "No additional dependencies required.",
+      "usage": {
+        "importName": "ResizablePanels",
+        "importPath": "@/components/ui/resizable-panels",
+        "exampleProps": { "first": "Project files", "second": "Select a file to inspect its details." }
+      },
+      "accessibility": "The divider is a focusable separator with value semantics. Arrow keys resize by small steps, Shift+Arrow uses larger steps, Home and End reach the limits, and double-click collapses or restores the first panel when enabled.",
+      "props": [
+        { "name": "first / second", "type": "ReactNode", "description": "Content for the leading and trailing panes." },
+        { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "Side-by-side panes or a stacked layout." },
+        { "name": "defaultSize", "type": "number", "default": "40", "description": "Initial percentage allocated to the first pane." },
+        { "name": "minSize / maxSize", "type": "number", "default": "15 / 85", "description": "Percentage bounds for the first pane; the second retains at least the minimum size." },
+        { "name": "collapsible", "type": "boolean", "default": "false", "description": "Allows double-click or Home to collapse the first pane." },
+        { "name": "onSizeChange", "type": "(size: number) => void", "description": "Called when the first pane is resized." }
+      ]
+    },
+    {
+      "id": "animated-list",
+      "name": "Animated List",
+      "type": "registry:component",
+      "description": "A keyed list that animates item entry, removal, and reordering without losing item identity.",
+      "category": "Data",
+      "tags": ["list", "filter", "reorder", "motion"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-list", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "items", "label": "List items (JSON)", "type": "json", "format": "list-items", "defaultValue": "[\n  { \"id\": \"tokens\", \"label\": \"Define design tokens\" },\n  { \"id\": \"components\", \"label\": \"Build reusable components\" },\n  { \"id\": \"docs\", \"label\": \"Publish the documentation\" }\n]", "description": "Edit keyed items; IDs must remain unique.", "maxLength": 600 },
+          { "name": "direction", "label": "Direction", "type": "segmented", "defaultValue": "vertical", "options": [{ "label": "Vertical", "value": "vertical" }, { "label": "Horizontal", "value": "horizontal" }] },
+          { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 0.32, "min": 0, "max": 0.8, "step": 0.04 },
+          { "name": "stagger", "label": "Item stagger", "type": "slider", "defaultValue": 0.06, "min": 0, "max": 0.2, "step": 0.01 },
+          { "name": "gap", "label": "Item gap", "type": "slider", "defaultValue": 12, "min": 4, "max": 28, "step": 2 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-list" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-list.tsx", "target": "components/ui/animated-list.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedList", "importPath": "@/components/ui/animated-list" },
+      "accessibility": "Uses a semantic list and stable item IDs. Entry, exit, and layout motion are disabled or minimized for reduced-motion preferences.",
+      "props": [
+        { "name": "items", "type": "readonly AnimatedListItem[]", "description": "Items with stable unique IDs, labels, and optional arbitrary React content." },
+        { "name": "direction", "type": "\"vertical\" | \"horizontal\"", "default": "\"vertical\"", "description": "List orientation." },
+        { "name": "duration / stagger / gap", "type": "number", "default": "0.32 / 0.06 / 12", "description": "Entrance duration, delay between items, and spacing in pixels." }
+      ]
+    },
+    {
+      "id": "animated-carousel",
+      "name": "Animated Carousel",
+      "type": "registry:component",
+      "description": "An accessible carousel with smooth transitions, optional autoplay, pagination, and touch navigation.",
+      "category": "Media",
+      "tags": ["carousel", "slides", "touch", "navigation"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-carousel", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "slides", "label": "Slides (JSON)", "type": "json", "format": "strings", "defaultValue": "[\n  \"Build a visual rhythm.\",\n  \"Keep interactions purposeful.\",\n  \"Make every detail accessible.\"\n]", "description": "Provide at least one non-empty slide string.", "maxLength": 500 },
+          { "name": "initialIndex", "label": "Initial slide", "type": "slider", "defaultValue": 0, "min": 0, "max": 2, "step": 1 },
+          { "name": "autoplay", "label": "Autoplay", "type": "toggle", "defaultValue": false },
+          { "name": "interval", "label": "Autoplay interval (ms)", "type": "slider", "defaultValue": 4000, "min": 1000, "max": 8000, "step": 500 },
+          { "name": "loop", "label": "Loop slides", "type": "toggle", "defaultValue": true },
+          { "name": "showIndicators", "label": "Show indicators", "type": "toggle", "defaultValue": true }
+        ]
+      },
+      "documentation": { "route": "/components/animated-carousel" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-carousel.tsx", "target": "components/ui/animated-carousel.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "AnimatedCarousel", "importPath": "@/components/ui/animated-carousel" },
+      "accessibility": "Provides carousel and slide announcements, labeled previous/next and pagination controls, arrow-key navigation, and pauses autoplay while hovered or focused. Autoplay is disabled for reduced-motion preferences.",
+      "props": [
+        { "name": "slides", "type": "readonly ReactNode[]", "description": "Slide content; each slide may contain arbitrary React elements." },
+        { "name": "autoplay / interval", "type": "boolean / number", "default": "false / 4000", "description": "Enables timed advancement and sets its interval in milliseconds." },
+        { "name": "loop", "type": "boolean", "default": "true", "description": "Wraps navigation from the first and last slides." },
+        { "name": "showIndicators", "type": "boolean", "default": "true", "description": "Shows labeled buttons to navigate directly to a slide." }
+      ]
+    },
+    {
+      "id": "staggered-grid",
+      "name": "Staggered Grid",
+      "type": "registry:component",
+      "description": "A responsive auto-fit grid that animates keyed item placement, insertion, and removal.",
+      "category": "Layout",
+      "tags": ["grid", "layout", "stagger", "responsive"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "staggered-grid", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "items", "label": "Grid items (JSON)", "type": "json", "format": "list-items", "defaultValue": "[\n  { \"id\": \"motion\", \"label\": \"Motion\" },\n  { \"id\": \"type\", \"label\": \"Typography\" },\n  { \"id\": \"color\", \"label\": \"Color\" },\n  { \"id\": \"space\", \"label\": \"Spacing\" }\n]", "description": "Edit keyed items; IDs must remain unique.", "maxLength": 600 },
+          { "name": "minItemWidth", "label": "Minimum item width", "type": "slider", "defaultValue": 150, "min": 110, "max": 280, "step": 10 },
+          { "name": "gap", "label": "Grid gap", "type": "slider", "defaultValue": 16, "min": 4, "max": 36, "step": 2 },
+          { "name": "duration", "label": "Animation duration", "type": "slider", "defaultValue": 0.32, "min": 0, "max": 0.8, "step": 0.04 },
+          { "name": "stagger", "label": "Item stagger", "type": "slider", "defaultValue": 0.06, "min": 0, "max": 0.2, "step": 0.01 }
+        ]
+      },
+      "documentation": { "route": "/components/staggered-grid" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/staggered-grid.tsx", "target": "components/ui/staggered-grid.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "StaggeredGrid", "importPath": "@/components/ui/staggered-grid" },
+      "accessibility": "Uses a semantic grid-like list with stable item IDs. Layout and entrance animation are reduced when motion preferences request it.",
+      "props": [
+        { "name": "items", "type": "readonly StaggeredGridItem[]", "description": "Grid items with stable unique IDs, labels, and optional arbitrary React content." },
+        { "name": "minItemWidth", "type": "number", "default": "220", "description": "Minimum responsive column width in pixels; columns auto-fit the available space." },
+        { "name": "gap", "type": "number", "default": "16", "description": "Spacing between grid items in pixels." },
+        { "name": "duration / stagger", "type": "number", "default": "0.32 / 0.06", "description": "Entry and layout animation duration and per-item delay." }
+      ]
     }
   ]
 }

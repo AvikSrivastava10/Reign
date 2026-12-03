@@ -45,6 +45,14 @@ import { SpotlightCard } from "@/registry/components/spotlight-card";
 import { TextReveal } from "@/registry/components/text-reveal";
 import { TiltCard } from "@/registry/components/tilt-card";
 import { TypewriterText } from "@/registry/components/typewriter-text";
+import { AnimatedTimeline, type AnimatedTimelineItem } from "@/registry/components/animated-timeline";
+import { ImageComparisonSlider } from "@/registry/components/image-comparison-slider";
+import { InfiniteMarquee } from "@/registry/components/infinite-marquee";
+import { FloatingActionMenu, type FloatingActionMenuItem } from "@/registry/components/floating-action-menu";
+import { ResizablePanels } from "@/registry/components/resizable-panels";
+import { AnimatedList, type AnimatedListItem } from "@/registry/components/animated-list";
+import { AnimatedCarousel } from "@/registry/components/animated-carousel";
+import { StaggeredGrid } from "@/registry/components/staggered-grid";
 import { getDefaultPlaygroundValues } from "@/lib/playground-code";
 
 interface ComponentPreviewProps {
@@ -116,6 +124,39 @@ function isComparisonItem(value: unknown): value is ComparisonProgressItem {
 
 function isDonutSegment(value: unknown): value is DonutChartSegment {
   return isCircularStatistic(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function isTimelineItem(value: unknown): value is AnimatedTimelineItem {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === "string"
+    && typeof item.title === "string"
+    && (item.description === undefined || typeof item.description === "string")
+    && (item.date === undefined || typeof item.date === "string")
+    && (item.status === undefined || ["completed", "current", "upcoming"].includes(String(item.status)));
+}
+
+function isFloatingActionItem(value: unknown): value is FloatingActionMenuItem {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === "string"
+    && typeof item.label === "string"
+    && (item.icon === undefined || typeof item.icon === "string");
+}
+
+function isAnimatedListItem(value: unknown): value is AnimatedListItem {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === "string" && typeof item.label === "string";
+}
+
+function getExampleString(item: RegistryItem, name: string, fallback: string): string {
+  const value = item.usage.exampleProps?.[name];
+  return typeof value === "string" ? value : fallback;
 }
 
 function getExampleArray<T>(
@@ -845,6 +886,164 @@ export function ComponentPreview({
           startAngle={numberValue(values, "startAngle", -90)}
           thickness={numberValue(values, "thickness", 22)}
           className={background === "light" ? "text-slate-900" : ""}
+        />
+      );
+    }
+    case "animated-timeline": {
+      const fallback = getExampleArray(item, "items", [
+        { id: "design", title: "Design approved", description: "The visual direction is ready.", date: "May 12", status: "completed" },
+        { id: "build", title: "Development", description: "Core interactions are in progress.", date: "May 18", status: "current" },
+        { id: "launch", title: "Launch", description: "Ship the finished experience.", date: "May 26", status: "upcoming" },
+      ], isTimelineItem);
+      return (
+        <div className="w-full overflow-x-auto rounded-2xl border border-white/10 bg-slate-950 p-6">
+          <AnimatedTimeline
+            ariaLabel="Product launch timeline"
+            duration={numberValue(values, "duration", 0.45)}
+            items={fallback}
+            orientation={oneOf(stringValue(values, "orientation", "vertical"), ["vertical", "horizontal"] as const, "vertical")}
+            stagger={numberValue(values, "stagger", 0.1)}
+          />
+        </div>
+      );
+    }
+    case "image-comparison-slider": {
+      return (
+        <div className="w-full max-w-lg">
+          <ImageComparisonSlider
+            afterAlt="A bright, finished landscape illustration"
+            afterLabel={getExampleString(item, "afterLabel", "After")}
+            afterSrc={getExampleString(item, "afterSrc", "")}
+            ariaLabel="Before and after image comparison"
+            beforeAlt="A muted, unfinished landscape illustration"
+            beforeLabel={getExampleString(item, "beforeLabel", "Before")}
+            beforeSrc={getExampleString(item, "beforeSrc", "")}
+            orientation={oneOf(stringValue(values, "orientation", "horizontal"), ["horizontal", "vertical"] as const, "horizontal")}
+            defaultPosition={numberValue(values, "defaultPosition", 50)}
+            key={[stringValue(values, "orientation", "horizontal"), numberValue(values, "defaultPosition", 50)].join(":")}
+          />
+        </div>
+      );
+    }
+    case "infinite-marquee": {
+      const direction = oneOf(
+        stringValue(values, "direction", "left"),
+        ["left", "right", "up", "down"] as const,
+        "left",
+      );
+      return (
+        <div className={`w-full rounded-2xl border border-white/10 bg-slate-950 p-5 ${direction === "up" || direction === "down" ? "h-56" : ""}`}>
+          <InfiniteMarquee
+            ariaLabel="Moving component highlights"
+            className={direction === "up" || direction === "down" ? "h-full" : ""}
+            direction={direction}
+            duration={numberValue(values, "duration", 18)}
+            gap={numberValue(values, "gap", 24)}
+          >
+            <span className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#c6ff7a]/25 bg-[#c6ff7a]/[0.07] px-5 text-sm font-medium text-[#d9ffae]">
+              {stringValue(values, "children", "Motion with room to breathe")}
+            </span>
+          </InfiniteMarquee>
+        </div>
+      );
+    }
+    case "floating-action-menu": {
+      const actions = getExampleArray(item, "items", [
+        { id: "compose", label: "Compose", icon: "✎" },
+        { id: "share", label: "Share", icon: "↗" },
+        { id: "save", label: "Save", icon: "☆" },
+      ], isFloatingActionItem);
+      return (
+        <div className="relative min-h-64 w-full rounded-2xl border border-dashed border-white/15 bg-slate-950/60 p-5">
+          <div className="max-w-xs text-sm text-slate-400">
+            Open the floating action button to explore its keyboard-ready actions.
+          </div>
+          <FloatingActionMenu
+            direction={oneOf(stringValue(values, "direction", "up"), ["up", "down", "left", "right"] as const, "up")}
+            items={actions}
+            onAction={() => onAction?.()}
+            positioning="absolute"
+            position={oneOf(
+              stringValue(values, "position", "bottom-right"),
+              ["top-left", "top-right", "bottom-left", "bottom-right"] as const,
+              "bottom-right",
+            )}
+            showLabels={booleanValue(values, "showLabels", true)}
+          />
+        </div>
+      );
+    }
+    case "resizable-panels": {
+      return (
+        <ResizablePanels
+          key={[
+            stringValue(values, "orientation", "horizontal"),
+            numberValue(values, "defaultSize", 38),
+            numberValue(values, "minSize", 20),
+            booleanValue(values, "collapsible", false),
+          ].join(":")}
+          ariaLabel="Workspace panels"
+          collapsible={booleanValue(values, "collapsible", false)}
+          defaultSize={numberValue(values, "defaultSize", 38)}
+          first={getExampleString(item, "first", "Project files")}
+          minSize={numberValue(values, "minSize", 20)}
+          orientation={oneOf(stringValue(values, "orientation", "horizontal"), ["horizontal", "vertical"] as const, "horizontal")}
+          second={getExampleString(item, "second", "Select a file to inspect its details.")}
+        />
+      );
+    }
+    case "animated-list": {
+      const fallback = getExampleArray(item, "items", [
+        { id: "tokens", label: "Define design tokens" },
+        { id: "components", label: "Build reusable components" },
+        { id: "docs", label: "Publish the documentation" },
+      ], isAnimatedListItem);
+      return (
+        <AnimatedList
+          ariaLabel="Project tasks"
+          direction={oneOf(stringValue(values, "direction", "vertical"), ["vertical", "horizontal"] as const, "vertical")}
+          duration={numberValue(values, "duration", 0.32)}
+          gap={numberValue(values, "gap", 12)}
+          items={parseJsonArray(values, "items", fallback, isAnimatedListItem)}
+          stagger={numberValue(values, "stagger", 0.06)}
+        />
+      );
+    }
+    case "animated-carousel": {
+      const fallback = getExampleArray(item, "slides", [
+        "Build a visual rhythm.",
+        "Keep interactions purposeful.",
+        "Make every detail accessible.",
+      ], isNonEmptyString);
+      const slides = parseJsonArray(values, "slides", fallback, isNonEmptyString);
+      return (
+        <AnimatedCarousel
+          autoplay={booleanValue(values, "autoplay", false)}
+          ariaLabel="Design principles"
+          initialIndex={numberValue(values, "initialIndex", 0)}
+          interval={numberValue(values, "interval", 4000)}
+          key={`${JSON.stringify(slides)}:${numberValue(values, "initialIndex", 0)}`}
+          loop={booleanValue(values, "loop", true)}
+          showIndicators={booleanValue(values, "showIndicators", true)}
+          slides={slides}
+        />
+      );
+    }
+    case "staggered-grid": {
+      const fallback = getExampleArray(item, "items", [
+        { id: "motion", label: "Motion" },
+        { id: "type", label: "Typography" },
+        { id: "color", label: "Color" },
+        { id: "space", label: "Spacing" },
+      ], isAnimatedListItem);
+      return (
+        <StaggeredGrid
+          ariaLabel="Design system building blocks"
+          duration={numberValue(values, "duration", 0.32)}
+          gap={numberValue(values, "gap", 16)}
+          items={parseJsonArray(values, "items", fallback, isAnimatedListItem)}
+          minItemWidth={numberValue(values, "minItemWidth", 150)}
+          stagger={numberValue(values, "stagger", 0.06)}
         />
       );
     }

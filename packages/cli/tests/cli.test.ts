@@ -45,6 +45,16 @@ test("JSON playground data is validated and generated usage falls back to safe d
   assert.equal(parseJsonControlValue('[{"label":"Apr","value":42,"extra":true}]', "points"), null);
   assert.equal(parseJsonControlValue("[1, null]", "numbers"), null);
   assert.equal(parseJsonControlValue('[{"label":"Bad","value":-1}]', "segments"), null);
+  assert.deepEqual(parseJsonControlValue('["Build", "Ship"]', "strings"), ["Build", "Ship"]);
+  assert.equal(parseJsonControlValue('["Build", "  "]', "strings"), null);
+  assert.deepEqual(
+    parseJsonControlValue('[{"id":"one","label":"First"}]', "list-items"),
+    [{ id: "one", label: "First" }],
+  );
+  assert.equal(
+    parseJsonControlValue('[{"id":"same","label":"First"},{"id":"same","label":"Second"}]', "list-items"),
+    null,
+  );
 
   const registry = registrySchema.parse(JSON.parse(await readFile(join(repositoryRoot, "registry", "registry.json"), "utf8")));
   const chart = registry.items.find((item) => item.id === "animated-bar-chart");
@@ -58,6 +68,14 @@ test("JSON playground data is validated and generated usage falls back to safe d
   const fallbackCode = createUsageCode(chart, invalidValues);
   assert.match(fallbackCode, /data=\{\[\{"label":"Mon","value":34\}/);
   assert.doesNotMatch(fallbackCode, /"value":"NaN"/);
+
+  const animatedList = registry.items.find((item) => item.id === "animated-list");
+  assert.ok(animatedList);
+  const listValues = getDefaultPlaygroundValues(animatedList);
+  listValues.items = '[{"id":"one","label":"First"},{"id":"two","label":"Second"}]';
+  assert.match(createUsageCode(animatedList, listValues), /items=\{\[\{"id":"one","label":"First"\},\{"id":"two","label":"Second"\}\]\}/);
+  listValues.items = '[{"id":"same","label":"First"},{"id":"same","label":"Second"}]';
+  assert.match(createUsageCode(animatedList, listValues), /"tokens"/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -379,6 +397,14 @@ test("CLI installs components into a temporary JavaScript React project", async 
     ["animated-line-chart", "AnimatedLineChart"],
     ["comparison-progress-bar", "ComparisonProgressBar"],
     ["animated-donut-chart", "AnimatedDonutChart"],
+    ["animated-timeline", "AnimatedTimeline"],
+    ["image-comparison-slider", "ImageComparisonSlider"],
+    ["infinite-marquee", "InfiniteMarquee"],
+    ["floating-action-menu", "FloatingActionMenu"],
+    ["resizable-panels", "ResizablePanels"],
+    ["animated-list", "AnimatedList"],
+    ["animated-carousel", "AnimatedCarousel"],
+    ["staggered-grid", "StaggeredGrid"],
   ] as const;
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
@@ -407,7 +433,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
     assert.match(installedSource, new RegExp(`export function ${exportName}`), `${id} should install as JavaScript JSX`);
     assert.doesNotMatch(
       installedSource,
-      /\b(?:CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart)Props\b|@\/components\/|@\/lib\//,
+      /\b(?:CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart|AnimatedTimeline|ImageComparisonSlider|InfiniteMarquee|FloatingActionMenu|ResizablePanels|AnimatedList|AnimatedCarousel|StaggeredGrid)Props\b|@\/components\/|@\/lib\//,
       `${id} should be transpiled and alias-free`,
     );
   }
@@ -455,6 +481,14 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "animated-line-chart",
     "comparison-progress-bar",
     "animated-donut-chart",
+    "animated-timeline",
+    "image-comparison-slider",
+    "infinite-marquee",
+    "floating-action-menu",
+    "resizable-panels",
+    "animated-list",
+    "animated-carousel",
+    "staggered-grid",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
@@ -501,6 +535,14 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "animated-line-chart",
     "comparison-progress-bar",
     "animated-donut-chart",
+    "animated-timeline",
+    "image-comparison-slider",
+    "infinite-marquee",
+    "floating-action-menu",
+    "resizable-panels",
+    "animated-list",
+    "animated-carousel",
+    "staggered-grid",
   ].map((id) => join(project, componentsDirectory, `${id}.tsx`));
   execFileSync(process.execPath, [
     resolve(repositoryRoot, "node_modules", "typescript", "bin", "tsc"),

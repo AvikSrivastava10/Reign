@@ -48,13 +48,53 @@ const breadcrumbExampleItemsSchema = z.array(z.object({
   href: z.string().min(1).optional(),
 })).min(1);
 
-export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments";
+const floatingActionExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  icon: z.string().optional(),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "Floating action IDs must be unique." });
+  }
+});
+const listExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "List item IDs must be unique." });
+  }
+});
+const timelineExampleItemsSchema = z.array(z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().optional(),
+  date: z.string().optional(),
+  status: z.enum(["completed", "current", "upcoming"]).optional(),
+})).min(1).superRefine((items, context) => {
+  const ids = items.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) {
+    context.addIssue({ code: "custom", message: "Timeline item IDs must be unique." });
+  }
+});
+
+export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items";
 
 function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
+  if (format === "strings") return typeof value === "string" && value.trim().length > 0;
   if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
 
   const item = value as Record<string, unknown>;
+  if (format === "list-items") {
+    return Object.keys(item).every((key) => key === "id" || key === "label")
+      && typeof item.id === "string"
+      && item.id.trim().length > 0
+      && typeof item.label === "string"
+      && item.label.trim().length > 0;
+  }
   const validColor = (color: unknown) => color === undefined
     || (typeof color === "string" && /^#[\da-fA-F]{6}$/.test(color));
   const allowedKeys = format === "points" ? ["label", "value"] : ["label", "value", "color"];
@@ -74,9 +114,12 @@ function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
 export function parseJsonControlValue(value: string, format: JsonControlFormat): unknown[] | null {
   try {
     const parsed: unknown = JSON.parse(value);
-    return Array.isArray(parsed) && parsed.every((item) => isJsonControlItem(item, format))
-      ? parsed
-      : null;
+    if (!Array.isArray(parsed) || !parsed.every((item) => isJsonControlItem(item, format))) return null;
+    if (format === "list-items") {
+      const ids = parsed.map((item) => (item as { id: string }).id);
+      if (new Set(ids).size !== ids.length) return null;
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -97,7 +140,7 @@ const jsonControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
   type: z.literal("json"),
-  format: z.enum(["numbers", "points", "comparisons", "segments"]),
+  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items"]),
   defaultValue: z.string(),
   description: z.string().optional(),
   maxLength: z.number().int().positive().optional(),
@@ -254,6 +297,14 @@ const componentSchema = z.object({
       "animated-line-chart",
       "comparison-progress-bar",
       "animated-donut-chart",
+      "animated-timeline",
+      "image-comparison-slider",
+      "infinite-marquee",
+      "floating-action-menu",
+      "resizable-panels",
+      "animated-list",
+      "animated-carousel",
+      "staggered-grid",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -327,6 +378,14 @@ const supportedControlNames = {
   "animated-line-chart": ["data", "color", "duration", "showGrid", "showArea", "showPoints", "strokeWidth", "label"],
   "comparison-progress-bar": ["items", "maxValue", "showValues", "duration", "label"],
   "animated-donut-chart": ["data", "size", "thickness", "startAngle", "centerLabel", "showLegend", "duration"],
+  "animated-timeline": ["orientation", "duration", "stagger"],
+  "image-comparison-slider": ["orientation", "defaultPosition"],
+  "infinite-marquee": ["children", "direction", "duration", "gap"],
+  "floating-action-menu": ["position", "direction", "showLabels"],
+  "resizable-panels": ["orientation", "defaultSize", "minSize", "collapsible"],
+  "animated-list": ["items", "direction", "duration", "stagger", "gap"],
+  "animated-carousel": ["slides", "initialIndex", "autoplay", "interval", "loop", "showIndicators"],
+  "staggered-grid": ["items", "minItemWidth", "gap", "duration", "stagger"],
 } as const;
 
 export const registrySchema = z.object({
@@ -336,6 +395,7 @@ export const registrySchema = z.object({
   items: z.array(componentSchema).min(1),
 }).superRefine((registry, context) => {
   const ids = new Set<string>();
+  const targets = new Set<string>();
   const itemIds = new Set(registry.items.map((item) => item.id));
 
   registry.items.forEach((item, index) => {
@@ -498,7 +558,47 @@ export const registrySchema = z.object({
           message: "Component destinations must not write into node_modules.",
         });
       }
+      if (targets.has(file.target)) {
+        context.addIssue({
+          code: "custom",
+          path: ["items", index, "files"],
+          message: `Duplicate component installation target "${file.target}".`,
+        });
+      }
+      targets.add(file.target);
     });
+
+    if (
+      item.preview.component === "floating-action-menu"
+      && !floatingActionExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Floating Action Menu examples must include unique IDs and non-empty labels.",
+      });
+    }
+    if (
+      item.preview.component === "animated-timeline"
+      && !timelineExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "Timeline examples must include unique IDs and non-empty titles.",
+      });
+    }
+    if (
+      (item.preview.component === "animated-list" || item.preview.component === "staggered-grid")
+      && item.usage.exampleProps?.items !== undefined
+      && !listExampleItemsSchema.safeParse(item.usage.exampleProps?.items).success
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["items", index, "usage", "exampleProps", "items"],
+        message: "List examples must include unique IDs and non-empty labels.",
+      });
+    }
   });
 });
 
