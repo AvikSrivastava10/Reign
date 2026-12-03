@@ -65,6 +65,10 @@ import { MultiSelect } from "@/registry/components/multi-select";
 import { OtpInput } from "@/registry/components/otp-input";
 import { PasswordInput } from "@/registry/components/password-input";
 import { DataTable, type DataTableColumn } from "@/registry/components/data-table";
+import { DataTableToolbar } from "@/registry/components/data-table-toolbar";
+import { RowExpansionPanel } from "@/registry/components/row-expansion-panel";
+import { ColumnResizing, type ColumnResizingColumn } from "@/registry/components/column-resizing";
+import { AnimatedHeatmap, type HeatmapRow } from "@/registry/components/animated-heatmap";
 import { VirtualizedDataTable, type VirtualizedDataTableColumn } from "@/registry/components/virtualized-data-table";
 import { EditableDataGrid, type EditableDataGridColumn } from "@/registry/components/editable-data-grid";
 import { ColumnVisibilityMenu, type ColumnVisibilityOption } from "@/registry/components/column-visibility-menu";
@@ -181,6 +185,24 @@ function isVirtualizedDataTableColumn(value: unknown): value is VirtualizedDataT
   return typeof column.key === "string"
     && typeof column.header === "string"
     && (column.sortable === undefined || typeof column.sortable === "boolean");
+}
+
+function isColumnResizingColumn(value: unknown): value is ColumnResizingColumn<Record<string, unknown>> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const column = value as Record<string, unknown>;
+  return typeof column.key === "string"
+    && typeof column.header === "string"
+    && (column.width === undefined || isFiniteNumber(column.width))
+    && (column.minWidth === undefined || isFiniteNumber(column.minWidth))
+    && (column.maxWidth === undefined || isFiniteNumber(column.maxWidth));
+}
+
+function isHeatmapRow(value: unknown): value is HeatmapRow {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const row = value as Record<string, unknown>;
+  return typeof row.label === "string"
+    && Array.isArray(row.values)
+    && row.values.every(isFiniteNumber);
 }
 
 function isEditableDataGridColumn(value: unknown): value is EditableDataGridColumn<Record<string, unknown>> {
@@ -1486,6 +1508,80 @@ export function ComponentPreview({
           onConditionsChange={(next) => onControlChange?.("conditions", JSON.stringify(next))}
           onConjunctionChange={(next) => onControlChange?.("conjunction", next)}
           onApply={() => onAction?.()}
+        />
+      );
+    }
+    case "data-table-toolbar":
+      return (
+        <DataTableToolbar
+          ariaLabel="Team table toolbar"
+          actions={[
+            { id: "archive", label: "Archive", onSelect: () => onAction?.() },
+            { id: "export", label: "Export", onSelect: () => onAction?.() },
+          ]}
+          className={background === "light" ? "[&_input]:!border-slate-300 [&_input]:!bg-white [&_input]:!text-slate-900 [&_span]:!text-slate-700 [&_button]:!text-slate-700" : ""}
+          onClearSelection={() => onControlChange?.("selectedCount", 0)}
+          onQueryChange={(query) => onControlChange?.("query", query)}
+          placeholder="Search team members..."
+          query={stringValue(values, "query", "")}
+          selectedCount={numberValue(values, "selectedCount", 2)}
+        />
+      );
+    case "row-expansion-panel":
+      return (
+        <RowExpansionPanel
+          className={background === "light" ? "[&_button]:!text-slate-800 [&_div]:!border-slate-200 [&_div>div]:!text-slate-600" : ""}
+          expanded={booleanValue(values, "expanded", false)}
+          onExpandedChange={(expanded) => onControlChange?.("expanded", expanded)}
+          title={stringValue(values, "title", "Details")}
+          expandLabel={stringValue(values, "expandLabel", "Show details")}
+          collapseLabel={stringValue(values, "collapseLabel", "Hide details")}
+        >
+          {stringValue(values, "children", "Additional information for this row appears here.")}
+        </RowExpansionPanel>
+      );
+    case "column-resizing": {
+      const columns = getExampleArray(item, "columns", [
+        { key: "name", header: "Name", minWidth: 120, maxWidth: 360 },
+        { key: "team", header: "Team", minWidth: 100, maxWidth: 280 },
+        { key: "location", header: "Location", minWidth: 110, maxWidth: 300 },
+      ], isColumnResizingColumn);
+      const rows = getExampleArray(item, "rows", [
+        { id: "alex", name: "Alex Morgan", team: "Design", location: "Toronto" },
+        { id: "casey", name: "Casey Chen", team: "Engineering", location: "Vancouver" },
+        { id: "jordan", name: "Jordan Lee", team: "Product", location: "New York" },
+      ], isTableRow);
+      const widths = parseFormattedArray(values, "columnWidths", columns.map((column) => column.width ?? 180), "numbers", isFiniteNumber);
+      return (
+        <ColumnResizing
+          ariaLabel="Resizable team directory"
+          className={background === "light" ? "[&_thead]:!bg-slate-100 [&_th]:!border-slate-200 [&_th]:!text-slate-600 [&_td]:!border-slate-200 [&_td]:!text-slate-700 [&_tr]:!border-slate-200" : ""}
+          columnWidths={widths}
+          columns={columns}
+          onColumnWidthsChange={(next) => onControlChange?.("columnWidths", JSON.stringify(next))}
+          rows={rows}
+        />
+      );
+    }
+    case "animated-heatmap": {
+      const columns = getExampleArray(item, "columns", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], isNonEmptyString);
+      const fallbackRows: HeatmapRow[] = [
+        { label: "Week 1", values: [2, 4, 1, 5, 3, 0, 1] },
+        { label: "Week 2", values: [5, 2, 4, 3, 6, 1, 0] },
+        { label: "Week 3", values: [1, 3, 6, 2, 4, 0, 2] },
+        { label: "Week 4", values: [4, 5, 2, 6, 3, 1, 0] },
+      ];
+      const rows = parseFormattedArray(values, "rows", fallbackRows, "heatmap-rows", isHeatmapRow);
+      return (
+        <AnimatedHeatmap
+          ariaLabel="Weekly activity heatmap"
+          className={background === "light" ? "[&_th]:!text-slate-600" : ""}
+          columns={columns}
+          duration={numberValue(values, "duration", 0.3)}
+          fromColor={stringValue(values, "fromColor", "#172033")}
+          rows={rows}
+          showValues={booleanValue(values, "showValues", true)}
+          toColor={stringValue(values, "toColor", "#60a5fa")}
         />
       );
     }

@@ -82,6 +82,12 @@ test("JSON playground data is validated and generated usage falls back to safe d
   );
   assert.equal(parseJsonControlValue('[{"id":"bad","field":"name","operator":"invalid","value":""}]', "filter-conditions"), null);
   assert.deepEqual(
+    parseJsonControlValue('[{"label":"Week 1","values":[0,3,5]}]', "heatmap-rows"),
+    [{ label: "Week 1", values: [0, 3, 5] }],
+  );
+  assert.equal(parseJsonControlValue('[{"label":"Week 1","values":[0,"bad"]}]', "heatmap-rows"), null);
+  assert.equal(parseJsonControlValue('[{"label":"Week 1","values":[]},{"label":"Week 1","values":[1]}]', "heatmap-rows"), null);
+  assert.deepEqual(
     parseJsonControlValue('[{"id":"todo","title":"To do","cards":[{"id":"card","title":"Work"}]}]', "kanban-columns"),
     [{ id: "todo", title: "To do", cards: [{ id: "card", title: "Work" }] }],
   );
@@ -162,6 +168,36 @@ test("JSON playground data is validated and generated usage falls back to safe d
   filterBuilderValues.conjunction = "or";
   assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conditions=\{\[\{"id":"team-filter","field":"team","operator":"equals","value":"design"\}\]\}/);
   assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conjunction="or"/);
+
+  const toolbar = registry.items.find((item) => item.id === "data-table-toolbar");
+  assert.ok(toolbar);
+  const toolbarValues = getDefaultPlaygroundValues(toolbar);
+  toolbarValues.query = "Chen";
+  toolbarValues.selectedCount = 3;
+  assert.match(createUsageCode(toolbar, toolbarValues), /query="Chen"/);
+  assert.match(createUsageCode(toolbar, toolbarValues), /selectedCount=\{3\}/);
+
+  const expansion = registry.items.find((item) => item.id === "row-expansion-panel");
+  assert.ok(expansion);
+  const expansionValues = getDefaultPlaygroundValues(expansion);
+  expansionValues.title = "Deployment";
+  expansionValues.expanded = true;
+  assert.match(createUsageCode(expansion, expansionValues), /expanded=\{true\}/);
+  assert.match(createUsageCode(expansion, expansionValues), /"Deployment"/);
+
+  const resizing = registry.items.find((item) => item.id === "column-resizing");
+  assert.ok(resizing);
+  const resizingValues = getDefaultPlaygroundValues(resizing);
+  resizingValues.columnWidths = "[220,180,160]";
+  assert.match(createUsageCode(resizing, resizingValues), /columnWidths=\{\[220,180,160\]\}/);
+
+  const heatmap = registry.items.find((item) => item.id === "animated-heatmap");
+  assert.ok(heatmap);
+  const heatmapValues = getDefaultPlaygroundValues(heatmap);
+  heatmapValues.rows = '[{"label":"Week A","values":[1,2,3]}]';
+  heatmapValues.toColor = "#1d4ed8";
+  assert.match(createUsageCode(heatmap, heatmapValues), /rows=\{\[\{"label":"Week A","values":\[1,2,3\]\}\]\}/);
+  assert.match(createUsageCode(heatmap, heatmapValues), /toColor="#1d4ed8"/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -470,7 +506,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 65);
+  assert.equal(registry.items.length, 69);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -558,7 +594,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 65);
+  assert.equal(ids.length, 69);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },

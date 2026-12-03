@@ -3217,6 +3217,154 @@
         { "name": "onApply", "type": "(group: FilterGroup) => void", "description": "Receives the filter group when the user applies it." },
         { "name": "onConditionsChange / onReset", "type": "callbacks", "description": "Condition updates and reset notification." }
       ]
+    },
+    {
+      "id": "data-table-toolbar",
+      "name": "Data Table Toolbar",
+      "type": "registry:component",
+      "description": "A table utility bar with search, selected-row count, bulk actions, and clear-selection support.",
+      "category": "Data",
+      "tags": ["table", "toolbar", "search", "selection"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "data-table-toolbar", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "query", "label": "Search query", "type": "text", "defaultValue": "", "maxLength": 48 },
+          { "name": "selectedCount", "label": "Selected rows", "type": "slider", "defaultValue": 2, "min": 0, "max": 8, "step": 1 }
+        ]
+      },
+      "documentation": { "route": "/components/data-table-toolbar" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/data-table-toolbar.tsx", "target": "components/ui/data-table-toolbar.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "DataTableToolbar", "importPath": "@/components/ui/data-table-toolbar" },
+      "accessibility": "Uses a labeled search field, named bulk-action group, native buttons, and a polite selected-row count announcement.",
+      "props": [
+        { "name": "query / onQueryChange", "type": "string / (query: string) => void", "default": "\"\"", "description": "Controlled search query and change callback." },
+        { "name": "selectedCount / onClearSelection", "type": "number / callback", "default": "0", "description": "Shows selection actions when one or more rows are selected." },
+        { "name": "actions", "type": "readonly DataTableToolbarAction[]", "description": "Bulk actions with unique IDs, labels, callbacks, and optional disabled states." },
+        { "name": "placeholder / ariaLabel / className", "type": "string", "description": "Search hint, accessible group label, and optional styling." }
+      ]
+    },
+    {
+      "id": "row-expansion-panel",
+      "name": "Row Expansion Panel",
+      "type": "registry:component",
+      "description": "An animated, accessible disclosure panel for revealing supplemental row details.",
+      "category": "Data",
+      "tags": ["row", "details", "disclosure", "table"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "row-expansion-panel", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "title", "label": "Row title", "type": "text", "defaultValue": "Project details", "maxLength": 48 },
+          { "name": "children", "label": "Expanded content", "type": "text", "defaultValue": "This panel can hold supporting information, metadata, or actions related to a single table row.", "maxLength": 180 },
+          { "name": "expanded", "label": "Expanded", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/row-expansion-panel" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/row-expansion-panel.tsx", "target": "components/ui/row-expansion-panel.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": { "importName": "RowExpansionPanel", "importPath": "@/components/ui/row-expansion-panel" },
+      "accessibility": "Uses a native disclosure button with synchronized aria-expanded and aria-controls, a labeled region, inert collapsed content, and reduced-motion-aware transitions.",
+      "props": [
+        { "name": "title / children", "type": "string / ReactNode", "description": "Visible row heading and expanded panel content." },
+        { "name": "expanded / defaultExpanded", "type": "boolean", "default": "false", "description": "Controlled expansion state or its initial uncontrolled value." },
+        { "name": "onExpandedChange", "type": "(expanded: boolean) => void", "description": "Called when the disclosure changes state." },
+        { "name": "expandLabel / collapseLabel", "type": "string", "default": "\"Show details\" / \"Hide details\"", "description": "Visible state hint shown beside the title." }
+      ]
+    },
+    {
+      "id": "column-resizing",
+      "name": "Column Resizing",
+      "type": "registry:component",
+      "description": "A scrollable data table with pointer and keyboard controls for resizing each column.",
+      "category": "Data",
+      "tags": ["table", "columns", "resize", "data"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "column-resizing", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "columnWidths", "label": "Column widths (px)", "type": "json", "format": "numbers", "defaultValue": "[180,180,180]" }
+        ]
+      },
+      "documentation": { "route": "/components/column-resizing" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/column-resizing.tsx", "target": "components/ui/column-resizing.tsx", "type": "registry:component" }],
+      "install": "No additional dependencies required.",
+      "usage": {
+        "importName": "ColumnResizing",
+        "importPath": "@/components/ui/column-resizing",
+        "exampleProps": {
+          "ariaLabel": "Resizable team directory",
+          "columns": [
+            { "key": "name", "header": "Name", "minWidth": 120, "maxWidth": 360 },
+            { "key": "team", "header": "Team", "minWidth": 100, "maxWidth": 280 },
+            { "key": "location", "header": "Location", "minWidth": 110, "maxWidth": 300 }
+          ],
+          "rows": [
+            { "id": "alex", "name": "Alex Morgan", "team": "Design", "location": "Toronto" },
+            { "id": "casey", "name": "Casey Chen", "team": "Engineering", "location": "Vancouver" },
+            { "id": "jordan", "name": "Jordan Lee", "team": "Product", "location": "New York" }
+          ]
+        }
+      },
+      "accessibility": "Exposes each resize handle as a keyboard-operable vertical separator with current and bounded pixel values; arrow keys resize, Shift increases the step, and Home/End reach limits.",
+      "props": [
+        { "name": "columns / rows", "type": "readonly ColumnResizingColumn<T>[] / readonly T[]", "description": "Column definitions with optional size bounds and row data." },
+        { "name": "columnWidths / defaultColumnWidths", "type": "readonly number[]", "description": "Controlled column widths or initial widths by column index." },
+        { "name": "onColumnWidthsChange", "type": "(widths: number[]) => void", "description": "Receives width changes from pointer or keyboard resizing." },
+        { "name": "ariaLabel / emptyMessage / className", "type": "string", "description": "Accessible table name, empty state, and optional styling." }
+      ]
+    },
+    {
+      "id": "animated-heatmap",
+      "name": "Animated Heatmap",
+      "type": "registry:component",
+      "description": "A responsive, animated heatmap that maps numeric values to a customizable color scale.",
+      "category": "Data",
+      "tags": ["heatmap", "data", "visualization", "activity"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-heatmap", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "rows", "label": "Heatmap values", "type": "json", "format": "heatmap-rows", "defaultValue": "[{\"label\":\"Week 1\",\"values\":[2,4,1,5,3,0,1]},{\"label\":\"Week 2\",\"values\":[5,2,4,3,6,1,0]},{\"label\":\"Week 3\",\"values\":[1,3,6,2,4,0,2]},{\"label\":\"Week 4\",\"values\":[4,5,2,6,3,1,0]}]" },
+          { "name": "fromColor", "label": "Low value color", "type": "color", "defaultValue": "#172033" },
+          { "name": "toColor", "label": "High value color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "showValues", "label": "Show cell values", "type": "toggle", "defaultValue": true },
+          { "name": "duration", "label": "Color transition", "type": "slider", "defaultValue": 0.3, "min": 0, "max": 1.2, "step": 0.1 }
+        ]
+      },
+      "documentation": { "route": "/components/animated-heatmap" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-heatmap.tsx", "target": "components/ui/animated-heatmap.tsx", "type": "registry:component" }],
+      "install": "npm install motion@14.14.0",
+      "usage": {
+        "importName": "AnimatedHeatmap",
+        "importPath": "@/components/ui/animated-heatmap",
+        "exampleProps": { "ariaLabel": "Weekly activity heatmap", "columns": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] }
+      },
+      "accessibility": "Uses native table headers and cells with row/column/value labels; values remain available to assistive technology even when hidden visually, and color transitions respect reduced motion.",
+      "props": [
+        { "name": "columns / rows", "type": "readonly string[] / readonly HeatmapRow[]", "description": "Column labels and rows containing a label with one numeric value per column." },
+        { "name": "fromColor / toColor", "type": "string", "default": "\"#172033\" / \"#60a5fa\"", "description": "Hex colors used for the low and high ends of the heat scale." },
+        { "name": "showValues", "type": "boolean", "default": "true", "description": "Shows values in cells while retaining accessible values when hidden." },
+        { "name": "duration", "type": "number", "default": "0.3", "description": "Color transition duration in seconds, clamped to two seconds." },
+        { "name": "ariaLabel / className", "type": "string", "description": "Accessible table label and optional styling." }
+      ]
     }
   ]
 }

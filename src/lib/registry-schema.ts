@@ -161,7 +161,7 @@ function isKanbanColumn(value: unknown, ids: Set<string>): boolean {
   });
 }
 
-export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns" | "grid-rows" | "filter-conditions";
+export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns" | "grid-rows" | "filter-conditions" | "heatmap-rows";
 
 function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
@@ -243,6 +243,21 @@ export function parseJsonControlValue(value: string, format: JsonControlFormat):
       const ids = parsed.map((condition) => (condition as { id: string }).id);
       return new Set(ids).size === ids.length ? parsed : null;
     }
+    if (format === "heatmap-rows") {
+      const valid = parsed.every((row) =>
+        typeof row === "object"
+        && row !== null
+        && !Array.isArray(row)
+        && Object.keys(row).every((key) => key === "label" || key === "values")
+        && typeof row.label === "string"
+        && row.label.trim().length > 0
+        && Array.isArray(row.values)
+        && row.values.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell)),
+      );
+      if (!valid) return null;
+      const labels = parsed.map((row) => (row as { label: string }).label);
+      return new Set(labels).size === labels.length ? parsed : null;
+    }
     if (format === "tree-items") {
       const ids = new Set<string>();
       return parsed.length > 0 && parsed.every((item) => isTreeItem(item, ids)) ? parsed : null;
@@ -279,7 +294,7 @@ const jsonControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
   type: z.literal("json"),
-  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns", "grid-rows", "filter-conditions"]),
+  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns", "grid-rows", "filter-conditions", "heatmap-rows"]),
   defaultValue: z.string(),
   description: z.string().optional(),
   maxLength: z.number().int().positive().optional(),
@@ -456,6 +471,10 @@ const componentSchema = z.object({
       "editable-data-grid",
       "column-visibility-menu",
       "advanced-filter-builder",
+      "data-table-toolbar",
+      "row-expansion-panel",
+      "column-resizing",
+      "animated-heatmap",
       "animated-input",
       "floating-label-input",
       "animated-select",
@@ -550,6 +569,10 @@ const supportedControlNames = {
   "editable-data-grid": ["rows", "selectedRowIds"],
   "column-visibility-menu": ["visibleColumns"],
   "advanced-filter-builder": ["conditions", "conjunction"],
+  "data-table-toolbar": ["query", "selectedCount"],
+  "row-expansion-panel": ["title", "children", "expanded", "expandLabel", "collapseLabel"],
+  "column-resizing": ["columnWidths"],
+  "animated-heatmap": ["rows", "fromColor", "toColor", "showValues", "duration"],
   "file-upload-dropzone": ["accept", "multiple", "maxSize", "uploading", "uploadProgress"],
   "drag-and-drop-list": ["items"],
   "kanban-board": ["columns"],
