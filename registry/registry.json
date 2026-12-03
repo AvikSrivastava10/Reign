@@ -2579,6 +2579,152 @@
         { "name": "onValueChange", "type": "(value: string) => void", "description": "Called when a filtered option is selected." },
         { "name": "…AnimatedSelect props", "type": "SearchableSelectProps", "description": "Label, placeholder, name, disabled state, and wrapper classes are forwarded." }
       ]
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "type": "registry:component",
+      "description": "An editable, keyboard-first option picker with filtered suggestions and optional free-text values.",
+      "category": "Forms",
+      "tags": ["combobox", "autocomplete", "search", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "combobox", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Search team", "maxLength": 40 },
+          { "name": "options", "label": "Suggestions (JSON)", "type": "json", "format": "select-options", "defaultValue": "[\n  { \"value\": \"design\", \"label\": \"Design\" },\n  { \"value\": \"engineering\", \"label\": \"Engineering\" },\n  { \"value\": \"research\", \"label\": \"Research\" },\n  { \"value\": \"support\", \"label\": \"Support\", \"disabled\": true }\n]", "description": "Type to filter; disabled suggestions are skipped during navigation.", "maxLength": 500 },
+          { "name": "defaultValue", "label": "Initial query", "type": "text", "defaultValue": "Engineering", "maxLength": 48 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "Search teams...", "maxLength": 48 },
+          { "name": "allowFreeText", "label": "Allow free text", "type": "toggle", "defaultValue": true },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/combobox" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": ["animated-select"],
+      "files": [{ "path": "src/registry/components/combobox.tsx", "target": "components/ui/combobox.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add combobox",
+      "usage": { "importName": "Combobox", "importPath": "@/components/ui/combobox" },
+      "accessibility": "Uses a labeled editable combobox with listbox suggestions, active-descendant keyboard navigation, disabled-item skipping, Escape dismissal, and an announced no-results state.",
+      "props": [
+        { "name": "options", "type": "readonly AnimatedSelectOption[]", "description": "Suggestions with unique values, labels, and optional disabled states." },
+        { "name": "value / defaultValue", "type": "string", "description": "Controlled or initial editable text value." },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": "Called as the query changes and when an option label is selected." },
+        { "name": "onSelect", "type": "(option: AnimatedSelectOption) => void", "description": "Called with the selected suggestion; free-text remains available through the value." },
+        { "name": "allowFreeText", "type": "boolean", "default": "false", "description": "Allows Enter to keep a query that does not match an option." }
+      ]
+    },
+    {
+      "id": "multi-select",
+      "name": "Multi-Select",
+      "type": "registry:component",
+      "description": "A searchable multi-choice field with removable selection chips, keyboard navigation, and optional selection limits.",
+      "category": "Forms",
+      "tags": ["multi-select", "select", "form", "chips"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "multi-select", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Teams", "maxLength": 40 },
+          { "name": "options", "label": "Options (JSON)", "type": "json", "format": "select-options", "defaultValue": "[\n  { \"value\": \"design\", \"label\": \"Design\" },\n  { \"value\": \"engineering\", \"label\": \"Engineering\" },\n  { \"value\": \"research\", \"label\": \"Research\" },\n  { \"value\": \"support\", \"label\": \"Support\", \"disabled\": true },\n  { \"value\": \"product\", \"label\": \"Product\" }\n]", "description": "Use unique option values; disabled choices cannot be added or removed.", "maxLength": 600 },
+          { "name": "defaultValue", "label": "Initial selections (JSON)", "type": "json", "format": "strings", "defaultValue": "[\"design\", \"engineering\"]", "description": "Enter selected option values.", "maxLength": 300 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "Choose teams...", "maxLength": 48 },
+          { "name": "maxSelected", "label": "Selection limit", "type": "slider", "defaultValue": 3, "min": 1, "max": 5, "step": 1 },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/multi-select" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": ["animated-select"],
+      "files": [{ "path": "src/registry/components/multi-select.tsx", "target": "components/ui/multi-select.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add multi-select",
+      "usage": { "importName": "MultiSelect", "importPath": "@/components/ui/multi-select" },
+      "accessibility": "Provides an editable multi-select combobox with listbox multiselect semantics, selected-value chips with labeled removal actions, arrow/Enter/Escape/Backspace controls, and hidden form values.",
+      "props": [
+        { "name": "options", "type": "readonly AnimatedSelectOption[]", "description": "Choices with unique values, visible labels, and optional disabled states." },
+        { "name": "value / defaultValue", "type": "readonly string[]", "description": "Controlled selected values or initial uncontrolled values." },
+        { "name": "onValueChange", "type": "(value: string[]) => void", "description": "Called when an option is added or removed." },
+        { "name": "maxSelected", "type": "number", "description": "Optional maximum selection count; remaining choices are disabled at the limit." },
+        { "name": "name", "type": "string", "description": "Optional form field name; each selected value is submitted as a repeated field." }
+      ]
+    },
+    {
+      "id": "otp-input",
+      "name": "OTP Input",
+      "type": "registry:component",
+      "description": "A split verification-code input with paste distribution, configurable character rules, and automatic focus movement.",
+      "category": "Forms",
+      "tags": ["otp", "verification", "input", "form"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "otp-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Verification code", "maxLength": 48 },
+          { "name": "length", "label": "Code length", "type": "slider", "defaultValue": 6, "min": 4, "max": 8, "step": 1 },
+          { "name": "defaultValue", "label": "Initial code", "type": "text", "defaultValue": "42", "maxLength": 12 },
+          { "name": "pattern", "label": "Allowed characters", "type": "select", "defaultValue": "numeric", "options": [
+            { "label": "Digits", "value": "numeric" },
+            { "label": "Letters and digits", "value": "alphanumeric" }
+          ] },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/otp-input" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/otp-input.tsx", "target": "components/ui/otp-input.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add otp-input",
+      "usage": { "importName": "OtpInput", "importPath": "@/components/ui/otp-input" },
+      "accessibility": "Uses a fieldset and legend, individually labeled inputs, one-time-code autocomplete, keyboard arrow/backspace navigation, native required behavior, and an announced validation error.",
+      "props": [
+        { "name": "length", "type": "number", "default": "6", "description": "Number of single-character fields, bounded from one to twelve." },
+        { "name": "value / defaultValue", "type": "string", "description": "Controlled code or initial uncontrolled code." },
+        { "name": "pattern", "type": "\"numeric\" | \"alphanumeric\"", "default": "\"numeric\"", "description": "Restricts entered and pasted characters." },
+        { "name": "onValueChange / onComplete", "type": "(value: string) => void", "description": "Called after edits and when every code position is filled." },
+        { "name": "name / required / error", "type": "string / boolean / string", "description": "Optional form submission name, native required validation, and associated error text." }
+      ]
+    },
+    {
+      "id": "password-input",
+      "name": "Password Input",
+      "type": "registry:component",
+      "description": "A password field with an accessible visibility toggle that preserves the caret and an optional strength meter.",
+      "category": "Forms",
+      "tags": ["password", "input", "form", "strength"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "password-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Password", "maxLength": 40 },
+          { "name": "defaultValue", "label": "Initial value", "type": "text", "defaultValue": "reigns-pass", "maxLength": 48 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "Enter a password", "maxLength": 48 },
+          { "name": "showStrength", "label": "Show strength meter", "type": "toggle", "defaultValue": true },
+          { "name": "strength", "label": "Strength level", "type": "slider", "defaultValue": 70, "min": 0, "max": 100, "step": 5 },
+          { "name": "strengthLabel", "label": "Strength label", "type": "text", "defaultValue": "Good", "maxLength": 32 },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/password-input" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": ["animated-input"],
+      "files": [{ "path": "src/registry/components/password-input.tsx", "target": "components/ui/password-input.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add password-input",
+      "usage": { "importName": "PasswordInput", "importPath": "@/components/ui/password-input" },
+      "accessibility": "Reuses AnimatedInput's associated label and feedback semantics; the visibility toggle is keyboard operable with a changing accessible name and pressed state, and the optional strength meter exposes progress semantics.",
+      "props": [
+        { "name": "value / defaultValue", "type": "string", "description": "Controlled password or initial uncontrolled password." },
+        { "name": "showPasswordLabel / hidePasswordLabel", "type": "string", "default": "\"Show password\" / \"Hide password\"", "description": "Accessible names for the visibility toggle." },
+        { "name": "showStrength / strength / strengthLabel", "type": "boolean / number / string", "description": "Optionally shows an externally computed 0–100 strength level and its label; no password policy is imposed." },
+        { "name": "…AnimatedInput props", "type": "PasswordInputProps", "description": "Label, placeholder, validation feedback, disabled state, and native input attributes are forwarded." }
+      ]
     }
   ]
 }

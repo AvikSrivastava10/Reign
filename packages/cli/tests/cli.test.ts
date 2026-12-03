@@ -23,6 +23,7 @@ import type { PreparedFile } from "../src/source-transform.js";
 import { parseJsonControlValue, registrySchema } from "../../../src/lib/registry-schema.js";
 import { createUsageCode, getDefaultPlaygroundValues } from "../../../src/lib/playground-code.js";
 import { findNextEnabledOption } from "../../../src/registry/components/animated-select";
+import { sanitizeOtpValue } from "../../../src/registry/components/otp-input";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
@@ -73,6 +74,8 @@ test("JSON playground data is validated and generated usage falls back to safe d
     { value: "c", label: "C" },
   ], 2, 1), 0);
   assert.equal(findNextEnabledOption([{ value: "b", label: "B", disabled: true }], -1, 1), -1);
+  assert.equal(sanitizeOtpValue("12a 34", "numeric"), "1234");
+  assert.equal(sanitizeOtpValue("a1-b2", "alphanumeric"), "a1b2");
 
   const registry = registrySchema.parse(JSON.parse(await readFile(join(repositoryRoot, "registry", "registry.json"), "utf8")));
   const chart = registry.items.find((item) => item.id === "animated-bar-chart");
@@ -101,6 +104,12 @@ test("JSON playground data is validated and generated usage falls back to safe d
   selectValues.defaultValue = "design";
   assert.match(createUsageCode(animatedSelect, selectValues), /defaultValue="design"/);
   assert.match(createUsageCode(animatedSelect, selectValues), /options=\{\[\{"value":"design","label":"Design"\}/);
+
+  const multiSelect = registry.items.find((item) => item.id === "multi-select");
+  assert.ok(multiSelect);
+  const multiSelectValues = getDefaultPlaygroundValues(multiSelect);
+  multiSelectValues.defaultValue = '["product"]';
+  assert.match(createUsageCode(multiSelect, multiSelectValues), /defaultValue=\{\["product"\]\}/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -413,6 +422,10 @@ test("CLI installs components into a temporary JavaScript React project", async 
     ["floating-label-input", "FloatingLabelInput"],
     ["animated-select", "AnimatedSelect"],
     ["searchable-select", "SearchableSelect"],
+    ["combobox", "Combobox"],
+    ["multi-select", "MultiSelect"],
+    ["otp-input", "OtpInput"],
+    ["password-input", "PasswordInput"],
     ["copy-button", "CopyButton"],
     ["progress-ring", "ProgressRing"],
     ["skeleton-loader", "SkeletonLoader"],
@@ -445,7 +458,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
 
   const output: string[] = [];
   const installedDependencies: string[] = [];
-  const sharedDependencyComponents = new Set(["floating-label-input", "searchable-select"]);
+  const sharedDependencyComponents = new Set(["floating-label-input", "searchable-select", "combobox", "multi-select", "password-input"]);
   for (const [id] of componentExports) {
     await runCli(
       [
@@ -471,7 +484,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
     assert.match(installedSource, new RegExp(`export (?:function|const) ${exportName}`), `${id} should install as JavaScript JSX`);
     assert.doesNotMatch(
       installedSource,
-      /\b(?:AnimatedInputProps|FloatingLabelInputProps|AnimatedSelectProps|AnimatedSelectOption|SearchableSelectProps|CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart|AnimatedTimeline|ImageComparisonSlider|InfiniteMarquee|FloatingActionMenu|ResizablePanels|AnimatedList|AnimatedCarousel|StaggeredGrid)Props?\b|@\/components\/|@\/lib\//,
+      /\b(?:AnimatedInputProps|FloatingLabelInputProps|AnimatedSelectProps|AnimatedSelectOption|SearchableSelectProps|ComboboxProps|MultiSelectProps|OtpInputProps|OtpPattern|PasswordInputProps|CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart|AnimatedTimeline|ImageComparisonSlider|InfiniteMarquee|FloatingActionMenu|ResizablePanels|AnimatedList|AnimatedCarousel|StaggeredGrid)Props?\b|@\/components\/|@\/lib\//,
       `${id} should be transpiled and alias-free`,
     );
   }
@@ -482,6 +495,18 @@ test("CLI installs components into a temporary JavaScript React project", async 
   assert.match(
     await readFile(join(project, "src", "components", "ui", "searchable-select.jsx"), "utf8"),
     /from "\.\/animated-select"/,
+  );
+  assert.match(
+    await readFile(join(project, "src", "components", "ui", "combobox.jsx"), "utf8"),
+    /from "\.\/animated-select"/,
+  );
+  assert.match(
+    await readFile(join(project, "src", "components", "ui", "multi-select.jsx"), "utf8"),
+    /from "\.\/animated-select"/,
+  );
+  assert.match(
+    await readFile(join(project, "src", "components", "ui", "password-input.jsx"), "utf8"),
+    /from "\.\/animated-input"/,
   );
   assert.deepEqual(installedDependencies, []);
   assert.match(output.join("\n"), /React with Vite/);
@@ -539,6 +564,10 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "floating-label-input",
     "animated-select",
     "searchable-select",
+    "combobox",
+    "multi-select",
+    "otp-input",
+    "password-input",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",

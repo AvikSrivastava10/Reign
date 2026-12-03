@@ -58,6 +58,10 @@ import { FloatingLabelInput } from "@/registry/components/floating-label-input";
 import { AnimatedSelect } from "@/registry/components/animated-select";
 import type { AnimatedSelectOption } from "@/registry/components/animated-select";
 import { SearchableSelect } from "@/registry/components/searchable-select";
+import { Combobox } from "@/registry/components/combobox";
+import { MultiSelect } from "@/registry/components/multi-select";
+import { OtpInput } from "@/registry/components/otp-input";
+import { PasswordInput } from "@/registry/components/password-input";
 import { getDefaultPlaygroundValues } from "@/lib/playground-code";
 
 interface ComponentPreviewProps {
@@ -677,6 +681,89 @@ export function ComponentPreview({
         />
       );
     }
+    case "combobox": {
+      const options = parseJsonArray(
+        values,
+        "options",
+        [
+          { value: "design", label: "Design" },
+          { value: "engineering", label: "Engineering" },
+          { value: "research", label: "Research" },
+          { value: "support", label: "Support", disabled: true },
+        ],
+        isAnimatedSelectOption,
+      );
+      return (
+        <Combobox
+          allowFreeText={booleanValue(values, "allowFreeText", false)}
+          className={background === "light" ? "[&_label]:!text-slate-700" : ""}
+          defaultValue={stringValue(values, "defaultValue", "Engineering")}
+          disabled={booleanValue(values, "disabled", false)}
+          label={stringValue(values, "label", "Search team")}
+          onValueChange={onValueChange}
+          options={options}
+          placeholder={stringValue(values, "placeholder", "Search teams...")}
+        />
+      );
+    }
+    case "multi-select": {
+      const options = parseJsonArray(
+        values,
+        "options",
+        [
+          { value: "design", label: "Design" },
+          { value: "engineering", label: "Engineering" },
+          { value: "research", label: "Research" },
+          { value: "support", label: "Support", disabled: true },
+          { value: "product", label: "Product" },
+        ],
+        isAnimatedSelectOption,
+      );
+      const defaultValue = parseJsonArray(values, "defaultValue", ["design", "engineering"], isNonEmptyString);
+      return (
+        <MultiSelect
+          className={background === "light" ? "[&_label]:!text-slate-700" : ""}
+          defaultValue={defaultValue}
+          disabled={booleanValue(values, "disabled", false)}
+          label={stringValue(values, "label", "Teams")}
+          maxSelected={numberValue(values, "maxSelected", 3)}
+          onValueChange={(selected) => onValueChange?.(JSON.stringify(selected))}
+          options={options}
+          placeholder={stringValue(values, "placeholder", "Choose teams...")}
+        />
+      );
+    }
+    case "otp-input": {
+      const length = numberValue(values, "length", 6);
+      const pattern = oneOf(stringValue(values, "pattern", "numeric"), ["numeric", "alphanumeric"] as const, "numeric");
+      const defaultValue = stringValue(values, "defaultValue", "42");
+      return (
+        <OtpInput
+          className={background === "light" ? "[&_legend]:!text-slate-700" : ""}
+          defaultValue={defaultValue}
+          disabled={booleanValue(values, "disabled", false)}
+          key={`${length}:${pattern}:${defaultValue}`}
+          label={stringValue(values, "label", "Verification code")}
+          length={length}
+          onComplete={onValueChange}
+          pattern={pattern}
+        />
+      );
+    }
+    case "password-input":
+      return (
+        <PasswordInput
+          className={background === "light" ? "[&_label]:!text-slate-700" : ""}
+          defaultValue={stringValue(values, "defaultValue", "reigns-pass")}
+          disabled={booleanValue(values, "disabled", false)}
+          key={stringValue(values, "defaultValue", "reigns-pass")}
+          label={stringValue(values, "label", "Password")}
+          placeholder={stringValue(values, "placeholder", "Enter a password")}
+          showStrength={booleanValue(values, "showStrength", true)}
+          strength={numberValue(values, "strength", 72)}
+          strengthLabel={stringValue(values, "strengthLabel", "Good")}
+        />
+      );
     case "animated-switch":
       return (
         <AnimatedSwitch

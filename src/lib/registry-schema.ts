@@ -411,7 +411,7 @@ const supportedControlNames = {
   "combobox": ["label", "options", "defaultValue", "placeholder", "allowFreeText", "disabled"],
   "multi-select": ["label", "options", "defaultValue", "placeholder", "maxSelected", "disabled"],
   "otp-input": ["label", "length", "defaultValue", "pattern", "disabled"],
-  "password-input": ["label", "placeholder", "defaultValue", "showStrength", "strength", "disabled"],
+  "password-input": ["label", "placeholder", "defaultValue", "showStrength", "strength", "strengthLabel", "disabled"],
 } as const;
 
 export const registrySchema = z.object({
