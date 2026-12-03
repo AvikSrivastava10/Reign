@@ -72,15 +72,13 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
 
   const settings = resolveSettings(command, config, project);
   const components = resolveComponentTree(registry, command.componentId ?? "");
-  const files = [];
-  for (const component of components) {
-    files.push(...await prepareFiles(
-      component.files,
-      settings.componentsDirectory,
-      settings.typescript,
-      (path) => registryClient.readSource(path),
-    ));
-  }
+  const registryFiles = components.flatMap((component) => component.files);
+  const files = await prepareFiles(
+    registryFiles,
+    settings.componentsDirectory,
+    settings.typescript,
+    (path) => registryClient.readSource(path),
+  );
 
   const plan = await planFiles(project.root, files);
   const dependencyVersions = resolveDependencyVersions(components);

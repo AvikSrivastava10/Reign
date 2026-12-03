@@ -22,6 +22,7 @@ import { prepareFiles } from "../src/source-transform.js";
 import type { PreparedFile } from "../src/source-transform.js";
 import { parseJsonControlValue, registrySchema } from "../../../src/lib/registry-schema.js";
 import { createUsageCode, getDefaultPlaygroundValues } from "../../../src/lib/playground-code.js";
+import { findNextEnabledOption } from "../../../src/registry/components/animated-select";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
@@ -55,6 +56,23 @@ test("JSON playground data is validated and generated usage falls back to safe d
     parseJsonControlValue('[{"id":"same","label":"First"},{"id":"same","label":"Second"}]', "list-items"),
     null,
   );
+  assert.deepEqual(
+    parseJsonControlValue('[{"value":"ca","label":"Canada"},{"value":"jp","label":"Japan","disabled":true}]', "select-options"),
+    [{ value: "ca", label: "Canada" }, { value: "jp", label: "Japan", disabled: true }],
+  );
+  assert.equal(parseJsonControlValue('[{"value":"same","label":"One"},{"value":"same","label":"Two"}]', "select-options"), null);
+  assert.equal(parseJsonControlValue('[{"value":"ca","label":"Canada","disabled":"false"}]', "select-options"), null);
+  assert.equal(findNextEnabledOption([
+    { value: "a", label: "A" },
+    { value: "b", label: "B", disabled: true },
+    { value: "c", label: "C" },
+  ], 0, 1), 2);
+  assert.equal(findNextEnabledOption([
+    { value: "a", label: "A" },
+    { value: "b", label: "B", disabled: true },
+    { value: "c", label: "C" },
+  ], 2, 1), 0);
+  assert.equal(findNextEnabledOption([{ value: "b", label: "B", disabled: true }], -1, 1), -1);
 
   const registry = registrySchema.parse(JSON.parse(await readFile(join(repositoryRoot, "registry", "registry.json"), "utf8")));
   const chart = registry.items.find((item) => item.id === "animated-bar-chart");
@@ -76,6 +94,13 @@ test("JSON playground data is validated and generated usage falls back to safe d
   assert.match(createUsageCode(animatedList, listValues), /items=\{\[\{"id":"one","label":"First"\},\{"id":"two","label":"Second"\}\]\}/);
   listValues.items = '[{"id":"same","label":"First"},{"id":"same","label":"Second"}]';
   assert.match(createUsageCode(animatedList, listValues), /"tokens"/);
+
+  const animatedSelect = registry.items.find((item) => item.id === "animated-select");
+  assert.ok(animatedSelect);
+  const selectValues = getDefaultPlaygroundValues(animatedSelect);
+  selectValues.defaultValue = "design";
+  assert.match(createUsageCode(animatedSelect, selectValues), /defaultValue="design"/);
+  assert.match(createUsageCode(animatedSelect, selectValues), /options=\{\[\{"value":"design","label":"Design"\}/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -384,6 +409,10 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const componentExports = [
+    ["animated-input", "AnimatedInput"],
+    ["floating-label-input", "FloatingLabelInput"],
+    ["animated-select", "AnimatedSelect"],
+    ["searchable-select", "SearchableSelect"],
     ["copy-button", "CopyButton"],
     ["progress-ring", "ProgressRing"],
     ["skeleton-loader", "SkeletonLoader"],
@@ -416,9 +445,18 @@ test("CLI installs components into a temporary JavaScript React project", async 
 
   const output: string[] = [];
   const installedDependencies: string[] = [];
+  const sharedDependencyComponents = new Set(["floating-label-input", "searchable-select"]);
   for (const [id] of componentExports) {
     await runCli(
-      ["add", id, "--yes", "--registry", repositoryRegistry, "--trust-registry"],
+      [
+        "add",
+        id,
+        "--yes",
+        ...(sharedDependencyComponents.has(id) ? ["--skip-conflicts"] : []),
+        "--registry",
+        repositoryRegistry,
+        "--trust-registry",
+      ],
       {
         cwd: project,
         isTTY: false,
@@ -430,13 +468,21 @@ test("CLI installs components into a temporary JavaScript React project", async 
 
   for (const [id, exportName] of componentExports) {
     const installedSource = await readFile(join(project, "src", "components", "ui", `${id}.jsx`), "utf8");
-    assert.match(installedSource, new RegExp(`export function ${exportName}`), `${id} should install as JavaScript JSX`);
+    assert.match(installedSource, new RegExp(`export (?:function|const) ${exportName}`), `${id} should install as JavaScript JSX`);
     assert.doesNotMatch(
       installedSource,
-      /\b(?:CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart|AnimatedTimeline|ImageComparisonSlider|InfiniteMarquee|FloatingActionMenu|ResizablePanels|AnimatedList|AnimatedCarousel|StaggeredGrid)Props\b|@\/components\/|@\/lib\//,
+      /\b(?:AnimatedInputProps|FloatingLabelInputProps|AnimatedSelectProps|AnimatedSelectOption|SearchableSelectProps|CopyButton|ProgressRing|SkeletonLoader|GradientText|AnimatedModal|AnimatedBreadcrumbs|AnimatedMetricCard|AnimatedBarChart|Sparkline|CircularStatistics|AnimatedLineChart|ComparisonProgressBar|AnimatedDonutChart|AnimatedTimeline|ImageComparisonSlider|InfiniteMarquee|FloatingActionMenu|ResizablePanels|AnimatedList|AnimatedCarousel|StaggeredGrid)Props?\b|@\/components\/|@\/lib\//,
       `${id} should be transpiled and alias-free`,
     );
   }
+  assert.match(
+    await readFile(join(project, "src", "components", "ui", "floating-label-input.jsx"), "utf8"),
+    /from "\.\/animated-input"/,
+  );
+  assert.match(
+    await readFile(join(project, "src", "components", "ui", "searchable-select.jsx"), "utf8"),
+    /from "\.\/animated-select"/,
+  );
   assert.deepEqual(installedDependencies, []);
   assert.match(output.join("\n"), /React with Vite/);
   assert.match(output.join("\n"), /Tailwind CSS utility classes/);
@@ -489,6 +535,10 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     "animated-list",
     "animated-carousel",
     "staggered-grid",
+    "animated-input",
+    "floating-label-input",
+    "animated-select",
+    "searchable-select",
   ];
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
@@ -504,12 +554,27 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   const componentsDirectory = (await detectProject(project)).componentsDirectory;
   const installedDependencies: string[] = [];
   const expectedDependencies: string[] = [];
+  const sharedDependencyComponents = new Set(["floating-label-input", "searchable-select", "combobox", "multi-select", "password-input"]);
   for (const id of ids) {
     const item = registry.items.find((candidate) => candidate.id === id);
     assert.ok(item, `Expected registry entry for ${id}`);
-    expectedDependencies.push(...item.dependencies.map((dependency) => `${dependency}@${item.dependencyVersions[dependency]}`));
+    const dependencyVersions = new Map<string, string>();
+    for (const resolved of resolveComponentTree(registry, id)) {
+      for (const [dependency, version] of Object.entries(resolved.dependencyVersions)) {
+        dependencyVersions.set(dependency, version);
+      }
+    }
+    expectedDependencies.push(...Array.from(dependencyVersions, ([dependency, version]) => `${dependency}@${version}`));
     await runCli(
-      ["add", id, "--yes", "--registry", repositoryRegistry, "--trust-registry"],
+      [
+        "add",
+        id,
+        "--yes",
+        ...(sharedDependencyComponents.has(id) ? ["--skip-conflicts"] : []),
+        "--registry",
+        repositoryRegistry,
+        "--trust-registry",
+      ],
       {
         cwd: project,
         isTTY: false,

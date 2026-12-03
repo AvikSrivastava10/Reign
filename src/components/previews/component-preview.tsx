@@ -53,6 +53,11 @@ import { ResizablePanels } from "@/registry/components/resizable-panels";
 import { AnimatedList, type AnimatedListItem } from "@/registry/components/animated-list";
 import { AnimatedCarousel } from "@/registry/components/animated-carousel";
 import { StaggeredGrid } from "@/registry/components/staggered-grid";
+import { AnimatedInput } from "@/registry/components/animated-input";
+import { FloatingLabelInput } from "@/registry/components/floating-label-input";
+import { AnimatedSelect } from "@/registry/components/animated-select";
+import type { AnimatedSelectOption } from "@/registry/components/animated-select";
+import { SearchableSelect } from "@/registry/components/searchable-select";
 import { getDefaultPlaygroundValues } from "@/lib/playground-code";
 
 interface ComponentPreviewProps {
@@ -128,6 +133,14 @@ function isDonutSegment(value: unknown): value is DonutChartSegment {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+function isAnimatedSelectOption(value: unknown): value is AnimatedSelectOption {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const option = value as Record<string, unknown>;
+  return typeof option.value === "string"
+    && isNonEmptyString(option.label)
+    && (option.disabled === undefined || typeof option.disabled === "boolean");
 }
 
 function isTimelineItem(value: unknown): value is AnimatedTimelineItem {
@@ -581,6 +594,89 @@ export function ComponentPreview({
           className={background === "light" ? "text-slate-900" : "text-white"}
         />
       );
+    case "animated-input":
+      return (
+        <AnimatedInput
+          className="max-w-sm"
+          defaultValue={stringValue(values, "defaultValue", "designer@reigns.dev")}
+          disabled={booleanValue(values, "disabled", false)}
+          error={stringValue(values, "error", "") || undefined}
+          helperText={stringValue(values, "helperText", "Your address is only used for sign-in.")}
+          label={stringValue(values, "label", "Email address")}
+          placeholder={stringValue(values, "placeholder", "you@example.com")}
+          type={oneOf(stringValue(values, "type", "email"), ["text", "email", "search", "tel", "url"] as const, "email")}
+          labelClassName={background === "light" ? "!text-slate-700" : ""}
+        />
+      );
+    case "floating-label-input":
+      return (
+        <FloatingLabelInput
+          className="max-w-sm"
+          defaultValue={stringValue(values, "defaultValue", "hello@reigns.dev")}
+          disabled={booleanValue(values, "disabled", false)}
+          error={stringValue(values, "error", "") || undefined}
+          helperText={stringValue(values, "helperText", "The label floats as the field becomes active.")}
+          label={stringValue(values, "label", "Email address")}
+          placeholder={stringValue(values, "placeholder", "you@example.com")}
+          type={oneOf(stringValue(values, "type", "email"), ["text", "email", "search", "tel", "url"] as const, "email")}
+          labelClassName={background === "light" ? "!text-slate-700" : ""}
+        />
+      );
+    case "animated-select": {
+      const options = parseJsonArray(
+        values,
+        "options",
+        getExampleArray(item, "options", [
+          { value: "design", label: "Design" },
+          { value: "engineering", label: "Engineering" },
+          { value: "research", label: "Research" },
+          { value: "support", label: "Support", disabled: true },
+        ], isAnimatedSelectOption),
+        isAnimatedSelectOption,
+      );
+      const defaultValue = stringValue(values, "defaultValue", "engineering");
+      return (
+        <AnimatedSelect
+          className={background === "light" ? "[&_label]:!text-slate-700" : ""}
+          defaultValue={defaultValue}
+          disabled={booleanValue(values, "disabled", false)}
+          key={`${defaultValue}:${JSON.stringify(options)}`}
+          label={stringValue(values, "label", "Team")}
+          onValueChange={onValueChange}
+          options={options}
+          placeholder={stringValue(values, "placeholder", "Choose a team")}
+        />
+      );
+    }
+    case "searchable-select": {
+      const options = parseJsonArray(
+        values,
+        "options",
+        getExampleArray(item, "options", [
+          { value: "canada", label: "Canada" },
+          { value: "denmark", label: "Denmark" },
+          { value: "japan", label: "Japan" },
+          { value: "new-zealand", label: "New Zealand" },
+          { value: "singapore", label: "Singapore" },
+        ], isAnimatedSelectOption),
+        isAnimatedSelectOption,
+      );
+      const defaultValue = stringValue(values, "defaultValue", "japan");
+      return (
+        <SearchableSelect
+          className={background === "light" ? "[&_label]:!text-slate-700" : ""}
+          defaultValue={defaultValue}
+          disabled={booleanValue(values, "disabled", false)}
+          emptyMessage="No countries found."
+          key={`${defaultValue}:${JSON.stringify(options)}`}
+          label={stringValue(values, "label", "Country")}
+          onValueChange={onValueChange}
+          options={options}
+          placeholder={stringValue(values, "placeholder", "Choose a country")}
+          searchPlaceholder={stringValue(values, "searchPlaceholder", "Search countries...")}
+        />
+      );
+    }
     case "animated-switch":
       return (
         <AnimatedSwitch

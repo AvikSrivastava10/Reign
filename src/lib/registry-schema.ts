@@ -80,7 +80,7 @@ const timelineExampleItemsSchema = z.array(z.object({
   }
 });
 
-export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items";
+export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options";
 
 function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
@@ -94,6 +94,14 @@ function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
       && item.id.trim().length > 0
       && typeof item.label === "string"
       && item.label.trim().length > 0;
+  }
+  if (format === "select-options") {
+    return Object.keys(item).every((key) => key === "value" || key === "label" || key === "disabled")
+      && typeof item.value === "string"
+      && item.value.trim().length > 0
+      && typeof item.label === "string"
+      && item.label.trim().length > 0
+      && (item.disabled === undefined || typeof item.disabled === "boolean");
   }
   const validColor = (color: unknown) => color === undefined
     || (typeof color === "string" && /^#[\da-fA-F]{6}$/.test(color));
@@ -115,9 +123,11 @@ export function parseJsonControlValue(value: string, format: JsonControlFormat):
   try {
     const parsed: unknown = JSON.parse(value);
     if (!Array.isArray(parsed) || !parsed.every((item) => isJsonControlItem(item, format))) return null;
-    if (format === "list-items") {
-      const ids = parsed.map((item) => (item as { id: string }).id);
-      if (new Set(ids).size !== ids.length) return null;
+    if (format === "list-items" || format === "select-options") {
+      const identifiers = parsed.map((item) =>
+        format === "list-items" ? (item as { id: string }).id : (item as { value: string }).value,
+      );
+      if (new Set(identifiers).size !== identifiers.length) return null;
     }
     return parsed;
   } catch {
@@ -140,7 +150,7 @@ const jsonControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
   type: z.literal("json"),
-  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items"]),
+  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options"]),
   defaultValue: z.string(),
   description: z.string().optional(),
   maxLength: z.number().int().positive().optional(),
@@ -305,6 +315,14 @@ const componentSchema = z.object({
       "animated-list",
       "animated-carousel",
       "staggered-grid",
+      "animated-input",
+      "floating-label-input",
+      "animated-select",
+      "searchable-select",
+      "combobox",
+      "multi-select",
+      "otp-input",
+      "password-input",
     ]),
     backgrounds: z.array(z.enum(["dark", "light", "grid"])).min(1),
     defaultBackground: z.enum(["dark", "light", "grid"]),
@@ -386,6 +404,14 @@ const supportedControlNames = {
   "animated-list": ["items", "direction", "duration", "stagger", "gap"],
   "animated-carousel": ["slides", "initialIndex", "autoplay", "interval", "loop", "showIndicators"],
   "staggered-grid": ["items", "minItemWidth", "gap", "duration", "stagger"],
+  "animated-input": ["label", "defaultValue", "placeholder", "type", "helperText", "error", "disabled"],
+  "floating-label-input": ["label", "defaultValue", "placeholder", "type", "helperText", "error", "disabled"],
+  "animated-select": ["label", "options", "defaultValue", "placeholder", "disabled"],
+  "searchable-select": ["label", "options", "defaultValue", "placeholder", "searchPlaceholder", "disabled"],
+  "combobox": ["label", "options", "defaultValue", "placeholder", "allowFreeText", "disabled"],
+  "multi-select": ["label", "options", "defaultValue", "placeholder", "maxSelected", "disabled"],
+  "otp-input": ["label", "length", "defaultValue", "pattern", "disabled"],
+  "password-input": ["label", "placeholder", "defaultValue", "showStrength", "strength", "disabled"],
 } as const;
 
 export const registrySchema = z.object({

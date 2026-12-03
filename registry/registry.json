@@ -2423,6 +2423,162 @@
         { "name": "gap", "type": "number", "default": "16", "description": "Spacing between grid items in pixels." },
         { "name": "duration / stagger", "type": "number", "default": "0.32 / 0.06", "description": "Entry and layout animation duration and per-item delay." }
       ]
+    },
+    {
+      "id": "animated-input",
+      "name": "Animated Input",
+      "type": "registry:component",
+      "description": "A polished text field with native form behavior, clear validation feedback, and a responsive focus treatment.",
+      "category": "Forms",
+      "tags": ["input", "form", "validation", "field"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Email address", "maxLength": 48 },
+          { "name": "defaultValue", "label": "Initial value", "type": "text", "defaultValue": "designer@reigns.dev", "maxLength": 64 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "you@example.com", "maxLength": 48 },
+          { "name": "type", "label": "Input type", "type": "select", "defaultValue": "email", "options": [
+            { "label": "Email", "value": "email" },
+            { "label": "Text", "value": "text" },
+            { "label": "Search", "value": "search" },
+            { "label": "Telephone", "value": "tel" },
+            { "label": "URL", "value": "url" }
+          ] },
+          { "name": "helperText", "label": "Helper text", "type": "text", "defaultValue": "Your address is only used for sign-in.", "maxLength": 72 },
+          { "name": "error", "label": "Error message", "type": "text", "defaultValue": "", "maxLength": 72 },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/animated-input" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-input.tsx", "target": "components/ui/animated-input.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add animated-input",
+      "usage": { "importName": "AnimatedInput", "importPath": "@/components/ui/animated-input" },
+      "accessibility": "Uses a labeled native input, forwards browser form and keyboard behavior, associates helper and validation messages with aria-describedby, announces errors, and disables transitions for reduced-motion preferences.",
+      "props": [
+        { "name": "label", "type": "string", "description": "Visible accessible label for the input." },
+        { "name": "type", "type": "ComponentProps<\"input\">[\"type\"]", "default": "\"text\"", "description": "Native input type and browser validation behavior." },
+        { "name": "helperText / error / success", "type": "ReactNode", "description": "Optional guidance or feedback, associated with the input for assistive technology." },
+        { "name": "leadingElement / trailingElement", "type": "ReactNode", "description": "Optional decorative leading content or trailing action." },
+        { "name": "…input props", "type": "ComponentProps<\"input\">", "description": "Native value, defaultValue, keyboard, validation, and form attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "floating-label-input",
+      "name": "Floating Label Input",
+      "type": "registry:component",
+      "description": "A compact labeled field whose label moves above the value on focus or when filled.",
+      "category": "Forms",
+      "tags": ["input", "form", "floating-label", "field"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "floating-label-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Email address", "maxLength": 48 },
+          { "name": "defaultValue", "label": "Initial value", "type": "text", "defaultValue": "hello@reigns.dev", "maxLength": 64 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "you@example.com", "maxLength": 48 },
+          { "name": "type", "label": "Input type", "type": "select", "defaultValue": "email", "options": [
+            { "label": "Email", "value": "email" },
+            { "label": "Text", "value": "text" },
+            { "label": "Search", "value": "search" },
+            { "label": "Telephone", "value": "tel" },
+            { "label": "URL", "value": "url" }
+          ] },
+          { "name": "helperText", "label": "Helper text", "type": "text", "defaultValue": "The label floats as the field becomes active.", "maxLength": 72 },
+          { "name": "error", "label": "Error message", "type": "text", "defaultValue": "", "maxLength": 72 },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/floating-label-input" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": ["animated-input"],
+      "files": [{ "path": "src/registry/components/floating-label-input.tsx", "target": "components/ui/floating-label-input.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add floating-label-input",
+      "usage": { "importName": "FloatingLabelInput", "importPath": "@/components/ui/floating-label-input" },
+      "accessibility": "Wraps the labeled native AnimatedInput, preserving browser form semantics, helper and error descriptions, keyboard access, and reduced-motion behavior.",
+      "props": [
+        { "name": "label", "type": "string", "description": "Visible label that moves above the field when focused or filled." },
+        { "name": "type", "type": "ComponentProps<\"input\">[\"type\"]", "default": "\"text\"", "description": "Native input type and browser validation behavior." },
+        { "name": "defaultValue / value", "type": "string", "description": "Native uncontrolled initial value or controlled value." },
+        { "name": "…AnimatedInput props", "type": "FloatingLabelInputProps", "description": "Helper text, errors, disabled state, and native input attributes are forwarded." }
+      ]
+    },
+    {
+      "id": "animated-select",
+      "name": "Animated Select",
+      "type": "registry:component",
+      "description": "An accessible single-choice listbox with a composed open transition and reliable keyboard navigation.",
+      "category": "Forms",
+      "tags": ["select", "form", "listbox", "keyboard"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "animated-select", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Team", "maxLength": 40 },
+          { "name": "options", "label": "Options (JSON)", "type": "json", "format": "select-options", "defaultValue": "[\n  { \"value\": \"design\", \"label\": \"Design\" },\n  { \"value\": \"engineering\", \"label\": \"Engineering\" },\n  { \"value\": \"research\", \"label\": \"Research\" },\n  { \"value\": \"support\", \"label\": \"Support\", \"disabled\": true }\n]", "description": "Use unique values; disabled options remain visible but cannot be selected.", "maxLength": 500 },
+          { "name": "defaultValue", "label": "Initial value", "type": "text", "defaultValue": "engineering", "maxLength": 48 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "Choose a team", "maxLength": 48 },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/animated-select" },
+      "dependencies": ["motion"],
+      "dependencyVersions": { "motion": "14.14.0" },
+      "registryDependencies": [],
+      "files": [{ "path": "src/registry/components/animated-select.tsx", "target": "components/ui/animated-select.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add animated-select",
+      "usage": { "importName": "AnimatedSelect", "importPath": "@/components/ui/animated-select" },
+      "accessibility": "Exposes a labeled combobox and listbox with active-descendant keyboard navigation, disabled-option handling, Escape dismissal, status text, and a hidden form value when name is provided.",
+      "props": [
+        { "name": "options", "type": "readonly AnimatedSelectOption[]", "description": "Unique value/label options with optional disabled states." },
+        { "name": "value / defaultValue", "type": "string", "description": "Controlled selected value or initial uncontrolled value." },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": "Called when an enabled option is selected." },
+        { "name": "searchable", "type": "boolean", "default": "false", "description": "Enables an in-menu text filter; use SearchableSelect for a dedicated component API." },
+        { "name": "label / name / disabled", "type": "string / string / boolean", "description": "Accessible field label, optional form field name, and disabled state." }
+      ]
+    },
+    {
+      "id": "searchable-select",
+      "name": "Searchable Select",
+      "type": "registry:component",
+      "description": "A fixed-option select with an in-menu search field, active-option navigation, and a no-results state.",
+      "category": "Forms",
+      "tags": ["select", "search", "form", "listbox"],
+      "status": "stable",
+      "styling": ["tailwind"],
+      "preview": { "component": "searchable-select", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
+      "playground": {
+        "controls": [
+          { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Country", "maxLength": 40 },
+          { "name": "options", "label": "Options (JSON)", "type": "json", "format": "select-options", "defaultValue": "[\n  { \"value\": \"canada\", \"label\": \"Canada\" },\n  { \"value\": \"denmark\", \"label\": \"Denmark\" },\n  { \"value\": \"japan\", \"label\": \"Japan\" },\n  { \"value\": \"new-zealand\", \"label\": \"New Zealand\" },\n  { \"value\": \"singapore\", \"label\": \"Singapore\" }\n]", "description": "Search is restricted to this fixed set of options.", "maxLength": 500 },
+          { "name": "defaultValue", "label": "Initial value", "type": "text", "defaultValue": "japan", "maxLength": 48 },
+          { "name": "placeholder", "label": "Placeholder", "type": "text", "defaultValue": "Choose a country", "maxLength": 48 },
+          { "name": "searchPlaceholder", "label": "Search placeholder", "type": "text", "defaultValue": "Search countries...", "maxLength": 48 },
+          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+        ]
+      },
+      "documentation": { "route": "/components/searchable-select" },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": ["animated-select"],
+      "files": [{ "path": "src/registry/components/searchable-select.tsx", "target": "components/ui/searchable-select.tsx", "type": "registry:component" }],
+      "install": "npx reigns-ui add searchable-select",
+      "usage": { "importName": "SearchableSelect", "importPath": "@/components/ui/searchable-select" },
+      "accessibility": "Builds on AnimatedSelect's labeled combobox/listbox behavior, focuses the search field on open, supports arrow/Enter/Escape navigation, announces empty results, and retains the selected option in a hidden form field.",
+      "props": [
+        { "name": "options", "type": "readonly AnimatedSelectOption[]", "description": "Fixed options that can be filtered by their visible labels." },
+        { "name": "value / defaultValue", "type": "string", "description": "Controlled selected value or initial uncontrolled value." },
+        { "name": "searchPlaceholder / emptyMessage", "type": "string", "default": "\"Search options...\" / \"No matching options.\"", "description": "Text for the search field and empty-results state." },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": "Called when a filtered option is selected." },
+        { "name": "…AnimatedSelect props", "type": "SearchableSelectProps", "description": "Label, placeholder, name, disabled state, and wrapper classes are forwarded." }
+      ]
     }
   ]
 }
