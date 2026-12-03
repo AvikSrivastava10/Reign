@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -12,6 +13,11 @@ const links = [
 
 export function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  function isActiveLink(href: string) {
+    return pathname === href || (href === "/components" && pathname.startsWith("/components/"));
+  }
 
   return (
     <header className="site-nav">
@@ -27,7 +33,12 @@ export function SiteNav() {
 
         <nav aria-label="Main navigation" className="desktop-nav">
           {links.map((link) => (
-            <Link className="nav-link" href={link.href} key={link.href}>
+            <Link
+              aria-current={pathname === link.href ? "page" : isActiveLink(link.href) ? "location" : undefined}
+              className={`nav-link${isActiveLink(link.href) ? " nav-link-active" : ""}`}
+              href={link.href}
+              key={link.href}
+            >
               {link.label}
             </Link>
           ))}
@@ -59,7 +70,8 @@ export function SiteNav() {
         <nav aria-label="Mobile navigation" className="mobile-nav">
           {links.map((link) => (
             <Link
-              className="nav-link"
+              aria-current={pathname === link.href ? "page" : isActiveLink(link.href) ? "location" : undefined}
+              className={`nav-link${isActiveLink(link.href) ? " nav-link-active" : ""}`}
               href={link.href}
               key={link.href}
               onClick={() => setMenuOpen(false)}

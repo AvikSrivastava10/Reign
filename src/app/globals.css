@@ -127,6 +127,7 @@ body {
 }
 
 .nav-link:hover, .github-link:hover, .footer-github:hover { color: var(--ink); }
+.nav-link-active, .nav-link-active:hover { color: var(--brand); }
 .nav-actions { display: flex; align-items: center; gap: 18px; }
 .github-link { gap: 4px; color: var(--ink); }
 
