@@ -4,6 +4,8 @@ import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promise
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import test from "node:test";
+import ts from "typescript";
+import { getPageItems } from "../../../src/registry/components/pagination";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { configSchema, DEFAULT_REGISTRY_URL, readConfig } from "../src/config.js";
 import { runCli } from "../src/cli.js";
@@ -27,6 +29,31 @@ import { sanitizeOtpValue } from "../../../src/registry/components/otp-input";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
+
+test("pagination keeps active pages and respects sibling counts", () => {
+  for (const siblings of [0, 1, 4, 10, NaN, Infinity]) {
+    for (let page = 1; page <= 30; page++) {
+      const items = getPageItems(page, 30, siblings);
+      assert.ok(items.includes(page), `Missing page ${page} with ${siblings} siblings`);
+      assert.equal(new Set(items).size, items.length);
+      assert.equal(items[0], 1);
+      assert.equal(items.at(-1), 30);
+    }
+  }
+});
+
+test("generated usage preserves quoted text as valid JSX for every component", async () => {
+  const registry = registrySchema.parse(JSON.parse(await readFile(join(repositoryRoot, "registry/registry.json"), "utf8")));
+  for (const item of registry.items) {
+    const values = getDefaultPlaygroundValues(item);
+    for (const control of item.playground.controls) {
+      if (control.type === "text" && !control.multiline) values[control.name] = 'Say "hello" & <world> \\n next';
+    }
+    const code = createUsageCode(item, values);
+    const result = ts.transpileModule(code, { fileName: "example.tsx", compilerOptions: { jsx: ts.JsxEmit.ReactJSX }, reportDiagnostics: true });
+    assert.deepEqual(result.diagnostics, [], item.id);
+  }
+});
 
 test("argument parsing validates commands, flags, and identifiers", () => {
   assert.deepEqual(parseArgs(["add", "animated-button", "--yes"]).options.yes, true);
@@ -134,7 +161,7 @@ test("JSON playground data is validated and generated usage falls back to safe d
   assert.ok(animatedSelect);
   const selectValues = getDefaultPlaygroundValues(animatedSelect);
   selectValues.defaultValue = "design";
-  assert.match(createUsageCode(animatedSelect, selectValues), /defaultValue="design"/);
+  assert.match(createUsageCode(animatedSelect, selectValues), /defaultValue=\{"design"\}/);
   assert.match(createUsageCode(animatedSelect, selectValues), /options=\{\[\{"value":"design","label":"Design"\}/);
 
   const multiSelect = registry.items.find((item) => item.id === "multi-select");
@@ -167,14 +194,14 @@ test("JSON playground data is validated and generated usage falls back to safe d
   filterBuilderValues.conditions = '[{"id":"team-filter","field":"team","operator":"equals","value":"design"}]';
   filterBuilderValues.conjunction = "or";
   assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conditions=\{\[\{"id":"team-filter","field":"team","operator":"equals","value":"design"\}\]\}/);
-  assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conjunction="or"/);
+  assert.match(createUsageCode(filterBuilder, filterBuilderValues), /conjunction=\{"or"\}/);
 
   const toolbar = registry.items.find((item) => item.id === "data-table-toolbar");
   assert.ok(toolbar);
   const toolbarValues = getDefaultPlaygroundValues(toolbar);
   toolbarValues.query = "Chen";
   toolbarValues.selectedCount = 3;
-  assert.match(createUsageCode(toolbar, toolbarValues), /query="Chen"/);
+  assert.match(createUsageCode(toolbar, toolbarValues), /query=\{"Chen"\}/);
   assert.match(createUsageCode(toolbar, toolbarValues), /selectedCount=\{3\}/);
 
   const expansion = registry.items.find((item) => item.id === "row-expansion-panel");
@@ -197,7 +224,7 @@ test("JSON playground data is validated and generated usage falls back to safe d
   heatmapValues.rows = '[{"label":"Week A","values":[1,2,3]}]';
   heatmapValues.toColor = "#1d4ed8";
   assert.match(createUsageCode(heatmap, heatmapValues), /rows=\{\[\{"label":"Week A","values":\[1,2,3\]\}\]\}/);
-  assert.match(createUsageCode(heatmap, heatmapValues), /toColor="#1d4ed8"/);
+  assert.match(createUsageCode(heatmap, heatmapValues), /toColor=\{"#1d4ed8"\}/);
 });
 
 test("configuration parsing supplies defaults and rejects unsafe directories", async (t) => {
@@ -388,6 +415,7 @@ test("dependency detection and package manager commands are explicit", async (t)
     ["lucide-react"],
   );
   const pinnedMotion = ["motion@14.14.0"];
+  assert.deepEqual(getMissingDependencies(["motion"], {}, project), ["motion"], "hoisted packages must be declared directly");
   assert.deepEqual(getPackageInstallArguments("npm", pinnedMotion), ["install", "--ignore-scripts", "--save-exact", ...pinnedMotion]);
   assert.deepEqual(getPackageInstallArguments("pnpm", pinnedMotion), ["add", "--ignore-scripts", "--save-exact", ...pinnedMotion]);
   assert.deepEqual(getPackageInstallArguments("yarn", pinnedMotion), ["add", "--ignore-scripts", "--exact", ...pinnedMotion]);

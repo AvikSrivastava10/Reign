@@ -35,7 +35,7 @@ export function getMissingDependencies(
     }
     if (usesPnp && declared.has(dependency)) return false;
     const installedPath = resolve(projectRoot, "node_modules", ...dependency.split("/"));
-    return !existsSync(installedPath);
+    return !declared.has(dependency) || !existsSync(installedPath);
   });
 }
 

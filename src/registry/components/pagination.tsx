@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 export interface PaginationProps {
@@ -16,18 +16,14 @@ export interface PaginationProps {
 
 type PageItem = number | "ellipsis-start" | "ellipsis-end";
 
-function getPageItems(page: number, totalPages: number, siblingCount: number): PageItem[] {
-  if (totalPages <= 7) return Array.from({ length: totalPages }, (_, index) => index + 1);
-  const siblings = Math.max(0, Math.floor(siblingCount));
-  const start = Math.max(2, page - siblings);
-  const end = Math.min(totalPages - 1, page + siblings);
-  if (start <= 3) {
-    return [1, 2, 3, 4, 5, "ellipsis-end", totalPages];
-  }
-  if (end >= totalPages - 2) {
-    return [1, "ellipsis-start", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
-  }
-  return [1, "ellipsis-start", ...Array.from({ length: end - start + 1 }, (_, index) => start + index), "ellipsis-end", totalPages];
+export function getPageItems(page: number, totalPages: number, siblingCount: number): PageItem[] {
+  const siblings = Number.isFinite(siblingCount) ? Math.max(0, Math.floor(siblingCount)) : 1;
+  if (totalPages <= 2 * siblings + 5) return Array.from({ length: totalPages }, (_, index) => index + 1);
+  const start = Math.max(2, Math.min(page - siblings, totalPages - 2 * siblings - 2));
+  const end = Math.min(totalPages - 1, Math.max(page + siblings, 2 * siblings + 3));
+  return [1, ...(start > 2 ? ["ellipsis-start" as const] : []),
+    ...Array.from({ length: end - start + 1 }, (_, index) => start + index),
+    ...(end < totalPages - 1 ? ["ellipsis-end" as const] : []), totalPages];
 }
 
 export function Pagination({
@@ -41,9 +37,11 @@ export function Pagination({
   onPageChange,
 }: PaginationProps) {
   const reducedMotion = useReducedMotion();
+  const instanceId = useId();
   const [internalPage, setInternalPage] = useState(defaultPage);
   const count = Number.isFinite(totalPages) ? Math.max(1, Math.floor(totalPages)) : 1;
-  const currentPage = Math.max(1, Math.min(count, page ?? internalPage));
+  const requestedPage = page ?? internalPage;
+  const currentPage = Number.isFinite(requestedPage) ? Math.max(1, Math.min(count, Math.floor(requestedPage))) : 1;
   const pageItems = getPageItems(currentPage, count, siblingCount);
 
   function changePage(nextPage: number) {
@@ -68,7 +66,7 @@ export function Pagination({
           <motion.span
             aria-hidden="true"
             className="absolute inset-0 rounded-lg bg-blue-400"
-            layoutId={`pagination-active-${ariaLabel}`}
+            layoutId={`${instanceId}-active`}
             transition={{ duration: reducedMotion ? 0 : 0.18 }}
           />
         )}

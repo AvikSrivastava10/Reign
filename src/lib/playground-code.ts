@@ -16,7 +16,7 @@ function formatAttribute(value: PlaygroundValue): string {
   if (typeof value === "boolean" || typeof value === "number") {
     return `{${value}}`;
   }
-  return JSON.stringify(value);
+  return `{${JSON.stringify(value)}}`;
 }
 
 function formatControlAttribute(control: PlaygroundControl, value: PlaygroundValue): string {
@@ -35,7 +35,9 @@ function formatControlAttribute(control: PlaygroundControl, value: PlaygroundVal
 
 export function createUsageCode(item: RegistryItem, values: PlaygroundValues): string {
   const childControl = item.playground.controls.find((control) => control.name === "children");
+  const controlledNames = new Set(item.playground.controls.map((control) => control.name));
   const exampleAttributes = Object.entries(item.usage.exampleProps ?? {})
+    .filter(([name]) => !controlledNames.has(name))
     .map(([name, value]) => `${name}={${JSON.stringify(value)}}`);
   const controlAttributes = item.playground.controls
     .filter((control) => control !== childControl)
@@ -52,5 +54,12 @@ export function createUsageCode(item: RegistryItem, values: PlaygroundValues): s
 }
 
 export function createInstallationCode(item: RegistryItem): string {
-  return `npx reigns-ui add ${item.id}`;
+  const dependencies = item.dependencies.map((name) => `${name}@${item.dependencyVersions[name]}`);
+  return [
+    "# The CLI is not published to npm yet. See /docs for local CLI setup.",
+    "# Manual installation: copy each file from the Source tab to its shown path.",
+    ...(item.registryDependencies.length ? [`# Also copy these components and their dependencies: ${item.registryDependencies.join(", ")}`] : []),
+    "# Configure Tailwind CSS in your React project.",
+    ...(dependencies.length ? [`npm install ${dependencies.join(" ")}`] : []),
+  ].join("\n");
 }
