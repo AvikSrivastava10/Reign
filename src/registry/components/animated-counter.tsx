@@ -25,7 +25,7 @@ export function AnimatedCounter({
 }: AnimatedCounterProps) {
   const reduceMotion = useReducedMotion();
   const safeValue = Number.isFinite(value) ? value : 0;
-  const safeDecimals = Math.max(0, Math.min(Math.floor(decimals), 6));
+  const safeDecimals = Number.isFinite(decimals) ? Math.max(0, Math.min(Math.floor(decimals), 6)) : 0;
   const formatter = useMemo(
     () => new Intl.NumberFormat(undefined, {
       minimumFractionDigits: safeDecimals,
@@ -43,7 +43,7 @@ export function AnimatedCounter({
     }
 
     const animation = animate(count, safeValue, {
-      duration: Math.max(0, duration),
+      duration: Number.isFinite(duration) ? Math.max(0, duration) : 1.2,
       ease: "easeOut",
     });
     return () => animation.stop();

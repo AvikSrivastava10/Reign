@@ -55,7 +55,9 @@ export function FileUploadDropzone({
   const selectedFiles = files ?? internalFiles;
   const progress = Number.isFinite(uploadProgress) ? Math.max(0, Math.min(100, uploadProgress)) : 0;
   const sizeLimit = Number.isFinite(maxSize) ? Math.max(0, maxSize) : 10 * 1024 * 1024;
-  const fileLimit = Math.max(1, maxFiles ?? (multiple ? Number.MAX_SAFE_INTEGER : 1));
+  const fileLimit = multiple && maxFiles !== undefined && Number.isFinite(maxFiles)
+    ? Math.max(1, Math.floor(maxFiles)) : multiple ? Number.MAX_SAFE_INTEGER : 1;
+  const unavailable = disabled || uploading;
 
   function commitFiles(next: File[]) {
     if (files === undefined) setInternalFiles(next);
@@ -63,6 +65,7 @@ export function FileUploadDropzone({
   }
 
   function addFiles(fileList: FileList | readonly File[]) {
+    if (unavailable) return;
     const incoming = Array.from(fileList);
     if (!multiple && incoming.length > 1) {
       setError("Choose one file at a time.");
@@ -96,7 +99,7 @@ export function FileUploadDropzone({
       <input
         accept={accept || undefined}
         className="sr-only"
-        disabled={disabled}
+        disabled={unavailable}
         id={inputId}
         multiple={multiple}
         onChange={(event) => {
@@ -111,7 +114,7 @@ export function FileUploadDropzone({
         className={`rounded-2xl border border-dashed p-6 text-center transition-colors ${isDragging ? "border-blue-400 bg-blue-400/10" : "border-white/20 bg-white/[0.025]"} ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
         onDragEnter={(event) => {
           event.preventDefault();
-          if (!disabled) setIsDragging(true);
+          if (!unavailable) setIsDragging(true);
         }}
         onDragLeave={(event) => {
           event.preventDefault();
@@ -128,7 +131,7 @@ export function FileUploadDropzone({
         onDrop={(event) => {
           event.preventDefault();
           setIsDragging(false);
-          if (!disabled) addFiles(event.dataTransfer.files);
+          if (!unavailable) addFiles(event.dataTransfer.files);
         }}
       >
         <div aria-hidden="true" className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-blue-400/10 text-blue-300">
@@ -139,7 +142,7 @@ export function FileUploadDropzone({
         <p className="text-sm font-medium text-white">Drop files here, or</p>
         <button
           className="mt-1 text-sm font-medium text-blue-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
-          disabled={disabled}
+          disabled={unavailable}
           onClick={() => inputRef.current?.click()}
           type="button"
         >

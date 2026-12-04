@@ -5,6 +5,11 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import test from "node:test";
 import ts from "typescript";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AnimatedCounter } from "../../../src/registry/components/animated-counter";
+import { DatePicker } from "../../../src/registry/components/date-picker";
+import { FileUploadDropzone } from "../../../src/registry/components/file-upload-dropzone";
 import { getPageItems } from "../../../src/registry/components/pagination";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { configSchema, DEFAULT_REGISTRY_URL, readConfig } from "../src/config.js";
@@ -29,6 +34,17 @@ import { sanitizeOtpValue } from "../../../src/registry/components/otp-input";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
+
+test("component edge cases remain renderable and keyboard accessible", () => {
+  assert.doesNotThrow(() => renderToStaticMarkup(createElement(AnimatedCounter, { value: 10, decimals: NaN })));
+  const calendar = renderToStaticMarkup(createElement(DatePicker, {
+    defaultValue: "2026-12-01", disabledDates: ["2026-12-01"],
+  }));
+  assert.equal((calendar.match(/tabindex="0"/g) ?? []).length, 1);
+  const uploading = renderToStaticMarkup(createElement(FileUploadDropzone, { uploading: true }));
+  assert.match(uploading, /<input[^>]*disabled=""/);
+  assert.match(uploading, /<button[^>]*disabled=""/);
+});
 
 test("pagination keeps active pages and respects sibling counts", () => {
   for (const siblings of [0, 1, 4, 10, NaN, Infinity]) {
@@ -540,7 +556,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
   );
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
-    dependencies: { react: "^19.0.0", vite: "^7.0.0" },
+    dependencies: { react: "^19.0.0", vite: "^7.0.0", motion: "14.14.0" },
   }));
   await mkdir(join(project, "src"), { recursive: true });
   await mkdir(join(project, "node_modules", "motion"), { recursive: true });

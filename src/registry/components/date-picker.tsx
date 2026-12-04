@@ -54,7 +54,7 @@ export function DatePicker({
 }: DatePickerProps) {
   const reducedMotion = useReducedMotion();
   const today = toDateString(new Date());
-  const initialDate = parseDate(defaultValue) ?? parseDate(value) ?? parseDate(today)!;
+  const initialDate = parseDate(value) ?? parseDate(defaultValue) ?? parseDate(minDate) ?? parseDate(today)!;
   const [internalValue, setInternalValue] = useState(defaultValue ?? "");
   const selectedValue = value === undefined ? internalValue : value ?? "";
   const parsedSelected = parseDate(selectedValue);
@@ -91,6 +91,10 @@ export function DatePicker({
       || (maxDate !== undefined && dateString > maxDate)
       || disabledSet.has(dateString);
   }
+
+  const enabledDates = dates.filter((date) => date.getUTCMonth() === month && !isDateDisabled(date));
+  const tabbableDate = enabledDates.some((date) => toDateString(date) === activeDate)
+    ? activeDate : enabledDates[0] ? toDateString(enabledDates[0]) : null;
 
   function changeMonth(offset: number) {
     const nextMonth = new Date(Date.UTC(year, month + offset, 1));
@@ -212,7 +216,7 @@ export function DatePicker({
                           if (element && inCurrentMonth) dateRefs.current.set(dateString, element);
                           else dateRefs.current.delete(dateString);
                         }}
-                        tabIndex={activeDate === dateString ? 0 : -1}
+                        tabIndex={tabbableDate === dateString ? 0 : -1}
                         type="button"
                       >
                         {date.getUTCDate()}
