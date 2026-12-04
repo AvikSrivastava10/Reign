@@ -35,7 +35,7 @@ const categories = [...new Set(registryItems.map((item) => item.category))].map(
 
 export default function Home() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="hero-section">
         <div className="hero-grid-line" aria-hidden="true" />
         <div className="hero-content">
@@ -105,7 +105,7 @@ export default function Home() {
           </div>
 
           <div className="home-component-grid">
-            {registryItems.map((item, index) => (
+            {registryItems.slice(0, 6).map((item, index) => (
               <article className={`home-component-card home-card-${index + 1}`} key={item.id}>
                 <div className="home-card-preview"><ComponentPreview item={item} /></div>
                 <div className="home-card-meta">
@@ -153,8 +153,8 @@ export default function Home() {
             <Link className="text-link" href="/docs">How installation works <ArrowRight aria-hidden="true" size={14} /></Link>
           </div>
           <GlowCard className="install-card">
-            <div className="install-card-top"><span><i /> READY WHEN YOU ARE</span><span>{String(registryItems.length).padStart(2, "0")} COMPONENTS</span></div>
-            <div className="install-command"><span className="command-sign">$</span> npx reigns-ui add animated-button</div>
+            <div className="install-card-top"><span><i /> SOURCE AVAILABLE</span><span>{String(registryItems.length).padStart(2, "0")} COMPONENTS</span></div>
+            <div className="install-command">Copy source or use the local CLI.<br />npm publishing is not available yet.</div>
             <div className="install-file">
               <span className="file-icon"><Boxes aria-hidden="true" size={16} /></span>
               <div><strong>animated-button.tsx</strong><small>src/registry/components/</small></div>

@@ -7,14 +7,22 @@ type Theme = "dark" | "light";
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
-  window.localStorage.setItem("reigns-theme", theme);
+  try {
+    window.localStorage.setItem("reigns-theme", theme);
+  } catch {
+    // The theme still works when browser storage is unavailable.
+  }
 }
 
 export function ThemeToggle() {
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("reigns-theme");
-    const nextTheme = savedTheme === "light" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
+    try {
+      const savedTheme = window.localStorage.getItem("reigns-theme");
+      const nextTheme = savedTheme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+    } catch {
+      // Keep the server-rendered default when storage is blocked.
+    }
   }, []);
 
   function toggleTheme() {

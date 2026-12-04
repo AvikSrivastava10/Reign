@@ -4,7 +4,7 @@ import { ArrowUpRight, Search, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ComponentPreview } from "@/components/previews/component-preview";
+import { CatalogPreview } from "@/components/previews/catalog-preview";
 import type { RegistryItem } from "@/lib/registry-schema";
 
 export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
@@ -12,9 +12,13 @@ export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
   const requestedCategory = searchParams.get("category");
   const categories = ["All", ...new Set(items.map((item) => item.category))];
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(
-    () => categories.find((name) => name === requestedCategory) ?? "All",
-  );
+  const category = categories.find((name) => name === requestedCategory) ?? "All";
+  function setCategory(name: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (name === "All") params.delete("category");
+    else params.set("category", name);
+    window.history.pushState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}`);
+  }
   const searchInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -77,7 +81,7 @@ export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
           {filteredItems.map((item, index) => (
             <article className="component-card" key={item.id} style={{ animationDelay: `${index * 70}ms` }}>
               <div className="component-card-preview">
-                <ComponentPreview item={item} />
+                <CatalogPreview item={item} />
               </div>
               <div className="component-card-info">
                 <div className="component-card-heading">
@@ -95,7 +99,7 @@ export function ComponentBrowser({ items }: { items: RegistryItem[] }) {
                 </div>
                 <p>{item.description}</p>
                 <div className="card-install-row">
-                  <code>npx reigns-ui add {item.id}</code>
+                  <Link href={`${item.documentation.route}#installation`}>View source and installation</Link>
                   <Sparkles aria-hidden="true" size={14} />
                 </div>
               </div>

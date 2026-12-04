@@ -41,6 +41,11 @@
 
 * { box-sizing: border-box; }
 
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 200; padding: 12px 16px; border-radius: 6px; background: var(--ink); color: var(--page); transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+:where(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+:where(main, section[id]) { scroll-margin-top: 90px; }
+
 html {
   background: var(--page);
   scroll-behavior: smooth;
@@ -774,3 +779,24 @@ body {
   .background-option { padding: 0 5px; font-size: 7px; }
   .control-help { display: none; }
 }
+
+/* Keep documentation and controls legible at normal zoom, including mobile. */
+.nav-link, .github-link, .footer-github, .back-link, .text-link, .inline-link,
+.docs-toc a, .inline-doc-link, .filter-chip, .playground-tab, .playground-reset,
+.playground-control-heading label, .control-switch, .control-segmented button { font-size: 13px; }
+.component-card-info > p, .home-component-card > p, .docs-section-heading p,
+.prose-block p, .principle-list p, .sidebar-copy, .prop-item p, .guide-card p,
+.page-heading > p, .docs-section > p { font-size: 14px; line-height: 1.7; }
+.control-input, .search-field input { font-size: 16px; }
+.control-help, .playground-status, .results-count, .card-install-row,
+.prop-type, .code-panel-header, .code-panel-actions button { font-size: 12px; }
+.code-panel pre { font-size: 13px; }
+.code-panel-header { flex-wrap: wrap; gap: 8px; padding-block: 8px; overflow-wrap: anywhere; }
+.filter-chip, .background-option, .control-segmented button { min-height: 36px; }
+.search-field:focus-within { outline: 2px solid var(--brand); outline-offset: 3px; }
+.browser-toolbar { flex-wrap: wrap; }
+.control-segmented { flex-wrap: wrap; }
+.install-command { overflow-wrap: anywhere; }
+.card-install-row a { color: var(--brand); }
+.catalog-preview { display: flex; width: 100%; min-height: 160px; align-items: center; justify-content: center; }
+.catalog-preview-placeholder { color: var(--muted); font-size: 13px; }

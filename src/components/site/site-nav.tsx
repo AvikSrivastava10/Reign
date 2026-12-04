@@ -3,7 +3,7 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
@@ -14,13 +14,19 @@ const links = [
 export function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   function isActiveLink(href: string) {
     return pathname === href || (href === "/components" && pathname.startsWith("/components/"));
   }
 
   return (
-    <header className="site-nav">
+    <header className="site-nav" onKeyDown={(event) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
       <div className="site-nav-inner">
         <Link aria-label="Reign home" className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">
@@ -57,6 +63,8 @@ export function SiteNav() {
           <ThemeToggle />
           <button
             aria-expanded={menuOpen}
+            aria-controls={menuOpen ? "mobile-navigation" : undefined}
+            ref={menuButton}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             className="icon-button mobile-menu-button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -67,7 +75,7 @@ export function SiteNav() {
         </div>
       </div>
       {menuOpen && (
-        <nav aria-label="Mobile navigation" className="mobile-nav">
+        <nav aria-label="Mobile navigation" className="mobile-nav" id="mobile-navigation">
           {links.map((link) => (
             <Link
               aria-current={pathname === link.href ? "page" : isActiveLink(link.href) ? "location" : undefined}

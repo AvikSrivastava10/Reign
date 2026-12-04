@@ -36,6 +36,7 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
   const [viewport, setViewport] = useState<PreviewViewport>(item.preview.defaultViewport);
   const [activeTab, setActiveTab] = useState<PlaygroundTab>("preview");
   const [actionCount, setActionCount] = useState(0);
+  const [previewVersion, setPreviewVersion] = useState(0);
 
   function updateValue(name: string, value: PlaygroundValue) {
     setValues((current) => ({ ...current, [name]: value }));
@@ -46,6 +47,7 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
     setBackground(item.preview.defaultBackground);
     setViewport(item.preview.defaultViewport);
     setActionCount(0);
+    setPreviewVersion((version) => version + 1);
   }
 
   const activeCode = activeTab === "usage"
@@ -59,7 +61,7 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
     : `${sourceFiles.length} source files`;
 
   return (
-    <section aria-label={`${item.name} interactive playground`} className="interactive-playground">
+    <section aria-label={`${item.name} interactive playground`} className="interactive-playground" id="installation">
       <div className="playground-heading">
         <div>
           <span className="eyebrow"><span className="eyebrow-dot" /> INTERACTIVE PLAYGROUND</span>
@@ -155,6 +157,7 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
                     className={`playground-viewport playground-viewport-${viewport}`}
                   >
                     <ComponentPreview
+                      key={previewVersion}
                       background={background}
                       item={item}
                       onAction={() => setActionCount((count) => count + 1)}

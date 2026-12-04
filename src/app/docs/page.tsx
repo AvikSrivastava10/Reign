@@ -38,7 +38,7 @@ const registryExample = registryItems[0];
 
 export default function DocsPage() {
   return (
-    <main className="page-shell docs-shell">
+    <main className="page-shell docs-shell" id="main-content" tabIndex={-1}>
       <section className="page-heading">
         <span className="eyebrow"><BookOpen aria-hidden="true" size={13} /> THE FIELD GUIDE</span>
         <h1>Good motion<br /><span>starts with intent.</span></h1>
@@ -69,10 +69,13 @@ export default function DocsPage() {
               <span className="section-index">01</span>
               <div><h2>Installation</h2><p>Components are copied into your codebase, so you stay in control.</p></div>
             </div>
-            <CodePanel code={`npx reigns-ui add ${registryExample.id}`} label="Add Animated Button" language="bash" />
+            <p>The CLI is not published to npm yet. Copy component source from its playground, or build the CLI from a local checkout:</p>
+            <CodePanel code={'git clone https://github.com/AvikSrivastava10/Reigns.git\ncd Reigns\nnpm install\nnpm run cli:build\nnpm run cli -- list'} label="Build the local CLI" language="bash" />
+            <p>From your destination React project, replace the paths below with absolute paths to your checkout. The local registry includes the current components; review it before trusting it.</p>
+            <CodePanel code={`node "/absolute/path/to/Reigns/packages/cli/bin/reigns-ui.js" add ${registryExample.id} --registry "file:///absolute/path/to/Reigns/" --trust-registry`} label="Install into your React project" language="bash" />
             <div className="prose-block">
               <h3>Initialize or inspect</h3>
-              <p>Run <code>npx reigns-ui init</code> to create project configuration. Use <code>npx reigns-ui list</code> to browse components or <code>npx reigns-ui info animated-button</code> to inspect files, dependencies, and documentation.</p>
+              <p>Use the same local executable with <code>init</code> to create project configuration, <code>list</code> to browse components, or <code>info animated-button</code> to inspect files and dependencies. On Windows, use a file URL such as <code>file:///D:/projects/Reigns/</code> for the registry.</p>
               <p>The CLI detects your framework, language, package manager, and component directory. Review its installation preview before it writes files or installs dependencies.</p>
             </div>
           </section>
@@ -105,7 +108,7 @@ export default function DocsPage() {
               <h3>CLI and website share one source</h3>
               <p>The metadata uses a shadcn-compatible item shape. The CLI validates the same manifest, resolves only declared source files and dependencies, and never executes downloaded component source.</p>
               <CodePanel
-                code={"npx reigns-ui list\nnpx reigns-ui info animated-button\nnpx reigns-ui add animated-button\nnpx reigns-ui init"}
+                code={"# From the Reigns checkout\nnpm run cli -- list\nnpm run cli -- info animated-button"}
                 label="CLI commands"
                 language="bash"
               />

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ComponentsPage() {
   return (
-    <main className="page-shell">
+    <main className="page-shell" id="main-content" tabIndex={-1}>
       <section className="page-heading">
         <span className="eyebrow"><span className="eyebrow-dot" /> THE COLLECTION</span>
         <h1>Small details.<br /><span>Big feeling.</span></h1>

@@ -54,7 +54,7 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
   );
 
   return (
-    <main className="page-shell detail-shell">
+    <main className="page-shell detail-shell" id="main-content" tabIndex={-1}>
       <Link className="back-link" href="/components">
         <ArrowLeft aria-hidden="true" size={14} /> All components
       </Link>

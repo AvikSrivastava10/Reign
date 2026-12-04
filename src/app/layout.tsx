@@ -34,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="dark" data-scroll-behavior="smooth">
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteNav />
         {children}
         <SiteFooter />
