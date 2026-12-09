@@ -7080,6 +7080,3836 @@
           "description": "Called when the primary value changes."
         }
       ]
+    },
+    {
+      "id": "currency-input",
+      "name": "Currency Input",
+      "type": "registry:component",
+      "description": "A numeric currency field with a localized formatted summary.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "currency-input"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "currency-input",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Currency Input"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/currency-input"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/currency-input.tsx",
+          "target": "components/ui/currency-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "CurrencyInput",
+        "importPath": "@/components/ui/currency-input"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Currency Input\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "percentage-input",
+      "name": "Percentage Input",
+      "type": "registry:component",
+      "description": "A percentage field clamped to a valid zero-to-one-hundred range.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "percentage-input"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "percentage-input",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Percentage Input"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/percentage-input"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/percentage-input.tsx",
+          "target": "components/ui/percentage-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "PercentageInput",
+        "importPath": "@/components/ui/percentage-input"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Percentage Input\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "phone-field",
+      "name": "Phone Field",
+      "type": "registry:component",
+      "description": "A native telephone field with autocomplete and a caller-supplied change callback.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "phone-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "phone-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Phone Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/phone-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/phone-field.tsx",
+          "target": "components/ui/phone-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "PhoneField",
+        "importPath": "@/components/ui/phone-field"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Phone Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "url-field",
+      "name": "Url Field",
+      "type": "registry:component",
+      "description": "An address field with browser URL validation and an inline validity summary.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "url-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "url-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Url Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/url-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/url-field.tsx",
+          "target": "components/ui/url-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "UrlField",
+        "importPath": "@/components/ui/url-field"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Url Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "email-list-input",
+      "name": "Email List Input",
+      "type": "registry:component",
+      "description": "Add and remove validated, unique email addresses.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "email-list-input"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "email-list-input",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Email List Input"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/email-list-input"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/email-list-input.tsx",
+          "target": "components/ui/email-list-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "EmailListInput",
+        "importPath": "@/components/ui/email-list-input"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Email List Input\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "json-editor",
+      "name": "Json Editor",
+      "type": "registry:component",
+      "description": "A JSON editor that validates and formats without executing input.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "json-editor"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "json-editor",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Json Editor"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/json-editor"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/json-editor.tsx",
+          "target": "components/ui/json-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "JsonEditor",
+        "importPath": "@/components/ui/json-editor"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Json Editor\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "code-editor",
+      "name": "Code Editor",
+      "type": "registry:component",
+      "description": "A plain-text code editor with line numbers and no code execution.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "code-editor"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "code-editor",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Code Editor"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/code-editor"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/code-editor.tsx",
+          "target": "components/ui/code-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "CodeEditor",
+        "importPath": "@/components/ui/code-editor"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Code Editor\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "text-diff",
+      "name": "Text Diff",
+      "type": "registry:component",
+      "description": "A line-by-line comparison of two text values.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "text-diff"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "text-diff",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Text Diff"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/text-diff"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/text-diff.tsx",
+          "target": "components/ui/text-diff.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TextDiff",
+        "importPath": "@/components/ui/text-diff"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Text Diff\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "before",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "word-counter",
+      "name": "Word Counter",
+      "type": "registry:component",
+      "description": "A text area with word, character, and reading-time summaries.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "word-counter"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "word-counter",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Word Counter"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/word-counter"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/word-counter.tsx",
+          "target": "components/ui/word-counter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "WordCounter",
+        "importPath": "@/components/ui/word-counter"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Word Counter\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "auto-grow-textarea",
+      "name": "Auto Grow Textarea",
+      "type": "registry:component",
+      "description": "A text area that grows with its content while retaining a maximum height.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "auto-grow-textarea"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "auto-grow-textarea",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Auto Grow Textarea"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/auto-grow-textarea"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/auto-grow-textarea.tsx",
+          "target": "components/ui/auto-grow-textarea.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "AutoGrowTextarea",
+        "importPath": "@/components/ui/auto-grow-textarea"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Auto Grow Textarea\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "secret-field",
+      "name": "Secret Field",
+      "type": "registry:component",
+      "description": "A read-only secret value with an explicit visibility toggle.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "secret-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "secret-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Secret Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/secret-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/secret-field.tsx",
+          "target": "components/ui/secret-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SecretField",
+        "importPath": "@/components/ui/secret-field"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Secret Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "recovery-code-list",
+      "name": "Recovery Code List",
+      "type": "registry:component",
+      "description": "A selectable list of consumer-supplied recovery codes.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "recovery-code-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "recovery-code-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Recovery Code List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/recovery-code-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/recovery-code-list.tsx",
+          "target": "components/ui/recovery-code-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "RecoveryCodeList",
+        "importPath": "@/components/ui/recovery-code-list"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Recovery Code List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "codes",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "text-transformer",
+      "name": "Text Transformer",
+      "type": "registry:component",
+      "description": "Convert text to uppercase, lowercase, or title case.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "text-transformer"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "text-transformer",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Text Transformer"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/text-transformer"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/text-transformer.tsx",
+          "target": "components/ui/text-transformer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TextTransformer",
+        "importPath": "@/components/ui/text-transformer"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Text Transformer\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "slug-field",
+      "name": "Slug Field",
+      "type": "registry:component",
+      "description": "A title input that generates a normalized URL slug.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "slug-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "slug-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Slug Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/slug-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/slug-field.tsx",
+          "target": "components/ui/slug-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SlugField",
+        "importPath": "@/components/ui/slug-field"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Slug Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(slug: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "month-field",
+      "name": "Month Field",
+      "type": "registry:component",
+      "description": "A native month selection field.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "month-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "month-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Month Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/month-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/month-field.tsx",
+          "target": "components/ui/month-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "MonthField",
+        "importPath": "@/components/ui/month-field"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Month Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "week-field",
+      "name": "Week Field",
+      "type": "registry:component",
+      "description": "A native week selection field.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "week-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "week-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Week Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/week-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/week-field.tsx",
+          "target": "components/ui/week-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "WeekField",
+        "importPath": "@/components/ui/week-field"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Week Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "weekday-picker",
+      "name": "Weekday Picker",
+      "type": "registry:component",
+      "description": "Independent weekday selections for recurring schedules.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "weekday-picker"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "weekday-picker",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Weekday Picker"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/weekday-picker"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/weekday-picker.tsx",
+          "target": "components/ui/weekday-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "WeekdayPicker",
+        "importPath": "@/components/ui/weekday-picker"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Weekday Picker\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(days: string[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "duration-input",
+      "name": "Duration Input",
+      "type": "registry:component",
+      "description": "Hours and minutes combined into a total-minute value.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "duration-input"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "duration-input",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Duration Input"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/duration-input"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/duration-input.tsx",
+          "target": "components/ui/duration-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "DurationInput",
+        "importPath": "@/components/ui/duration-input"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Duration Input\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(minutes: number) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "timezone-select",
+      "name": "Timezone Select",
+      "type": "registry:component",
+      "description": "A native time-zone selector with application-supplied options.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "timezone-select"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "timezone-select",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Timezone Select"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/timezone-select"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/timezone-select.tsx",
+          "target": "components/ui/timezone-select.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TimezoneSelect",
+        "importPath": "@/components/ui/timezone-select"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Timezone Select\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "zones",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(zone: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "type": "registry:component",
+      "description": "A start, pause, and reset stopwatch measured against elapsed time.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "stopwatch"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "stopwatch",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Stopwatch"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/stopwatch"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/stopwatch.tsx",
+          "target": "components/ui/stopwatch.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Stopwatch",
+        "importPath": "@/components/ui/stopwatch"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Stopwatch\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "transfer-list",
+      "name": "Transfer List",
+      "type": "registry:component",
+      "description": "Move selected choices between available and selected lists.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "transfer-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "transfer-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Transfer List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/transfer-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/transfer-list.tsx",
+          "target": "components/ui/transfer-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TransferList",
+        "importPath": "@/components/ui/transfer-list"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Transfer List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "options",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(selected: string[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "seat-picker",
+      "name": "Seat Picker",
+      "type": "registry:component",
+      "description": "Select available seats from a labeled grid.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "seat-picker"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "seat-picker",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Seat Picker"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/seat-picker"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/seat-picker.tsx",
+          "target": "components/ui/seat-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SeatPicker",
+        "importPath": "@/components/ui/seat-picker"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Seat Picker\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "unavailable",
+          "type": "readonly number[]",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(seats: number[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "token-budget",
+      "name": "Token Budget",
+      "type": "registry:component",
+      "description": "A semantic token usage meter with explicit capacity.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "token-budget"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "token-budget",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Token Budget"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/token-budget"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/token-budget.tsx",
+          "target": "components/ui/token-budget.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TokenBudget",
+        "importPath": "@/components/ui/token-budget"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Token Budget\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "used",
+          "type": "number",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "bento-grid",
+      "name": "Bento Grid",
+      "type": "registry:component",
+      "description": "A responsive grid with a featured first tile.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "bento-grid"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "bento-grid",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Bento Grid"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/bento-grid"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/bento-grid.tsx",
+          "target": "components/ui/bento-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "BentoGrid",
+        "importPath": "@/components/ui/bento-grid"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Bento Grid\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "items",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "split-layout",
+      "name": "Split Layout",
+      "type": "registry:component",
+      "description": "Two responsive content panels that stack in narrow containers.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "split-layout"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "split-layout",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Split Layout"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/split-layout"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/split-layout.tsx",
+          "target": "components/ui/split-layout.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SplitLayout",
+        "importPath": "@/components/ui/split-layout"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Split Layout\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "primary",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "secondary",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "masonry-grid",
+      "name": "Masonry Grid",
+      "type": "registry:component",
+      "description": "A CSS-column layout for variable-length content.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "masonry-grid"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "masonry-grid",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Masonry Grid"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/masonry-grid"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/masonry-grid.tsx",
+          "target": "components/ui/masonry-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "MasonryGrid",
+        "importPath": "@/components/ui/masonry-grid"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Masonry Grid\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "items",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "sticky-note",
+      "name": "Sticky Note",
+      "type": "registry:component",
+      "description": "An editable note with a paper-like surface and change events.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "sticky-note"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "sticky-note",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Sticky Note"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/sticky-note"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/sticky-note.tsx",
+          "target": "components/ui/sticky-note.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "StickyNote",
+        "importPath": "@/components/ui/sticky-note"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Sticky Note\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(text: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "ruled-paper",
+      "name": "Ruled Paper",
+      "type": "registry:component",
+      "description": "A lined writing surface for editable notes.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "ruled-paper"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "ruled-paper",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Ruled Paper"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/ruled-paper"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/ruled-paper.tsx",
+          "target": "components/ui/ruled-paper.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "RuledPaper",
+        "importPath": "@/components/ui/ruled-paper"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Ruled Paper\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(text: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "browser-frame",
+      "name": "Browser Frame",
+      "type": "registry:component",
+      "description": "A decorative browser frame for embedding custom content.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "browser-frame"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "browser-frame",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Browser Frame"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/browser-frame"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/browser-frame.tsx",
+          "target": "components/ui/browser-frame.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "BrowserFrame",
+        "importPath": "@/components/ui/browser-frame"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Browser Frame\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "address",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "terminal-window",
+      "name": "Terminal Window",
+      "type": "registry:component",
+      "description": "A semantic terminal transcript with caller-supplied output.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "terminal-window"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "terminal-window",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Terminal Window"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/terminal-window"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/terminal-window.tsx",
+          "target": "components/ui/terminal-window.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TerminalWindow",
+        "importPath": "@/components/ui/terminal-window"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Terminal Window\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "lines",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "chat-bubble",
+      "name": "Chat Bubble",
+      "type": "registry:component",
+      "description": "A message bubble with sender and timestamp attribution.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "chat-bubble"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "chat-bubble",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Chat Bubble"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/chat-bubble"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/chat-bubble.tsx",
+          "target": "components/ui/chat-bubble.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ChatBubble",
+        "importPath": "@/components/ui/chat-bubble"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Chat Bubble\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "sender",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "timestamp",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "chat-thread",
+      "name": "Chat Thread",
+      "type": "registry:component",
+      "description": "An ordered, labeled conversation transcript.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "chat-thread"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "chat-thread",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Chat Thread"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/chat-thread"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/chat-thread.tsx",
+          "target": "components/ui/chat-thread.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ChatThread",
+        "importPath": "@/components/ui/chat-thread"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Chat Thread\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "messages",
+          "type": "readonly { id: string; sender: string; text: string }[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "message-composer",
+      "name": "Message Composer",
+      "type": "registry:component",
+      "description": "A message composer with a consumer-owned send callback.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "message-composer"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "message-composer",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Message Composer"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/message-composer"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/message-composer.tsx",
+          "target": "components/ui/message-composer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "MessageComposer",
+        "importPath": "@/components/ui/message-composer"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Message Composer\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "onSend",
+          "type": "(message: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "attachment-list",
+      "name": "Attachment List",
+      "type": "registry:component",
+      "description": "A removable attachment summary with caller-owned files.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "attachment-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "attachment-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Attachment List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/attachment-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/attachment-list.tsx",
+          "target": "components/ui/attachment-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "AttachmentList",
+        "importPath": "@/components/ui/attachment-list"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Attachment List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "initialFiles",
+          "type": "readonly { id: string; name: string; size: string }[]",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "onRemove",
+          "type": "(id: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "audio-player",
+      "name": "Audio Player",
+      "type": "registry:component",
+      "description": "A native audio player for an application-provided media source.",
+      "category": "Media",
+      "tags": [
+        "media",
+        "audio-player"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "audio-player",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Audio Player"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/audio-player"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/audio-player.tsx",
+          "target": "components/ui/audio-player.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "AudioPlayer",
+        "importPath": "@/components/ui/audio-player"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Audio Player\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "video-player",
+      "name": "Video Player",
+      "type": "registry:component",
+      "description": "A native video player with an optional caption track.",
+      "category": "Media",
+      "tags": [
+        "media",
+        "video-player"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "video-player",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Video Player"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/video-player"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/video-player.tsx",
+          "target": "components/ui/video-player.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "VideoPlayer",
+        "importPath": "@/components/ui/video-player"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Video Player\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "captionsSrc",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "poster",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "satisfaction-survey",
+      "name": "Satisfaction Survey",
+      "type": "registry:component",
+      "description": "A one-question survey with a consumer-owned response callback.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "satisfaction-survey"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "satisfaction-survey",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Satisfaction Survey"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/satisfaction-survey"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/satisfaction-survey.tsx",
+          "target": "components/ui/satisfaction-survey.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SatisfactionSurvey",
+        "importPath": "@/components/ui/satisfaction-survey"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Satisfaction Survey\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(answer: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "poll",
+      "name": "Poll",
+      "type": "registry:component",
+      "description": "An exclusive-choice poll with a consumer-owned vote callback.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "poll"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "poll",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Poll"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/poll"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/poll.tsx",
+          "target": "components/ui/poll.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Poll",
+        "importPath": "@/components/ui/poll"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Poll\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "options",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "onVote",
+          "type": "(option: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "reaction-picker",
+      "name": "Reaction Picker",
+      "type": "registry:component",
+      "description": "Toggle named emoji reactions with accessible pressed states.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "reaction-picker"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "reaction-picker",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Reaction Picker"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/reaction-picker"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/reaction-picker.tsx",
+          "target": "components/ui/reaction-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ReactionPicker",
+        "importPath": "@/components/ui/reaction-picker"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Reaction Picker\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(reactions: string[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "notification-inbox",
+      "name": "Notification Inbox",
+      "type": "registry:component",
+      "description": "A notification list with read-state tracking and mark-all-read.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "notification-inbox"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "notification-inbox",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Notification Inbox"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/notification-inbox"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/notification-inbox.tsx",
+          "target": "components/ui/notification-inbox.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "NotificationInbox",
+        "importPath": "@/components/ui/notification-inbox"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Notification Inbox\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "initialItems",
+          "type": "readonly { id: string; text: string; read: boolean }[]",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "onRead",
+          "type": "(ids: string[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "changelog",
+      "name": "Changelog",
+      "type": "registry:component",
+      "description": "A semantic list of versioned product changes.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "changelog"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "changelog",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Changelog"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/changelog"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/changelog.tsx",
+          "target": "components/ui/changelog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Changelog",
+        "importPath": "@/components/ui/changelog"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Changelog\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "releases",
+          "type": "readonly { version: string; date: string; changes: readonly string[] }[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "resource-list",
+      "name": "Resource List",
+      "type": "registry:component",
+      "description": "A list of categorized application resources.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "resource-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "resource-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Resource List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/resource-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/resource-list.tsx",
+          "target": "components/ui/resource-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ResourceList",
+        "importPath": "@/components/ui/resource-list"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Resource List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "items",
+          "type": "readonly { id: string; name: string; kind: string; description: string }[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "feature-matrix",
+      "name": "Feature Matrix",
+      "type": "registry:component",
+      "description": "A semantic comparison table of plan capabilities.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "feature-matrix"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "feature-matrix",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Feature Matrix"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/feature-matrix"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/feature-matrix.tsx",
+          "target": "components/ui/feature-matrix.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "FeatureMatrix",
+        "importPath": "@/components/ui/feature-matrix"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Feature Matrix\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "features",
+          "type": "readonly { name: string; basic: boolean; pro: boolean }[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "availability-grid",
+      "name": "Availability Grid",
+      "type": "registry:component",
+      "description": "A selectable weekday and time-slot availability grid.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "availability-grid"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "availability-grid",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Availability Grid"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/availability-grid"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/availability-grid.tsx",
+          "target": "components/ui/availability-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "AvailabilityGrid",
+        "importPath": "@/components/ui/availability-grid"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Availability Grid\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(slots: string[]) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "color-palette",
+      "name": "Color Palette",
+      "type": "registry:component",
+      "description": "A named palette with copy-to-clipboard feedback.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "color-palette"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "color-palette",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Color Palette"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/color-palette"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/color-palette.tsx",
+          "target": "components/ui/color-palette.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ColorPalette",
+        "importPath": "@/components/ui/color-palette"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Color Palette\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "colors",
+          "type": "readonly { name: string; value: string }[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "gradient-builder",
+      "name": "Gradient Builder",
+      "type": "registry:component",
+      "description": "Choose two colors and an angle to generate a CSS gradient.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "gradient-builder"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "gradient-builder",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Gradient Builder"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/gradient-builder"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/gradient-builder.tsx",
+          "target": "components/ui/gradient-builder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "GradientBuilder",
+        "importPath": "@/components/ui/gradient-builder"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Gradient Builder\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(gradient: string) => void",
+          "description": "Application callback invoked for this interaction."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "font-preview",
+      "name": "Font Preview",
+      "type": "registry:component",
+      "description": "Adjust text size in a live typography specimen.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "font-preview"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "font-preview",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Font Preview"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/font-preview"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/font-preview.tsx",
+          "target": "components/ui/font-preview.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "FontPreview",
+        "importPath": "@/components/ui/font-preview"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Font Preview\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "fontFamily",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "spacing-scale",
+      "name": "Spacing Scale",
+      "type": "registry:component",
+      "description": "A visual ruler for a caller-supplied spacing system.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "spacing-scale"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "spacing-scale",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Spacing Scale"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/spacing-scale"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/spacing-scale.tsx",
+          "target": "components/ui/spacing-scale.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SpacingScale",
+        "importPath": "@/components/ui/spacing-scale"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Spacing Scale\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "values",
+          "type": "readonly number[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "elevation-stack",
+      "name": "Elevation Stack",
+      "type": "registry:component",
+      "description": "A set of surfaces demonstrating shadow depth.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "elevation-stack"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "elevation-stack",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Elevation Stack"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/elevation-stack"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/elevation-stack.tsx",
+          "target": "components/ui/elevation-stack.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ElevationStack",
+        "importPath": "@/components/ui/elevation-stack"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Elevation Stack\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "labels",
+          "type": "readonly string[]",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
+    },
+    {
+      "id": "expandable-card",
+      "name": "Expandable Card",
+      "type": "registry:component",
+      "description": "A native disclosure card for supplemental application content.",
+      "category": "Disclosure",
+      "tags": [
+        "disclosure",
+        "expandable-card"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "expandable-card",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Expandable Card"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/expandable-card"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/expandable-card.tsx",
+          "target": "components/ui/expandable-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional packages. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ExpandableCard",
+        "importPath": "@/components/ui/expandable-card"
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Expandable Card\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container styles."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "Application-supplied content or configuration."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Application-supplied content or configuration."
+        }
+      ],
+      "accessibility": "Uses native controls and semantic content with visible focus indicators. Labels describe interactive controls; application callbacks own submission and persistence."
     }
   ]
 }

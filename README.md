@@ -82,7 +82,7 @@ Run `npx reigns-ui init` in a React project to create a `reigns.json` configurat
 
 The default registry is pinned to a Git commit. Installing from a different registry requires the explicit `--trust-registry` option. Registry dependencies are pinned to exact versions, and the CLI disables package lifecycle scripts during automatic installs. See [the CLI README](./packages/cli/README.md) for all options and current publishing limitations.
 
-The catalog contains 119 components, including 50 native controls, feedback patterns, cards, and data displays added in the latest expansion. Components use Tailwind CSS; animated components may also require [Motion](https://motion.dev/). Each component lists its own dependencies. Component pages include interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, props, dependencies, and source. See [the component research notes](./COMPONENT_RESEARCH.md) for the new catalog and inspiration sources.
+The catalog contains 169 components. The two latest expansions add 100 native controls, feedback patterns, cards, editors, scheduling fields, chat components, media players, and data displays. Components use Tailwind CSS; animated components may also require [Motion](https://motion.dev/). Each component lists its own dependencies. Component pages include interactive controls, responsive canvas sizes, light/dark/grid surfaces, generated usage code, installation guidance, props, dependencies, and source. See [the initial expansion research](./COMPONENT_RESEARCH.md) and [the second expansion list](./SECOND_COMPONENT_EXPANSION.md) for the new components.
 
 ## Contributing
 

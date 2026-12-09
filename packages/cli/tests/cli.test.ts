@@ -35,10 +35,10 @@ import { sanitizeOtpValue } from "../../../src/registry/components/otp-input";
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
 
-test("all 50 catalog additions render standalone with configurable titles", async () => {
+test("all 100 catalog additions render standalone with configurable titles", async () => {
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const additions = registry.items.slice(69);
-  assert.equal(additions.length, 50);
+  assert.equal(additions.length, 100);
   for (const item of additions) {
     const componentModule = await import(pathToFileURL(resolve(repositoryRoot, item.files[0].path)).href);
     const html = renderToStaticMarkup(createElement(componentModule[item.usage.importName], { title: "Custom title" }));
@@ -562,7 +562,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 119);
+  assert.equal(registry.items.length, 169);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -650,7 +650,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 119);
+  assert.equal(ids.length, 169);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },
