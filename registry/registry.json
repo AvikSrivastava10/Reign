@@ -3365,6 +3365,3721 @@
         { "name": "duration", "type": "number", "default": "0.3", "description": "Color transition duration in seconds, clamped to two seconds." },
         { "name": "ariaLabel / className", "type": "string", "description": "Accessible table label and optional styling." }
       ]
+    },
+    {
+      "id": "number-stepper",
+      "name": "Number Stepper",
+      "type": "registry:component",
+      "description": "A bounded quantity control with increment and decrement actions.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "number-stepper"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "number-stepper",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Number Stepper"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/number-stepper"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/number-stepper.tsx",
+          "target": "components/ui/number-stepper.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "NumberStepper",
+        "importPath": "@/components/ui/number-stepper"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Number Stepper\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "star-rating",
+      "name": "Star Rating",
+      "type": "registry:component",
+      "description": "A native radio rating with five clearly labeled choices.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "star-rating"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "star-rating",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Star Rating"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/star-rating"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/star-rating.tsx",
+          "target": "components/ui/star-rating.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "StarRating",
+        "importPath": "@/components/ui/star-rating"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Star Rating\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "segmented-radio",
+      "name": "Segmented Radio",
+      "type": "registry:component",
+      "description": "A single-choice segmented radio field.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "segmented-radio"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "segmented-radio",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Segmented Radio"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/segmented-radio"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/segmented-radio.tsx",
+          "target": "components/ui/segmented-radio.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SegmentedRadio",
+        "importPath": "@/components/ui/segmented-radio"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Segmented Radio\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "toggle-toolbar",
+      "name": "Toggle Toolbar",
+      "type": "registry:component",
+      "description": "Independent formatting toggles with pressed-state feedback.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "toggle-toolbar"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "toggle-toolbar",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Toggle Toolbar"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/toggle-toolbar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/toggle-toolbar.tsx",
+          "target": "components/ui/toggle-toolbar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ToggleToolbar",
+        "importPath": "@/components/ui/toggle-toolbar"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Toggle Toolbar\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "range-selector",
+      "name": "Range Selector",
+      "type": "registry:component",
+      "description": "Two native range inputs with ordered lower and upper bounds.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "range-selector"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "range-selector",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Range Selector"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/range-selector"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/range-selector.tsx",
+          "target": "components/ui/range-selector.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "RangeSelector",
+        "importPath": "@/components/ui/range-selector"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Range Selector\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: readonly [number, number]) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "color-swatch-picker",
+      "name": "Color Swatch Picker",
+      "type": "registry:component",
+      "description": "Named color choices using native radio inputs.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "color-swatch-picker"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "color-swatch-picker",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Color Swatch Picker"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/color-swatch-picker"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/color-swatch-picker.tsx",
+          "target": "components/ui/color-swatch-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ColorSwatchPicker",
+        "importPath": "@/components/ui/color-swatch-picker"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Color Swatch Picker\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "color-field",
+      "name": "Color Field",
+      "type": "registry:component",
+      "description": "A native color picker with an editable hex value.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "color-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "color-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Color Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/color-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/color-field.tsx",
+          "target": "components/ui/color-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ColorField",
+        "importPath": "@/components/ui/color-field"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Color Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "tag-editor",
+      "name": "Tag Editor",
+      "type": "registry:component",
+      "description": "Add unique tags with Enter and remove them individually.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "tag-editor"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "tag-editor",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Tag Editor"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/tag-editor"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/tag-editor.tsx",
+          "target": "components/ui/tag-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TagEditor",
+        "importPath": "@/components/ui/tag-editor"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Tag Editor\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "character-counter",
+      "name": "Character Counter",
+      "type": "registry:component",
+      "description": "A text area with a native length limit and remaining count.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "character-counter"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "character-counter",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Character Counter"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/character-counter"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/character-counter.tsx",
+          "target": "components/ui/character-counter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "CharacterCounter",
+        "importPath": "@/components/ui/character-counter"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Character Counter\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "search-input",
+      "name": "Search Input",
+      "type": "registry:component",
+      "description": "A clearable search field with immediate value feedback.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "search-input"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "search-input",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Search Input"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/search-input"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/search-input.tsx",
+          "target": "components/ui/search-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SearchInput",
+        "importPath": "@/components/ui/search-input"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Search Input\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "input-group",
+      "name": "Input Group",
+      "type": "registry:component",
+      "description": "An address input with a fixed prefix and native URL validation.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "input-group"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "input-group",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Input Group"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/input-group"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/input-group.tsx",
+          "target": "components/ui/input-group.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "InputGroup",
+        "importPath": "@/components/ui/input-group"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Input Group\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "time-field",
+      "name": "Time Field",
+      "type": "registry:component",
+      "description": "A labeled native time input with minute precision.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "time-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "time-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Time Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/time-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/time-field.tsx",
+          "target": "components/ui/time-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TimeField",
+        "importPath": "@/components/ui/time-field"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Time Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "date-range-field",
+      "name": "Date Range Field",
+      "type": "registry:component",
+      "description": "Native date fields that constrain the end date to the start.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "date-range-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "date-range-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Date Range Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/date-range-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/date-range-field.tsx",
+          "target": "components/ui/date-range-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "DateRangeField",
+        "importPath": "@/components/ui/date-range-field"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Date Range Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "file-size-meter",
+      "name": "File Size Meter",
+      "type": "registry:component",
+      "description": "A semantic storage meter with adjustable usage.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "file-size-meter"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "file-size-meter",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "File Size Meter"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/file-size-meter"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/file-size-meter.tsx",
+          "target": "components/ui/file-size-meter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "FileSizeMeter",
+        "importPath": "@/components/ui/file-size-meter"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"File Size Meter\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "password-checklist",
+      "name": "Password Checklist",
+      "type": "registry:component",
+      "description": "Live password requirement checks without claiming strength guarantees.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "password-checklist"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "password-checklist",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Password Checklist"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/password-checklist"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/password-checklist.tsx",
+          "target": "components/ui/password-checklist.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "PasswordChecklist",
+        "importPath": "@/components/ui/password-checklist"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Password Checklist\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "name": "Checklist",
+      "type": "registry:component",
+      "description": "A task checklist with completion summary.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "checklist"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "checklist",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Checklist"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/checklist"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/checklist.tsx",
+          "target": "components/ui/checklist.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Checklist",
+        "importPath": "@/components/ui/checklist"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Checklist\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "consent-field",
+      "name": "Consent Field",
+      "type": "registry:component",
+      "description": "A required agreement checkbox for use inside a form.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "consent-field"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "consent-field",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Consent Field"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/consent-field"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/consent-field.tsx",
+          "target": "components/ui/consent-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ConsentField",
+        "importPath": "@/components/ui/consent-field"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Consent Field\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "feedback-scale",
+      "name": "Feedback Scale",
+      "type": "registry:component",
+      "description": "A five-point native radio feedback scale.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "feedback-scale"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "feedback-scale",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Feedback Scale"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/feedback-scale"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/feedback-scale.tsx",
+          "target": "components/ui/feedback-scale.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "FeedbackScale",
+        "importPath": "@/components/ui/feedback-scale"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Feedback Scale\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "inline-edit",
+      "name": "Inline Edit",
+      "type": "registry:component",
+      "description": "Edit a short value with explicit save and cancel actions.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "inline-edit"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "inline-edit",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Inline Edit"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/inline-edit"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/inline-edit.tsx",
+          "target": "components/ui/inline-edit.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "InlineEdit",
+        "importPath": "@/components/ui/inline-edit"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Inline Edit\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "unit-input",
+      "name": "Unit Input",
+      "type": "registry:component",
+      "description": "A numeric amount paired with a selectable measurement unit.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "unit-input"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "unit-input",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Unit Input"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/unit-input"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/unit-input.tsx",
+          "target": "components/ui/unit-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "UnitInput",
+        "importPath": "@/components/ui/unit-input"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Unit Input\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "dismissible-banner",
+      "name": "Dismissible Banner",
+      "type": "registry:component",
+      "description": "A dismissible informational banner with a restore action.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "dismissible-banner"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "dismissible-banner",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Dismissible Banner"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/dismissible-banner"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/dismissible-banner.tsx",
+          "target": "components/ui/dismissible-banner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "DismissibleBanner",
+        "importPath": "@/components/ui/dismissible-banner"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Dismissible Banner\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "boolean",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: boolean) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty State",
+      "type": "registry:component",
+      "description": "A compact empty state with an optional action callback.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "empty-state"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "empty-state",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Empty State"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/empty-state"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/empty-state.tsx",
+          "target": "components/ui/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "EmptyState",
+        "importPath": "@/components/ui/empty-state"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Empty State\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Consumer-owned action callback. Connect this to your application."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "error-state",
+      "name": "Error State",
+      "type": "registry:component",
+      "description": "An error summary with a consumer-provided retry action.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "error-state"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "error-state",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Error State"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/error-state"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/error-state.tsx",
+          "target": "components/ui/error-state.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ErrorState",
+        "importPath": "@/components/ui/error-state"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Error State\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Consumer-owned action callback. Connect this to your application."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "success-state",
+      "name": "Success State",
+      "type": "registry:component",
+      "description": "A completion message with a consumer-provided continuation action.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "success-state"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "success-state",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Success State"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/success-state"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/success-state.tsx",
+          "target": "components/ui/success-state.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "SuccessState",
+        "importPath": "@/components/ui/success-state"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Success State\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Consumer-owned action callback. Connect this to your application."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "loading-dots",
+      "name": "Loading Dots",
+      "type": "registry:component",
+      "description": "A reduced-motion-aware three-dot loading indicator.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "loading-dots"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "loading-dots",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Loading Dots"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/loading-dots"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/loading-dots.tsx",
+          "target": "components/ui/loading-dots.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "LoadingDots",
+        "importPath": "@/components/ui/loading-dots"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Loading Dots\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "loading-spinner",
+      "name": "Loading Spinner",
+      "type": "registry:component",
+      "description": "A labeled spinner that becomes static for reduced motion.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "loading-spinner"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "loading-spinner",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Loading Spinner"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/loading-spinner"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/loading-spinner.tsx",
+          "target": "components/ui/loading-spinner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "LoadingSpinner",
+        "importPath": "@/components/ui/loading-spinner"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Loading Spinner\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "status-badge",
+      "name": "Status Badge",
+      "type": "registry:component",
+      "description": "A textual status badge with an independent decorative indicator.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "status-badge"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "status-badge",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Status Badge"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/status-badge"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/status-badge.tsx",
+          "target": "components/ui/status-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "StatusBadge",
+        "importPath": "@/components/ui/status-badge"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Status Badge\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "notification-badge",
+      "name": "Notification Badge",
+      "type": "registry:component",
+      "description": "A notification action with a count included in its accessible name.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "notification-badge"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "notification-badge",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Notification Badge"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/notification-badge"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/notification-badge.tsx",
+          "target": "components/ui/notification-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "NotificationBadge",
+        "importPath": "@/components/ui/notification-badge"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Notification Badge\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Consumer-owned action callback. Connect this to your application."
+        }
+      ]
+    },
+    {
+      "id": "keyboard-shortcut",
+      "name": "Keyboard Shortcut",
+      "type": "registry:component",
+      "description": "A semantic keyboard shortcut hint.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "keyboard-shortcut"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "keyboard-shortcut",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Keyboard Shortcut"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/keyboard-shortcut"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/keyboard-shortcut.tsx",
+          "target": "components/ui/keyboard-shortcut.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "KeyboardShortcut",
+        "importPath": "@/components/ui/keyboard-shortcut"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Keyboard Shortcut\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "callout",
+      "name": "Callout",
+      "type": "registry:component",
+      "description": "A semantic note for contextual guidance.",
+      "category": "Feedback",
+      "tags": [
+        "feedback",
+        "callout"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "callout",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Callout"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/callout"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/callout.tsx",
+          "target": "components/ui/callout.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Callout",
+        "importPath": "@/components/ui/callout"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Callout\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "type": "registry:component",
+      "description": "An initials avatar with an accessible full name.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "avatar"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "avatar",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Avatar"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/avatar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/avatar.tsx",
+          "target": "components/ui/avatar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Avatar",
+        "importPath": "@/components/ui/avatar"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Avatar\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "avatar-group",
+      "name": "Avatar Group",
+      "type": "registry:component",
+      "description": "A compact, overlapping group of labeled initials avatars.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "avatar-group"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "avatar-group",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Avatar Group"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/avatar-group"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/avatar-group.tsx",
+          "target": "components/ui/avatar-group.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "AvatarGroup",
+        "importPath": "@/components/ui/avatar-group"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Avatar Group\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "names",
+          "type": "readonly string[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "profile-card",
+      "name": "Profile Card",
+      "type": "registry:component",
+      "description": "A profile summary with an optional contact action.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "profile-card"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "profile-card",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Profile Card"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/profile-card"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/profile-card.tsx",
+          "target": "components/ui/profile-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ProfileCard",
+        "importPath": "@/components/ui/profile-card"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Profile Card\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Consumer-owned action callback. Connect this to your application."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "pricing-card",
+      "name": "Pricing Card",
+      "type": "registry:component",
+      "description": "A pricing plan card with a consumer-owned selection action.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "pricing-card"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "pricing-card",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Pricing Card"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/pricing-card"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/pricing-card.tsx",
+          "target": "components/ui/pricing-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "PricingCard",
+        "importPath": "@/components/ui/pricing-card"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Pricing Card\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Consumer-owned action callback. Connect this to your application."
+        }
+      ]
+    },
+    {
+      "id": "feature-card",
+      "name": "Feature Card",
+      "type": "registry:component",
+      "description": "A bordered feature summary for product interfaces.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "feature-card"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "feature-card",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Feature Card"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/feature-card"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/feature-card.tsx",
+          "target": "components/ui/feature-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "FeatureCard",
+        "importPath": "@/components/ui/feature-card"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Feature Card\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "testimonial-card",
+      "name": "Testimonial Card",
+      "type": "registry:component",
+      "description": "A semantic quotation with attribution.",
+      "category": "Cards",
+      "tags": [
+        "cards",
+        "testimonial-card"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "testimonial-card",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Testimonial Card"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/testimonial-card"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/testimonial-card.tsx",
+          "target": "components/ui/testimonial-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "TestimonialCard",
+        "importPath": "@/components/ui/testimonial-card"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Testimonial Card\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "quote",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "description-list",
+      "name": "Description List",
+      "type": "registry:component",
+      "description": "A semantic key-value summary.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "description-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "description-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Description List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/description-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/description-list.tsx",
+          "target": "components/ui/description-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "DescriptionList",
+        "importPath": "@/components/ui/description-list"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Description List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "items",
+          "type": "readonly (readonly [string, string])[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "activity-feed",
+      "name": "Activity Feed",
+      "type": "registry:component",
+      "description": "A semantic activity list with timestamps.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "activity-feed"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "activity-feed",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Activity Feed"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/activity-feed"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/activity-feed.tsx",
+          "target": "components/ui/activity-feed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ActivityFeed",
+        "importPath": "@/components/ui/activity-feed"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Activity Feed\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "events",
+          "type": "readonly (readonly [string, string, string])[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "name": "Leaderboard",
+      "type": "registry:component",
+      "description": "A ranked list with aligned score values.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "leaderboard"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "leaderboard",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Leaderboard"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/leaderboard"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/leaderboard.tsx",
+          "target": "components/ui/leaderboard.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Leaderboard",
+        "importPath": "@/components/ui/leaderboard"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Leaderboard\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "entries",
+          "type": "readonly (readonly [string, number])[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "stat-comparison",
+      "name": "Stat Comparison",
+      "type": "registry:component",
+      "description": "A pair of labeled current and previous period values.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "stat-comparison"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "stat-comparison",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Stat Comparison"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/stat-comparison"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/stat-comparison.tsx",
+          "target": "components/ui/stat-comparison.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "StatComparison",
+        "importPath": "@/components/ui/stat-comparison"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Stat Comparison\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "bullet-meter",
+      "name": "Bullet Meter",
+      "type": "registry:component",
+      "description": "A native progress measurement paired with an explicit target.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "bullet-meter"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "bullet-meter",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Bullet Meter"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/bullet-meter"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/bullet-meter.tsx",
+          "target": "components/ui/bullet-meter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "BulletMeter",
+        "importPath": "@/components/ui/bullet-meter"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Bullet Meter\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "vertical-bar-list",
+      "name": "Vertical Bar List",
+      "type": "registry:component",
+      "description": "Labeled proportional bars with accessible numeric values.",
+      "category": "Data",
+      "tags": [
+        "data",
+        "vertical-bar-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "vertical-bar-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Vertical Bar List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/vertical-bar-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/vertical-bar-list.tsx",
+          "target": "components/ui/vertical-bar-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "VerticalBarList",
+        "importPath": "@/components/ui/vertical-bar-list"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Vertical Bar List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "items",
+          "type": "readonly (readonly [string, number])[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "step-navigation",
+      "name": "Step Navigation",
+      "type": "registry:component",
+      "description": "An ordered set of native radio steps with a selected summary.",
+      "category": "Navigation",
+      "tags": [
+        "navigation",
+        "step-navigation"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "step-navigation",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Step Navigation"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/step-navigation"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/step-navigation.tsx",
+          "target": "components/ui/step-navigation.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "StepNavigation",
+        "importPath": "@/components/ui/step-navigation"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Step Navigation\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
+    },
+    {
+      "id": "link-list",
+      "name": "Link List",
+      "type": "registry:component",
+      "description": "A semantic navigation list with a labeled landmark.",
+      "category": "Navigation",
+      "tags": [
+        "navigation",
+        "link-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "link-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Link List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/link-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/link-list.tsx",
+          "target": "components/ui/link-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "LinkList",
+        "importPath": "@/components/ui/link-list"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Link List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "links",
+          "type": "readonly (readonly [string, string])[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "scroll-area",
+      "name": "Scroll Area",
+      "type": "registry:component",
+      "description": "A focusable native scrolling region for long content.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "scroll-area"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "scroll-area",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Scroll Area"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/scroll-area"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/scroll-area.tsx",
+          "target": "components/ui/scroll-area.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ScrollArea",
+        "importPath": "@/components/ui/scroll-area"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Scroll Area\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "type": "registry:component",
+      "description": "A responsive media placeholder with a fixed widescreen ratio.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "aspect-ratio"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "aspect-ratio",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Aspect Ratio"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/aspect-ratio"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/aspect-ratio.tsx",
+          "target": "components/ui/aspect-ratio.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "AspectRatio",
+        "importPath": "@/components/ui/aspect-ratio"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Aspect Ratio\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "type": "registry:component",
+      "description": "A semantic separator between labeled content groups.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "separator"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "separator",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Separator"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/separator"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/separator.tsx",
+          "target": "components/ui/separator.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "Separator",
+        "importPath": "@/components/ui/separator"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Separator\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        }
+      ]
+    },
+    {
+      "id": "expandable-text",
+      "name": "Expandable Text",
+      "type": "registry:component",
+      "description": "A native disclosure for supplemental long-form content.",
+      "category": "Disclosure",
+      "tags": [
+        "disclosure",
+        "expandable-text"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "expandable-text",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Expandable Text"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/expandable-text"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/expandable-text.tsx",
+          "target": "components/ui/expandable-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "ExpandableText",
+        "importPath": "@/components/ui/expandable-text"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Expandable Text\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Content supplied by the application."
+        }
+      ]
+    },
+    {
+      "id": "faq-list",
+      "name": "Faq List",
+      "type": "registry:component",
+      "description": "Independent native disclosures for frequently asked questions.",
+      "category": "Disclosure",
+      "tags": [
+        "disclosure",
+        "faq-list"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "faq-list",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Faq List"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/faq-list"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/faq-list.tsx",
+          "target": "components/ui/faq-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "FaqList",
+        "importPath": "@/components/ui/faq-list"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Faq List\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "items",
+          "type": "readonly (readonly [string, string])[]",
+          "description": "Application data to display. Provide unique labels for keyed entries."
+        }
+      ]
+    },
+    {
+      "id": "notification-preferences",
+      "name": "Notification Preferences",
+      "type": "registry:component",
+      "description": "Independent notification choices using native checkboxes.",
+      "category": "Forms",
+      "tags": [
+        "forms",
+        "notification-preferences"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "notification-preferences",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "text",
+            "defaultValue": "Notification Preferences"
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/notification-preferences"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/notification-preferences.tsx",
+          "target": "components/ui/notification-preferences.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "No additional dependencies. Configure Tailwind CSS.",
+      "usage": {
+        "importName": "NotificationPreferences",
+        "importPath": "@/components/ui/notification-preferences"
+      },
+      "accessibility": "Uses native HTML semantics, visible keyboard focus, and textual labels. Any decorative animation respects reduced motion.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Notification Preferences\"",
+          "description": "Visible component label."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional container classes."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial uncontrolled value. Changes are reported through onValueChange."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "description": "Called when the primary value changes."
+        }
+      ]
     }
   ]
 }
