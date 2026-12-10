@@ -91,29 +91,7 @@ body {
   letter-spacing: -0.07em;
 }
 
-.brand-period { color: var(--brand); }
-
-.brand-mark {
-  display: flex;
-  width: 21px;
-  height: 21px;
-  align-items: flex-end;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid color-mix(in srgb, var(--brand) 44%, transparent);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--brand) 10%, transparent);
-}
-
-.brand-mark span {
-  width: 3px;
-  border-radius: 3px;
-  background: var(--brand);
-}
-
-.brand-mark span:nth-child(1) { height: 7px; opacity: 0.68; }
-.brand-mark span:nth-child(2) { height: 11px; }
-.brand-mark span:nth-child(3) { height: 6px; opacity: 0.82; }
+.brand-logo { display: block; width: 120px; height: 54px; object-fit: contain; border-radius: 4px; }
 
 .desktop-nav {
   display: flex;
@@ -424,7 +402,7 @@ body {
 
 .site-footer { display: flex; width: min(calc(100% - 64px), 1184px); min-height: 81px; align-items: center; justify-content: space-between; margin: 0 auto; border-top: 1px solid var(--line); }
 .site-footer .brand { font-size: 16px; }
-.site-footer .brand-mark { width: 18px; height: 18px; }
+.site-footer .brand-logo { width: 107px; height: 48px; }
 .site-footer > p { color: var(--quiet); font-size: 10px; }
 .footer-github { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; }
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
+import { Brand } from "./brand";
 
 const links = [
   { href: "/components", label: "Components" },
@@ -28,14 +29,7 @@ export function SiteNav() {
       }
     }}>
       <div className="site-nav-inner">
-        <Link aria-label="Reign home" className="brand" href="/">
-          <span aria-hidden="true" className="brand-mark">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span>reign<span className="brand-period">.</span></span>
-        </Link>
+        <Brand />
 
         <nav aria-label="Main navigation" className="desktop-nav">
           {links.map((link) => (

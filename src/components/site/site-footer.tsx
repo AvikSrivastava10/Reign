@@ -1,17 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Brand } from "./brand";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <Link aria-label="Reign home" className="brand" href="/">
-        <span aria-hidden="true" className="brand-mark">
-          <span />
-          <span />
-          <span />
-        </span>
-        <span>reign<span className="brand-period">.</span></span>
-      </Link>
+      <Brand />
       <p>Made for the details people feel.</p>
       <a
         className="footer-github"
