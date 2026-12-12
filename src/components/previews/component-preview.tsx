@@ -1,105 +1,10 @@
 "use client";
-import { ExpandableCard } from "@/registry/components/expandable-card";
-import { ElevationStack } from "@/registry/components/elevation-stack";
-import { SpacingScale } from "@/registry/components/spacing-scale";
-import { FontPreview } from "@/registry/components/font-preview";
 import { GradientBuilder } from "@/registry/components/gradient-builder";
 import { ColorPalette } from "@/registry/components/color-palette";
-import { AvailabilityGrid } from "@/registry/components/availability-grid";
-import { FeatureMatrix } from "@/registry/components/feature-matrix";
-import { ResourceList } from "@/registry/components/resource-list";
-import { Changelog } from "@/registry/components/changelog";
-import { NotificationInbox } from "@/registry/components/notification-inbox";
-import { ReactionPicker } from "@/registry/components/reaction-picker";
-import { Poll } from "@/registry/components/poll";
-import { SatisfactionSurvey } from "@/registry/components/satisfaction-survey";
-import { VideoPlayer } from "@/registry/components/video-player";
-import { AudioPlayer } from "@/registry/components/audio-player";
-import { AttachmentList } from "@/registry/components/attachment-list";
-import { MessageComposer } from "@/registry/components/message-composer";
-import { ChatThread } from "@/registry/components/chat-thread";
-import { ChatBubble } from "@/registry/components/chat-bubble";
-import { TerminalWindow } from "@/registry/components/terminal-window";
-import { BrowserFrame } from "@/registry/components/browser-frame";
-import { RuledPaper } from "@/registry/components/ruled-paper";
-import { StickyNote } from "@/registry/components/sticky-note";
-import { MasonryGrid } from "@/registry/components/masonry-grid";
-import { SplitLayout } from "@/registry/components/split-layout";
-import { BentoGrid } from "@/registry/components/bento-grid";
-import { TokenBudget } from "@/registry/components/token-budget";
-import { SeatPicker } from "@/registry/components/seat-picker";
-import { TransferList } from "@/registry/components/transfer-list";
-import { Stopwatch } from "@/registry/components/stopwatch";
-import { TimezoneSelect } from "@/registry/components/timezone-select";
-import { DurationInput } from "@/registry/components/duration-input";
-import { WeekdayPicker } from "@/registry/components/weekday-picker";
-import { WeekField } from "@/registry/components/week-field";
-import { MonthField } from "@/registry/components/month-field";
-import { SlugField } from "@/registry/components/slug-field";
-import { TextTransformer } from "@/registry/components/text-transformer";
-import { RecoveryCodeList } from "@/registry/components/recovery-code-list";
-import { SecretField } from "@/registry/components/secret-field";
 import { AutoGrowTextarea } from "@/registry/components/auto-grow-textarea";
-import { WordCounter } from "@/registry/components/word-counter";
-import { TextDiff } from "@/registry/components/text-diff";
-import { CodeEditor } from "@/registry/components/code-editor";
 import { JsonEditor } from "@/registry/components/json-editor";
-import { EmailListInput } from "@/registry/components/email-list-input";
-import { UrlField } from "@/registry/components/url-field";
-import { PhoneField } from "@/registry/components/phone-field";
-import { PercentageInput } from "@/registry/components/percentage-input";
-import { CurrencyInput } from "@/registry/components/currency-input";
-
-import { NotificationPreferences } from "@/registry/components/notification-preferences";
-import { FaqList } from "@/registry/components/faq-list";
-import { ExpandableText } from "@/registry/components/expandable-text";
-import { Separator } from "@/registry/components/separator";
-import { AspectRatio } from "@/registry/components/aspect-ratio";
-import { ScrollArea } from "@/registry/components/scroll-area";
-import { LinkList } from "@/registry/components/link-list";
-import { StepNavigation } from "@/registry/components/step-navigation";
-import { VerticalBarList } from "@/registry/components/vertical-bar-list";
-import { BulletMeter } from "@/registry/components/bullet-meter";
-import { StatComparison } from "@/registry/components/stat-comparison";
-import { Leaderboard } from "@/registry/components/leaderboard";
-import { ActivityFeed } from "@/registry/components/activity-feed";
-import { DescriptionList } from "@/registry/components/description-list";
-import { TestimonialCard } from "@/registry/components/testimonial-card";
-import { FeatureCard } from "@/registry/components/feature-card";
-import { PricingCard } from "@/registry/components/pricing-card";
-import { ProfileCard } from "@/registry/components/profile-card";
-import { AvatarGroup } from "@/registry/components/avatar-group";
-import { Avatar } from "@/registry/components/avatar";
-import { Callout } from "@/registry/components/callout";
-import { KeyboardShortcut } from "@/registry/components/keyboard-shortcut";
-import { NotificationBadge } from "@/registry/components/notification-badge";
-import { StatusBadge } from "@/registry/components/status-badge";
-import { LoadingSpinner } from "@/registry/components/loading-spinner";
-import { LoadingDots } from "@/registry/components/loading-dots";
-import { SuccessState } from "@/registry/components/success-state";
-import { ErrorState } from "@/registry/components/error-state";
-import { EmptyState } from "@/registry/components/empty-state";
-import { DismissibleBanner } from "@/registry/components/dismissible-banner";
-import { UnitInput } from "@/registry/components/unit-input";
 import { InlineEdit } from "@/registry/components/inline-edit";
-import { FeedbackScale } from "@/registry/components/feedback-scale";
-import { ConsentField } from "@/registry/components/consent-field";
-import { Checklist } from "@/registry/components/checklist";
-import { PasswordChecklist } from "@/registry/components/password-checklist";
-import { FileSizeMeter } from "@/registry/components/file-size-meter";
-import { DateRangeField } from "@/registry/components/date-range-field";
-import { TimeField } from "@/registry/components/time-field";
-import { InputGroup } from "@/registry/components/input-group";
-import { SearchInput } from "@/registry/components/search-input";
-import { CharacterCounter } from "@/registry/components/character-counter";
 import { TagEditor } from "@/registry/components/tag-editor";
-import { ColorField } from "@/registry/components/color-field";
-import { ColorSwatchPicker } from "@/registry/components/color-swatch-picker";
-import { RangeSelector } from "@/registry/components/range-selector";
-import { ToggleToolbar } from "@/registry/components/toggle-toolbar";
-import { SegmentedRadio } from "@/registry/components/segmented-radio";
-import { StarRating } from "@/registry/components/star-rating";
-import { NumberStepper } from "@/registry/components/number-stepper";
 
 
 import { useRef, useState } from "react";
@@ -139,7 +44,6 @@ import { CopyButton } from "@/registry/components/copy-button";
 import { GradientText } from "@/registry/components/gradient-text";
 import { GlowCard } from "@/registry/components/glow-card";
 import { MagneticButton } from "@/registry/components/magnetic-button";
-import { BlurText } from "@/registry/components/blur-text";
 import { ProgressLoader } from "@/registry/components/progress-loader";
 import { ProgressRing } from "@/registry/components/progress-ring";
 import { RippleButton } from "@/registry/components/ripple-button";
@@ -158,17 +62,14 @@ import { AnimatedList, type AnimatedListItem } from "@/registry/components/anima
 import { AnimatedCarousel } from "@/registry/components/animated-carousel";
 import { StaggeredGrid } from "@/registry/components/staggered-grid";
 import { AnimatedInput } from "@/registry/components/animated-input";
-import { FloatingLabelInput } from "@/registry/components/floating-label-input";
 import { AnimatedSelect } from "@/registry/components/animated-select";
 import type { AnimatedSelectOption } from "@/registry/components/animated-select";
-import { SearchableSelect } from "@/registry/components/searchable-select";
 import { Combobox } from "@/registry/components/combobox";
 import { MultiSelect } from "@/registry/components/multi-select";
 import { OtpInput } from "@/registry/components/otp-input";
 import { PasswordInput } from "@/registry/components/password-input";
 import { DataTable, type DataTableColumn } from "@/registry/components/data-table";
 import { DataTableToolbar } from "@/registry/components/data-table-toolbar";
-import { RowExpansionPanel } from "@/registry/components/row-expansion-panel";
 import { ColumnResizing, type ColumnResizingColumn } from "@/registry/components/column-resizing";
 import { AnimatedHeatmap, type HeatmapRow } from "@/registry/components/animated-heatmap";
 import { VirtualizedDataTable, type VirtualizedDataTableColumn } from "@/registry/components/virtualized-data-table";
@@ -645,106 +546,12 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const previewCardId = useRef(0);
   switch (item.preview.component) {
-    case "expandable-card": return <ExpandableCard title={stringValue(values,"title","Expandable Card")} />;
-    case "elevation-stack": return <ElevationStack title={stringValue(values,"title","Elevation Stack")} />;
-    case "spacing-scale": return <SpacingScale title={stringValue(values,"title","Spacing Scale")} />;
-    case "font-preview": return <FontPreview title={stringValue(values,"title","Font Preview")} />;
     case "gradient-builder": return <GradientBuilder title={stringValue(values,"title","Gradient Builder")} />;
     case "color-palette": return <ColorPalette title={stringValue(values,"title","Color Palette")} />;
-    case "availability-grid": return <AvailabilityGrid title={stringValue(values,"title","Availability Grid")} />;
-    case "feature-matrix": return <FeatureMatrix title={stringValue(values,"title","Feature Matrix")} />;
-    case "resource-list": return <ResourceList title={stringValue(values,"title","Resource List")} />;
-    case "changelog": return <Changelog title={stringValue(values,"title","Changelog")} />;
-    case "notification-inbox": return <NotificationInbox title={stringValue(values,"title","Notification Inbox")} />;
-    case "reaction-picker": return <ReactionPicker title={stringValue(values,"title","Reaction Picker")} />;
-    case "poll": return <Poll title={stringValue(values,"title","Poll")} onVote={() => onAction?.()} />;
-    case "satisfaction-survey": return <SatisfactionSurvey title={stringValue(values,"title","Satisfaction Survey")} onSubmit={() => onAction?.()} />;
-    case "video-player": return <VideoPlayer title={stringValue(values,"title","Video Player")} />;
-    case "audio-player": return <AudioPlayer title={stringValue(values,"title","Audio Player")} />;
-    case "attachment-list": return <AttachmentList title={stringValue(values,"title","Attachment List")} />;
-    case "message-composer": return <MessageComposer title={stringValue(values,"title","Message Composer")} onSend={() => onAction?.()} />;
-    case "chat-thread": return <ChatThread title={stringValue(values,"title","Chat Thread")} />;
-    case "chat-bubble": return <ChatBubble title={stringValue(values,"title","Chat Bubble")} />;
-    case "terminal-window": return <TerminalWindow title={stringValue(values,"title","Terminal Window")} />;
-    case "browser-frame": return <BrowserFrame title={stringValue(values,"title","Browser Frame")} />;
-    case "ruled-paper": return <RuledPaper title={stringValue(values,"title","Ruled Paper")} />;
-    case "sticky-note": return <StickyNote title={stringValue(values,"title","Sticky Note")} />;
-    case "masonry-grid": return <MasonryGrid title={stringValue(values,"title","Masonry Grid")} />;
-    case "split-layout": return <SplitLayout title={stringValue(values,"title","Split Layout")} />;
-    case "bento-grid": return <BentoGrid title={stringValue(values,"title","Bento Grid")} />;
-    case "token-budget": return <TokenBudget title={stringValue(values,"title","Token Budget")} />;
-    case "seat-picker": return <SeatPicker title={stringValue(values,"title","Seat Picker")} />;
-    case "transfer-list": return <TransferList title={stringValue(values,"title","Transfer List")} />;
-    case "stopwatch": return <Stopwatch title={stringValue(values,"title","Stopwatch")} />;
-    case "timezone-select": return <TimezoneSelect title={stringValue(values,"title","Timezone Select")} />;
-    case "duration-input": return <DurationInput title={stringValue(values,"title","Duration Input")} />;
-    case "weekday-picker": return <WeekdayPicker title={stringValue(values,"title","Weekday Picker")} />;
-    case "week-field": return <WeekField title={stringValue(values,"title","Week Field")} />;
-    case "month-field": return <MonthField title={stringValue(values,"title","Month Field")} />;
-    case "slug-field": return <SlugField title={stringValue(values,"title","Slug Field")} />;
-    case "text-transformer": return <TextTransformer title={stringValue(values,"title","Text Transformer")} />;
-    case "recovery-code-list": return <RecoveryCodeList title={stringValue(values,"title","Recovery Code List")} />;
-    case "secret-field": return <SecretField title={stringValue(values,"title","Secret Field")} />;
     case "auto-grow-textarea": return <AutoGrowTextarea title={stringValue(values,"title","Auto Grow Textarea")} />;
-    case "word-counter": return <WordCounter title={stringValue(values,"title","Word Counter")} />;
-    case "text-diff": return <TextDiff title={stringValue(values,"title","Text Diff")} />;
-    case "code-editor": return <CodeEditor title={stringValue(values,"title","Code Editor")} />;
     case "json-editor": return <JsonEditor title={stringValue(values,"title","Json Editor")} />;
-    case "email-list-input": return <EmailListInput title={stringValue(values,"title","Email List Input")} />;
-    case "url-field": return <UrlField title={stringValue(values,"title","Url Field")} />;
-    case "phone-field": return <PhoneField title={stringValue(values,"title","Phone Field")} />;
-    case "percentage-input": return <PercentageInput title={stringValue(values,"title","Percentage Input")} />;
-    case "currency-input": return <CurrencyInput title={stringValue(values,"title","Currency Input")} />;
-    case "notification-preferences": return <NotificationPreferences title={stringValue(values, "title", "Notification Preferences")} />;
-    case "faq-list": return <FaqList title={stringValue(values, "title", "Faq List")} />;
-    case "expandable-text": return <ExpandableText title={stringValue(values, "title", "Expandable Text")} />;
-    case "separator": return <Separator title={stringValue(values, "title", "Separator")} />;
-    case "aspect-ratio": return <AspectRatio title={stringValue(values, "title", "Aspect Ratio")} />;
-    case "scroll-area": return <ScrollArea title={stringValue(values, "title", "Scroll Area")} />;
-    case "link-list": return <LinkList title={stringValue(values, "title", "Link List")} />;
-    case "step-navigation": return <StepNavigation title={stringValue(values, "title", "Step Navigation")} />;
-    case "vertical-bar-list": return <VerticalBarList title={stringValue(values, "title", "Vertical Bar List")} />;
-    case "bullet-meter": return <BulletMeter title={stringValue(values, "title", "Bullet Meter")} />;
-    case "stat-comparison": return <StatComparison title={stringValue(values, "title", "Stat Comparison")} />;
-    case "leaderboard": return <Leaderboard title={stringValue(values, "title", "Leaderboard")} />;
-    case "activity-feed": return <ActivityFeed title={stringValue(values, "title", "Activity Feed")} />;
-    case "description-list": return <DescriptionList title={stringValue(values, "title", "Description List")} />;
-    case "testimonial-card": return <TestimonialCard title={stringValue(values, "title", "Testimonial Card")} />;
-    case "feature-card": return <FeatureCard title={stringValue(values, "title", "Feature Card")} />;
-    case "pricing-card": return <PricingCard title={stringValue(values, "title", "Pricing Card")} onAction={onAction} />;
-    case "profile-card": return <ProfileCard title={stringValue(values, "title", "Profile Card")} onAction={onAction} />;
-    case "avatar-group": return <AvatarGroup title={stringValue(values, "title", "Avatar Group")} />;
-    case "avatar": return <Avatar title={stringValue(values, "title", "Avatar")} />;
-    case "callout": return <Callout title={stringValue(values, "title", "Callout")} />;
-    case "keyboard-shortcut": return <KeyboardShortcut title={stringValue(values, "title", "Keyboard Shortcut")} />;
-    case "notification-badge": return <NotificationBadge title={stringValue(values, "title", "Notification Badge")} onAction={onAction} />;
-    case "status-badge": return <StatusBadge title={stringValue(values, "title", "Status Badge")} />;
-    case "loading-spinner": return <LoadingSpinner title={stringValue(values, "title", "Loading Spinner")} />;
-    case "loading-dots": return <LoadingDots title={stringValue(values, "title", "Loading Dots")} />;
-    case "success-state": return <SuccessState title={stringValue(values, "title", "Success State")} onAction={onAction} />;
-    case "error-state": return <ErrorState title={stringValue(values, "title", "Error State")} onAction={onAction} />;
-    case "empty-state": return <EmptyState title={stringValue(values, "title", "Empty State")} onAction={onAction} />;
-    case "dismissible-banner": return <DismissibleBanner title={stringValue(values, "title", "Dismissible Banner")} />;
-    case "unit-input": return <UnitInput title={stringValue(values, "title", "Unit Input")} />;
     case "inline-edit": return <InlineEdit title={stringValue(values, "title", "Inline Edit")} />;
-    case "feedback-scale": return <FeedbackScale title={stringValue(values, "title", "Feedback Scale")} />;
-    case "consent-field": return <ConsentField title={stringValue(values, "title", "Consent Field")} />;
-    case "checklist": return <Checklist title={stringValue(values, "title", "Checklist")} />;
-    case "password-checklist": return <PasswordChecklist title={stringValue(values, "title", "Password Checklist")} />;
-    case "file-size-meter": return <FileSizeMeter title={stringValue(values, "title", "File Size Meter")} />;
-    case "date-range-field": return <DateRangeField title={stringValue(values, "title", "Date Range Field")} />;
-    case "time-field": return <TimeField title={stringValue(values, "title", "Time Field")} />;
-    case "input-group": return <InputGroup title={stringValue(values, "title", "Input Group")} />;
-    case "search-input": return <SearchInput title={stringValue(values, "title", "Search Input")} />;
-    case "character-counter": return <CharacterCounter title={stringValue(values, "title", "Character Counter")} />;
     case "tag-editor": return <TagEditor title={stringValue(values, "title", "Tag Editor")} />;
-    case "color-field": return <ColorField title={stringValue(values, "title", "Color Field")} />;
-    case "color-swatch-picker": return <ColorSwatchPicker title={stringValue(values, "title", "Color Swatch Picker")} />;
-    case "range-selector": return <RangeSelector title={stringValue(values, "title", "Range Selector")} />;
-    case "toggle-toolbar": return <ToggleToolbar title={stringValue(values, "title", "Toggle Toolbar")} />;
-    case "segmented-radio": return <SegmentedRadio title={stringValue(values, "title", "Segmented Radio")} />;
-    case "star-rating": return <StarRating title={stringValue(values, "title", "Star Rating")} />;
-    case "number-stepper": return <NumberStepper title={stringValue(values, "title", "Number Stepper")} />;
     case "animated-button":
       return (
         <AnimatedButton
@@ -840,26 +647,6 @@ export function ComponentPreview({
         />
       );
     }
-    case "blur-text":
-      return (
-        <BlurText
-          key={[
-            stringValue(values, "text", ""),
-            numberValue(values, "duration", 0.5),
-            numberValue(values, "stagger", 0.04),
-            stringValue(values, "direction", "up"),
-            stringValue(values, "trigger", "in-view"),
-          ].join(":")}
-          className={`max-w-lg text-xl font-medium leading-relaxed tracking-tight ${
-            background === "light" ? "text-[#171b15]" : "text-white"
-          }`}
-          direction={oneOf(stringValue(values, "direction", "up"), ["up", "down", "left", "right"] as const, "up")}
-          duration={numberValue(values, "duration", 0.5)}
-          stagger={numberValue(values, "stagger", 0.04)}
-          text={stringValue(values, "text", "")}
-          trigger={oneOf(stringValue(values, "trigger", "in-view"), ["in-view", "immediate"] as const, "in-view")}
-        />
-      );
     case "animated-counter":
       return (
         <div className="flex items-baseline gap-1">
@@ -948,20 +735,6 @@ export function ComponentPreview({
           labelClassName={background === "light" ? "!text-slate-700" : ""}
         />
       );
-    case "floating-label-input":
-      return (
-        <FloatingLabelInput
-          className="max-w-sm"
-          defaultValue={stringValue(values, "defaultValue", "hello@reigns.dev")}
-          disabled={booleanValue(values, "disabled", false)}
-          error={stringValue(values, "error", "") || undefined}
-          helperText={stringValue(values, "helperText", "The label floats as the field becomes active.")}
-          label={stringValue(values, "label", "Email address")}
-          placeholder={stringValue(values, "placeholder", "you@example.com")}
-          type={oneOf(stringValue(values, "type", "email"), ["text", "email", "search", "tel", "url"] as const, "email")}
-          labelClassName={background === "light" ? "!text-slate-700" : ""}
-        />
-      );
     case "animated-select": {
       const options = parseJsonArray(
         values,
@@ -985,35 +758,6 @@ export function ComponentPreview({
           onValueChange={onValueChange}
           options={options}
           placeholder={stringValue(values, "placeholder", "Choose a team")}
-        />
-      );
-    }
-    case "searchable-select": {
-      const options = parseJsonArray(
-        values,
-        "options",
-        getExampleArray(item, "options", [
-          { value: "canada", label: "Canada" },
-          { value: "denmark", label: "Denmark" },
-          { value: "japan", label: "Japan" },
-          { value: "new-zealand", label: "New Zealand" },
-          { value: "singapore", label: "Singapore" },
-        ], isAnimatedSelectOption),
-        isAnimatedSelectOption,
-      );
-      const defaultValue = stringValue(values, "defaultValue", "japan");
-      return (
-        <SearchableSelect
-          className={background === "light" ? "[&_label]:!text-slate-700" : ""}
-          defaultValue={defaultValue}
-          disabled={booleanValue(values, "disabled", false)}
-          emptyMessage="No countries found."
-          key={`${defaultValue}:${JSON.stringify(options)}`}
-          label={stringValue(values, "label", "Country")}
-          onValueChange={onValueChange}
-          options={options}
-          placeholder={stringValue(values, "placeholder", "Choose a country")}
-          searchPlaceholder={stringValue(values, "searchPlaceholder", "Search countries...")}
         />
       );
     }
@@ -1728,19 +1472,6 @@ export function ComponentPreview({
           query={stringValue(values, "query", "")}
           selectedCount={numberValue(values, "selectedCount", 2)}
         />
-      );
-    case "row-expansion-panel":
-      return (
-        <RowExpansionPanel
-          className={background === "light" ? "[&_button]:!text-slate-800 [&_div]:!border-slate-200 [&_div>div]:!text-slate-600" : ""}
-          expanded={booleanValue(values, "expanded", false)}
-          onExpandedChange={(expanded) => onControlChange?.("expanded", expanded)}
-          title={stringValue(values, "title", "Details")}
-          expandLabel={stringValue(values, "expandLabel", "Show details")}
-          collapseLabel={stringValue(values, "collapseLabel", "Hide details")}
-        >
-          {stringValue(values, "children", "Additional information for this row appears here.")}
-        </RowExpansionPanel>
       );
     case "column-resizing": {
       const columns = getExampleArray(item, "columns", [

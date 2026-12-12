@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import ts from "typescript";
 import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registrySchema } from "../src/lib/registry-schema";
@@ -34,6 +35,25 @@ if (process.exitCode !== 1) {
     const registry = result.data;
     const problems: string[] = [];
     const targets = new Set<string>();
+    const sources = new Set(registry.items.flatMap(item => item.files.map(file => resolve(root, file.path))));
+    const componentDirectory = resolve(root, "src/registry/components");
+    for (const file of readdirSync(componentDirectory).filter(file => file.endsWith(".tsx"))) {
+      if (!sources.has(resolve(componentDirectory, file))) problems.push(`Unregistered component source: ${file}`);
+    }
+    const preview = ts.createSourceFile("preview.tsx", readFileSync(resolve(root, "src/components/previews/component-preview.tsx"), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const previewIds = new Set<string>();
+    function visit(node: ts.Node) {
+      if (ts.isSwitchStatement(node) && node.expression.getText(preview) === "item.preview.component") {
+        for (const clause of node.caseBlock.clauses) {
+          if (ts.isCaseClause(clause) && ts.isStringLiteral(clause.expression)) previewIds.add(clause.expression.text);
+        }
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(preview);
+    const ids = new Set(registry.items.map(item => item.id));
+    for (const id of ids) if (!previewIds.has(id)) problems.push(`Missing preview: ${id}`);
+    for (const id of previewIds) if (!ids.has(id)) problems.push(`Unregistered preview: ${id}`);
     const docsTemplate = resolve(root, "src", "app", "components", "[slug]", "page.tsx");
 
     registry.items.forEach((item) => {

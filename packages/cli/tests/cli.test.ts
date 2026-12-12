@@ -31,14 +31,45 @@ import { parseJsonControlValue, registrySchema } from "../../../src/lib/registry
 import { createUsageCode, getDefaultPlaygroundValues } from "../../../src/lib/playground-code.js";
 import { findNextEnabledOption } from "../../../src/registry/components/animated-select";
 import { sanitizeOtpValue } from "../../../src/registry/components/otp-input";
+import { AnimatedAccordion } from "../../../src/registry/components/animated-accordion";
+import { TagEditor } from "../../../src/registry/components/tag-editor";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
 
-test("all 100 catalog additions render standalone with configurable titles", async () => {
+test("audit decisions match the installed catalog and removed source files", async () => {
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  const additions = registry.items.slice(69);
-  assert.equal(additions.length, 100);
+  const audit = await readFile(join(repositoryRoot, "COMPONENT_AUDIT.md"), "utf8");
+  const decisions = [...audit.matchAll(/\| `([^`]+)` \| (Keep|Remove) \|/g)];
+  assert.equal(decisions.length, 169);
+  assert.equal(new Set(decisions.map(row => row[1])).size, 169);
+  assert.deepEqual(decisions.filter(row => row[2] === "Keep").map(row => row[1]).sort(), registry.items.map(item => item.id).sort());
+  for (const row of decisions.filter(row => row[2] === "Remove")) {
+    assert.throws(() => resolveComponentTree(registry, row[1]), /not present/);
+    await assert.rejects(access(join(repositoryRoot, "src/registry/components", `${row[1]}.tsx`)));
+  }
+});
+
+test("controlled disclosure ignores unknown ids and respects single or multiple mode", () => {
+  const items = [{ id: "one", title: "One", content: "First" }, { id: "two", title: "Two", content: "Second" }];
+  for (const mode of ["single", "multiple"] as const) {
+    const html = renderToStaticMarkup(createElement(AnimatedAccordion, { items, mode, openItems: ["missing", "two", "one"] }));
+    assert.equal((html.match(/aria-expanded="true"/g) ?? []).length, mode === "single" ? 1 : 2);
+    if (mode === "single") assert.match(html, /aria-expanded="true"[^>]*>Two</);
+  }
+  const closed = renderToStaticMarkup(createElement(AnimatedAccordion, { items, defaultOpen: true, openItems: [] }));
+  assert.equal((closed.match(/aria-expanded="true"/g) ?? []).length, 0);
+});
+
+test("tag editor normalizes duplicate, blank and padded initial tags", () => {
+  const html = renderToStaticMarkup(createElement(TagEditor, { defaultValue: ["Design", " Design ", "", "   "] }));
+  assert.equal((html.match(/Remove Design/g) ?? []).length, 1);
+});
+
+test("retained workflow components render standalone with configurable titles", async () => {
+  const registry = await new StaticRegistryClient(repositoryRegistry).load();
+  const additions = registry.items.filter(item => ["tag-editor", "inline-edit", "json-editor", "auto-grow-textarea", "gradient-builder", "color-palette"].includes(item.id));
+  assert.equal(additions.length, 6);
   for (const item of additions) {
     const componentModule = await import(pathToFileURL(resolve(repositoryRoot, item.files[0].path)).href);
     const html = renderToStaticMarkup(createElement(componentModule[item.usage.importName], { title: "Custom title" }));
@@ -231,14 +262,6 @@ test("JSON playground data is validated and generated usage falls back to safe d
   toolbarValues.selectedCount = 3;
   assert.match(createUsageCode(toolbar, toolbarValues), /query=\{"Chen"\}/);
   assert.match(createUsageCode(toolbar, toolbarValues), /selectedCount=\{3\}/);
-
-  const expansion = registry.items.find((item) => item.id === "row-expansion-panel");
-  assert.ok(expansion);
-  const expansionValues = getDefaultPlaygroundValues(expansion);
-  expansionValues.title = "Deployment";
-  expansionValues.expanded = true;
-  assert.match(createUsageCode(expansion, expansionValues), /expanded=\{true\}/);
-  assert.match(createUsageCode(expansion, expansionValues), /"Deployment"/);
 
   const resizing = registry.items.find((item) => item.id === "column-resizing");
   assert.ok(resizing);
@@ -562,7 +585,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 169);
+  assert.equal(registry.items.length, 71);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -607,7 +630,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
       const installedSource = await readFile(join(project, "src", "components", "ui", target), "utf8");
       assert.doesNotMatch(
         installedSource,
-        /\bexport\s+(?:interface|type)\s|\b(?:AnimatedInputProps|FloatingLabelInputProps|AnimatedSelectProps|AnimatedSelectOption|SearchableSelectProps|ComboboxProps|MultiSelectProps|OtpInputProps|OtpPattern|PasswordInputProps)\b|@\/components\/|@\/lib\//,
+        /\bexport\s+(?:interface|type)\s|\b(?:AnimatedInputProps|AnimatedSelectProps|AnimatedSelectOption|ComboboxProps|MultiSelectProps|OtpInputProps|OtpPattern|PasswordInputProps)\b|@\/components\/|@\/lib\//,
         `${id} should be transpiled and alias-free`,
       );
       if (index === 0) {
@@ -619,14 +642,6 @@ test("CLI installs components into a temporary JavaScript React project", async 
       }
     }
   }
-  assert.match(
-    await readFile(join(project, "src", "components", "ui", "floating-label-input.jsx"), "utf8"),
-    /from "\.\/animated-input"/,
-  );
-  assert.match(
-    await readFile(join(project, "src", "components", "ui", "searchable-select.jsx"), "utf8"),
-    /from "\.\/animated-select"/,
-  );
   assert.match(
     await readFile(join(project, "src", "components", "ui", "combobox.jsx"), "utf8"),
     /from "\.\/animated-select"/,
@@ -650,7 +665,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 169);
+  assert.equal(ids.length, 71);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },
@@ -664,7 +679,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   const componentsDirectory = (await detectProject(project)).componentsDirectory;
   const installedDependencies: string[] = [];
   const expectedDependencies: string[] = [];
-  const sharedDependencyComponents = new Set(["floating-label-input", "searchable-select", "combobox", "multi-select", "password-input"]);
+  const sharedDependencyComponents = new Set(["combobox", "multi-select", "password-input"]);
   for (const id of ids) {
     const item = registry.items.find((candidate) => candidate.id === id);
     assert.ok(item, `Expected registry entry for ${id}`);

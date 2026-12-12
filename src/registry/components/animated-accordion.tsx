@@ -18,6 +18,7 @@ export interface AnimatedAccordionProps extends Omit<HTMLAttributes<HTMLDivEleme
   mode?: "single" | "multiple";
   defaultOpen?: boolean;
   defaultOpenItems?: readonly string[];
+  openItems?: readonly string[];
   onOpenChange?: (openItems: readonly string[]) => void;
 }
 
@@ -28,6 +29,7 @@ export function AnimatedAccordion({
   mode = "single",
   defaultOpen = false,
   defaultOpenItems,
+  openItems: controlledOpenItems,
   onOpenChange,
   className = "",
   ...props
@@ -41,7 +43,8 @@ export function AnimatedAccordion({
   const itemIds = new Set(accordionItems.map((item) => item.id));
   const initialOpenItems = requestedOpenItems.filter((itemId) => itemIds.has(itemId));
   const [openItems, setOpenItems] = useState<ReadonlySet<string>>(() => new Set(initialOpenItems));
-  const activeOpenItems = mode === "single" ? new Set([...openItems].slice(0, 1)) : openItems;
+  const currentOpenItems = (controlledOpenItems ?? [...openItems]).filter((id) => itemIds.has(id));
+  const activeOpenItems = new Set(mode === "single" ? currentOpenItems.slice(0, 1) : currentOpenItems);
 
   function toggleItem(itemId: string) {
     const nextOpenItems = new Set(activeOpenItems);
@@ -53,7 +56,7 @@ export function AnimatedAccordion({
     } else {
       nextOpenItems.add(itemId);
     }
-    setOpenItems(nextOpenItems);
+    if (controlledOpenItems === undefined) setOpenItems(nextOpenItems);
     onOpenChange?.([...nextOpenItems]);
   }
 

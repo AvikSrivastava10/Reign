@@ -14,6 +14,10 @@ interface ComponentPageProps {
 
 const routeAliases: Record<string, string> = {
   "glow-card": "glow-border-card",
+  "blur-text": "text-reveal",
+  "floating-label-input": "animated-input",
+  "searchable-select": "animated-select",
+  "row-expansion-panel": "animated-accordion",
 };
 
 export function generateStaticParams() {
