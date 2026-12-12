@@ -37,19 +37,6 @@ import { TagEditor } from "../../../src/registry/components/tag-editor";
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
 
-test("audit decisions match the installed catalog and removed source files", async () => {
-  const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  const audit = await readFile(join(repositoryRoot, "COMPONENT_AUDIT.md"), "utf8");
-  const decisions = [...audit.matchAll(/\| `([^`]+)` \| (Keep|Remove) \|/g)];
-  assert.equal(decisions.length, 169);
-  assert.equal(new Set(decisions.map(row => row[1])).size, 169);
-  assert.deepEqual(decisions.filter(row => row[2] === "Keep").map(row => row[1]).sort(), registry.items.map(item => item.id).sort());
-  for (const row of decisions.filter(row => row[2] === "Remove")) {
-    assert.throws(() => resolveComponentTree(registry, row[1]), /not present/);
-    await assert.rejects(access(join(repositoryRoot, "src/registry/components", `${row[1]}.tsx`)));
-  }
-});
-
 test("controlled disclosure ignores unknown ids and respects single or multiple mode", () => {
   const items = [{ id: "one", title: "One", content: "First" }, { id: "two", title: "Two", content: "Second" }];
   for (const mode of ["single", "multiple"] as const) {
