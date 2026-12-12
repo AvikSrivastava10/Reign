@@ -407,17 +407,10 @@ test("remote registry requests are rooted and network failures are surfaced", as
   assert.throws(() => new StaticRegistryClient("http://registry.example/reigns"), /HTTPS/);
 });
 
-test("the pinned legacy registry snapshot receives its known exact dependency versions", async (t) => {
+test("the pinned curated registry installs its declared exact dependency versions", async (t) => {
   const project = await createTempProject(t);
   await writeFile(join(project, "package.json"), JSON.stringify({ dependencies: { react: "19.3.0" } }));
   const currentRegistry = await new StaticRegistryClient(repositoryRegistry).load();
-  const legacyRegistry = {
-    ...currentRegistry,
-    items: currentRegistry.items.map(({ dependencyVersions, ...item }) => {
-      assert.ok(dependencyVersions);
-      return item;
-    }),
-  };
   const registryBase = new URL(`${DEFAULT_REGISTRY_URL}/`);
   const output: string[] = [];
   const installedDependencies: string[] = [];
@@ -425,7 +418,7 @@ test("the pinned legacy registry snapshot receives its known exact dependency ve
     const url = new URL(String(input));
     const relativePath = decodeURIComponent(url.pathname.slice(registryBase.pathname.length));
     const contents = relativePath === "registry/registry.json"
-      ? JSON.stringify(legacyRegistry)
+      ? JSON.stringify(currentRegistry)
       : await readFile(resolve(repositoryRoot, ...relativePath.split("/")), "utf8");
     return new Response(contents, { status: 200 });
   };

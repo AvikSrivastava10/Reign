@@ -17,7 +17,7 @@ Keep components that accept application data/content and implement a distinct in
 | `searchable-select` | `AnimatedSelect searchable` |
 | `row-expansion-panel` | Single-item `AnimatedAccordion`; use `openItems` and `onOpenChange` for controlled state |
 
-Removed duplicate documentation routes redirect to the canonical component. Other removed demo routes return 404 and are absent from search, sitemap, source exports, and the current local registry. Old installed source is not deleted from consuming applications. The CLI's historical pinned registry is left intact for integrity; use the current local registry to install this curated catalog until a new registry snapshot is deliberately published.
+Removed duplicate documentation routes redirect to the canonical component. Other removed demo routes return 404 and are absent from search, sitemap, source exports, and the registry. Old installed source is not deleted from consuming applications. The CLI default and README configuration examples now pin the curated 71-component snapshot. Existing applications with an older registry URL in `reigns.json` must update that URL to use the curated catalog.
 
 ## Decisions for every component
 
