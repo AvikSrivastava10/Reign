@@ -37,6 +37,7 @@ export function RippleButton({
   rippleColor = "#ffffff",
   size = "md",
   variant = "solid",
+  type = "button",
   ...props
 }: RippleButtonProps) {
   const reduceMotion = useReducedMotion();
@@ -78,7 +79,7 @@ export function RippleButton({
       } ${className}`}
       disabled={disabled}
       onClick={handleClick}
-      type="button"
+      type={type}
       whileTap={hasReducedMotion || disabled ? undefined : { scale: 0.98 }}
     >
       {ripples.map((ripple) => (

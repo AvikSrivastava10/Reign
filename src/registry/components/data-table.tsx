@@ -68,6 +68,7 @@ export function DataTable<T extends Record<string, unknown>>({
   const selection = selectedRowIds ?? internalSelection;
   const selectionSet = useMemo(() => new Set(selection), [selection]);
   const safePageSize = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 8;
+  const originalIndices = useMemo(() => new Map(rows.map((row, index) => [row, index])), [rows]);
 
   const filteredRows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -91,7 +92,7 @@ export function DataTable<T extends Record<string, unknown>>({
   const currentPage = Math.max(1, Math.min(controlledPage ?? internalPage, pageCount));
   const visibleRows = sortedRows.slice((currentPage - 1) * safePageSize, currentPage * safePageSize);
   const visibleIds = visibleRows.map((row, index) =>
-    getRowId(row, (currentPage - 1) * safePageSize + index),
+    getRowId(row, originalIndices.get(row) ?? index),
   );
   const allVisibleSelected = visibleIds.length > 0 && visibleIds.every((id) => selectionSet.has(id));
 

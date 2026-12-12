@@ -1910,7 +1910,7 @@
       "usage": { "importName": "AnimatedBarChart", "importPath": "@/components/ui/animated-bar-chart" },
       "accessibility": "Provides an accessible SVG title and a screen-reader-only textual summary for every plotted value. Reduced-motion preferences disable bar entrance animation.",
       "props": [
-        { "name": "data", "type": "readonly AnimatedBarChartPoint[]", "description": "Data points with string labels and finite numeric values; at most 24 points are rendered." },
+        { "name": "data", "type": "readonly AnimatedBarChartPoint[]", "description": "Displays the first 24 valid labeled finite values, including negative values." },
         { "name": "orientation", "type": "\"vertical\" | \"horizontal\"", "default": "\"vertical\"", "description": "Bar direction." },
         { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Bar fill color." },
         { "name": "duration", "type": "number", "default": "0.7", "description": "Entrance animation duration in seconds." },
@@ -1958,7 +1958,7 @@
       "usage": { "importName": "Sparkline", "importPath": "@/components/ui/sparkline" },
       "accessibility": "The SVG exposes an accessible label containing the number of values and the start and end values. The line animation respects reduced-motion preferences.",
       "props": [
-        { "name": "data", "type": "readonly number[]", "description": "Finite numeric values, up to 100 points." },
+        { "name": "data", "type": "readonly number[]", "description": "Displays the first 100 finite samples. Auto trend uses neutral styling when the first and last values match." },
         { "name": "color", "type": "string", "description": "Optional explicit line color; when omitted, trend colors are used." },
         { "name": "positiveColor / negativeColor / neutralColor", "type": "string", "default": "\"#86efac\" / \"#ff8c8c\" / \"#94a3b8\"", "description": "Line color for inferred or selected trend direction." },
         { "name": "trend", "type": "\"auto\" | \"positive\" | \"negative\" | \"neutral\"", "default": "\"auto\"", "description": "Selects the positive or negative color, with automatic direction inferred from endpoints." },
@@ -2001,7 +2001,7 @@
       "usage": { "importName": "CircularStatistics", "importPath": "@/components/ui/circular-statistics" },
       "accessibility": "Uses an accessible SVG title, a screen-reader-only summary, and a text legend that does not rely on color alone. Reduced-motion preferences disable ring animation.",
       "props": [
-        { "name": "data", "type": "readonly CircularStatistic[]", "description": "Up to three labeled values with optional hexadecimal colors, rendered as concentric rings." },
+        { "name": "data", "type": "readonly CircularStatistic[]", "description": "Displays the first three valid non-negative statistics as independent rings, capped at maxValue." },
         { "name": "maxValue", "type": "number", "default": "100", "description": "Value represented by a complete ring." },
         { "name": "size / strokeWidth", "type": "number", "default": "168 / 8", "description": "Overall SVG size and ring thickness." },
         { "name": "trackColor", "type": "string", "default": "\"rgba(255,255,255,0.12)\"", "description": "Color of unfilled ring tracks." },
@@ -2043,7 +2043,7 @@
       "usage": { "importName": "AnimatedLineChart", "importPath": "@/components/ui/animated-line-chart" },
       "accessibility": "Includes an accessible SVG title and a screen-reader-only text summary of all plotted values. Draw and point animations respect reduced-motion preferences.",
       "props": [
-        { "name": "data", "type": "readonly AnimatedLineChartPoint[]", "description": "Ordered points with labels and finite values; up to 40 are rendered." },
+        { "name": "data", "type": "readonly AnimatedLineChartPoint[]", "description": "Displays the first 40 valid labeled finite values, including negative values." },
         { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Line and point color." },
         { "name": "duration", "type": "number", "default": "0.9", "description": "Line draw duration in seconds." },
         { "name": "showGrid / showArea / showPoints", "type": "boolean", "description": "Toggles grid guides, area fill, and point markers." },
@@ -2080,7 +2080,7 @@
       "usage": { "importName": "ComparisonProgressBar", "importPath": "@/components/ui/comparison-progress-bar" },
       "accessibility": "Each row exposes a labeled progressbar with its numeric range and value text. The fill animations respect reduced-motion preferences.",
       "props": [
-        { "name": "items", "type": "readonly ComparisonProgressItem[]", "description": "Up to 12 labeled, non-negative values with optional hexadecimal colors." },
+        { "name": "items", "type": "readonly ComparisonProgressItem[]", "description": "Displays the first 12 valid non-negative items; each track is capped at maxValue." },
         { "name": "maxValue", "type": "number", "default": "100", "description": "Maximum represented by a full track." },
         { "name": "showValues", "type": "boolean", "default": "true", "description": "Shows the percentage beside each label." },
         { "name": "duration", "type": "number", "default": "0.65", "description": "Fill animation duration in seconds." },
@@ -2118,7 +2118,7 @@
       "usage": { "importName": "AnimatedDonutChart", "importPath": "@/components/ui/animated-donut-chart" },
       "accessibility": "Includes an accessible SVG title and a screen-reader-only summary of segment proportions; the optional legend pairs each color with a text label. Reduced-motion preferences disable segment animations.",
       "props": [
-        { "name": "data", "type": "readonly DonutChartSegment[]", "description": "Up to 12 labeled, non-negative segments with optional hexadecimal colors." },
+        { "name": "data", "type": "readonly DonutChartSegment[]", "description": "Displays the first 12 valid non-negative segments, normalized to their total." },
         { "name": "size / thickness", "type": "number", "default": "176 / 22", "description": "SVG dimensions and ring thickness." },
         { "name": "startAngle", "type": "number", "default": "-90", "description": "Rotation angle in degrees." },
         { "name": "centerLabel", "type": "string", "default": "\"Share\"", "description": "Short label shown in the center." },
@@ -2238,8 +2238,8 @@
       "usage": { "importName": "InfiniteMarquee", "importPath": "@/components/ui/infinite-marquee" },
       "accessibility": "Duplicates are hidden and inert for assistive technology and keyboard navigation. Motion pauses on hover or focus and is disabled for reduced-motion preferences.",
       "props": [
-        { "name": "children", "type": "ReactNode", "description": "Content repeated seamlessly across the moving track." },
-        { "name": "direction", "type": "\"left\" | \"right\" | \"up\" | \"down\"", "default": "\"left\"", "description": "Travel direction; vertical motion should be placed in a height-constrained container." },
+        { "name": "children", "type": "ReactNode", "description": "Content repeated enough times to fill the viewport. Extra copies are inert and hidden from assistive technology." },
+        { "name": "direction", "type": "\"left\" | \"right\" | \"up\" | \"down\"", "default": "\"left\"", "description": "Travel direction. Vertical viewports default to a 192px maximum height; override style.maxHeight for another height." },
         { "name": "duration", "type": "number", "default": "24", "description": "Seconds per full loop." },
         { "name": "gap", "type": "number", "default": "24", "description": "Spacing between repeated items in pixels." },
         { "name": "pauseOnHover / pauseOnFocus", "type": "boolean", "default": "true", "description": "Pauses the track while pointer or keyboard users interact with it." }

@@ -68,6 +68,7 @@ export function AnimatedTooltip({
   content,
   delay = 300,
   duration = 140,
+  onKeyDown,
   onBlur,
   onFocus,
   onPointerEnter,
@@ -124,7 +125,6 @@ export function AnimatedTooltip({
     pointerInside.current = true;
     clearTimer();
     timer.current = setTimeout(() => {
-      setPosition(null);
       setIsOpen(true);
     }, delayMs);
   }
@@ -144,7 +144,6 @@ export function AnimatedTooltip({
     onFocus?.(event);
     focusInside.current = true;
     clearTimer();
-    setPosition(null);
     setIsOpen(true);
   }
 
@@ -191,6 +190,14 @@ export function AnimatedTooltip({
         className={`inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6] motion-reduce:transition-none ${className}`}
         onBlur={handleBlur}
         onFocus={handleFocus}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (event.key === "Escape" && !event.defaultPrevented) {
+            clearTimer();
+            setIsOpen(false);
+            setPosition(null);
+          }
+        }}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         ref={trigger}

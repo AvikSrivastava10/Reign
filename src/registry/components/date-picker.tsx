@@ -15,8 +15,6 @@ export interface DatePickerProps {
   onValueChange?: (value: string) => void;
 }
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
 function parseDate(value: string | null | undefined): Date | null {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(`${value}T00:00:00.000Z`);
@@ -84,6 +82,8 @@ export function DatePicker({
     year: "numeric",
     timeZone: "UTC",
   }).format(visibleMonth);
+  const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  const weekdays = Array.from({ length: 7 }, (_, index) => weekdayFormatter.format(new Date(Date.UTC(2024, 0, 1 + index))));
 
   function isDateDisabled(date: Date): boolean {
     const dateString = toDateString(date);
@@ -172,7 +172,7 @@ export function DatePicker({
       </div>
       <div aria-label={monthLabel} className="grid grid-cols-7 gap-1" role="grid">
         <div className="col-span-7 grid grid-cols-7" role="row">
-          {WEEKDAYS.map((day) => (
+          {weekdays.map((day) => (
             <div className="py-2 text-center text-[10px] font-medium uppercase text-white/40" key={day} role="columnheader">
               {day}
             </div>

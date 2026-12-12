@@ -112,6 +112,7 @@ export function AnimatedSelect({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement | HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       if (!open) {
@@ -183,7 +184,7 @@ export function AnimatedSelect({
           <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
         </svg>
       </button>
-      {name ? <input name={name} type="hidden" value={selectedValue} /> : null}
+      {name ? <input disabled={disabled} name={name} type="hidden" value={selectedValue} /> : null}
       <AnimatePresence>
         {open ? (
           <motion.div

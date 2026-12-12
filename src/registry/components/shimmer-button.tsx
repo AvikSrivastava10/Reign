@@ -22,6 +22,7 @@ export function ShimmerButton({
   speed = 1.1,
   intensity = 0.55,
   variant = "solid",
+  type = "button",
   ...props
 }: ShimmerButtonProps) {
   const reduceMotion = useReducedMotion();
@@ -39,7 +40,7 @@ export function ShimmerButton({
       } ${className}`}
       disabled={disabled}
       initial="idle"
-      type="button"
+      type={type}
       whileFocus={canShimmer ? "shimmer" : undefined}
       whileHover={canShimmer ? "shimmer" : undefined}
     >

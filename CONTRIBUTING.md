@@ -17,13 +17,13 @@ Before opening a pull request, run the checks relevant to your change:
 npm run lint
 npm run typecheck
 npm run validate:registry
-npm run test:cli
+npm test
 npm run cli:build
 npm run build
 ```
 
 ## Adding a component
 
-Keep the component independently reusable under `src/registry/components/`. Add its validated metadata and preview configuration to `registry/registry.json`, then connect it to the website in `src/components/previews/component-preview.tsx`. Keep website-only behavior out of the installable source and verify the component through the registry validation and CLI tests.
+Keep the component independently reusable under `src/registry/components/`. Add its validated metadata and preview configuration to `registry/registry.json`, then connect it to the website in `src/components/previews/component-preview.tsx`. Keep website-only behavior out of the installable source. Verify documented behavior through component interaction and motion tests, registry validation, and CLI installation tests. Check layout, focus, and animation in a real browser where geometry matters.
 
 Do not include secrets, generated build output, or unrelated files in a pull request.

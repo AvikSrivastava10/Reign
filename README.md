@@ -15,7 +15,7 @@ The site runs at [http://localhost:3000](http://localhost:3000). Before submitti
 npm run lint
 npm run typecheck
 npm run validate:registry
-npm run test:cli
+npm test
 npm run cli:build
 npm run build
 ```
@@ -86,7 +86,7 @@ The curated catalog contains 71 components. Each retained entry provides a disti
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add validated metadata and playground controls to `registry/registry.json`, extend the preview adapter in `src/components/previews/component-preview.tsx`, and run the validation, CLI tests, lint, typecheck, CLI build, and production build. See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup and [SECURITY.md](./SECURITY.md) for vulnerability reporting.
+Issues and pull requests are welcome. Keep new installable components independent from website-specific code, add validated metadata and playground controls to `registry/registry.json`, extend the preview adapter in `src/components/previews/component-preview.tsx`, and run registry validation, `npm test`, lint, typecheck, CLI build, and production build. `npm test` runs component rendering, interaction, and motion contracts alongside the CLI installation tests. See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup and [SECURITY.md](./SECURITY.md) for vulnerability reporting.
 
 ## License
 

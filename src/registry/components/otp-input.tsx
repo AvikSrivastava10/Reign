@@ -43,7 +43,7 @@ export function OtpInput({
   const generatedId = useId();
   const errorId = `${generatedId}-error`;
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
-  const safeLength = Math.max(1, Math.min(12, Math.floor(length)));
+  const safeLength = Number.isFinite(length) ? Math.max(1, Math.min(12, Math.floor(length))) : 6;
   const [uncontrolledValue, setUncontrolledValue] = useState(() => sanitizeOtpValue(defaultValue, pattern).slice(0, safeLength));
   const currentValue = sanitizeOtpValue(value ?? uncontrolledValue, pattern).slice(0, safeLength);
   const characters = Array.from({ length: safeLength }, (_, index) => currentValue[index] ?? "");

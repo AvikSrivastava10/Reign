@@ -117,6 +117,7 @@ export function TreeView({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLLIElement>, item: TreeViewItem) {
+    event.stopPropagation();
     const index = visibleItems.findIndex((visible) => visible.id === item.id);
     const visible = visibleItems[index];
     if (!visible) return;
@@ -177,7 +178,7 @@ export function TreeView({
           aria-selected={isSelected}
           className="list-none outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
           key={item.id}
-          onFocus={() => setFocusedId(item.id)}
+          onFocus={(event) => { event.stopPropagation(); setFocusedId(item.id); }}
           onKeyDown={(event) => handleKeyDown(event, item)}
           onClick={(event) => {
             event.stopPropagation();

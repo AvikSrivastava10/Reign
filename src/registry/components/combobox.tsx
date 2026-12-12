@@ -82,6 +82,7 @@ export function Combobox({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       if (!open) {
@@ -136,7 +137,7 @@ export function Combobox({
         role="combobox"
         value={inputValue}
       />
-      {name ? <input name={name} type="hidden" value={inputValue} /> : null}
+      {name ? <input disabled={disabled} name={name} type="hidden" value={inputValue} /> : null}
       <AnimatePresence>
         {open ? (
           <motion.div

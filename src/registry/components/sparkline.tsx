@@ -59,7 +59,9 @@ export function Sparkline({
   const values = Array.isArray(data) ? data.filter(isFiniteNumber).slice(0, 100) : [];
   const safeStroke = Number.isFinite(strokeWidth) ? Math.min(8, Math.max(1, strokeWidth)) : 2.5;
   const safeDuration = Number.isFinite(duration) ? Math.min(5, Math.max(0, duration)) : 0.9;
-  const inferredTrend = values.length > 1 && values[values.length - 1] < values[0] ? "negative" : "positive";
+  const firstValue = values[0] ?? 0;
+  const lastValue = values[values.length - 1] ?? 0;
+  const inferredTrend = lastValue === firstValue ? "neutral" : lastValue < firstValue ? "negative" : "positive";
 
   if (values.length === 0) {
     return <div {...divProps} aria-label={`${ariaLabel}: no data`} className={`h-16 w-full ${className}`} role="img" />;

@@ -99,6 +99,7 @@ export function MultiSelect({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       if (!open) setOpen(true);
@@ -182,7 +183,7 @@ export function MultiSelect({
         />
       </div>
       {name ? selectedValues.map((selectedValue) => (
-        <input key={selectedValue} name={name} type="hidden" value={selectedValue} />
+        <input disabled={disabled} key={selectedValue} name={name} type="hidden" value={selectedValue} />
       )) : null}
       <AnimatePresence>
         {open ? (
@@ -211,6 +212,7 @@ export function MultiSelect({
                     id={`${listboxId}-option-${index}`}
                     key={option.value}
                     onClick={() => toggleOption(option)}
+                    onPointerDown={(event) => event.preventDefault()}
                     onPointerMove={() => {
                       if (!optionDisabled) setActiveIndex(index);
                     }}

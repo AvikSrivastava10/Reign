@@ -25,6 +25,7 @@ export function MagneticButton({
   strength = 12,
   style,
   variant = "solid",
+  type = "button",
   ...props
 }: MagneticButtonProps) {
   const reduceMotion = useReducedMotion();
@@ -65,7 +66,7 @@ export function MagneticButton({
       onPointerMove={handlePointerMove}
       style={{ ...style, x: reduceMotion || disabled ? 0 : x, y: reduceMotion || disabled ? 0 : y }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      type="button"
+      type={type}
     >
       {children}
     </motion.button>

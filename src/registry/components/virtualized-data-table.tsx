@@ -65,6 +65,7 @@ export function VirtualizedDataTable<T extends Record<string, unknown>>({
   const safeHeight = Number.isFinite(height) ? Math.max(safeRowHeight, height) : 360;
   const safePageSize = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 100;
   const safeOverscan = Number.isFinite(overscan) ? Math.max(0, Math.floor(overscan)) : 4;
+  const originalIndices = useMemo(() => new Map(rows.map((row, index) => [row, index])), [rows]);
 
   const filteredRows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -184,7 +185,7 @@ export function VirtualizedDataTable<T extends Record<string, unknown>>({
                 <tr
                   aria-rowindex={rowIndex + 2}
                   className="border-t border-white/10 text-white/80"
-                  key={getRowId(row, rowIndex)}
+                  key={getRowId(row, originalIndices.get(row) ?? rowIndex)}
                   style={{ height: safeRowHeight }}
                 >
                   {columns.map((column) => (

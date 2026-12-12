@@ -87,7 +87,7 @@ export function AnimatedBarChart({
           <title id={titleId}>{ariaLabel}</title>
           {showGrid && Array.from({ length: 5 }, (_, index) => {
             const x = left + (plotWidth * index) / 4;
-            const tick = high - (range * index) / 4;
+            const tick = low + (range * index) / 4;
             return (
               <g key={index}>
                 <line stroke="currentColor" strokeOpacity="0.1" x1={x} x2={x} y1={top - 4} y2={height - 8} />

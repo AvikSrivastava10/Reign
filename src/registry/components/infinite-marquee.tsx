@@ -23,9 +23,12 @@ export function InfiniteMarquee({
   pauseOnFocus = true,
   ariaLabel,
   className,
+  style,
   ...props
 }: InfiniteMarqueeProps) {
   const groupRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [copies, setCopies] = useState(2);
   const [distance, setDistance] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -45,7 +48,13 @@ export function InfiniteMarquee({
     const measure = () => {
       const bounds = group.getBoundingClientRect();
       const size = isVertical ? bounds.height : bounds.width;
-      setDistance(size + safeGap);
+      const nextDistance = size + safeGap;
+      setDistance(nextDistance);
+      const containerBounds = containerRef.current?.getBoundingClientRect();
+      const viewport = isVertical ? containerBounds?.height : containerBounds?.width;
+      if (nextDistance > 0 && viewport !== undefined) {
+        setCopies(Math.max(2, Math.ceil(viewport / nextDistance) + 1));
+      }
     };
 
     measure();
@@ -56,6 +65,7 @@ export function InfiniteMarquee({
 
     const observer = new ResizeObserver(measure);
     observer.observe(group);
+    if (containerRef.current) observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [isVertical, safeGap]);
 
@@ -98,6 +108,8 @@ export function InfiniteMarquee({
   return (
     <div
       aria-label={ariaLabel}
+      ref={containerRef}
+      style={{ ...style, ...(isVertical ? { maxHeight: style?.maxHeight ?? 192 } : {}) }}
       className={`overflow-hidden ${className ?? ""}`}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
@@ -123,14 +135,17 @@ export function InfiniteMarquee({
         <div ref={groupRef} className={groupClassName} style={groupStyle}>
           {children}
         </div>
-        <div
-          aria-hidden="true"
-          className={groupClassName}
-          inert
-          style={duplicateStyle}
-        >
-          {children}
-        </div>
+        {Array.from({ length: copies - 1 }, (_, index) => (
+          <div
+            key={index}
+            aria-hidden="true"
+            className={groupClassName}
+            inert
+            style={duplicateStyle}
+          >
+            {children}
+          </div>
+        ))}
       </motion.div>
     </div>
   );

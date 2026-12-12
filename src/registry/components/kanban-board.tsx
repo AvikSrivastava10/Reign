@@ -160,7 +160,7 @@ export function KanbanBoard({
                         aria-label={`Move ${card.title} down`}
                         className="rounded px-1.5 py-1 text-xs text-white/45 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 disabled:opacity-30"
                         disabled={cardIndex === column.cards.length - 1}
-                        onClick={() => move(card.id, column.id, column.id, cardIndex + 1)}
+                        onClick={() => move(card.id, column.id, column.id, cardIndex + 2)}
                         type="button"
                       >
                         <span aria-hidden="true">↓</span>

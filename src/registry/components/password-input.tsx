@@ -24,7 +24,7 @@ export function PasswordInput({
   const inputRef = useRef<HTMLInputElement>(null);
   const selectionRef = useRef<{ start: number | null; end: number | null } | null>(null);
   const [visible, setVisible] = useState(false);
-  const boundedStrength = strength === undefined ? undefined : Math.max(0, Math.min(100, strength));
+  const boundedStrength = strength === undefined ? undefined : Number.isFinite(strength) ? Math.max(0, Math.min(100, strength)) : 0;
   const strengthColor = boundedStrength === undefined
     ? undefined
     : boundedStrength < 34
@@ -45,6 +45,7 @@ export function PasswordInput({
   }, [visible]);
 
   function toggleVisibility() {
+    if (inputProps.disabled) return;
     const input = inputRef.current;
     selectionRef.current = input
       ? { start: input.selectionStart, end: input.selectionEnd }
@@ -60,6 +61,7 @@ export function PasswordInput({
         type={visible ? "text" : "password"}
         trailingElement={(
           <button
+            disabled={inputProps.disabled}
             aria-label={visible ? hidePasswordLabel : showPasswordLabel}
             aria-pressed={visible}
             className="grid size-8 place-items-center rounded-lg text-slate-400 outline-none transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-blue-300 motion-reduce:transition-none"
