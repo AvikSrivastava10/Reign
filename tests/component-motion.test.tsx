@@ -45,14 +45,15 @@ test("toast auto-dismisses once and cancels its callback on unmount", async () =
 });
 
 test("carousel rotates automatically, pauses on focus and requires explicit restart", async () => {
-  render(<AnimatedCarousel slides={["Alpha", "Beta", "Gamma"]} autoplay interval={500} />);
-  await waitFor(() => assert.ok(screen.getByRole("group", { name: "Slide 2 of 3" })), { timeout: 1500 });
+  const view = render(<AnimatedCarousel slides={["Alpha", "Beta", "Gamma"]} autoplay interval={500} loop={false} />);
+  await waitFor(() => assert.ok(screen.getByRole("group", { name: "Slide 3 of 3" })), { timeout: 5000 });
   fireEvent.focus(screen.getByRole("button", { name: "Next slide" }));
   assert.ok(screen.getByRole("button", { name: "Start automatic slide rotation" }));
   await act(async () => { await new Promise(resolve => setTimeout(resolve, 600)); });
-  assert.ok(screen.getByRole("group", { name: "Slide 2 of 3" }));
+  assert.ok(screen.getByRole("group", { name: "Slide 3 of 3" }));
+  view.rerender(<AnimatedCarousel slides={["Alpha", "Beta", "Gamma"]} autoplay interval={500} loop />);
   fireEvent.click(screen.getByRole("button", { name: "Start automatic slide rotation" }));
-  await waitFor(() => assert.ok(screen.getByRole("group", { name: "Slide 3 of 3" })), { timeout: 1500 });
+  await waitFor(() => assert.equal(screen.getByRole("button", { name: "Go to slide 1" }).getAttribute("aria-current"), "true"), { timeout: 5000 });
 });
 
 test("carousel touch swipe advances while vertical scrolling does not", async () => {

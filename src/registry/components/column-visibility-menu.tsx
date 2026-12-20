@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 export interface ColumnVisibilityOption {
   id: string;
@@ -28,11 +28,20 @@ export function ColumnVisibilityMenu({
   const reducedMotion = useReducedMotion();
   const generatedId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [internalVisibleColumns, setInternalVisibleColumns] = useState<string[]>(
     () => [...(defaultVisibleColumns ?? columns.map((column) => column.id))],
   );
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    if (!open) return;
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, [open]);
   const visible = controlledVisibleColumns ?? internalVisibleColumns;
   const visibleSet = new Set(visible);
   const filteredColumns = columns.filter((column) =>
@@ -56,9 +65,9 @@ export function ColumnVisibilityMenu({
   }
 
   return (
-    <div className={`relative inline-flex ${className}`}>
+    <div ref={rootRef} className={`relative inline-flex ${className}`}>
       <button
-        aria-controls={`${generatedId}-panel`}
+        aria-controls={open ? `${generatedId}-panel` : undefined}
         aria-expanded={open}
         aria-haspopup="dialog"
         className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.035] px-3 text-sm text-white/75 transition hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"

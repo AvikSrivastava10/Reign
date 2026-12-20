@@ -32,7 +32,6 @@ import { createUsageCode, getDefaultPlaygroundValues } from "../../../src/lib/pl
 import { findNextEnabledOption } from "../../../src/registry/components/animated-select";
 import { sanitizeOtpValue } from "../../../src/registry/components/otp-input";
 import { AnimatedAccordion } from "../../../src/registry/components/animated-accordion";
-import { TagEditor } from "../../../src/registry/components/tag-editor";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const repositoryRegistry = pathToFileURL(`${repositoryRoot}${sep}`).href;
@@ -48,15 +47,10 @@ test("controlled disclosure ignores unknown ids and respects single or multiple 
   assert.equal((closed.match(/aria-expanded="true"/g) ?? []).length, 0);
 });
 
-test("tag editor normalizes duplicate, blank and padded initial tags", () => {
-  const html = renderToStaticMarkup(createElement(TagEditor, { defaultValue: ["Design", " Design ", "", "   "] }));
-  assert.equal((html.match(/Remove Design/g) ?? []).length, 1);
-});
-
 test("retained workflow components render standalone with configurable titles", async () => {
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  const additions = registry.items.filter(item => ["tag-editor", "inline-edit", "json-editor", "auto-grow-textarea", "gradient-builder", "color-palette"].includes(item.id));
-  assert.equal(additions.length, 6);
+  const additions = registry.items.filter(item => ["inline-edit"].includes(item.id));
+  assert.equal(additions.length, 1);
   for (const item of additions) {
     const componentModule = await import(pathToFileURL(resolve(repositoryRoot, item.files[0].path)).href);
     const html = renderToStaticMarkup(createElement(componentModule[item.usage.importName], { title: "Custom title" }));
@@ -565,7 +559,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 71);
+  assert.equal(registry.items.length, 66);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -645,7 +639,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 71);
+  assert.equal(ids.length, 66);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },

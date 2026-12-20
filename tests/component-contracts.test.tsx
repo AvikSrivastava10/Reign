@@ -141,65 +141,6 @@ test("inline edit: focuses, cancels, saves, trims and respects app-controlled va
   assert.ok(screen.getByRole("button", { name: /Controlled/ }));
 });
 
-test("tag editor: adds unique trimmed tags, removes tags and ignores IME Enter", async () => {
-  const user = userEvent.setup();
-  let tags: string[] = [];
-  render(<C.TagEditor defaultValue={[]} onValueChange={v => { tags = v; }} />);
-  const field = screen.getByRole("textbox");
-  await user.type(field, " Design {Enter}Design{Enter}");
-  assert.deepEqual(tags, ["Design"]);
-  fireEvent.change(field, { target: { value: "Composition" } });
-  fireEvent.keyDown(field, { key: "Enter", isComposing: true });
-  assert.equal(screen.getAllByRole("listitem").length, 1);
-  await user.click(screen.getByRole("button", { name: "Remove Design" }));
-  assert.deepEqual(tags, []);
-});
-
-test("JSON editor: rejects invalid input and formats valid JSON through the callback", async () => {
-  const user = userEvent.setup();
-  let result = "";
-  render(<C.JsonEditor defaultValue="invalid" onValueChange={v => { result = v; }} />);
-  const field = screen.getByRole("textbox");
-  assert.equal(field.getAttribute("aria-invalid"), "true");
-  assert.equal((screen.getByRole("button", { name: "Format JSON" }) as HTMLButtonElement).disabled, true);
-  fireEvent.change(field, { target: { value: '{"a":1}' } });
-  await user.click(screen.getByRole("button", { name: "Format JSON" }));
-  assert.equal(result, '{\n  "a": 1\n}');
-  assert.equal(field.getAttribute("aria-invalid"), "false");
-});
-
-test("auto-grow textarea: grows on typing and controlled updates, caps height and forwards native props", () => {
-  let height = 80;
-  let result = "";
-  const view = render(<C.AutoGrowTextarea title="Notes" name="notes" onValueChange={v => { result = v; }} />);
-  const field = screen.getByRole("textbox", { name: "Notes" }) as HTMLTextAreaElement;
-  Object.defineProperty(field, "scrollHeight", { configurable: true, get: () => height });
-  fireEvent.change(field, { target: { value: "hello" } });
-  assert.equal(field.style.height, "80px");
-  assert.equal(result, "hello");
-  height = 1000;
-  view.rerender(<C.AutoGrowTextarea title="Notes" name="notes" value="External value" disabled />);
-  assert.equal(field.style.height, "320px");
-  assert.equal(field.value, "External value");
-  assert.equal(field.disabled, true);
-  assert.equal(field.name, "notes");
-});
-
-test("gradient builder and palette: emit valid CSS and copy the chosen application color", async () => {
-  const user = userEvent.setup();
-  let gradient = "";
-  const view = render(<C.GradientBuilder onValueChange={v => { gradient = v; }} />);
-  fireEvent.change(screen.getByLabelText("Start color"), { target: { value: "#123456" } });
-  fireEvent.change(screen.getByRole("slider"), { target: { value: "180" } });
-  assert.equal(gradient, "linear-gradient(180deg, #123456, #a78bfa)");
-  let copied = "";
-  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => { copied = text; } } });
-  view.rerender(<C.ColorPalette colors={[{ name: "Brand", value: "#123456" }]} />);
-  await user.click(screen.getByRole("button", { name: "Copy Brand #123456" }));
-  assert.equal(copied, "#123456");
-  assert.match(screen.getByRole("status").textContent!, /Copied/);
-});
-
 test("data table: sorting, filtering, pagination and stable selection identify original rows", async () => {
   const user = userEvent.setup();
   let selection: string[] = [];
@@ -482,6 +423,16 @@ test("column visibility: searchable selection, show/hide all, Escape and focus r
   assert.deepEqual(visible, ["b"]);
   await user.keyboard("{Escape}");
   assert.equal(document.activeElement, screen.getByRole("button", { name: /Columns/ }));
+});
+
+test("column visibility dismisses on outside pointer interaction", async () => {
+  const user = userEvent.setup();
+  render(<C.ColumnVisibilityMenu columns={[{ id: "a", label: "Alpha" }]} />);
+  await user.click(screen.getByRole("button", { name: /Columns/ }));
+  assert.ok(screen.getByRole("dialog"));
+  fireEvent.pointerDown(document.body);
+  await waitFor(() => assert.equal(screen.queryByRole("dialog"), null));
+  assert.equal(screen.getByRole("button", { name: /Columns/ }).getAttribute("aria-expanded"), "false");
 });
 
 test("toolbar: search, bulk-action payload and clear selection are application callbacks", async () => {

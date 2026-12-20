@@ -414,12 +414,7 @@ const componentSchema = z.object({
   styling: z.array(z.string().min(1)),
   preview: z.object({
     component: z.enum([
-      "gradient-builder",
-      "color-palette",
-      "auto-grow-textarea",
-      "json-editor",
       "inline-edit",
-      "tag-editor",
       "animated-button",
       "magnetic-button",
       "shimmer-button",
@@ -521,12 +516,7 @@ const componentSchema = z.object({
 });
 
 const supportedControlNames = {
-  "gradient-builder": ["title"],
-  "color-palette": ["title"],
-  "auto-grow-textarea": ["title"],
-  "json-editor": ["title"],
   "inline-edit": ["title"],
-  "tag-editor": ["title"],
   "animated-button": ["children", "variant", "size", "motionIntensity", "disabled"],
   "magnetic-button": ["children", "strength", "radius", "variant", "disabled"],
   "shimmer-button": ["children", "shimmerColor", "speed", "intensity", "variant", "disabled"],

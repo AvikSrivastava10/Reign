@@ -1,10 +1,5 @@
 "use client";
-import { GradientBuilder } from "@/registry/components/gradient-builder";
-import { ColorPalette } from "@/registry/components/color-palette";
-import { AutoGrowTextarea } from "@/registry/components/auto-grow-textarea";
-import { JsonEditor } from "@/registry/components/json-editor";
 import { InlineEdit } from "@/registry/components/inline-edit";
-import { TagEditor } from "@/registry/components/tag-editor";
 
 
 import { useRef, useState } from "react";
@@ -546,12 +541,7 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const previewCardId = useRef(0);
   switch (item.preview.component) {
-    case "gradient-builder": return <GradientBuilder title={stringValue(values,"title","Gradient Builder")} />;
-    case "color-palette": return <ColorPalette title={stringValue(values,"title","Color Palette")} />;
-    case "auto-grow-textarea": return <AutoGrowTextarea title={stringValue(values,"title","Auto Grow Textarea")} />;
-    case "json-editor": return <JsonEditor title={stringValue(values,"title","Json Editor")} />;
     case "inline-edit": return <InlineEdit title={stringValue(values, "title", "Inline Edit")} />;
-    case "tag-editor": return <TagEditor title={stringValue(values, "title", "Tag Editor")} />;
     case "animated-button":
       return (
         <AnimatedButton
