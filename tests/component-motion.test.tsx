@@ -2,7 +2,7 @@ import "./dom-setup";
 import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { AnimatedCarousel, AnimatedCounter, AnimatedToast, InfiniteMarquee, MagneticButton, RippleButton, SpotlightCard, TiltCard, TypewriterText } from "../src/registry/components";
+import { AnimatedCarousel, AnimatedCounter, AnimatedToast, InfiniteMarquee, MagneticButton, RippleButton, SpotlightCard, TiltCard, TypewriterText, RippleImageCard, FragmentRevealCard, CursorImageTrail } from "../src/registry/components";
 
 Object.defineProperty(window, "matchMedia", { configurable: true, value: (query: string) => ({ matches: false, media: query, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }) });
 class TestPointerEvent extends MouseEvent {
@@ -17,6 +17,51 @@ class TestPointerEvent extends MouseEvent {
 Object.defineProperty(window, "PointerEvent", { configurable: true, value: TestPointerEvent });
 Object.defineProperty(globalThis, "PointerEvent", { configurable: true, value: TestPointerEvent });
 afterEach(cleanup);
+
+test("ripple image reveal waits for image load, expands from click geometry, and completes", async () => {
+  let index = 0;
+  const view = render(<RippleImageCard images={[{ src: "/a.jpg", alt: "Alpha" }, { src: "/b.jpg", alt: "Beta" }]} duration={0.1} onIndexChange={next => { index = next; }} />);
+  const button = screen.getByRole("button");
+  button.getBoundingClientRect = () => bounds;
+  fireEvent.click(button, { detail: 1, clientX: 35, clientY: 25 });
+  assert.equal(index, 0);
+  assert.equal(button.getAttribute("aria-busy"), "true");
+  const incoming = view.container.querySelector<HTMLImageElement>('img[aria-hidden="true"]')!;
+  assert.ok(incoming.parentElement!.style.clipPath.includes("35px 25px"));
+  fireEvent.load(incoming);
+  await waitFor(() => assert.ok(screen.getByRole("img", { name: "Beta" })));
+  assert.equal(index, 1);
+  fireEvent.click(screen.getByRole("button"));
+  fireEvent.error(view.container.querySelector('img[aria-hidden="true"]')!);
+  assert.ok(screen.getByRole("img", { name: "Beta" }));
+  assert.equal(screen.getByRole("button").getAttribute("aria-busy"), "false");
+});
+
+test("fragment tracing creates aligned mask squares and expires without more movement", async () => {
+  const view = render(<FragmentRevealCard src="/a.jpg" alt="Warrior" lifetime={200} fragmentSize={10} />);
+  const surface = view.container.querySelector<HTMLElement>("figure > div")!;
+  surface.getBoundingClientRect = () => ({ ...bounds, width: 300, height: 400, right: 300, bottom: 400 });
+  fireEvent.pointerMove(surface, { clientX: 75, clientY: 100 });
+  const fragment = view.container.querySelector("clipPath rect")!;
+  assert.equal(fragment.getAttribute("x"), "60");
+  assert.equal(fragment.getAttribute("y"), "80");
+  assert.equal(fragment.getAttribute("width"), "30");
+  await waitFor(() => assert.equal(view.container.querySelectorAll("clipPath rect").length, 0), { timeout: 3000 });
+});
+
+test("cursor images stamp by distance and touch taps create one stamp", () => {
+  const view = render(<CursorImageTrail images={[{ src: "/a.jpg", alt: "Alpha" }, { src: "/b.jpg", alt: "Beta" }]} spacing={40} />);
+  const surface = view.container.firstElementChild! as HTMLElement;
+  surface.getBoundingClientRect = () => bounds;
+  fireEvent.pointerMove(surface, { clientX: 20, clientY: 20 });
+  fireEvent.pointerMove(surface, { clientX: 25, clientY: 25 });
+  assert.equal(view.container.querySelectorAll("[data-trail-stamp]").length, 1);
+  fireEvent.pointerMove(surface, { clientX: 100, clientY: 20 });
+  assert.equal(view.container.querySelectorAll("[data-trail-stamp]").length, 2);
+  fireEvent.pointerDown(surface, { pointerType: "touch", clientX: 80, clientY: 50 });
+  assert.equal(view.container.querySelectorAll("[data-trail-stamp]").length, 3);
+  assert.equal(screen.getByRole("status").textContent, "Alpha");
+});
 
 const bounds = { x: 0, y: 0, left: 0, top: 0, right: 200, bottom: 100, width: 200, height: 100, toJSON() { return {}; } };
 

@@ -161,11 +161,20 @@ function isKanbanColumn(value: unknown, ids: Set<string>): boolean {
   });
 }
 
-export type JsonControlFormat = "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns" | "grid-rows" | "filter-conditions" | "heatmap-rows";
+export type JsonControlFormat = "image-items" | "numbers" | "points" | "comparisons" | "segments" | "strings" | "list-items" | "select-options" | "tree-items" | "kanban-columns" | "grid-rows" | "filter-conditions" | "heatmap-rows";
 
 function isJsonControlItem(value: unknown, format: JsonControlFormat): boolean {
   if (format === "numbers") return typeof value === "number" && Number.isFinite(value);
   if (format === "strings") return typeof value === "string" && value.trim().length > 0;
+  if (format === "image-items") {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+    const image = value as Record<string, unknown>;
+    return typeof image.id === "string" && image.id.trim().length > 0
+      && typeof image.src === "string" && /^(https?:\/\/|\/|blob:|data:image\/)/.test(image.src)
+      && typeof image.alt === "string" && image.alt.trim().length > 0
+      && (image.title === undefined || typeof image.title === "string")
+      && (image.description === undefined || typeof image.description === "string");
+  }
   if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
 
   const item = value as Record<string, unknown>;
@@ -267,9 +276,9 @@ export function parseJsonControlValue(value: string, format: JsonControlFormat):
       return parsed.length > 0 && parsed.every((item) => isKanbanColumn(item, ids)) ? parsed : null;
     }
     if (!parsed.every((item) => isJsonControlItem(item, format))) return null;
-    if (format === "list-items" || format === "select-options") {
+    if (format === "list-items" || format === "image-items" || format === "select-options") {
       const identifiers = parsed.map((item) =>
-        format === "list-items" ? (item as { id: string }).id : (item as { value: string }).value,
+        format !== "select-options" ? (item as { id: string }).id : (item as { value: string }).value,
       );
       if (new Set(identifiers).size !== identifiers.length) return null;
     }
@@ -294,7 +303,7 @@ const jsonControl = z.object({
   name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/),
   label: z.string().min(1),
   type: z.literal("json"),
-  format: z.enum(["numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns", "grid-rows", "filter-conditions", "heatmap-rows"]),
+  format: z.enum(["image-items", "numbers", "points", "comparisons", "segments", "strings", "list-items", "select-options", "tree-items", "kanban-columns", "grid-rows", "filter-conditions", "heatmap-rows"]),
   defaultValue: z.string(),
   description: z.string().optional(),
   maxLength: z.number().int().positive().optional(),
@@ -414,6 +423,7 @@ const componentSchema = z.object({
   styling: z.array(z.string().min(1)),
   preview: z.object({
     component: z.enum([
+      "image-card-carousel", "flowing-pills", "ripple-image-card", "cursor-image-trail", "bento-grid", "fragment-reveal-card", "pixelated-image-card",
       "inline-edit",
       "animated-button",
       "magnetic-button",
@@ -516,6 +526,13 @@ const componentSchema = z.object({
 });
 
 const supportedControlNames = {
+  "image-card-carousel": ["images", "depth"],
+  "flowing-pills": ["duration", "rows"],
+  "ripple-image-card": ["images", "duration"],
+  "cursor-image-trail": ["images", "spacing", "lifetime"],
+  "bento-grid": ["gap"],
+  "fragment-reveal-card": ["src", "alt", "fragmentSize", "lifetime"],
+  "pixelated-image-card": ["src", "alt", "pixelSize"],
   "inline-edit": ["title"],
   "animated-button": ["children", "variant", "size", "motionIntensity", "disabled"],
   "magnetic-button": ["children", "strength", "radius", "variant", "disabled"],

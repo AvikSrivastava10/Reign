@@ -3622,6 +3622,779 @@
           "description": "Prevents editing and saving."
         }
       ]
+    },
+    {
+      "id": "image-card-carousel",
+      "name": "3D Image Card Carousel",
+      "type": "registry:component",
+      "description": "A perspective image deck with layered depth, rotating cards, keyboard navigation, and controlled selection.",
+      "category": "Media",
+      "tags": [
+        "media",
+        "image-card-carousel",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "image-card-carousel",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "images",
+            "label": "Images (add as many as you need)",
+            "type": "json",
+            "format": "image-items",
+            "defaultValue": "[{\"id\":\"chikamatsu\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg\",\"alt\":\"Chikamatsu Kanroku Yukishige in patterned samurai robes\",\"title\":\"The loyal warrior\",\"description\":\"A story preserved in ink and color.\"},{\"id\":\"ronin\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg/960px-Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg\",\"alt\":\"A ronin lunging forward with a drawn sword\",\"title\":\"The wandering blade\",\"description\":\"Motion captured in a nineteenth-century print.\"},{\"id\":\"kuniyoshi\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg/960px-Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg\",\"alt\":\"Kuniyoshi's dramatic samurai warrior print\",\"title\":\"Legends in woodblock\",\"description\":\"Utagawa Kuniyoshi · 1798–1861\"}]"
+          },
+          {
+            "name": "depth",
+            "label": "Depth",
+            "type": "slider",
+            "defaultValue": 140,
+            "min": 40,
+            "max": 300,
+            "step": 10
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/image-card-carousel"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/image-card-carousel.tsx",
+          "target": "components/ui/image-card-carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "usage": {
+        "importName": "ImageCardCarousel",
+        "importPath": "@/components/ui/image-card-carousel"
+      },
+      "props": [
+        {
+          "name": "images",
+          "type": "readonly ImageCardSlide[]",
+          "description": "Any number of images with unique id, src, alt, optional title and description."
+        },
+        {
+          "name": "index / defaultIndex",
+          "type": "number",
+          "description": "Controlled or initial selected image index.",
+          "default": "0"
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "description": "Receives navigation requests, including controlled mode."
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "description": "Z-axis distance between layers, in pixels.",
+          "default": "140"
+        },
+        {
+          "name": "ariaLabel / className",
+          "type": "string",
+          "description": "Accessible carousel name and container classes."
+        }
+      ],
+      "accessibility": "The active card alone is exposed. Native previous/next buttons support Left/Right, Home and End; reduced motion removes depth rotation and transitions."
+    },
+    {
+      "id": "flowing-pills",
+      "name": "Flowing Pill Flow",
+      "type": "registry:component",
+      "description": "Alternating animated rows of selectable pills with controlled selection, disabled choices, and pause on hover or focus.",
+      "category": "Navigation",
+      "tags": [
+        "navigation",
+        "flowing-pills",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "flowing-pills",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "duration",
+            "label": "Loop duration",
+            "type": "slider",
+            "defaultValue": 24,
+            "min": 4,
+            "max": 60,
+            "step": 1
+          },
+          {
+            "name": "rows",
+            "label": "Rows",
+            "type": "slider",
+            "defaultValue": 3,
+            "min": 1,
+            "max": 6,
+            "step": 1
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/flowing-pills"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/flowing-pills.tsx",
+          "target": "components/ui/flowing-pills.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "usage": {
+        "importName": "FlowingPills",
+        "importPath": "@/components/ui/flowing-pills",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "0",
+              "label": "Samurai"
+            },
+            {
+              "id": "1",
+              "label": "Ronin"
+            },
+            {
+              "id": "2",
+              "label": "Shōnen"
+            },
+            {
+              "id": "3",
+              "label": "Mythology"
+            },
+            {
+              "id": "4",
+              "label": "Ink & steel"
+            },
+            {
+              "id": "5",
+              "label": "Kyoto"
+            },
+            {
+              "id": "6",
+              "label": "Manga"
+            },
+            {
+              "id": "7",
+              "label": "Legends"
+            },
+            {
+              "id": "8",
+              "label": "Bushidō"
+            },
+            {
+              "id": "9",
+              "label": "Ukiyo-e"
+            },
+            {
+              "id": "10",
+              "label": "Heroes"
+            },
+            {
+              "id": "11",
+              "label": "Wanderers"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly FlowingPill[]",
+          "description": "Unique id, label, and optional disabled state for each selectable pill."
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "readonly string[]",
+          "description": "Controlled or initial selected IDs.",
+          "default": "[]"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(ids: string[]) => void",
+          "description": "Receives the requested selected IDs."
+        },
+        {
+          "name": "rows / duration",
+          "type": "number",
+          "description": "One to six alternating rows; loop duration in seconds.",
+          "default": "3 / 24"
+        },
+        {
+          "name": "ariaLabel / className",
+          "type": "string",
+          "description": "Accessible group label and container classes."
+        }
+      ],
+      "accessibility": "Each original pill is a native toggle button. Decorative copies are aria-hidden and excluded from Tab order; pointer activation updates the same selection. Keyboard focus pauses the flow and restores a scrollable stationary row; reduced motion keeps rows static."
+    },
+    {
+      "id": "ripple-image-card",
+      "name": "Ripple Image Card",
+      "type": "registry:component",
+      "description": "Click anywhere to reveal the next image through an expanding circular mask originating at the click.",
+      "category": "Image Effects",
+      "tags": [
+        "image-effects",
+        "ripple-image-card",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "ripple-image-card",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "images",
+            "label": "Images (add as many as you need)",
+            "type": "json",
+            "format": "image-items",
+            "defaultValue": "[{\"id\":\"chikamatsu\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg\",\"alt\":\"Chikamatsu Kanroku Yukishige in patterned samurai robes\",\"title\":\"The loyal warrior\",\"description\":\"A story preserved in ink and color.\"},{\"id\":\"ronin\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg/960px-Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg\",\"alt\":\"A ronin lunging forward with a drawn sword\",\"title\":\"The wandering blade\",\"description\":\"Motion captured in a nineteenth-century print.\"},{\"id\":\"kuniyoshi\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg/960px-Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg\",\"alt\":\"Kuniyoshi's dramatic samurai warrior print\",\"title\":\"Legends in woodblock\",\"description\":\"Utagawa Kuniyoshi · 1798–1861\"}]"
+          },
+          {
+            "name": "duration",
+            "label": "Reveal duration",
+            "type": "slider",
+            "defaultValue": 0.8,
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/ripple-image-card"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/ripple-image-card.tsx",
+          "target": "components/ui/ripple-image-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "usage": {
+        "importName": "RippleImageCard",
+        "importPath": "@/components/ui/ripple-image-card"
+      },
+      "props": [
+        {
+          "name": "images",
+          "type": "readonly RippleImage[]",
+          "description": "Any number of src/alt pairs; the final image wraps to the first."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Circular reveal duration in seconds.",
+          "default": "0.8"
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "description": "Called when a reveal completes."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Container classes."
+        }
+      ],
+      "accessibility": "A native button supports Enter and Space with a centered reveal. Pointer clicks set the reveal origin. Empty/single lists are handled; reduced motion switches immediately. New images load before reveal; failed loads preserve the current image."
+    },
+    {
+      "id": "cursor-image-trail",
+      "name": "Cursor Image Trail",
+      "type": "registry:component",
+      "description": "Leaves a bounded, fading trail of images behind pointer movement, with tap and keyboard alternatives.",
+      "category": "Image Effects",
+      "tags": [
+        "image-effects",
+        "cursor-image-trail",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "cursor-image-trail",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "images",
+            "label": "Images (add as many as you need)",
+            "type": "json",
+            "format": "image-items",
+            "defaultValue": "[{\"id\":\"chikamatsu\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg\",\"alt\":\"Chikamatsu Kanroku Yukishige in patterned samurai robes\",\"title\":\"The loyal warrior\",\"description\":\"A story preserved in ink and color.\"},{\"id\":\"ronin\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg/960px-Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg\",\"alt\":\"A ronin lunging forward with a drawn sword\",\"title\":\"The wandering blade\",\"description\":\"Motion captured in a nineteenth-century print.\"},{\"id\":\"kuniyoshi\",\"src\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg/960px-Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg\",\"alt\":\"Kuniyoshi's dramatic samurai warrior print\",\"title\":\"Legends in woodblock\",\"description\":\"Utagawa Kuniyoshi · 1798–1861\"}]"
+          },
+          {
+            "name": "spacing",
+            "label": "Stamp spacing",
+            "type": "slider",
+            "defaultValue": 65,
+            "min": 20,
+            "max": 150,
+            "step": 5
+          },
+          {
+            "name": "lifetime",
+            "label": "Trail lifetime",
+            "type": "slider",
+            "defaultValue": 900,
+            "min": 200,
+            "max": 3000,
+            "step": 100
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/cursor-image-trail"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/cursor-image-trail.tsx",
+          "target": "components/ui/cursor-image-trail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "usage": {
+        "importName": "CursorImageTrail",
+        "importPath": "@/components/ui/cursor-image-trail"
+      },
+      "props": [
+        {
+          "name": "images",
+          "type": "readonly CursorTrailImage[]",
+          "description": "Images are cycled in supplied order with no source-count limit."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Custom foreground content."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "description": "Minimum pointer travel before placing another image.",
+          "default": "65"
+        },
+        {
+          "name": "lifetime",
+          "type": "number",
+          "description": "Milliseconds before a stamp fades out. At most 12 stamps are active.",
+          "default": "900"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Container classes."
+        }
+      ],
+      "accessibility": "Trail copies are decorative and never intercept input. A native Show next image button and live description provide keyboard access. Touch taps add stamps; reduced motion disables automatic pointer trailing. Timers clean up on unmount."
+    },
+    {
+      "id": "bento-grid",
+      "name": "Bento Grid",
+      "type": "registry:component",
+      "description": "A responsive asymmetric collection with wide, tall, and large image tiles, custom content, links, and animated rearrangement.",
+      "category": "Layout",
+      "tags": [
+        "layout",
+        "bento-grid",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "bento-grid",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "gap",
+            "label": "Tile gap",
+            "type": "slider",
+            "defaultValue": 16,
+            "min": 0,
+            "max": 40,
+            "step": 2
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/bento-grid"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/bento-grid.tsx",
+          "target": "components/ui/bento-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "usage": {
+        "importName": "BentoGrid",
+        "importPath": "@/components/ui/bento-grid",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "hero",
+              "title": "The warrior archive",
+              "description": "Stories of loyalty, steel, and the wandering spirit.",
+              "span": "large",
+              "image": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg",
+                "alt": "Chikamatsu Kanroku Yukishige in patterned samurai robes"
+              }
+            },
+            {
+              "id": "ronin",
+              "title": "A blade in motion",
+              "span": "tall",
+              "image": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg/960px-Ronin%2C_or_masterless_Samurai%2C_lunging_forward.jpg",
+                "alt": "A ronin lunging forward with a drawn sword"
+              }
+            },
+            {
+              "id": "print",
+              "title": "Legends, pressed in ink",
+              "span": "wide",
+              "image": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg/960px-Kuniyoshi_Utagawa%2C_Samurai_and_the_conquered.jpg",
+                "alt": "Kuniyoshi's dramatic samurai warrior print"
+              }
+            },
+            {
+              "id": "visit",
+              "title": "Explore the archive",
+              "description": "Discover historic warrior prints at Wikimedia Commons.",
+              "href": "https://commons.wikimedia.org/wiki/Category:Samurai_in_art",
+              "span": "small"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly BentoGridItem[]",
+          "description": "Unique id, title, optional description, image, content ReactNode, href, and small/wide/tall/large span."
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "description": "Tile spacing in pixels.",
+          "default": "16"
+        },
+        {
+          "name": "ariaLabel / className",
+          "type": "string",
+          "description": "Accessible collection label and grid classes."
+        }
+      ],
+      "accessibility": "Semantic section/articles preserve content order. Actual links support keyboard navigation. Grid collapses to one column on small screens; tall/large tiles span two rows. Decorative transitions respect reduced motion."
+    },
+    {
+      "id": "fragment-reveal-card",
+      "name": "Fragment Color Reveal",
+      "type": "registry:component",
+      "description": "A grayscale image regains color in temporary square fragments along your cursor trace.",
+      "category": "Image Effects",
+      "tags": [
+        "image-effects",
+        "fragment-reveal-card",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "fragment-reveal-card",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "src",
+            "label": "Image URL",
+            "type": "text",
+            "defaultValue": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg"
+          },
+          {
+            "name": "alt",
+            "label": "Image description",
+            "type": "text",
+            "defaultValue": "Chikamatsu Kanroku Yukishige in patterned samurai robes"
+          },
+          {
+            "name": "fragmentSize",
+            "label": "Fragment size (%)",
+            "type": "slider",
+            "defaultValue": 12,
+            "min": 4,
+            "max": 30,
+            "step": 1
+          },
+          {
+            "name": "lifetime",
+            "label": "Fragment lifetime",
+            "type": "slider",
+            "defaultValue": 1200,
+            "min": 200,
+            "max": 5000,
+            "step": 100
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/fragment-reveal-card"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/fragment-reveal-card.tsx",
+          "target": "components/ui/fragment-reveal-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "usage": {
+        "importName": "FragmentRevealCard",
+        "importPath": "@/components/ui/fragment-reveal-card"
+      },
+      "props": [
+        {
+          "name": "src / alt",
+          "type": "string",
+          "description": "Original image URL and accessible description."
+        },
+        {
+          "name": "fragmentSize",
+          "type": "number",
+          "description": "Size of each square as a percentage of the card.",
+          "default": "12"
+        },
+        {
+          "name": "lifetime",
+          "type": "number",
+          "description": "Milliseconds each fragment remains visible; at most 60 fragments.",
+          "default": "1200"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Figure classes."
+        }
+      ],
+      "accessibility": "Only the base image is exposed to assistive technology. A keyboard/touch Reveal all colors button toggles full color; reduced motion disables pointer traces. Squares expire without pointer movement and are clipped to the image."
+    },
+    {
+      "id": "pixelated-image-card",
+      "name": "Pixelated Image Card",
+      "type": "registry:component",
+      "description": "Turns any supplied image into real pixel blocks by drawing to a small canvas and scaling without interpolation.",
+      "category": "Image Effects",
+      "tags": [
+        "image-effects",
+        "pixelated-image-card",
+        "interactive"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "pixelated-image-card",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "src",
+            "label": "Image URL",
+            "type": "text",
+            "defaultValue": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg"
+          },
+          {
+            "name": "alt",
+            "label": "Image description",
+            "type": "text",
+            "defaultValue": "Chikamatsu Kanroku Yukishige in patterned samurai robes"
+          },
+          {
+            "name": "pixelSize",
+            "label": "Pixel block size",
+            "type": "slider",
+            "defaultValue": 16,
+            "min": 2,
+            "max": 80,
+            "step": 2
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/pixelated-image-card"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/pixelated-image-card.tsx",
+          "target": "components/ui/pixelated-image-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source and configure Tailwind CSS.",
+      "usage": {
+        "importName": "PixelatedImageCard",
+        "importPath": "@/components/ui/pixelated-image-card"
+      },
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Image URL, data URL, or local blob URL. For uploads, create an object URL and revoke it on replacement/unmount."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "description": "Accessible description of the canvas image."
+        },
+        {
+          "name": "pixelSize",
+          "type": "number",
+          "description": "Block size relative to a 480px reference width; larger values make coarser pixels.",
+          "default": "16"
+        },
+        {
+          "name": "onError",
+          "type": "(message: string) => void",
+          "description": "Reports image loading or canvas errors."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Figure classes."
+        }
+      ],
+      "accessibility": "Canvas exposes an image role and label. Load/error states are visible text. Work uses a bounded downsampled buffer and ignores stale image load callbacks. The website demo accepts local uploads; upload UI is not required in the reusable component."
     }
   ]
 }
