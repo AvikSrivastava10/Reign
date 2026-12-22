@@ -4426,19 +4426,10 @@
             "defaultValue": "Warrior Chronicles"
           },
           {
-            "name": "duration",
-            "label": "Page-turn duration",
-            "type": "slider",
-            "defaultValue": 0.9,
-            "min": 0.2,
-            "max": 3,
-            "step": 0.1
-          },
-          {
             "name": "defaultOpen",
             "label": "Start open",
             "type": "toggle",
-            "defaultValue": false
+            "defaultValue": true
           }
         ]
       },
@@ -4467,9 +4458,19 @@
           "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg",
           "pages": [
             {
-              "id": "intro",
+              "id": "title",
               "title": "Warrior Chronicles",
-              "content": "An illustrated journey through the stories preserved in Japanese woodblock prints. Turn the page to explore the collection."
+              "content": "A small book of journeys, craft, and courage.\n\nTwelve pages of stories and illustrations, bound together for a quiet moment of reading.\n\nTurn the paper at its outer corner, swipe across the spread, or press the arrow keys."
+            },
+            {
+              "id": "contents",
+              "title": "Inside this volume",
+              "content": "I. The road before dawn · 3\n\nII. An unexpected companion · 5\n\nIII. The art of the woodblock · 7\n\nIV. A letter home · 9\n\nV. The next chapter · 11"
+            },
+            {
+              "id": "road",
+              "title": "The road before dawn",
+              "content": "The village was still asleep when the traveler reached the bridge. Beyond the river, a pale line of light separated the mountains from the sky.\n\nFor years, every journey had begun with a plan. This one began with a question: what remains when there is nothing left to prove?\n\nThe traveler folded the map and walked toward the morning."
             },
             {
               "id": "portrait",
@@ -4478,19 +4479,50 @@
                 "src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg",
                 "alt": "Chikamatsu Kanroku Yukishige in patterned samurai robes"
               },
-              "content": "Chikamatsu Kanroku Yukishige, captured in intricate patterned robes."
+              "content": "A warrior preserved in ink and color. The patterns of the robes carry as much of the story as the pose itself."
             },
             {
-              "id": "craft",
-              "title": "Stories in ink",
-              "content": "Artists used carved wooden blocks, ink and handmade paper to preserve dramatic scenes. Each impression carries subtle variations in color and texture."
+              "id": "companion",
+              "title": "An unexpected companion",
+              "content": "At the next crossroads, a potter sat beside a broken cart. Three bowls had survived the fall.\n\n“Which will you save?” the traveler asked.\n\n“All three,” said the potter. “A crack is a part of the story, too.”\n\nThey carried the bowls together until the road grew wide enough for the cart."
+            },
+            {
+              "id": "pause",
+              "title": "A moment to pause",
+              "content": "There is courage in a great departure. There is also courage in stopping to help.\n\nNot every page needs an image. Sometimes a few words, a margin of paper, and room to think are enough.\n\nThis is a text-only page, just like the one facing it."
+            },
+            {
+              "id": "woodblock",
+              "title": "The art of the woodblock",
+              "content": "A drawing becomes a relief carved into wood. Ink touches the raised surface; damp paper receives the impression.\n\nA new block adds another color. Careful registration brings the layers together.\n\nThe finished image is a collaboration between designer, carver, printer, paper, and pressure."
+            },
+            {
+              "id": "margin",
+              "title": "Notes in the margin",
+              "content": "Look closely at the edges of a print: a small change in pressure, a trace of grain, a color that settles unevenly.\n\nThese variations are not interruptions. They are evidence of the hands that made the work.\n\nA book can hold a portfolio, a recipe collection, a journal, or a story. Its pages are yours."
+            },
+            {
+              "id": "letter",
+              "title": "A letter home",
+              "content": "I thought distance would make the world feel larger. Instead, it has made small things easier to see.\n\nThe steam above a cup of tea. A name offered without hurry. The kindness of a stranger who has little to spare.\n\nI will return with fewer answers than I expected, and better questions."
+            },
+            {
+              "id": "evening",
+              "title": "Evening by the river",
+              "content": "By evening, the traveler and the potter had reached the river again. This time there was no need to cross.\n\nThey sat on the bank and watched the reflections loosen in the current.\n\nTomorrow would bring another road. For now, this was enough."
+            },
+            {
+              "id": "chapter",
+              "title": "The next chapter",
+              "content": "The most useful stories do not end at the edge of the paper. They change how we see the next ordinary day.\n\nReplace these pages with your own writing, illustrations, or rich React content. Each page may contain text, an image, or both."
             },
             {
               "id": "end",
-              "title": "A living collection",
-              "content": "Bring your own illustrations, chapters, recipes or portfolio projects. Every page accepts rich React content, and each spread is turned as a double-sided sheet."
+              "title": "Until the next journey",
+              "content": "Thank you for reading.\n\nTurn back to revisit a passage, or close the cover and begin again.\n\n— End of this volume —"
             }
-          ]
+          ],
+          "duration": 1.2
         }
       },
       "props": [
@@ -4548,7 +4580,7 @@
           "description": "Outer section classes."
         }
       ],
-      "accessibility": "Native cover, close, previous and next buttons. Arrow keys navigate from the pagination controls. Animation copies are inert and hidden from assistive technology. Reduced motion changes spreads immediately."
+      "accessibility": "Turn either outer page corner, swipe horizontally, or use the previous/next buttons. Left and right arrow keys work throughout the open book, except inside editable fields. Pages accept text, rich React content, images, or a combination. Animation copies are inert with separate front/back faces. Reduced motion changes pages immediately. A completion fallback prevents stalled animations from locking navigation."
     },
     {
       "id": "cloth-image",

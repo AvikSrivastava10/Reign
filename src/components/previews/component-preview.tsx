@@ -552,7 +552,7 @@ export function ComponentPreview({
   const previewCardId = useRef(0);
   switch (item.preview.component) {
     case "interactive-book":
-      return <ArtDemo><InteractiveBook key={String(booleanValue(values, "defaultOpen", false))} title={stringValue(values, "title", "Warrior Chronicles")} author="An illustrated collection" coverImage={warriorImages[0].src} pages={(item.usage.exampleProps?.pages ?? []) as BookPage[]} duration={numberValue(values, "duration", 0.9)} defaultOpen={booleanValue(values, "defaultOpen", false)} /></ArtDemo>;
+      return <ArtDemo><InteractiveBook key={String(booleanValue(values, "defaultOpen", true))} title={stringValue(values, "title", "Warrior Chronicles")} author="An illustrated collection" coverImage={warriorImages[0].src} pages={(item.usage.exampleProps?.pages ?? []) as BookPage[]} duration={1.2} defaultOpen={booleanValue(values, "defaultOpen", true)} /></ArtDemo>;
     case "cloth-image":
       return <ArtDemo><ClothImage src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} pinned={booleanValue(values, "pinned", true)} stiffness={numberValue(values, "stiffness", 0.8)} /></ArtDemo>;
     case "image-card-carousel":

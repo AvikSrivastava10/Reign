@@ -3,10 +3,56 @@ import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
+import { ComponentPreview } from "../src/components/previews/component-preview";
+import { registrySchema } from "../src/lib/registry-schema";
 import { InteractiveBook } from "../src/registry/components/interactive-book";
 import { ClothImage, createClothMesh, stepCloth, drawCloth } from "../src/registry/components/cloth-image";
 
 afterEach(cleanup);
+
+test("book page corners, swipes, and arrow keys navigate while editable page content remains usable", () => {
+  const changes: number[] = [];
+  const pages = Array.from({ length: 8 }, (_, i) => ({ id: String(i), content: <><p>{`Text page ${i}`}</p><input aria-label={`Note ${i}`} /></> }));
+  const view = render(<InteractiveBook title="Notebook" defaultOpen pages={pages} onSpreadChange={i => changes.push(i)} />);
+  fireEvent.click(screen.getByRole("button", { name: "Turn right page" }));
+  assert.ok(screen.getByText("Text page 2"));
+  fireEvent.keyDown(screen.getByRole("textbox", { name: "Note 2" }), { key: "ArrowRight" });
+  assert.deepEqual(changes, [1], "Editing a note must not turn the page");
+  fireEvent.keyDown(screen.getByRole("button", { name: "Close book" }), { key: "ArrowRight" });
+  assert.ok(screen.getByText("Text page 4"));
+  fireEvent.click(screen.getByRole("button", { name: "Turn left page" }));
+  assert.ok(screen.getByText("Text page 2"));
+  const board = view.container.querySelector('[aria-busy]')!;
+  function swipe(dx: number, dy = 0) {
+    const down = new MouseEvent("pointerdown", { bubbles: true, button: 0, clientX: 150, clientY: 150 });
+    const up = new MouseEvent("pointerup", { bubbles: true, button: 0, clientX: 150 + dx, clientY: 150 + dy });
+    for (const event of [down, up]) Object.defineProperty(event, "pointerId", { value: 1 });
+    fireEvent(board, down); fireEvent(board, up);
+  }
+  swipe(-80);
+  assert.ok(screen.getByText("Text page 4"));
+  swipe(80);
+  assert.ok(screen.getByText("Text page 2"));
+  swipe(10, 90);
+  assert.deepEqual(changes, [1, 2, 1, 2, 1], "Vertical scrolling must not turn a page");
+});
+
+test("book demo contains twelve reachable text/mixed pages and no slider controls", () => {
+  const registry = registrySchema.parse(JSON.parse(readFileSync(new URL("../registry/registry.json", import.meta.url), "utf8")));
+  const book = registry.items.find(item => item.id === "interactive-book")!;
+  assert.equal(book.playground.controls.some(control => control.type === "slider"), false);
+  render(<ComponentPreview item={book} />);
+  assert.ok(screen.getByRole("heading", { name: "Inside this volume" }));
+  for (let i = 1; i < 6; i++) {
+    fireEvent.click(screen.getByRole("button", { name: "Turn right page" }));
+    assert.ok(screen.getByText(`Pages ${i * 2 + 1}–${i * 2 + 2} of 12`));
+  }
+  assert.ok(screen.getByRole("heading", { name: "Until the next journey" }));
+  assert.equal((screen.getByRole("button", { name: "Next pages" }) as HTMLButtonElement).disabled, true);
+  for (let i = 0; i < 5; i++) fireEvent.click(screen.getByRole("button", { name: "Turn left page" }));
+  assert.ok(screen.getByRole("heading", { name: "Inside this volume" }));
+});
 
 test("book opens, turns all spreads, clamps boundaries, and returns focus to its cover", async () => {
   const user = userEvent.setup();

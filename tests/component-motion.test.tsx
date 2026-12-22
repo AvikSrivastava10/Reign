@@ -25,6 +25,10 @@ test("book locks page turns until its double-sided sheet finishes rotating", asy
   assert.equal(spread, 0);
   assert.equal((screen.getByRole("button", { name: "Next pages" }) as HTMLButtonElement).disabled, true);
   assert.ok(view.container.querySelector('[inert][aria-hidden="true"]'));
+  const sheet = view.container.querySelector<HTMLElement>('[data-book-sheet]')!;
+  assert.equal(sheet.style.width, "50%", "The turning sheet must retain a real width without relying on generated calc classes");
+  assert.equal(sheet.style.transformStyle, "preserve-3d");
+  assert.equal(view.container.querySelectorAll('[data-book-face]').length, 2);
   await waitFor(() => assert.equal(spread, 1), { timeout: 3000 });
   assert.ok(screen.getByText("Leaf 2"));
   fireEvent.click(screen.getByRole("button", { name: "Previous pages" }));
