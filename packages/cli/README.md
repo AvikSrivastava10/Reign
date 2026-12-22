@@ -49,7 +49,7 @@ Run `reigns-ui init` from a React project to create `reigns.json`. It detects th
 ```json
 {
   "version": 1,
-  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reign/eaacc1480d08679928947f5989b7473a4bd04a6f",
+  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reign/0480566fc63b4fcd360b293bcd27f95f66f8e117",
   "componentsDirectory": "src/components/ui",
   "typescript": true,
   "packageManager": "npm",
