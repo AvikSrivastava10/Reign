@@ -92,7 +92,8 @@ test("fragment reveal traces even with reduced motion and provides a keyboard/to
   assert.equal((screen.getByRole("img", { name: "Alpha" }) as HTMLImageElement).style.filter, "grayscale(1)");
 });
 
-test("pixelation draws the actual source into a downsampled buffer and handles errors/stale requests", () => {
+test("pixelation draws the actual source, compares the original, and handles errors/stale requests", async () => {
+  const user = userEvent.setup();
   const OriginalImage = window.Image;
   const originalContext = window.HTMLCanvasElement.prototype.getContext;
   const pending: MockImage[] = [];
@@ -113,15 +114,31 @@ test("pixelation draws the actual source into a downsampled buffer and handles e
     assert.equal(canvas.height, 40);
     assert.equal(draws[0][0], pending[0]);
     assert.equal(canvas.style.imageRendering, "pixelated");
+    await user.click(screen.getByRole("button", { name: "Show original" }));
+    const original = screen.getByRole("img", { name: "Pixel warrior" });
+    assert.equal(original.tagName, "IMG");
+    assert.equal(original.getAttribute("src"), "/one.jpg");
+    assert.ok(original.parentElement === canvas.parentElement, "Both views must share the same image frame, including wide images");
+    assert.equal(canvas.style.visibility, "hidden");
+    assert.equal(screen.getAllByRole("img").length, 1);
+    await user.keyboard("{Enter}");
+    assert.equal(screen.getByRole("img", { name: "Pixel warrior" }).tagName, "CANVAS");
+    assert.equal(canvas.style.visibility, "visible");
+    assert.equal(draws.length, 1, "Comparison should reuse the existing pixel buffer");
+    fireEvent.click(screen.getByRole("button", { name: "Show original" }));
     view.rerender(<PixelatedImageCard src="blob:local-upload" alt="Upload" pixelSize={32} onError={message => { error = message; }} />);
+    assert.equal((screen.getByRole("button", { name: "Show original" }) as HTMLButtonElement).disabled, true);
+    assert.equal(view.container.querySelector("img"), null);
     assert.equal(pending[0].onload, null);
     act(() => pending[1].onload?.());
     assert.equal(canvas.width, 15);
     assert.equal(canvas.height, 20);
+    assert.equal(screen.getByRole("img", { name: "Upload" }).tagName, "CANVAS");
     view.rerender(<PixelatedImageCard src="/bad.jpg" alt="Broken" onError={message => { error = message; }} />);
     act(() => pending[2].onerror?.());
     assert.match(error, /could not be loaded/);
-    assert.match(screen.getByRole("status").textContent!, /Unable/);
+    assert.ok(screen.getByText(/Unable to display/));
+    assert.equal((screen.getByRole("button", { name: "Show original" }) as HTMLButtonElement).disabled, true);
   } finally {
     Object.defineProperty(window, "Image", { configurable: true, value: OriginalImage });
     window.HTMLCanvasElement.prototype.getContext = originalContext;

@@ -4298,7 +4298,7 @@
       "id": "pixelated-image-card",
       "name": "Pixelated Image Card",
       "type": "registry:component",
-      "description": "Turns any supplied image into real pixel blocks by drawing to a small canvas and scaling without interpolation.",
+      "description": "Turns any supplied image into real pixel blocks, with a button to switch between the original and pixelated views for comparison.",
       "category": "Image Effects",
       "tags": [
         "image-effects",
@@ -4390,7 +4390,7 @@
           "description": "Figure classes."
         }
       ],
-      "accessibility": "Canvas exposes an image role and label. Load/error states are visible text. Work uses a bounded downsampled buffer and ignores stale image load callbacks. Supply your own src URL, data URL, or local blob URL."
+      "accessibility": "A native button switches between original and pixelated views by tap, click, Enter or Space. Only the active image is exposed to assistive technology; the current view is announced. Comparison is disabled until loading succeeds and resets to pixelated when a new image loads. The canvas stays mounted to preserve dimensions and reuse its pixel buffer. Load/error states are visible text. Supply your own src URL, data URL, or local blob URL."
     },
     {
       "id": "interactive-book",
