@@ -4337,7 +4337,7 @@
             "name": "pixelSize",
             "label": "Pixel block size",
             "type": "slider",
-            "defaultValue": 4,
+            "defaultValue": 2,
             "min": 2,
             "max": 80,
             "step": 2
@@ -4377,7 +4377,7 @@
           "name": "pixelSize",
           "type": "number",
           "description": "Block size relative to a 480px reference width; larger values make coarser pixels.",
-          "default": "4"
+          "default": "2"
         },
         {
           "name": "onError",

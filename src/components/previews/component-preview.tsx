@@ -571,7 +571,7 @@ export function ComponentPreview({
     case "fragment-reveal-card":
       return <ArtDemo><div className="mx-auto max-w-sm"><FragmentRevealCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} fragmentSize={numberValue(values, "fragmentSize", 12)} lifetime={numberValue(values, "lifetime", 1200)} /></div></ArtDemo>;
     case "pixelated-image-card":
-      return <ArtDemo><PixelatedImageCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} pixelSize={numberValue(values, "pixelSize", 4)} /></ArtDemo>;
+      return <ArtDemo><PixelatedImageCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} pixelSize={numberValue(values, "pixelSize", 2)} /></ArtDemo>;
     case "inline-edit": return <InlineEdit title={stringValue(values, "title", "Inline Edit")} />;
     case "animated-button":
       return (
