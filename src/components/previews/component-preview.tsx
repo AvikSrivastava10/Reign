@@ -3,7 +3,7 @@ import { SculptedCalendar } from "@/registry/components/sculpted-calendar";
 import { InteractiveBook, type BookPage } from "@/registry/components/interactive-book";
 import { ClothImage } from "@/registry/components/cloth-image";
 import { PixelatedImageCard } from "@/registry/components/pixelated-image-card";
-import { ArtDemo, warriorImages } from "./art-demos";
+import { ArtDemo, pixelationImage, warriorImages } from "./art-demos";
 import { ImageCardCarousel, type ImageCardSlide } from "@/registry/components/image-card-carousel";
 import { FlowingPills } from "@/registry/components/flowing-pills";
 import { RippleImageCard } from "@/registry/components/ripple-image-card";
@@ -571,7 +571,7 @@ export function ComponentPreview({
     case "fragment-reveal-card":
       return <ArtDemo><div className="mx-auto max-w-sm"><FragmentRevealCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} fragmentSize={numberValue(values, "fragmentSize", 12)} lifetime={numberValue(values, "lifetime", 1200)} /></div></ArtDemo>;
     case "pixelated-image-card":
-      return <ArtDemo><PixelatedImageCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} pixelSize={numberValue(values, "pixelSize", 2)} /></ArtDemo>;
+      return <ArtDemo credit={<>Demo artwork: <a className="underline underline-offset-2" href={pixelationImage.credit} target="_blank" rel="noreferrer">The Starry Night · Vincent van Gogh · Wikimedia Commons</a></>}><PixelatedImageCard src={stringValue(values, "src", pixelationImage.src)} alt={stringValue(values, "alt", pixelationImage.alt)} pixelSize={numberValue(values, "pixelSize", 2)} /></ArtDemo>;
     case "inline-edit": return <InlineEdit title={stringValue(values, "title", "Inline Edit")} />;
     case "animated-button":
       return (
