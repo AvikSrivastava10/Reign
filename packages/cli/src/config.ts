@@ -5,7 +5,7 @@ import type { PackageManager } from "./args.js";
 import { inspectDestination, validateRelativePath } from "./paths.js";
 
 export const DEFAULT_REGISTRY_URL =
-  "https://raw.githubusercontent.com/AvikSrivastava10/Reign/0480566fc63b4fcd360b293bcd27f95f66f8e117";
+  "https://raw.githubusercontent.com/AvikSrivastava10/Reign/642aaa558389f5ea3e46cac3e92275ab6499e003";
 
 const relativeDirectorySchema = z.string().min(1).refine((value) => (
   !isAbsolute(value)
