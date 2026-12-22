@@ -73,7 +73,7 @@ Run `npx reigns-ui init` in a React project to create a `reigns.json` configurat
 ```json
 {
   "version": 1,
-  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reign/10ffc2dcf79b70a42c354c8504789cbc65f26ebe",
+  "registry": "https://raw.githubusercontent.com/AvikSrivastava10/Reign/c340787ec1cdab75d7e635cceb7130af6abbeb54",
   "componentsDirectory": "src/components/ui",
   "typescript": true,
   "packageManager": "npm"
