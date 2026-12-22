@@ -1,5 +1,6 @@
 "use client";
-import { ArtDemo, PixelUploadDemo, warriorImages } from "./art-demos";
+import { PixelatedImageCard } from "@/registry/components/pixelated-image-card";
+import { ArtDemo, warriorImages } from "./art-demos";
 import { ImageCardCarousel, type ImageCardSlide } from "@/registry/components/image-card-carousel";
 import { FlowingPills } from "@/registry/components/flowing-pills";
 import { RippleImageCard } from "@/registry/components/ripple-image-card";
@@ -553,7 +554,7 @@ export function ComponentPreview({
     case "flowing-pills":
       return <FlowingPills items={(item.usage.exampleProps?.items ?? []) as { id: string; label: string }[]} duration={numberValue(values, "duration", 24)} rows={numberValue(values, "rows", 3)} />;
     case "ripple-image-card":
-      return <ArtDemo><div className="mx-auto max-w-sm"><RippleImageCard images={parseFormattedArray(values, "images", warriorImages, "image-items", (value): value is ImageCardSlide => typeof value === "object" && value !== null && "src" in value)} duration={numberValue(values, "duration", 0.8)} /></div></ArtDemo>;
+      return <ArtDemo><div className="mx-auto max-w-sm"><RippleImageCard images={parseFormattedArray(values, "images", warriorImages, "image-items", (value): value is ImageCardSlide => typeof value === "object" && value !== null && "src" in value)} duration={numberValue(values, "duration", 1.8)} /></div></ArtDemo>;
     case "cursor-image-trail":
       return <ArtDemo><CursorImageTrail images={parseFormattedArray(values, "images", warriorImages, "image-items", (value): value is ImageCardSlide => typeof value === "object" && value !== null && "src" in value)} spacing={numberValue(values, "spacing", 65)} lifetime={numberValue(values, "lifetime", 900)} /></ArtDemo>;
     case "bento-grid":
@@ -561,7 +562,7 @@ export function ComponentPreview({
     case "fragment-reveal-card":
       return <ArtDemo><div className="mx-auto max-w-sm"><FragmentRevealCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} fragmentSize={numberValue(values, "fragmentSize", 12)} lifetime={numberValue(values, "lifetime", 1200)} /></div></ArtDemo>;
     case "pixelated-image-card":
-      return <ArtDemo><PixelUploadDemo src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} pixelSize={numberValue(values, "pixelSize", 16)} /></ArtDemo>;
+      return <ArtDemo><PixelatedImageCard src={stringValue(values, "src", warriorImages[0].src)} alt={stringValue(values, "alt", warriorImages[0].alt)} pixelSize={numberValue(values, "pixelSize", 4)} /></ArtDemo>;
     case "inline-edit": return <InlineEdit title={stringValue(values, "title", "Inline Edit")} />;
     case "animated-button":
       return (

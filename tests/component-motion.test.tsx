@@ -42,11 +42,14 @@ test("fragment tracing creates aligned mask squares and expires without more mov
   const surface = view.container.querySelector<HTMLElement>("figure > div")!;
   surface.getBoundingClientRect = () => ({ ...bounds, width: 300, height: 400, right: 300, bottom: 400 });
   fireEvent.pointerMove(surface, { clientX: 75, clientY: 100 });
-  const fragment = view.container.querySelector("clipPath rect")!;
-  assert.equal(fragment.getAttribute("x"), "60");
-  assert.equal(fragment.getAttribute("y"), "80");
-  assert.equal(fragment.getAttribute("width"), "30");
-  await waitFor(() => assert.equal(view.container.querySelectorAll("clipPath rect").length, 0), { timeout: 3000 });
+  const fragment = view.container.querySelector<HTMLElement>("[data-color-fragment]")!;
+  assert.equal(fragment.style.left, "20%");
+  assert.equal(fragment.style.top, "20%");
+  assert.equal(fragment.style.width, "10%");
+  const colorImage = fragment.querySelector("img")!;
+  assert.equal(colorImage.style.width, "1000%");
+  assert.equal(colorImage.style.left, "-200%");
+  await waitFor(() => assert.equal(view.container.querySelectorAll("[data-color-fragment]").length, 0), { timeout: 3000 });
 });
 
 test("cursor images stamp by distance and touch taps create one stamp", () => {

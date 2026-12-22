@@ -3911,9 +3911,9 @@
             "name": "duration",
             "label": "Reveal duration",
             "type": "slider",
-            "defaultValue": 0.8,
+            "defaultValue": 1.8,
             "min": 0.2,
-            "max": 2,
+            "max": 3,
             "step": 0.1
           }
         ]
@@ -3950,7 +3950,7 @@
           "name": "duration",
           "type": "number",
           "description": "Circular reveal duration in seconds.",
-          "default": "0.8"
+          "default": "1.8"
         },
         {
           "name": "onIndexChange",
@@ -4253,12 +4253,8 @@
       "documentation": {
         "route": "/components/fragment-reveal-card"
       },
-      "dependencies": [
-        "motion"
-      ],
-      "dependencyVersions": {
-        "motion": "14.14.0"
-      },
+      "dependencies": [],
+      "dependencyVersions": {},
       "registryDependencies": [],
       "files": [
         {
@@ -4267,7 +4263,7 @@
           "type": "registry:component"
         }
       ],
-      "install": "Copy the component source and configure Tailwind CSS. Install motion@14.14.0.",
+      "install": "Copy the component source and configure Tailwind CSS.",
       "usage": {
         "importName": "FragmentRevealCard",
         "importPath": "@/components/ui/fragment-reveal-card"
@@ -4296,7 +4292,7 @@
           "description": "Figure classes."
         }
       ],
-      "accessibility": "Only the base image is exposed to assistive technology. A keyboard/touch Reveal all colors button toggles full color; reduced motion disables pointer traces. Squares expire without pointer movement and are clipped to the image."
+      "accessibility": "Only the base image is exposed to assistive technology. A keyboard/touch Reveal all colors button toggles full color. Cursor tracing reveals aligned full-color image tiles without animation, including with reduced-motion preferences. Tiles expire without pointer movement and are clipped to the card."
     },
     {
       "id": "pixelated-image-card",
@@ -4341,7 +4337,7 @@
             "name": "pixelSize",
             "label": "Pixel block size",
             "type": "slider",
-            "defaultValue": 16,
+            "defaultValue": 4,
             "min": 2,
             "max": 80,
             "step": 2
@@ -4381,7 +4377,7 @@
           "name": "pixelSize",
           "type": "number",
           "description": "Block size relative to a 480px reference width; larger values make coarser pixels.",
-          "default": "16"
+          "default": "4"
         },
         {
           "name": "onError",
@@ -4394,7 +4390,7 @@
           "description": "Figure classes."
         }
       ],
-      "accessibility": "Canvas exposes an image role and label. Load/error states are visible text. Work uses a bounded downsampled buffer and ignores stale image load callbacks. The website demo accepts local uploads; upload UI is not required in the reusable component."
+      "accessibility": "Canvas exposes an image role and label. Load/error states are visible text. Work uses a bounded downsampled buffer and ignores stale image load callbacks. Supply your own src URL, data URL, or local blob URL."
     }
   ]
 }

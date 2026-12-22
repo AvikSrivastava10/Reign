@@ -11,12 +11,12 @@ export interface RippleImageCardProps {
   className?: string;
 }
 
-export function RippleImageCard({ images, duration = 0.8, onIndexChange, className = "" }: RippleImageCardProps) {
+export function RippleImageCard({ images, duration = 1.8, onIndexChange, className = "" }: RippleImageCardProps) {
   const [index, setIndex] = useState(0);
   const [wave, setWave] = useState<{ next: number; x: number; y: number; radius: number; ready: boolean } | null>(null);
   const reduced = useReducedMotion();
   const current = Math.min(index, Math.max(0, images.length - 1));
-  const seconds = Number.isFinite(duration) ? Math.max(0.1, Math.min(3, duration)) : 0.8;
+  const seconds = Number.isFinite(duration) ? Math.max(0.1, Math.min(3, duration)) : 1.8;
   function complete(next: number) { setIndex(next); setWave(null); onIndexChange?.(next); }
   if (!images.length) return <p role="status">Add images to reveal.</p>;
   return <div className={`w-full max-w-md ${className}`}>
@@ -33,7 +33,7 @@ export function RippleImageCard({ images, duration = 0.8, onIndexChange, classNa
       {/* eslint-disable-next-line @next/next/no-img-element -- Standalone image transition. */}
       <img src={images[current].src} alt={images[current].alt} className="absolute inset-0 h-full w-full object-cover" />
       {wave && <motion.div className="absolute inset-0" initial={{ clipPath: `circle(0px at ${wave.x}px ${wave.y}px)` }}
-        animate={{ clipPath: `circle(${wave.ready ? wave.radius : 0}px at ${wave.x}px ${wave.y}px)` }} transition={{ duration: seconds, ease: [0.22, 1, 0.36, 1] }} onAnimationComplete={() => { if (wave.ready) complete(wave.next); }}>
+        animate={{ clipPath: `circle(${wave.ready ? wave.radius : 0}px at ${wave.x}px ${wave.y}px)` }} transition={{ duration: seconds, ease: "easeInOut" }} onAnimationComplete={() => { if (wave.ready) complete(wave.next); }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- Load before revealing, keep current image on error. */}
         <img src={images[wave.next]?.src} alt="" aria-hidden="true" className="h-full w-full object-cover" onLoad={() => setWave(previous => previous ? { ...previous, ready: true } : null)} onError={() => setWave(null)} />
       </motion.div>}

@@ -77,11 +77,14 @@ test("bento tiles preserve content, destination links, and asymmetric spans", ()
   assert.equal(cards[1].style.getPropertyValue("--bento-columns"), "2");
 });
 
-test("fragment reveal provides a keyboard/touch full-color toggle and unique masks", async () => {
+test("fragment reveal traces even with reduced motion and provides a keyboard/touch full-color toggle", async () => {
   const user = userEvent.setup();
   const view = render(<><FragmentRevealCard src={images[0].src} alt="Alpha" /><FragmentRevealCard src={images[1].src} alt="Beta" /></>);
-  const masks = [...view.container.querySelectorAll("clipPath")].map(el => el.id);
-  assert.equal(new Set(masks).size, 2);
+  const surface = view.container.querySelector<HTMLElement>("figure > div")!;
+  surface.getBoundingClientRect = () => ({ x: 0, y: 0, left: 0, top: 0, right: 300, bottom: 400, width: 300, height: 400, toJSON() { return {}; } });
+  fireEvent(surface, new MouseEvent("pointermove", { bubbles: true, clientX: 75, clientY: 100 }));
+  assert.equal(view.container.querySelectorAll("[data-color-fragment]").length, 1);
+  assert.equal(view.container.querySelector("[data-color-fragment] img")!.getAttribute("src"), images[0].src);
   assert.equal((screen.getByRole("img", { name: "Alpha" }) as HTMLImageElement).style.filter, "grayscale(1)");
   await user.click(screen.getAllByRole("button", { name: "Reveal all colors" })[0]);
   assert.equal((screen.getByRole("img", { name: "Alpha" }) as HTMLImageElement).style.filter, "none");
