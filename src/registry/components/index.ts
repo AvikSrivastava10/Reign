@@ -71,3 +71,6 @@ export * from "./cursor-image-trail";
 export * from "./bento-grid";
 export * from "./fragment-reveal-card";
 export * from "./pixelated-image-card";
+
+export * from "./interactive-book";
+export * from "./cloth-image";

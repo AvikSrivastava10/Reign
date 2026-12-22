@@ -423,7 +423,7 @@ const componentSchema = z.object({
   styling: z.array(z.string().min(1)),
   preview: z.object({
     component: z.enum([
-      "image-card-carousel", "flowing-pills", "ripple-image-card", "cursor-image-trail", "bento-grid", "fragment-reveal-card", "pixelated-image-card",
+      "image-card-carousel", "flowing-pills", "ripple-image-card", "cursor-image-trail", "bento-grid", "fragment-reveal-card", "pixelated-image-card", "interactive-book", "cloth-image",
       "inline-edit",
       "animated-button",
       "magnetic-button",
@@ -526,6 +526,8 @@ const componentSchema = z.object({
 });
 
 const supportedControlNames = {
+  "interactive-book": ["title", "duration", "defaultOpen"],
+  "cloth-image": ["src", "alt", "pinned", "stiffness"],
   "image-card-carousel": ["images", "depth"],
   "flowing-pills": ["duration", "rows"],
   "ripple-image-card": ["images", "duration"],

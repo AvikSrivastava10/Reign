@@ -4391,6 +4391,279 @@
         }
       ],
       "accessibility": "Canvas exposes an image role and label. Load/error states are visible text. Work uses a bounded downsampled buffer and ignores stale image load callbacks. Supply your own src URL, data URL, or local blob URL."
+    },
+    {
+      "id": "interactive-book",
+      "name": "Interactive Book",
+      "type": "registry:component",
+      "description": "A bound book with an illustrated cover, facing pages and double-sided 3D page turns.",
+      "category": "Interactive Objects",
+      "tags": [
+        "interactive",
+        "interactive-book",
+        "3d"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "interactive-book",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "title",
+            "label": "Book title",
+            "type": "text",
+            "defaultValue": "Warrior Chronicles"
+          },
+          {
+            "name": "duration",
+            "label": "Page-turn duration",
+            "type": "slider",
+            "defaultValue": 0.9,
+            "min": 0.2,
+            "max": 3,
+            "step": 0.1
+          },
+          {
+            "name": "defaultOpen",
+            "label": "Start open",
+            "type": "toggle",
+            "defaultValue": false
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/interactive-book"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/interactive-book.tsx",
+          "target": "components/ui/interactive-book.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source, install Motion, and configure Tailwind CSS.",
+      "usage": {
+        "importName": "InteractiveBook",
+        "importPath": "@/components/ui/interactive-book",
+        "exampleProps": {
+          "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg",
+          "pages": [
+            {
+              "id": "intro",
+              "title": "Warrior Chronicles",
+              "content": "An illustrated journey through the stories preserved in Japanese woodblock prints. Turn the page to explore the collection."
+            },
+            {
+              "id": "portrait",
+              "title": "The loyal warrior",
+              "image": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg",
+                "alt": "Chikamatsu Kanroku Yukishige in patterned samurai robes"
+              },
+              "content": "Chikamatsu Kanroku Yukishige, captured in intricate patterned robes."
+            },
+            {
+              "id": "craft",
+              "title": "Stories in ink",
+              "content": "Artists used carved wooden blocks, ink and handmade paper to preserve dramatic scenes. Each impression carries subtle variations in color and texture."
+            },
+            {
+              "id": "end",
+              "title": "A living collection",
+              "content": "Bring your own illustrations, chapters, recipes or portfolio projects. Every page accepts rich React content, and each spread is turned as a double-sided sheet."
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Book title and accessible label."
+        },
+        {
+          "name": "pages",
+          "type": "readonly BookPage[]",
+          "description": "Ordered pages with unique id, optional title, React content, and image {src,alt}. Two pages form each spread."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "description": "Cover subtitle."
+        },
+        {
+          "name": "author",
+          "type": "string",
+          "description": "Cover author."
+        },
+        {
+          "name": "coverImage",
+          "type": "string",
+          "description": "Optional decorative cover image URL."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initially show facing pages.",
+          "default": "false"
+        },
+        {
+          "name": "defaultSpread",
+          "type": "number",
+          "description": "Initial zero-based spread, clamped to available pages.",
+          "default": "0"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Page-turn duration in seconds, clamped to 0.2–3.",
+          "default": "0.9"
+        },
+        {
+          "name": "onSpreadChange",
+          "type": "(spread: number) => void",
+          "description": "Called when a page turn completes with the zero-based destination spread."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer section classes."
+        }
+      ],
+      "accessibility": "Native cover, close, previous and next buttons. Arrow keys navigate from the pagination controls. Animation copies are inert and hidden from assistive technology. Reduced motion changes spreads immediately."
+    },
+    {
+      "id": "cloth-image",
+      "name": "Cloth Image",
+      "type": "registry:component",
+      "description": "Grab an image as textured fabric: a constrained 3D mesh bends, folds and drapes while preserving the image across its triangles.",
+      "category": "Interactive Objects",
+      "tags": [
+        "interactive",
+        "cloth-image",
+        "3d"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "cloth-image",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "src",
+            "label": "Image URL",
+            "type": "text",
+            "defaultValue": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chikamatsu_Kanroku_Yukishige.jpg"
+          },
+          {
+            "name": "alt",
+            "label": "Image description",
+            "type": "text",
+            "defaultValue": "Chikamatsu Kanroku Yukishige in patterned samurai robes"
+          },
+          {
+            "name": "pinned",
+            "label": "Pin top corners",
+            "type": "toggle",
+            "defaultValue": true
+          },
+          {
+            "name": "stiffness",
+            "label": "Fabric stiffness",
+            "type": "slider",
+            "defaultValue": 0.8,
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/cloth-image"
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "dependencyVersions": {
+        "motion": "14.14.0"
+      },
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/cloth-image.tsx",
+          "target": "components/ui/cloth-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the component source, install Motion, and configure Tailwind CSS.",
+      "usage": {
+        "importName": "ClothImage",
+        "importPath": "@/components/ui/cloth-image",
+        "exampleProps": {}
+      },
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Image URL, data URL or application-managed blob URL. Images are mapped onto a 12×16 cloth mesh."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "description": "Accessible image description."
+        },
+        {
+          "name": "pinned",
+          "type": "boolean",
+          "description": "Anchor the top corners; disable to move the entire sheet.",
+          "default": "true"
+        },
+        {
+          "name": "stiffness",
+          "type": "number",
+          "description": "Constraint strength from 0.1 to 1.",
+          "default": "0.8"
+        },
+        {
+          "name": "onGrabChange",
+          "type": "(holding: boolean) => void",
+          "description": "Reports picking up and releasing the fabric."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Figure classes."
+        }
+      ],
+      "accessibility": "Canvas has an image label and keyboard focus. Enter/Space grabs or releases, arrows move the grip, Shift moves farther, Escape releases. Buttons fold either corner, release and reset. Pointer capture supports touch and mouse. Reduced motion disables momentum and gravity. Loading and errors are visible."
     }
   ]
 }

@@ -2,7 +2,7 @@ import "./dom-setup";
 import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { AnimatedCarousel, AnimatedCounter, AnimatedToast, InfiniteMarquee, MagneticButton, RippleButton, SpotlightCard, TiltCard, TypewriterText, RippleImageCard, FragmentRevealCard, CursorImageTrail } from "../src/registry/components";
+import { AnimatedCarousel, AnimatedCounter, AnimatedToast, InfiniteMarquee, MagneticButton, RippleButton, SpotlightCard, TiltCard, TypewriterText, RippleImageCard, FragmentRevealCard, CursorImageTrail, InteractiveBook } from "../src/registry/components";
 
 Object.defineProperty(window, "matchMedia", { configurable: true, value: (query: string) => ({ matches: false, media: query, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }) });
 class TestPointerEvent extends MouseEvent {
@@ -17,6 +17,20 @@ class TestPointerEvent extends MouseEvent {
 Object.defineProperty(window, "PointerEvent", { configurable: true, value: TestPointerEvent });
 Object.defineProperty(globalThis, "PointerEvent", { configurable: true, value: TestPointerEvent });
 afterEach(cleanup);
+
+test("book locks page turns until its double-sided sheet finishes rotating", async () => {
+  let spread = 0;
+  const view = render(<InteractiveBook title="Volume" defaultOpen duration={0.2} pages={Array.from({ length: 6 }, (_, i) => ({ id: String(i), content: `Leaf ${i}` }))} onSpreadChange={i => { spread = i; }} />);
+  fireEvent.click(screen.getByRole("button", { name: "Next pages" }));
+  assert.equal(spread, 0);
+  assert.equal((screen.getByRole("button", { name: "Next pages" }) as HTMLButtonElement).disabled, true);
+  assert.ok(view.container.querySelector('[inert][aria-hidden="true"]'));
+  await waitFor(() => assert.equal(spread, 1), { timeout: 3000 });
+  assert.ok(screen.getByText("Leaf 2"));
+  fireEvent.click(screen.getByRole("button", { name: "Previous pages" }));
+  await waitFor(() => assert.equal(spread, 0), { timeout: 3000 });
+  assert.ok(screen.getByText("Leaf 0"));
+});
 
 test("ripple image reveal waits for image load, expands from click geometry, and completes", async () => {
   let index = 0;
