@@ -4696,6 +4696,109 @@
         }
       ],
       "accessibility": "Canvas has an image label and keyboard focus. Enter/Space grabs or releases, arrows move the grip, Shift moves farther, Escape releases. Buttons fold either corner, release and reset. Pointer capture supports touch and mouse. Reduced motion disables momentum and gravity. Loading and errors are visible."
+    },
+    {
+      "id": "sculpted-calendar",
+      "name": "Sculpted Calendar",
+      "type": "registry:component",
+      "description": "A forest-green perpetual calendar with raised month pills, circular day buttons and white selection rings. Month, date and weekday stay synchronized.",
+      "category": "Interactive Objects",
+      "tags": [
+        "calendar",
+        "3d",
+        "date",
+        "sculpted"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "sculpted-calendar",
+        "backgrounds": [
+          "dark",
+          "light",
+          "grid"
+        ],
+        "defaultBackground": "light",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "defaultValue",
+            "label": "Starting date (YYYY-MM-DD)",
+            "type": "text",
+            "defaultValue": "2018-11-10"
+          },
+          {
+            "name": "disabled",
+            "label": "Disabled",
+            "type": "toggle",
+            "defaultValue": false
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/sculpted-calendar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/sculpted-calendar.tsx",
+          "target": "components/ui/sculpted-calendar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy the source and configure Tailwind CSS. No animation library is required.",
+      "usage": {
+        "importName": "SculptedCalendar",
+        "importPath": "@/components/ui/sculpted-calendar"
+      },
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled selected date in YYYY-MM-DD format. The parent owns updates."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "2018-11-10",
+          "description": "Initial uncontrolled date. Invalid values fall back to November 10, 2018, matching the reference Saturday."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(date: string) => void",
+          "description": "Receives a valid YYYY-MM-DD date for month, day, weekday, year and Today actions."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables every date control and excludes the hidden input from form submission."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Includes the selected date as a hidden native form field."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "default": "Sculpted calendar",
+          "description": "Accessible name for the calendar."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer section classes."
+        }
+      ],
+      "accessibility": "Native buttons expose month, weekday and date selection through aria-pressed. Complete date names and a live status announce the actual weekday. Number buttons are arranged sequentially in five columns, as on the reference perpetual board; weekday rows are independent selectors, not conventional calendar-week rows. Weekday buttons choose the next matching day in the month, wrapping if necessary. Arrow keys move focus through the number bank; Home/End focus the first/last date and Enter/Space selects. Month/year changes clamp invalid days, including leap years. Press feedback respects reduced motion. Dates use UTC arithmetic to avoid timezone shifts."
     }
   ]
 }

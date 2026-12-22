@@ -74,3 +74,4 @@ export * from "./pixelated-image-card";
 
 export * from "./interactive-book";
 export * from "./cloth-image";
+export * from "./sculpted-calendar";
