@@ -11,12 +11,12 @@ export interface PixelatedImageCardProps {
 }
 
 /** Downsamples the actual image into a tiny canvas, then enlarges without interpolation. */
-export function PixelatedImageCard({ src, alt, pixelSize = 2, className = "", onError }: PixelatedImageCardProps) {
+export function PixelatedImageCard({ src, alt, pixelSize = 4, className = "", onError }: PixelatedImageCardProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const errorCallback = useRef(onError);
   const [state, setState] = useState<{ src: string; status: "loading" | "ready" | "error" }>({ src, status: "loading" });
   useEffect(() => { errorCallback.current = onError; }, [onError]);
-  const blockSize = Number.isFinite(pixelSize) ? Math.max(2, Math.min(80, pixelSize)) : 2;
+  const blockSize = Number.isFinite(pixelSize) ? Math.max(2, Math.min(80, pixelSize)) : 4;
   useEffect(() => {
     let cancelled = false;
     const image = new window.Image();
