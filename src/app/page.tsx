@@ -152,7 +152,7 @@ export default function Home() {
             <p>Reign components are designed to live in your project. No black boxes, no runtime dependency on our site. Just the code you choose and the freedom to change it.</p>
             <Link className="text-link" href="/docs">How installation works <ArrowRight aria-hidden="true" size={14} /></Link>
           </div>
-          <GlowCard className="install-card">
+          <GlowCard className="install-card" glowColor="var(--brand)">
             <div className="install-card-top"><span><i /> SOURCE AVAILABLE</span><span>{String(registryItems.length).padStart(2, "0")} COMPONENTS</span></div>
             <div className="install-command">Copy source or use the local CLI.<br />npm publishing is not available yet.</div>
             <div className="install-file">
