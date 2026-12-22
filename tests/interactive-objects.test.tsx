@@ -11,6 +11,27 @@ import { ClothImage, createClothMesh, stepCloth, drawCloth } from "../src/regist
 
 afterEach(cleanup);
 
+test("tapping a book page turns in that direction without arrows or visible scrollbars", () => {
+  const changes: number[] = [];
+  const pages = Array.from({ length: 6 }, (_, i) => ({ id: String(i), title: `Tap page ${i}`, content: <><p>Readable content {i}</p><a href="#note">Note link {i}</a><input aria-label={`Page note ${i}`} /></> }));
+  const view = render(<InteractiveBook title="Tap book" defaultOpen pages={pages} onSpreadChange={value => changes.push(value)} />);
+  fireEvent.click(screen.getByRole("heading", { name: "Tap page 1" }));
+  assert.deepEqual(changes, [1]);
+  fireEvent.click(screen.getByRole("link", { name: "Note link 3" }));
+  fireEvent.click(screen.getByRole("textbox", { name: "Page note 3" }));
+  assert.deepEqual(changes, [1], "Links and editable content must retain their own actions");
+  fireEvent.click(screen.getByRole("heading", { name: "Tap page 2" }));
+  assert.deepEqual(changes, [1, 0]);
+  for (const leaf of view.container.querySelectorAll<HTMLElement>('[data-book-page]')) {
+    assert.equal(leaf.style.scrollbarWidth, "none");
+    assert.ok(leaf.className.includes("[&::-webkit-scrollbar]:hidden"));
+    assert.ok(leaf.className.includes("overflow-y-auto"), "Long content must remain scrollable");
+    assert.equal(leaf.tabIndex, 0, "Overflow content must remain keyboard accessible");
+  }
+  assert.equal(/[↶↷←→↗]/.test(view.container.textContent!), false);
+  assert.equal(screen.getByRole("button", { name: "Turn right page" }).textContent, "");
+});
+
 test("book page corners, swipes, and arrow keys navigate while editable page content remains usable", () => {
   const changes: number[] = [];
   const pages = Array.from({ length: 8 }, (_, i) => ({ id: String(i), content: <><p>{`Text page ${i}`}</p><input aria-label={`Note ${i}`} /></> }));

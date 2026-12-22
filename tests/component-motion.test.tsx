@@ -18,6 +18,67 @@ Object.defineProperty(window, "PointerEvent", { configurable: true, value: TestP
 Object.defineProperty(globalThis, "PointerEvent", { configurable: true, value: TestPointerEvent });
 afterEach(cleanup);
 
+test("book corners track a held pointer, reverse with it, cancel short drags, and complete both directions", async () => {
+  const changes: number[] = [];
+  const view = render(<InteractiveBook title="Dragged volume" defaultOpen duration={0.2} pages={Array.from({ length: 8 }, (_, i) => ({ id: String(i), content: `Drag leaf ${i}` }))} onSpreadChange={i => changes.push(i)} />);
+  const board = view.container.querySelector<HTMLElement>('[aria-busy]')!;
+  board.getBoundingClientRect = () => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 430, width: 800, height: 430, toJSON() {} });
+  const right = screen.getByRole("button", { name: "Turn right page" });
+  const sheet = () => view.container.querySelector<HTMLElement>('[data-book-sheet]');
+  const degrees = () => Number(sheet()?.style.transform.match(/rotateY\(([-\d.]+)deg\)/)?.[1] ?? 0);
+  fireEvent.pointerDown(right, { pointerId: 7, button: 0, clientX: 780, clientY: 410 });
+  assert.equal(sheet()?.dataset.turnPhase, "dragging");
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 400)); });
+  assert.equal(sheet()?.dataset.turnPhase, "dragging", "Holding longer than the normal animation must not advance pages");
+  assert.deepEqual(changes, []);
+  fireEvent.pointerMove(right, { pointerId: 7, clientX: 580, clientY: 350 });
+  await waitFor(() => assert.ok(degrees() < -55 && degrees() > -65));
+  assert.match(sheet()!.style.transform, /skewY\(-/);
+  fireEvent.pointerMove(right, { pointerId: 7, clientX: 380, clientY: 410 });
+  await waitFor(() => assert.ok(degrees() < -85 && degrees() > -95));
+  fireEvent.pointerMove(right, { pointerId: 7, clientX: 700, clientY: 410 });
+  await waitFor(() => assert.ok(degrees() > -40 && degrees() < -30));
+  fireEvent.pointerUp(right, { pointerId: 7, clientX: 700, clientY: 410 });
+  await waitFor(() => assert.ok(!sheet(), "The returning sheet should finish settling"));
+  assert.deepEqual(changes, []);
+  assert.ok(screen.getByText("Drag leaf 0"));
+
+  fireEvent.pointerDown(right, { pointerId: 8, button: 0, clientX: 780, clientY: 410 });
+  fireEvent.pointerMove(right, { pointerId: 8, pointerType: "touch", clientX: 150, clientY: 380 });
+  assert.deepEqual(changes, []);
+  fireEvent.pointerUp(right, { pointerId: 8, clientX: 150, clientY: 380 });
+  await waitFor(() => assert.deepEqual(changes, [1]));
+  fireEvent.click(right, { detail: 1 });
+  assert.deepEqual(changes, [1], "The browser click following release must not advance a second spread");
+  assert.ok(screen.getByText("Drag leaf 2"));
+  const left = screen.getByRole("button", { name: "Turn left page" });
+  fireEvent.pointerDown(left, { pointerId: 9, button: 0, clientX: 20, clientY: 410 });
+  fireEvent.pointerMove(left, { pointerId: 9, clientX: 650, clientY: 410 });
+  await waitFor(() => assert.ok(degrees() > 120));
+  fireEvent.pointerUp(left, { pointerId: 9, clientX: 650, clientY: 410 });
+  await waitFor(() => assert.deepEqual(changes, [1, 0]));
+  assert.ok(screen.getByText("Drag leaf 0"));
+});
+
+test("cancelled or lost book pointer capture returns the page and preserves keyboard activation", async () => {
+  const changes: number[] = [];
+  const view = render(<InteractiveBook title="Cancelled turn" defaultOpen duration={0.2} pages={Array.from({ length: 6 }, (_, i) => ({ id: String(i), content: `Cancel leaf ${i}` }))} onSpreadChange={i => changes.push(i)} />);
+  const board = view.container.querySelector<HTMLElement>('[aria-busy]')!;
+  board.getBoundingClientRect = () => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 430, width: 800, height: 430, toJSON() {} });
+  const corner = screen.getByRole("button", { name: "Turn right page" });
+  for (const cancel of [fireEvent.pointerCancel, fireEvent.lostPointerCapture]) {
+    fireEvent.pointerDown(corner, { pointerId: 12, button: 0, clientX: 780, clientY: 410 });
+    fireEvent.pointerMove(corner, { pointerId: 12, clientX: 100, clientY: 410 });
+    fireEvent.pointerCancel(corner, { pointerId: 13 });
+    assert.equal(view.container.querySelector<HTMLElement>('[data-book-sheet]')?.dataset.turnPhase, "dragging");
+    cancel(corner, { pointerId: 12 });
+    await waitFor(() => assert.ok(!view.container.querySelector('[data-book-sheet]'), "Cancelled drag should return the sheet"));
+    assert.deepEqual(changes, []);
+  }
+  fireEvent.click(corner, { detail: 0 });
+  await waitFor(() => assert.deepEqual(changes, [1]));
+});
+
 test("book locks page turns until its double-sided sheet finishes rotating", async () => {
   let spread = 0;
   const view = render(<InteractiveBook title="Volume" defaultOpen duration={0.2} pages={Array.from({ length: 6 }, (_, i) => ({ id: String(i), content: `Leaf ${i}` }))} onSpreadChange={i => { spread = i; }} />);

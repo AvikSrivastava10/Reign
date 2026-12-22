@@ -4396,7 +4396,7 @@
       "id": "interactive-book",
       "name": "Interactive Book",
       "type": "registry:component",
-      "description": "A bound book with an illustrated cover, facing pages and double-sided 3D page turns.",
+      "description": "A bound book with text and image pages. Tap a page to turn, or grab an outer bottom corner to control the 3D sheet and release to finish or return it.",
       "category": "Interactive Objects",
       "tags": [
         "interactive",
@@ -4460,7 +4460,7 @@
             {
               "id": "title",
               "title": "Warrior Chronicles",
-              "content": "A small book of journeys, craft, and courage.\n\nTwelve pages of stories and illustrations, bound together for a quiet moment of reading.\n\nTurn the paper at its outer corner, swipe across the spread, or press the arrow keys."
+              "content": "A small book of journeys, craft, and courage.\n\nTwelve pages of stories and illustrations, bound together for a quiet moment of reading.\n\nGrab an outer page corner and drag it across the spine. Pull it back to keep your place, or release past halfway to turn the page."
             },
             {
               "id": "contents",
@@ -4580,7 +4580,7 @@
           "description": "Outer section classes."
         }
       ],
-      "accessibility": "Turn either outer page corner, swipe horizontally, or use the previous/next buttons. Left and right arrow keys work throughout the open book, except inside editable fields. Pages accept text, rich React content, images, or a combination. Animation copies are inert with separate front/back faces. Reduced motion changes pages immediately. A completion fallback prevents stalled animations from locking navigation."
+      "accessibility": "Grab either lower page corner with mouse, pen, or touch. The sheet follows horizontal and vertical pointer movement; release after crossing 45% of the book to complete, or pull back to cancel. Pointer capture keeps the grip outside the book. Pointer cancellation and lost capture return the page without changing the spread. Click or Enter/Space on a corner, use previous/next, swipe, or press arrow keys for a full turn. Editable content retains arrow keys. Reduced motion preserves direct dragging and settles instantly. Animation copies are inert; a completion fallback prevents stalled navigation. Tap the left page to go back or the right page to advance. Links, inputs and selected text keep their own behavior. Corner grips have accessible labels and no visible arrows. Page scrollbars are hidden; overflow remains scrollable with touch, a wheel, or the keyboard."
     },
     {
       "id": "cloth-image",
