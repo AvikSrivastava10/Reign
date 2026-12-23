@@ -1,4 +1,8 @@
 import { JSDOM } from "jsdom";
+import { createRequire } from "node:module";
+
+// Node checks behavior; Next's production build checks imported stylesheets.
+createRequire(import.meta.url).extensions[".css"] = () => {};
 
 // DOM contracts run with reduced motion. Real geometry and animation are checked in a browser.
 const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost", pretendToBeVisual: true });

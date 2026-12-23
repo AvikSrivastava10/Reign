@@ -1,4 +1,5 @@
 "use client";
+import { CustomNavbar, type CustomNavbarItem } from "@/registry/components/custom-navbar";
 import { InterlockingImageChain, type InterlockingImageChainItem } from "@/registry/components/interlocking-image-chain";
 import { SculptedCalendar } from "@/registry/components/sculpted-calendar";
 import { InteractiveBook, type BookPage } from "@/registry/components/interactive-book";
@@ -553,6 +554,8 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const previewCardId = useRef(0);
   switch (item.preview.component) {
+    case "custom-navbar":
+      return <div className="w-full space-y-8">{(["recessed", "notched", "offset", "bat"] as const).map(variant => <CustomNavbar key={variant} variant={variant} items={item.usage.exampleProps?.items as CustomNavbarItem[]} />)}</div>;
     case "interlocking-image-chain":
       return <InterlockingImageChain items={item.usage.exampleProps?.items as InterlockingImageChainItem[]} />;
     case "sculpted-calendar":

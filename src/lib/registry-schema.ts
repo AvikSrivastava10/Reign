@@ -423,7 +423,7 @@ const componentSchema = z.object({
   styling: z.array(z.string().min(1)),
   preview: z.object({
     component: z.enum([
-      "image-card-carousel", "flowing-pills", "ripple-image-card", "cursor-image-trail", "bento-grid", "fragment-reveal-card", "pixelated-image-card", "interactive-book", "cloth-image", "sculpted-calendar", "interlocking-image-chain",
+      "image-card-carousel", "flowing-pills", "ripple-image-card", "cursor-image-trail", "bento-grid", "fragment-reveal-card", "pixelated-image-card", "interactive-book", "cloth-image", "sculpted-calendar", "custom-navbar", "interlocking-image-chain",
       "inline-edit",
       "animated-button",
       "magnetic-button",
@@ -526,6 +526,7 @@ const componentSchema = z.object({
 });
 
 const supportedControlNames = {
+  "custom-navbar": [],
   "interlocking-image-chain": [],
   "sculpted-calendar": ["defaultValue", "disabled"],
   "interactive-book": ["title", "duration", "defaultOpen"],
