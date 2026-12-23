@@ -77,3 +77,4 @@ export * from "./cloth-image";
 export * from "./sculpted-calendar";
 export * from "./interlocking-image-chain";
 export * from "./custom-navbar";
+export * from "./semi-circular-sidebar";

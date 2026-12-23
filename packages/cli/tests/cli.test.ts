@@ -559,7 +559,7 @@ test("JavaScript registry sources remap relative imports and reject undeclared f
 test("CLI installs components into a temporary JavaScript React project", async (t) => {
   const project = await createTempProject(t);
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
-  assert.equal(registry.items.length, 78);
+  assert.equal(registry.items.length, 79);
   const componentExports = registry.items.map(
     (item) => [item.id, item.usage.importName] as const,
   );
@@ -600,7 +600,7 @@ test("CLI installs components into a temporary JavaScript React project", async 
     const item = registry.items.find((candidate) => candidate.id === id);
     assert.ok(item, `Expected registry entry for ${id}`);
     for (const [index, file] of item.files.entries()) {
-      const target = basename(file.target).replace(/\.tsx?$/, ".jsx");
+      const target = basename(file.target).replace(/\.tsx$/, ".jsx").replace(/\.ts$/, ".js");
       const installedSource = await readFile(join(project, "src", "components", "ui", target), "utf8");
       assert.doesNotMatch(
         installedSource,
@@ -639,7 +639,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   t.after(() => rm(project, { recursive: true, force: true }));
   const registry = await new StaticRegistryClient(repositoryRegistry).load();
   const ids = registry.items.map((item) => item.id);
-  assert.equal(ids.length, 78);
+  assert.equal(ids.length, 79);
   await writeFile(join(project, "package.json"), JSON.stringify({
     name: "fixture-app",
     dependencies: { react: "^19.0.0", vite: "^7.0.0" },
@@ -685,7 +685,8 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
     for (const file of item.files) {
       const installedPath = join(project, componentsDirectory, basename(file.target));
       const installedSource = await readFile(installedPath, "utf8");
-      assert.match(installedSource, /export (?:function|interface) /, `${id} source should be copied`);
+      if (/\.tsx?$/.test(file.target)) assert.match(installedSource, /export (?:function|interface) /, `${id} source should be copied`);
+      else assert.equal(installedSource, await readFile(resolve(repositoryRoot, file.path), "utf8"), `${id} stylesheet should be copied without alteration`);
       assert.doesNotMatch(installedSource, /@\/components\/|@\/lib\//, `${id} should not depend on site aliases`);
     }
   }
@@ -705,7 +706,7 @@ test("CLI installs each new catalog component into a temporary TypeScript React 
   await writeFile(usageFile, usageExamples.join("\n\n"), "utf8");
 
   const newComponentFiles = [...new Set(
-    registry.items.flatMap((item) => item.files.map((file) => basename(file.target))),
+    registry.items.flatMap((item) => item.files.filter(file => /\.tsx?$/.test(file.target)).map((file) => basename(file.target))),
   )].map((target) => join(project, componentsDirectory, target));
   execFileSync(process.execPath, [
     resolve(repositoryRoot, "node_modules", "typescript", "bin", "tsc"),

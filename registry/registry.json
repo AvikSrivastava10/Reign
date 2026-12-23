@@ -5013,6 +5013,121 @@
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
+    },
+    {
+      "id": "semi-circular-sidebar",
+      "name": "Semi Circular Sidebar",
+      "type": "registry:component",
+      "description": "A five-section semicircular navigation fan with a curved inner hub and labels revealed only on hover or keyboard focus.",
+      "category": "Navigation",
+      "tags": [
+        "geometry",
+        "navigation",
+        "svg"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "semi-circular-sidebar",
+        "backgrounds": [
+          "light",
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "light",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": []
+      },
+      "documentation": {
+        "route": "/components/semi-circular-sidebar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/semi-circular-sidebar.tsx",
+          "target": "components/ui/semi-circular-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/semi-circular-geometry.ts",
+          "target": "components/ui/semi-circular-geometry.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/semi-circular-sidebar.css",
+          "target": "components/ui/semi-circular-sidebar.css",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy all declared source and stylesheet files together. Stylesheets are imported by the component.",
+      "usage": {
+        "importName": "SemiCircularSidebar",
+        "importPath": "@/components/ui/semi-circular-sidebar",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "search",
+              "label": "Search"
+            },
+            {
+              "id": "explore",
+              "label": "Explore"
+            },
+            {
+              "id": "projects",
+              "label": "Projects"
+            },
+            {
+              "id": "settings",
+              "label": "Settings"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly SemiCircularSidebarItem[]",
+          "description": "Unique id, label, optional React SVG icon, optional href and disabled flag."
+        },
+        {
+          "name": "activeItem",
+          "type": "string",
+          "description": "App-owned active item ID."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "description": "Receives the activated item ID."
+        },
+        {
+          "name": "position",
+          "type": "\"left\" | \"right\"",
+          "description": "Anchor side; content remains upright."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Preferred width in pixels, scaled to the available container."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer navigation classes."
+        }
+      ],
+      "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
     }
   ]
 }

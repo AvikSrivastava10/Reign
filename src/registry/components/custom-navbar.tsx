@@ -6,7 +6,7 @@ export interface CustomNavbarItem { id: string; label: string; icon?: ReactNode;
 export interface CustomNavbarProps { variant?: CustomNavbarVariant; items: readonly CustomNavbarItem[]; activeItem?: string; onNavigate?: (id: string) => void; outlineColor?: string; className?: string }
 export const customNavbarShapes: Record<CustomNavbarVariant, string> = {
   recessed: "M8 10 H992 Q998 10 993 14 L870 94 Q866 98 858 98 H548 L520 80 H8 Q4 80 4 76 V14 Q4 10 8 10 Z",
-  notched: "M20 10 H980 Q996 10 996 26 V62 Q996 82 976 82 H552 L500 108 L448 82 H24 Q4 82 4 62 V26 Q4 10 20 10 Z",
+  notched: "M8 10 H992 Q996 10 996 14 V48 L952 82 H552 L500 108 L448 82 H48 L4 48 V14 Q4 10 8 10 Z",
   offset: "M8 10 H992 Q996 10 996 14 V40 Q996 44 992 44 H570 Q564 44 560 47 L485 86 H8 Q4 86 4 82 V14 Q4 10 8 10 Z",
   bat: "M4 10 H996 V24 L910 78 H578 L500 112 L422 78 H90 L4 24 Z",
 };

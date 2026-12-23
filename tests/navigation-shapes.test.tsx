@@ -4,7 +4,23 @@ import assert from "node:assert/strict";
 import { cleanup, render, screen, fireEvent } from "@testing-library/react";
 import { CustomNavbar, customNavbarShapes } from "../src/registry/components/custom-navbar";
 import { InterlockingImageChain } from "../src/registry/components/interlocking-image-chain";
+import { SemiCircularSidebar } from "../src/registry/components/semi-circular-sidebar";
+import { fanSection } from "../src/registry/components/semi-circular-geometry";
 afterEach(cleanup);
+test("fan sections use concentric arcs, reveal only the hovered/focused label and support both sides",()=>{
+ const items=['Home','Search','Explore','Projects','Settings'].map(label=>({id:label,label}));let next='';
+ const view=render(<SemiCircularSidebar items={items} activeItem="Home" onNavigate={id=>{next=id;}}/>);
+ assert.equal(view.container.querySelectorAll('.reign-fan-label-visible').length,0);
+ const search=screen.getByRole('button',{name:'Search'});
+ fireEvent.pointerEnter(search);assert.equal(view.container.querySelector('.reign-fan-label-visible')?.textContent,'Search');
+ fireEvent.pointerLeave(search);assert.equal(view.container.querySelectorAll('.reign-fan-label-visible').length,0);
+ fireEvent.focus(search);assert.equal(view.container.querySelector('.reign-fan-label-visible')?.textContent,'Search');
+ fireEvent.keyDown(search,{key:'Enter'});assert.equal(next,'Search');assert.equal(screen.getByRole('button',{name:'Home'}).getAttribute('aria-current'),'page');
+ fireEvent.keyDown(search,{key:'ArrowDown'});assert.equal(document.activeElement,screen.getByRole('button',{name:'Explore'}));
+ fireEvent.keyDown(screen.getByRole('button',{name:'Explore'}),{key:'Escape'});assert.equal(view.container.querySelectorAll('.reign-fan-label-visible').length,0);
+ view.rerender(<SemiCircularSidebar items={items} position="right"/>);assert.ok(view.container.querySelector('[transform="translate(380 0) scale(-1 1)"]'));
+ for(let i=0;i<5;i++){const part=fanSection(i,5);assert.ok(part.path.includes('A360 360'));assert.ok(part.path.includes('A82 82'));assert.ok(Number.isFinite(part.center.x));}
+});
 test("chain renders dynamic alternating cards and one over-under crossing per join", () => {
  const items=Array.from({length:6},(_,i)=>({id:String(i),image:'/photo.jpg',title:`Image ${i}`,description:'Description'}));
  const view=render(<InterlockingImageChain items={items}/>);

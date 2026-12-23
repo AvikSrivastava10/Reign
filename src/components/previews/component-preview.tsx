@@ -1,4 +1,5 @@
 "use client";
+import { SemiCircularSidebar, type SemiCircularSidebarItem } from "@/registry/components/semi-circular-sidebar";
 import { CustomNavbar, type CustomNavbarItem } from "@/registry/components/custom-navbar";
 import { InterlockingImageChain, type InterlockingImageChainItem } from "@/registry/components/interlocking-image-chain";
 import { SculptedCalendar } from "@/registry/components/sculpted-calendar";
@@ -554,6 +555,8 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const previewCardId = useRef(0);
   switch (item.preview.component) {
+    case "semi-circular-sidebar":
+      return <SemiCircularSidebar items={item.usage.exampleProps?.items as SemiCircularSidebarItem[]} />;
     case "custom-navbar":
       return <div className="w-full space-y-8">{(["recessed", "notched", "offset", "bat"] as const).map(variant => <CustomNavbar key={variant} variant={variant} items={item.usage.exampleProps?.items as CustomNavbarItem[]} />)}</div>;
     case "interlocking-image-chain":
