@@ -2,9 +2,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, GitBranch, Layers3, MoveUpR
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AnimatedButton } from "@/registry/components/animated-button";
+import Image from "next/image";
 import { GlowCard } from "@/registry/components/glow-card";
-import { TextReveal } from "@/registry/components/text-reveal";
 import { ComponentPreview } from "@/components/previews/component-preview";
 import { registryItems } from "@/lib/registry";
 import { getCanonicalUrl } from "@/lib/site-url";
@@ -56,35 +55,16 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-art" aria-label="Animated component preview">
-            <div className="art-orbit orbit-one" aria-hidden="true" />
-            <div className="art-orbit orbit-two" aria-hidden="true" />
-            <div className="art-coordinate coordinate-top">FIG. 001 <span>MICRO-INTERACTIONS</span></div>
-            <div className="hero-specimen">
-              <div className="specimen-header">
-                <span className="specimen-leds"><i /><i /><i /></span>
-                <span>reigns / playground</span>
-                <span className="specimen-live"><i /> LIVE</span>
-              </div>
-              <div className="specimen-content">
-                <div className="specimen-index"><span>01</span> THE FIRST IMPRESSION</div>
-                <TextReveal
-                  className="specimen-title"
-                  delay={0.15}
-                  stagger={0.08}
-                  text="Make every interaction count."
-                />
-                <p className="specimen-caption">A little movement. A lot of intention.</p>
-                <AnimatedButton className="specimen-button">Feel the difference</AnimatedButton>
-              </div>
-              <div className="specimen-footer">
-                <span>SPRING / 420</span>
-                <span>RESPECTS REDUCED MOTION <i /></span>
-              </div>
-            </div>
-            <div className="floating-note note-left"><span className="note-dot" /> Motion, never noise</div>
-            <div className="floating-note note-right"><span>0.24</span> sec / response</div>
-            <div className="art-coordinate coordinate-bottom">40° 43′ 55.3″ N <span>MADE FOR THE DETAILS</span></div>
+          <div className="hero-art hero-king-art">
+            <Image
+              src="/reign-king.svg"
+              alt="The Reign king standing with his sword, crown and flowing orange cloak"
+              width={412}
+              height={577}
+              className="hero-king-image"
+              preload
+              unoptimized
+            />
           </div>
         </div>
         <a aria-label="Scroll to the component collection" className="scroll-cue" href="#collection"><ArrowDown aria-hidden="true" size={14} /></a>
