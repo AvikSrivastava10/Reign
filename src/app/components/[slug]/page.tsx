@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, PackageCheck, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, PackageCheck, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ComponentToc } from "@/components/site/component-toc";
 import { InteractivePlayground } from "@/components/playground/interactive-playground";
 import { getRegistryItem, registryItems } from "@/lib/registry";
 import { getCanonicalUrl } from "@/lib/site-url";
@@ -58,12 +59,11 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
   );
 
   return (
-    <main className="page-shell detail-shell" id="main-content" tabIndex={-1}>
-      <Link className="back-link" href="/components">
-        <ArrowLeft aria-hidden="true" size={14} /> All components
-      </Link>
+    <main className="component-detail-layout" id="main-content" tabIndex={-1}>
+      <article className="component-detail-article">
+      <div className="component-breadcrumb"><Link href="/components">Components</Link><span aria-hidden="true">/</span><span>{item.name}</span></div>
 
-      <section className="detail-heading">
+      <section className="detail-heading" id="overview">
         <span className="eyebrow"><span className="eyebrow-dot" /> {item.category.toUpperCase()}</span>
         <div className="detail-title-row">
           <div>
@@ -84,7 +84,7 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
       <InteractivePlayground item={item} key={item.id} sourceFiles={componentSources} />
 
       <div className="detail-docs-grid">
-        <section className="sidebar-card">
+        <section className="sidebar-card" id="props">
           <h2>Supported props</h2>
           <div className="props-list">
             {item.props.map((prop) => (
@@ -113,7 +113,7 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
               </div>
             )}
           </section>
-          <section className="sidebar-card accessibility-card">
+          <section className="sidebar-card accessibility-card" id="accessibility">
             <h2><ShieldCheck aria-hidden="true" size={15} /> Accessibility</h2>
             <p className="sidebar-copy">{item.accessibility}</p>
           </section>
@@ -122,6 +122,8 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
           </Link>
         </div>
       </div>
+      </article>
+      <ComponentToc key={item.id} />
     </main>
   );
 }

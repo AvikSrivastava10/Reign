@@ -57,7 +57,7 @@ export function createInstallationCode(item: RegistryItem): string {
   const dependencies = item.dependencies.map((name) => `${name}@${item.dependencyVersions[name]}`);
   return [
     "# The CLI is not published to npm yet. See /docs for local CLI setup.",
-    "# Manual installation: copy each file from the Source tab to its shown path.",
+    "# Manual installation: copy each file from the Code view to its shown path.",
     ...(item.registryDependencies.length ? [`# Also copy these components and their dependencies: ${item.registryDependencies.join(", ")}`] : []),
     "# Configure Tailwind CSS in your React project.",
     ...(dependencies.length ? [`npm install ${dependencies.join(" ")}`] : []),

@@ -1,6 +1,7 @@
 "use client";
 
-import { Code2, Monitor, RotateCcw, Smartphone, Tablet } from "lucide-react";
+import { Code2, Monitor, RotateCcw, Smartphone, Tablet, Maximize2, Minimize2 } from "lucide-react";
+import { CopyButton } from "@/registry/components/copy-button";
 import { useState } from "react";
 import { CodePanel } from "@/components/site/code-panel";
 import { ComponentPreview } from "@/components/previews/component-preview";
@@ -8,15 +9,13 @@ import { createInstallationCode, createUsageCode, getDefaultPlaygroundValues } f
 import type { PlaygroundValue, RegistryItem } from "@/lib/registry-schema";
 import { ControlField } from "./control-field";
 
-type PlaygroundTab = "preview" | "usage" | "installation" | "source";
+type PlaygroundTab = "preview" | "source";
 type PreviewBackground = "dark" | "light" | "grid";
 type PreviewViewport = "desktop" | "tablet" | "mobile";
 
 const tabs: { id: PlaygroundTab; label: string }[] = [
   { id: "preview", label: "Preview" },
-  { id: "usage", label: "Usage" },
-  { id: "installation", label: "Installation" },
-  { id: "source", label: "Source" },
+  { id: "source", label: "Code" },
 ];
 
 const viewportOptions: { id: PreviewViewport; label: string; icon: typeof Monitor }[] = [
@@ -31,6 +30,8 @@ interface InteractivePlaygroundProps {
 }
 
 export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygroundProps) {
+  const [expanded, setExpanded] = useState(false);
+  const installCommand = `node packages/cli/bin/reigns-ui.js add ${item.id}`;
   const [values, setValues] = useState(() => getDefaultPlaygroundValues(item));
   const [background, setBackground] = useState<PreviewBackground>(item.preview.defaultBackground);
   const [viewport, setViewport] = useState<PreviewViewport>(item.preview.defaultViewport);
@@ -50,28 +51,15 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
     setPreviewVersion((version) => version + 1);
   }
 
-  const activeCode = activeTab === "usage"
-    ? createUsageCode(item, values)
-    : activeTab === "installation"
-      ? createInstallationCode(item)
-      : sourceFiles.map((file) => `// ${file.target}\n${file.code}`).join("\n\n");
-  const activeLanguage = activeTab === "installation" ? "bash" : "tsx";
+  const activeCode = sourceFiles.map((file) => `// ${file.target}\n${file.code}`).join("\n\n");
   const sourceLabel = sourceFiles.length === 1
     ? sourceFiles[0].target
     : `${sourceFiles.length} source files`;
 
   return (
-    <section aria-label={`${item.name} interactive playground`} className="interactive-playground" id="installation">
-      <div className="playground-heading">
-        <div>
-          <span className="eyebrow"><span className="eyebrow-dot" /> INTERACTIVE PLAYGROUND</span>
-          <h2>Make it <span>yours.</span></h2>
-        </div>
-        <button className="playground-reset" onClick={resetPlayground} type="button">
-          <RotateCcw aria-hidden="true" size={13} /> Reset configuration
-        </button>
-      </div>
-
+    <>
+    <section aria-label={`${item.name} interactive playground`} className={`interactive-playground${expanded ? " playground-expanded" : ""}`} id="preview" onKeyDown={event => { if (event.key === "Escape") setExpanded(false); }}>
+      <div className="component-preview-action-row">
       <div
         aria-label="Playground views"
         className="playground-tabs"
@@ -106,6 +94,10 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
             {tab.label}
           </button>
         ))}
+      </div>
+      <button type="button" className="component-expand-button" aria-label={expanded ? "Exit expanded preview" : "Expand preview"} aria-pressed={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>
+      <button type="button" className="component-expand-button" aria-label="Reset configuration" title="Reset configuration" onClick={resetPlayground}><RotateCcw size={16} /></button>
+      <div className="component-inline-install"><code title={installCommand}>{installCommand}</code><CopyButton text={installCommand} label="Copy local install command" /></div>
       </div>
 
       <div
@@ -172,7 +164,7 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
                 </p>
               </div>
 
-              <aside aria-label="Component configuration" className="playground-controls">
+              {item.playground.controls.length > 0 && <details className="component-configuration"><summary>Customize preview</summary><aside aria-label="Component configuration" className="playground-controls">
                 <div className="controls-heading">
                   <h3>Controls</h3>
                   <span>{item.playground.controls.length}</span>
@@ -187,17 +179,20 @@ export function InteractivePlayground({ item, sourceFiles }: InteractivePlaygrou
                     />
                   ))}
                 </div>
-              </aside>
+              </aside></details>}
             </div>
           </>
         ) : (
           <CodePanel
             code={activeCode}
-            label={activeTab === "source" ? sourceLabel : item.name}
-            language={activeLanguage}
+            label={sourceLabel}
+            language="tsx"
           />
         )}
       </div>
     </section>
+    <section className="component-document-section" id="installation"><h2>Installation</h2><CodePanel code={createInstallationCode(item)} language="bash" label="Install this component" /></section>
+    <section className="component-document-section" id="usage"><h2>Usage</h2><CodePanel code={createUsageCode(item, values)} language="tsx" label={item.usage.importName} /></section>
+    </>
   );
 }
