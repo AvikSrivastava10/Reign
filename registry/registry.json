@@ -4900,10 +4900,10 @@
       "accessibility": "Semantic articles and descriptive image alternatives. Connector paths are decorative and ignore pointer events. Proportional geometry preserves the woven arrangement on narrow screens."
     },
     {
-      "id": "custom-navbar",
-      "name": "Custom Navbar",
+      "id": "recessed-navbar",
+      "name": "Recessed Navbar",
       "type": "registry:component",
-      "description": "Four SVG navigation silhouettes: asymmetric recessed, centrally notched, offset transition and bat-wing outline.",
+      "description": "Recessed Navbar: a standalone SVG navigation component with its own recessed silhouette, responsive item layout and accessible active/focus states.",
       "category": "Navigation",
       "tags": [
         "geometry",
@@ -4915,7 +4915,7 @@
         "tailwind"
       ],
       "preview": {
-        "component": "custom-navbar",
+        "component": "recessed-navbar",
         "backgrounds": [
           "light",
           "dark",
@@ -4929,27 +4929,27 @@
         "controls": []
       },
       "documentation": {
-        "route": "/components/custom-navbar"
+        "route": "/components/recessed-navbar"
       },
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": [],
       "files": [
         {
-          "path": "src/registry/components/custom-navbar.tsx",
-          "target": "components/ui/custom-navbar.tsx",
+          "path": "src/registry/components/recessed-navbar.tsx",
+          "target": "components/ui/recessed-navbar.tsx",
           "type": "registry:component"
         },
         {
-          "path": "src/registry/components/custom-navbar.css",
-          "target": "components/ui/custom-navbar.css",
+          "path": "src/registry/components/recessed-navbar.css",
+          "target": "components/ui/recessed-navbar.css",
           "type": "registry:component"
         }
       ],
       "install": "Copy all declared source and stylesheet files together. Stylesheets are imported by the component.",
       "usage": {
-        "importName": "CustomNavbar",
-        "importPath": "@/components/ui/custom-navbar",
+        "importName": "RecessedNavbar",
+        "importPath": "@/components/ui/recessed-navbar",
         "exampleProps": {
           "items": [
             {
@@ -4982,13 +4982,338 @@
       },
       "props": [
         {
-          "name": "variant",
-          "type": "\"recessed\" | \"notched\" | \"offset\" | \"bat\"",
-          "description": "Selects the SVG silhouette."
+          "name": "items",
+          "type": "readonly RecessedNavbarItem[]",
+          "description": "Unique id, label, optional icon, optional href and disabled flag."
         },
         {
+          "name": "activeItem",
+          "type": "string",
+          "description": "App-owned active item ID."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "description": "Receives the activated item ID."
+        },
+        {
+          "name": "outlineColor",
+          "type": "string",
+          "description": "Outline and active color."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer wrapper classes."
+        }
+      ],
+      "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
+    },
+    {
+      "id": "notched-navbar",
+      "name": "Notched Navbar",
+      "type": "registry:component",
+      "description": "Notched Navbar: a standalone SVG navigation component with its own notched silhouette, responsive item layout and accessible active/focus states.",
+      "category": "Navigation",
+      "tags": [
+        "geometry",
+        "navigation",
+        "svg"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "notched-navbar",
+        "backgrounds": [
+          "light",
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "light",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": []
+      },
+      "documentation": {
+        "route": "/components/notched-navbar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/notched-navbar.tsx",
+          "target": "components/ui/notched-navbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/notched-navbar.css",
+          "target": "components/ui/notched-navbar.css",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy all declared source and stylesheet files together. Stylesheets are imported by the component.",
+      "usage": {
+        "importName": "NotchedNavbar",
+        "importPath": "@/components/ui/notched-navbar",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home",
+              "href": "#home"
+            },
+            {
+              "id": "explore",
+              "label": "Explore",
+              "href": "#explore"
+            },
+            {
+              "id": "projects",
+              "label": "Projects",
+              "href": "#projects"
+            },
+            {
+              "id": "activity",
+              "label": "Activity",
+              "href": "#activity"
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "href": "#settings"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
           "name": "items",
-          "type": "readonly CustomNavbarItem[]",
+          "type": "readonly NotchedNavbarItem[]",
+          "description": "Unique id, label, optional icon, optional href and disabled flag."
+        },
+        {
+          "name": "activeItem",
+          "type": "string",
+          "description": "App-owned active item ID."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "description": "Receives the activated item ID."
+        },
+        {
+          "name": "outlineColor",
+          "type": "string",
+          "description": "Outline and active color."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer wrapper classes."
+        }
+      ],
+      "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
+    },
+    {
+      "id": "offset-navbar",
+      "name": "Offset Navbar",
+      "type": "registry:component",
+      "description": "Offset Navbar: a standalone SVG navigation component with its own offset silhouette, responsive item layout and accessible active/focus states.",
+      "category": "Navigation",
+      "tags": [
+        "geometry",
+        "navigation",
+        "svg"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "offset-navbar",
+        "backgrounds": [
+          "light",
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "light",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": []
+      },
+      "documentation": {
+        "route": "/components/offset-navbar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/offset-navbar.tsx",
+          "target": "components/ui/offset-navbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/offset-navbar.css",
+          "target": "components/ui/offset-navbar.css",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy all declared source and stylesheet files together. Stylesheets are imported by the component.",
+      "usage": {
+        "importName": "OffsetNavbar",
+        "importPath": "@/components/ui/offset-navbar",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home",
+              "href": "#home"
+            },
+            {
+              "id": "explore",
+              "label": "Explore",
+              "href": "#explore"
+            },
+            {
+              "id": "projects",
+              "label": "Projects",
+              "href": "#projects"
+            },
+            {
+              "id": "activity",
+              "label": "Activity",
+              "href": "#activity"
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "href": "#settings"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly OffsetNavbarItem[]",
+          "description": "Unique id, label, optional icon, optional href and disabled flag."
+        },
+        {
+          "name": "activeItem",
+          "type": "string",
+          "description": "App-owned active item ID."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "description": "Receives the activated item ID."
+        },
+        {
+          "name": "outlineColor",
+          "type": "string",
+          "description": "Outline and active color."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer wrapper classes."
+        }
+      ],
+      "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
+    },
+    {
+      "id": "bat-bar",
+      "name": "Bat Bar",
+      "type": "registry:component",
+      "description": "Bat Bar: a standalone SVG navigation component with its own bat silhouette, responsive item layout and accessible active/focus states.",
+      "category": "Navigation",
+      "tags": [
+        "geometry",
+        "navigation",
+        "svg"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "bat-bar",
+        "backgrounds": [
+          "light",
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "light",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": []
+      },
+      "documentation": {
+        "route": "/components/bat-bar"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/bat-bar.tsx",
+          "target": "components/ui/bat-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/bat-bar.css",
+          "target": "components/ui/bat-bar.css",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy all declared source and stylesheet files together. Stylesheets are imported by the component.",
+      "usage": {
+        "importName": "BatBar",
+        "importPath": "@/components/ui/bat-bar",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home",
+              "href": "#home"
+            },
+            {
+              "id": "explore",
+              "label": "Explore",
+              "href": "#explore"
+            },
+            {
+              "id": "projects",
+              "label": "Projects",
+              "href": "#projects"
+            },
+            {
+              "id": "activity",
+              "label": "Activity",
+              "href": "#activity"
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "href": "#settings"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly BatBarItem[]",
           "description": "Unique id, label, optional icon, optional href and disabled flag."
         },
         {

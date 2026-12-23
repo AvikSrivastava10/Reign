@@ -1,6 +1,9 @@
 "use client";
 import { SemiCircularSidebar, type SemiCircularSidebarItem } from "@/registry/components/semi-circular-sidebar";
-import { CustomNavbar, type CustomNavbarItem } from "@/registry/components/custom-navbar";
+import { RecessedNavbar, type RecessedNavbarItem } from "@/registry/components/recessed-navbar";
+import { NotchedNavbar, type NotchedNavbarItem } from "@/registry/components/notched-navbar";
+import { OffsetNavbar, type OffsetNavbarItem } from "@/registry/components/offset-navbar";
+import { BatBar, type BatBarItem } from "@/registry/components/bat-bar";
 import { InterlockingImageChain, type InterlockingImageChainItem } from "@/registry/components/interlocking-image-chain";
 import { SculptedCalendar } from "@/registry/components/sculpted-calendar";
 import { InteractiveBook, type BookPage } from "@/registry/components/interactive-book";
@@ -557,8 +560,14 @@ export function ComponentPreview({
   switch (item.preview.component) {
     case "semi-circular-sidebar":
       return <SemiCircularSidebar items={item.usage.exampleProps?.items as SemiCircularSidebarItem[]} />;
-    case "custom-navbar":
-      return <div className="w-full space-y-8">{(["recessed", "notched", "offset", "bat"] as const).map(variant => <CustomNavbar key={variant} variant={variant} items={item.usage.exampleProps?.items as CustomNavbarItem[]} />)}</div>;
+    case "recessed-navbar":
+      return <RecessedNavbar items={item.usage.exampleProps?.items as RecessedNavbarItem[]} />;
+    case "notched-navbar":
+      return <NotchedNavbar items={item.usage.exampleProps?.items as NotchedNavbarItem[]} />;
+    case "offset-navbar":
+      return <OffsetNavbar items={item.usage.exampleProps?.items as OffsetNavbarItem[]} />;
+    case "bat-bar":
+      return <BatBar items={item.usage.exampleProps?.items as BatBarItem[]} />;
     case "interlocking-image-chain":
       return <InterlockingImageChain items={item.usage.exampleProps?.items as InterlockingImageChainItem[]} />;
     case "sculpted-calendar":
