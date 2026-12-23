@@ -1,4 +1,5 @@
 "use client";
+import { InterlockingImageChain, type InterlockingImageChainItem } from "@/registry/components/interlocking-image-chain";
 import { SculptedCalendar } from "@/registry/components/sculpted-calendar";
 import { InteractiveBook, type BookPage } from "@/registry/components/interactive-book";
 import { ClothImage } from "@/registry/components/cloth-image";
@@ -552,6 +553,8 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const previewCardId = useRef(0);
   switch (item.preview.component) {
+    case "interlocking-image-chain":
+      return <InterlockingImageChain items={item.usage.exampleProps?.items as InterlockingImageChainItem[]} />;
     case "sculpted-calendar":
       return <SculptedCalendar key={stringValue(values, "defaultValue", "2018-11-10")} defaultValue={stringValue(values, "defaultValue", "2018-11-10")} disabled={booleanValue(values, "disabled", false)} className={background === "light" ? "[&>div:last-child]:text-slate-600" : ""} />;
     case "interactive-book":

@@ -4799,6 +4799,105 @@
         }
       ],
       "accessibility": "Native buttons expose month, weekday and date selection through aria-pressed. Complete date names and a live status announce the actual weekday. Number buttons are arranged sequentially in five columns, as on the reference perpetual board; weekday rows are independent selectors, not conventional calendar-week rows. Weekday buttons choose the next matching day in the month, wrapping if necessary. Arrow keys move focus through the number bank; Home/End focus the first/last date and Enter/Space selects. Month/year changes clamp invalid days, including leap years. Press feedback respects reduced motion. Dates use UTC arithmetic to avoid timezone shifts."
+    },
+    {
+      "id": "interlocking-image-chain",
+      "name": "Interlocking Image Chain",
+      "type": "registry:component",
+      "description": "Alternating overlapping image cards with rounded blue link outlines and foreground crossings that weave over the preceding card.",
+      "category": "Image Effects",
+      "tags": [
+        "geometry",
+        "navigation",
+        "svg"
+      ],
+      "status": "beta",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "interlocking-image-chain",
+        "backgrounds": [
+          "light",
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "light",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": []
+      },
+      "documentation": {
+        "route": "/components/interlocking-image-chain"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/interlocking-image-chain.tsx",
+          "target": "components/ui/interlocking-image-chain.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/interlocking-image-chain.css",
+          "target": "components/ui/interlocking-image-chain.css",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy all declared source and stylesheet files together. Stylesheets are imported by the component.",
+      "usage": {
+        "importName": "InterlockingImageChain",
+        "importPath": "@/components/ui/interlocking-image-chain",
+        "exampleProps": {
+          "items": [
+            {
+              "id": "mountain",
+              "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+              "title": "Mountain peaks",
+              "description": "Snow and open skies"
+            },
+            {
+              "id": "ocean",
+              "image": "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=800&q=80",
+              "title": "Ocean sunset",
+              "description": "The last light on the water"
+            },
+            {
+              "id": "forest",
+              "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
+              "title": "Forest canopy",
+              "description": "A quiet green escape"
+            },
+            {
+              "id": "city",
+              "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80",
+              "title": "City lights",
+              "description": "Evening above the skyline"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly InterlockingImageChainItem[]",
+          "description": "Ordered cards with unique id, image URL, title and description; any count is supported."
+        },
+        {
+          "name": "outlineColor",
+          "type": "string",
+          "description": "Link outline color."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Outer wrapper classes."
+        }
+      ],
+      "accessibility": "Semantic articles and descriptive image alternatives. Connector paths are decorative and ignore pointer events. Proportional geometry preserves the woven arrangement on narrow screens."
     }
   ]
 }
