@@ -37,7 +37,7 @@ export default function Home() {
     <main id="main-content" tabIndex={-1}>
       <section className="reign-hero" aria-label="Reign">
         <h1 className="sr-only">Reign — Animated React components</h1>
-        <Image src="/reign-king.svg" alt="Reign king with crown, sword and orange cloak" width={412} height={577} className="reign-hero-icon" preload unoptimized />
+        <Image src="/reign-logo.svg" alt="Reign logo with the king, wordmark and orange underline" width={1200} height={540} className="reign-hero-logo" preload unoptimized />
       </section>
       <section className="collection-links section-container" aria-label="Explore Reign">
         {[
