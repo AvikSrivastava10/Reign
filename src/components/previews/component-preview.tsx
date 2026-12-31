@@ -597,6 +597,7 @@ export function ComponentPreview({
     case "animated-button":
       return (
         <AnimatedButton
+          status={oneOf(stringValue(values, "status", "idle"), ["idle", "loading", "success"] as const, "idle")}
           disabled={booleanValue(values, "disabled", false)}
           motionIntensity={oneOf(stringValue(values, "motionIntensity", "balanced"), ["subtle", "balanced", "expressive"] as const, "balanced")}
           onClick={onAction}
@@ -706,6 +707,7 @@ export function ComponentPreview({
     case "glow-border-card":
       return (
         <GlowCard
+          details={stringValue(values, "details", "A second compartment for supporting information. The main content stays visible while you inspect it.")}
           className="w-full max-w-sm"
           glowColor={stringValue(values, "glowColor", "#60a5fa")}
           glowIntensity={numberValue(values, "glowIntensity", 0.75)}
@@ -719,6 +721,7 @@ export function ComponentPreview({
     case "spotlight-card":
       return (
         <SpotlightCard
+          details={stringValue(values, "details", "A second compartment for supporting information. The main content stays visible while you inspect it.")}
           className="w-full max-w-sm"
           intensity={numberValue(values, "intensity", 0.35)}
           radius={numberValue(values, "radius", 20)}
@@ -731,6 +734,7 @@ export function ComponentPreview({
     case "tilt-card":
       return (
         <TiltCard
+          details={stringValue(values, "details", "A second compartment for supporting information. The main content stays visible while you inspect it.")}
           className="w-full max-w-sm"
           maxTilt={numberValue(values, "maxTilt", 10)}
           perspective={numberValue(values, "perspective", 900)}

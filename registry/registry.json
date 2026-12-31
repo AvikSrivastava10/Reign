@@ -5,31 +5,42 @@
   "items": [
     {
       "id": "animated-button",
-      "name": "Animated Button",
+      "name": "Split Action Button",
       "type": "registry:component",
-      "description": "A crisp, spring-driven action button with a directional hover cue.",
+      "description": "A label plate and diagonal action block share a recessed channel, with distinct idle, loading and completion states.",
       "category": "Buttons",
       "tags": ["button", "action", "motion"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "animated-button",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
       "playground": {
         "controls": [
-          { "name": "children", "label": "Button text", "type": "text", "defaultValue": "Feel the difference" },
+          {
+            "name": "children",
+            "label": "Button text",
+            "type": "text",
+            "defaultValue": "Feel the difference"
+          },
           {
             "name": "variant",
             "label": "Variant",
             "type": "segmented",
             "defaultValue": "solid",
             "options": [
-              { "label": "Solid", "value": "solid" },
-              { "label": "Outline", "value": "outline" }
+              {
+                "label": "Solid",
+                "value": "solid"
+              },
+              {
+                "label": "Outline",
+                "value": "outline"
+              }
             ]
           },
           {
@@ -38,9 +49,18 @@
             "type": "segmented",
             "defaultValue": "md",
             "options": [
-              { "label": "Small", "value": "sm" },
-              { "label": "Medium", "value": "md" },
-              { "label": "Large", "value": "lg" }
+              {
+                "label": "Small",
+                "value": "sm"
+              },
+              {
+                "label": "Medium",
+                "value": "md"
+              },
+              {
+                "label": "Large",
+                "value": "lg"
+              }
             ]
           },
           {
@@ -49,12 +69,46 @@
             "type": "select",
             "defaultValue": "balanced",
             "options": [
-              { "label": "Subtle", "value": "subtle" },
-              { "label": "Balanced", "value": "balanced" },
-              { "label": "Expressive", "value": "expressive" }
+              {
+                "label": "Subtle",
+                "value": "subtle"
+              },
+              {
+                "label": "Balanced",
+                "value": "balanced"
+              },
+              {
+                "label": "Expressive",
+                "value": "expressive"
+              }
             ]
           },
-          { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
+          {
+            "name": "disabled",
+            "label": "Disabled",
+            "type": "toggle",
+            "defaultValue": false
+          },
+          {
+            "name": "status",
+            "label": "Action state",
+            "type": "segmented",
+            "defaultValue": "idle",
+            "options": [
+              {
+                "label": "Idle",
+                "value": "idle"
+              },
+              {
+                "label": "Loading",
+                "value": "loading"
+              },
+              {
+                "label": "Success",
+                "value": "success"
+              }
+            ]
+          }
         ]
       },
       "documentation": {
@@ -68,6 +122,11 @@
           "path": "src/registry/components/animated-button.tsx",
           "target": "components/ui/animated-button.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-button.css",
+          "target": "components/ui/animated-button.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -75,7 +134,7 @@
         "importName": "AnimatedButton",
         "importPath": "@/components/ui/animated-button"
       },
-      "accessibility": "Uses a native button element, preserves disabled semantics, and removes movement when reduced motion is requested.",
+      "accessibility": "Uses a native button with forwarded form attributes and disabled semantics. Loading sets aria-busy and prevents duplicate activation. Completion is announced through a status region. Reduced motion disables channel animation and transitions.",
       "props": [
         {
           "name": "variant",
@@ -112,9 +171,15 @@
           "description": "Additional Tailwind classes."
         },
         {
-          "name": "…button props",
+          "name": "\u2026button props",
           "type": "ComponentProps<typeof motion.button>",
           "description": "Native button attributes and Motion props are forwarded."
+        },
+        {
+          "name": "status",
+          "type": "\"idle\" | \"loading\" | \"success\"",
+          "default": "\"idle\"",
+          "description": "Controlled action state. Loading prevents duplicate activation and exposes busy status; success seats a confirmation mark in the action block."
         }
       ]
     },
@@ -245,47 +310,85 @@
     },
     {
       "id": "glow-border-card",
-      "name": "Glow Border Card",
+      "name": "Sleeve Card",
       "type": "registry:component",
-      "description": "A quiet surface with a soft, color-customizable halo on hover.",
+      "description": "An inset content plate sits inside a striped sleeve; a pull tab reveals a separate supporting compartment.",
       "category": "Cards",
       "tags": ["card", "surface", "glow"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "glow-border-card",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
       "playground": {
         "controls": [
-          { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Light finds its edge.", "maxLength": 80 },
-          { "name": "glowColor", "label": "Glow color", "type": "color", "defaultValue": "#60a5fa" },
-          { "name": "glowIntensity", "label": "Glow intensity", "type": "slider", "defaultValue": 0.75, "min": 0, "max": 1, "step": 0.05 },
-          { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 22, "min": 0, "max": 48, "step": 1 }
+          {
+            "name": "children",
+            "label": "Card content",
+            "type": "text",
+            "defaultValue": "Pull the sleeve.",
+            "maxLength": 80
+          },
+          {
+            "name": "glowColor",
+            "label": "Glow color",
+            "type": "color",
+            "defaultValue": "#ee4b2b"
+          },
+          {
+            "name": "glowIntensity",
+            "label": "Edge accent strength",
+            "type": "slider",
+            "defaultValue": 0.75,
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          {
+            "name": "radius",
+            "label": "Corner radius",
+            "type": "slider",
+            "defaultValue": 22,
+            "min": 0,
+            "max": 48,
+            "step": 1
+          },
+          {
+            "name": "details",
+            "label": "Supporting compartment",
+            "type": "text",
+            "defaultValue": "Supporting details live in their own compartment. Open it without losing the main content."
+          }
         ]
       },
       "documentation": {
         "route": "/components/glow-border-card"
       },
-      "dependencies": ["motion"],
-      "dependencyVersions": { "motion": "14.14.0" },
+      "dependencies": [],
+      "dependencyVersions": {},
       "registryDependencies": [],
       "files": [
         {
           "path": "src/registry/components/glow-card.tsx",
           "target": "components/ui/glow-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/glow-card.css",
+          "target": "components/ui/glow-card.css",
+          "type": "registry:component"
         }
       ],
-      "install": "npm install motion@14.14.0",
+      "install": "Copy the component and its CSS file into your React project.",
       "usage": {
         "importName": "GlowCard",
         "importPath": "@/components/ui/glow-card"
       },
-      "accessibility": "The glow is decorative and hidden from assistive technology. The card content remains in the normal semantic document flow.",
+      "accessibility": "The sleeve frame is decorative. A native button exposes supporting content with aria-expanded and aria-controls. Closed content is hidden from keyboard focus and assistive technology; the primary content stays visible.",
       "props": [
         {
           "name": "children",
@@ -296,13 +399,13 @@
           "name": "glowColor",
           "type": "string",
           "default": "\"#60a5fa\"",
-          "description": "CSS color used by the radial hover glow."
+          "description": "Color of the sleeve edge and pull-tab accent."
         },
         {
           "name": "glowIntensity",
           "type": "number",
           "default": "0.75",
-          "description": "Maximum opacity of the hover glow."
+          "description": "Opacity of the sleeve edge accent, clamped to 0-1."
         },
         {
           "name": "radius",
@@ -316,24 +419,34 @@
           "description": "Additional classes on the outer card."
         },
         {
-          "name": "…div props",
+          "name": "\u2026div props",
           "type": "HTMLAttributes<HTMLDivElement>",
           "description": "Native div attributes are forwarded."
+        },
+        {
+          "name": "details",
+          "type": "ReactNode",
+          "description": "Optional supporting compartment. When provided, a native disclosure button exposes the content."
+        },
+        {
+          "name": "revealLabel",
+          "type": "string",
+          "description": "Accessible label for the disclosure control."
         }
       ]
     },
     {
       "id": "magnetic-button",
-      "name": "Magnetic Button",
+      "name": "Bracket Button",
       "type": "registry:component",
-      "description": "A pointer-aware button that gently follows the cursor with a spring response.",
+      "description": "An asymmetric bracket, inset label and fixed pin give a magnetic action a mechanical silhouette.",
       "category": "Buttons",
       "tags": ["button", "magnetic", "motion"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "magnetic-button",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
@@ -365,6 +478,11 @@
           "path": "src/registry/components/magnetic-button.tsx",
           "target": "components/ui/magnetic-button.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/magnetic-button.css",
+          "target": "components/ui/magnetic-button.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -385,16 +503,16 @@
     },
     {
       "id": "ripple-button",
-      "name": "Ripple Button",
+      "name": "Stud Button",
       "type": "registry:component",
-      "description": "A tactile action button with a contained ripple that starts at the pointer.",
+      "description": "A circular recessed stud anchors a flat action plate with contained pointer feedback.",
       "category": "Buttons",
       "tags": ["button", "ripple", "interaction"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "ripple-button",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
@@ -435,6 +553,11 @@
         {
           "path": "src/registry/components/ripple-button.tsx",
           "target": "components/ui/ripple-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/ripple-button.css",
+          "target": "components/ui/ripple-button.css",
           "type": "registry:component"
         }
       ],
@@ -563,27 +686,67 @@
     },
     {
       "id": "spotlight-card",
-      "name": "Spotlight Card",
+      "name": "Hinged Corner Card",
       "type": "registry:component",
-      "description": "A card with a soft spotlight that tracks pointer movement across its surface.",
+      "description": "A folded corner opens a supporting compartment while keeping the primary card content visible.",
       "category": "Cards",
       "tags": ["card", "spotlight", "pointer"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "spotlight-card",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
       "playground": {
         "controls": [
-          { "name": "children", "label": "Card content", "type": "text", "defaultValue": "Follow the light." },
-          { "name": "spotlightColor", "label": "Spotlight color", "type": "color", "defaultValue": "#60a5fa" },
-          { "name": "intensity", "label": "Intensity", "type": "slider", "defaultValue": 0.35, "min": 0, "max": 1, "step": 0.05 },
-          { "name": "spotlightSize", "label": "Spotlight radius", "type": "slider", "defaultValue": 240, "min": 40, "max": 480, "step": 10 },
-          { "name": "radius", "label": "Corner radius", "type": "slider", "defaultValue": 20, "min": 0, "max": 48, "step": 1 }
+          {
+            "name": "children",
+            "label": "Card content",
+            "type": "text",
+            "defaultValue": "Open the corner."
+          },
+          {
+            "name": "spotlightColor",
+            "label": "Spotlight color",
+            "type": "color",
+            "defaultValue": "#ee4b2b"
+          },
+          {
+            "name": "intensity",
+            "label": "Intensity",
+            "type": "slider",
+            "defaultValue": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          },
+          {
+            "name": "spotlightSize",
+            "label": "Spotlight radius",
+            "type": "slider",
+            "defaultValue": 240,
+            "min": 40,
+            "max": 480,
+            "step": 10
+          },
+          {
+            "name": "radius",
+            "label": "Corner radius",
+            "type": "slider",
+            "defaultValue": 20,
+            "min": 0,
+            "max": 48,
+            "step": 1
+          },
+          {
+            "name": "details",
+            "label": "Supporting compartment",
+            "type": "text",
+            "defaultValue": "Supporting details live in their own compartment. Open it without losing the main content."
+          }
         ]
       },
       "documentation": { "route": "/components/spotlight-card" },
@@ -595,6 +758,11 @@
           "path": "src/registry/components/spotlight-card.tsx",
           "target": "components/ui/spotlight-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/spotlight-card.css",
+          "target": "components/ui/spotlight-card.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -602,39 +770,116 @@
         "importName": "SpotlightCard",
         "importPath": "@/components/ui/spotlight-card"
       },
-      "accessibility": "The pointer-following spotlight is decorative and hidden from assistive technology; content remains in normal document flow, reduced motion disables pointer tracking, and touch pointers use a static card.",
+      "accessibility": "The pointer-following spotlight is decorative and hidden from assistive technology; content remains in normal document flow, reduced motion disables pointer tracking, and touch pointers use a static card. Supporting content is toggled by a native button with aria-expanded and aria-controls; collapsed content is hidden from focus and assistive technology.",
       "props": [
-        { "name": "children", "type": "ReactNode", "description": "Card content." },
-        { "name": "spotlightColor", "type": "string", "default": "\"#60a5fa\"", "description": "CSS color used by the radial spotlight." },
-        { "name": "intensity", "type": "number", "default": "0.35", "description": "Maximum opacity of the spotlight, clamped from 0 to 1." },
-        { "name": "spotlightSize", "type": "number", "default": "240", "description": "Radial spotlight radius in pixels, with a 40px minimum." },
-        { "name": "radius", "type": "number", "default": "20", "description": "Outer corner radius in pixels, clamped from 0 to 96." },
-        { "name": "className", "type": "string", "description": "Additional classes on the outer card." },
-        { "name": "…div props", "type": "ComponentProps<typeof motion.div>", "description": "Native div attributes and Motion props are forwarded." }
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Card content."
+        },
+        {
+          "name": "spotlightColor",
+          "type": "string",
+          "default": "\"#60a5fa\"",
+          "description": "CSS color used by the radial spotlight."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": "0.35",
+          "description": "Maximum opacity of the spotlight, clamped from 0 to 1."
+        },
+        {
+          "name": "spotlightSize",
+          "type": "number",
+          "default": "240",
+          "description": "Radial spotlight radius in pixels, with a 40px minimum."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": "20",
+          "description": "Outer corner radius in pixels, clamped from 0 to 96."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional classes on the outer card."
+        },
+        {
+          "name": "\u2026div props",
+          "type": "ComponentProps<typeof motion.div>",
+          "description": "Native div attributes and Motion props are forwarded."
+        },
+        {
+          "name": "details",
+          "type": "ReactNode",
+          "description": "Optional supporting compartment. When provided, a native disclosure button exposes the content."
+        },
+        {
+          "name": "revealLabel",
+          "type": "string",
+          "description": "Accessible label for the disclosure control."
+        }
       ]
     },
     {
       "id": "tilt-card",
-      "name": "Tilt Card",
+      "name": "Interleaved Card",
       "type": "registry:component",
-      "description": "Adds restrained perspective tilt and scale based on pointer position.",
+      "description": "Overlapping front and back plates separate to expose supporting content, with optional pointer perspective.",
       "category": "Cards",
       "tags": ["card", "tilt", "pointer"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "tilt-card",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
       "playground": {
         "controls": [
-          { "name": "children", "label": "Card content", "type": "text", "defaultValue": "A different perspective." },
-          { "name": "maxTilt", "label": "Maximum tilt", "type": "slider", "defaultValue": 10, "min": 0, "max": 30, "step": 1 },
-          { "name": "perspective", "label": "Perspective", "type": "slider", "defaultValue": 900, "min": 200, "max": 2000, "step": 100 },
-          { "name": "scale", "label": "Hover scale", "type": "slider", "defaultValue": 1.03, "min": 0.95, "max": 1.15, "step": 0.01 }
+          {
+            "name": "children",
+            "label": "Card content",
+            "type": "text",
+            "defaultValue": "Separate the planes."
+          },
+          {
+            "name": "maxTilt",
+            "label": "Maximum tilt",
+            "type": "slider",
+            "defaultValue": 10,
+            "min": 0,
+            "max": 30,
+            "step": 1
+          },
+          {
+            "name": "perspective",
+            "label": "Perspective",
+            "type": "slider",
+            "defaultValue": 900,
+            "min": 200,
+            "max": 2000,
+            "step": 100
+          },
+          {
+            "name": "scale",
+            "label": "Hover scale",
+            "type": "slider",
+            "defaultValue": 1.03,
+            "min": 0.95,
+            "max": 1.15,
+            "step": 0.01
+          },
+          {
+            "name": "details",
+            "label": "Supporting compartment",
+            "type": "text",
+            "defaultValue": "Supporting details live in their own compartment. Open it without losing the main content."
+          }
         ]
       },
       "documentation": { "route": "/components/tilt-card" },
@@ -646,6 +891,11 @@
           "path": "src/registry/components/tilt-card.tsx",
           "target": "components/ui/tilt-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/tilt-card.css",
+          "target": "components/ui/tilt-card.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -653,14 +903,51 @@
         "importName": "TiltCard",
         "importPath": "@/components/ui/tilt-card"
       },
-      "accessibility": "Pointer-driven transforms are decorative; content stays in normal document flow and all tilt and scale changes are disabled for reduced motion.",
+      "accessibility": "Pointer-driven transforms are decorative; content stays in normal document flow and all tilt and scale changes are disabled for reduced motion. Supporting content is toggled by a native button with aria-expanded and aria-controls; collapsed content is hidden from focus and assistive technology.",
       "props": [
-        { "name": "children", "type": "ReactNode", "description": "Card content." },
-        { "name": "maxTilt", "type": "number", "default": "10", "description": "Maximum tilt angle in degrees, clamped to 30." },
-        { "name": "perspective", "type": "number", "default": "900", "description": "Perspective distance in pixels, clamped from 200 to 2000." },
-        { "name": "scale", "type": "number", "default": "1.03", "description": "Hover scale, clamped from 0.95 to 1.15." },
-        { "name": "className", "type": "string", "description": "Additional classes on the card." },
-        { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Card content."
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "default": "10",
+          "description": "Maximum tilt angle in degrees, clamped to 30."
+        },
+        {
+          "name": "perspective",
+          "type": "number",
+          "default": "900",
+          "description": "Perspective distance in pixels, clamped from 200 to 2000."
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "default": "1.03",
+          "description": "Hover scale, clamped from 0.95 to 1.15."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional classes on the card."
+        },
+        {
+          "name": "\u2026div props",
+          "type": "HTMLAttributes<HTMLDivElement>",
+          "description": "Native div attributes are forwarded."
+        },
+        {
+          "name": "details",
+          "type": "ReactNode",
+          "description": "Optional supporting compartment. When provided, a native disclosure button exposes the content."
+        },
+        {
+          "name": "revealLabel",
+          "type": "string",
+          "description": "Accessible label for the disclosure control."
+        }
       ]
     },
     {
@@ -717,16 +1004,16 @@
     },
     {
       "id": "animated-tabs",
-      "name": "Animated Tabs",
+      "name": "Joined Tabs",
       "type": "registry:component",
-      "description": "Keyboard-accessible tabs with an animated active indicator and panel transition.",
+      "description": "Numbered tab plates join directly into a shared content surface; selection changes which plate opens into the panel.",
       "category": "Navigation",
       "tags": ["tabs", "navigation", "motion"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "animated-tabs",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
@@ -765,6 +1052,11 @@
           "path": "src/registry/components/animated-tabs.tsx",
           "target": "components/ui/animated-tabs.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-tabs.css",
+          "target": "components/ui/animated-tabs.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -779,7 +1071,7 @@
         { "name": "defaultValue", "type": "string", "description": "Initial tab value for uncontrolled usage." },
         { "name": "onValueChange", "type": "(value: string) => void", "description": "Called when the selected tab changes." },
         { "name": "ariaLabel", "type": "string", "default": "\"Content sections\"", "description": "Accessible name for the tab list." },
-        { "name": "variant", "type": "\"pill\" | \"underline\"", "default": "\"pill\"", "description": "Visual treatment of the selected tab." },
+        { "name": "variant", "type": "\"pill\" | \"underline\"", "default": "\"pill\"", "description": "Legacy pill value selects joined rounded tab plates; underline selects square plates with an open rail." },
         { "name": "className", "type": "string", "description": "Additional classes on the root container." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
       ]
@@ -836,9 +1128,9 @@
     },
     {
       "id": "animated-accordion",
-      "name": "Animated Accordion",
+      "name": "Stacked Sheets Accordion",
       "type": "registry:component",
-      "description": "A smooth single- or multi-open accordion with accessible controls and animated content panels.",
+      "description": "Indexed sheets separate along a connecting spine, exposing content beneath a latched title edge.",
       "category": "Disclosure",
       "tags": [
         "accordion",
@@ -851,11 +1143,7 @@
       ],
       "preview": {
         "component": "animated-accordion",
-        "backgrounds": [
-          "dark",
-          "light",
-          "grid"
-        ],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
@@ -901,6 +1189,11 @@
         {
           "path": "src/registry/components/animated-accordion.tsx",
           "target": "components/ui/animated-accordion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-accordion.css",
+          "target": "components/ui/animated-accordion.css",
           "type": "registry:component"
         }
       ],
@@ -986,16 +1279,16 @@
     },
     {
       "id": "shimmer-button",
-      "name": "Shimmer Button",
+      "name": "Slotted Button",
       "type": "registry:component",
-      "description": "A focused light sweep that responds to pointer hover and keyboard focus.",
+      "description": "A slotted end cap and inset lower rail give this action a machined silhouette.",
       "category": "Buttons",
       "tags": ["button", "shimmer", "action"],
       "status": "stable",
       "styling": ["tailwind"],
       "preview": {
         "component": "shimmer-button",
-        "backgrounds": ["dark", "light", "grid"],
+        "backgrounds": ["dark", "grid"],
         "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
@@ -1027,6 +1320,11 @@
         {
           "path": "src/registry/components/shimmer-button.tsx",
           "target": "components/ui/shimmer-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/shimmer-button.css",
+          "target": "components/ui/shimmer-button.css",
           "type": "registry:component"
         }
       ],
@@ -4903,7 +5201,7 @@
       "id": "recessed-navbar",
       "name": "Recessed Navbar",
       "type": "registry:component",
-      "description": "Recessed Navbar: a standalone SVG navigation component with its own recessed silhouette, responsive item layout and accessible active/focus states.",
+      "description": "Recessed destination plates connect to a lower selection compartment with optional contextual actions.",
       "category": "Navigation",
       "tags": [
         "geometry",
@@ -4916,12 +5214,8 @@
       ],
       "preview": {
         "component": "recessed-navbar",
-        "backgrounds": [
-          "light",
-          "dark",
-          "grid"
-        ],
-        "defaultBackground": "light",
+        "backgrounds": ["dark", "grid"],
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5005,6 +5299,11 @@
           "name": "className",
           "type": "string",
           "description": "Outer wrapper classes."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "description": "Optional contextual links or buttons in the selected destination compartment."
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
@@ -5013,7 +5312,7 @@
       "id": "notched-navbar",
       "name": "Notched Navbar",
       "type": "registry:component",
-      "description": "Notched Navbar: a standalone SVG navigation component with its own notched silhouette, responsive item layout and accessible active/focus states.",
+      "description": "The selected destination seats into a tracking notch; a lower compartment holds its readout and contextual actions.",
       "category": "Navigation",
       "tags": [
         "geometry",
@@ -5026,12 +5325,8 @@
       ],
       "preview": {
         "component": "notched-navbar",
-        "backgrounds": [
-          "light",
-          "dark",
-          "grid"
-        ],
-        "defaultBackground": "light",
+        "backgrounds": ["dark", "grid"],
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5115,6 +5410,11 @@
           "name": "className",
           "type": "string",
           "description": "Outer wrapper classes."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "description": "Optional contextual links or buttons in the selected destination compartment."
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
@@ -5123,7 +5423,7 @@
       "id": "offset-navbar",
       "name": "Offset Navbar",
       "type": "registry:component",
-      "description": "Offset Navbar: a standalone SVG navigation component with its own offset silhouette, responsive item layout and accessible active/focus states.",
+      "description": "A two-level navigation assembly separates destination controls from the current destination and its actions.",
       "category": "Navigation",
       "tags": [
         "geometry",
@@ -5136,12 +5436,8 @@
       ],
       "preview": {
         "component": "offset-navbar",
-        "backgrounds": [
-          "light",
-          "dark",
-          "grid"
-        ],
-        "defaultBackground": "light",
+        "backgrounds": ["dark", "grid"],
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5225,6 +5521,11 @@
           "name": "className",
           "type": "string",
           "description": "Outer wrapper classes."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "description": "Optional contextual links or buttons in the selected destination compartment."
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
@@ -5233,7 +5534,7 @@
       "id": "bat-bar",
       "name": "Bat Bar",
       "type": "registry:component",
-      "description": "Bat Bar: a standalone SVG navigation component with its own bat silhouette, responsive item layout and accessible active/focus states.",
+      "description": "Clipped destination plates sit inside an angular wing outline, with a central selection compartment.",
       "category": "Navigation",
       "tags": [
         "geometry",
@@ -5246,12 +5547,8 @@
       ],
       "preview": {
         "component": "bat-bar",
-        "backgrounds": [
-          "light",
-          "dark",
-          "grid"
-        ],
-        "defaultBackground": "light",
+        "backgrounds": ["dark", "grid"],
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5335,6 +5632,11 @@
           "name": "className",
           "type": "string",
           "description": "Outer wrapper classes."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "description": "Optional contextual links or buttons in the selected destination compartment."
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
@@ -5343,7 +5645,7 @@
       "id": "semi-circular-sidebar",
       "name": "Semi Circular Sidebar",
       "type": "registry:component",
-      "description": "A five-section semicircular navigation fan with a curved inner hub and labels revealed only on hover or keyboard focus.",
+      "description": "A radial navigation fan opens a destination compartment with optional nested links and native action controls.",
       "category": "Navigation",
       "tags": [
         "geometry",
@@ -5356,12 +5658,8 @@
       ],
       "preview": {
         "component": "semi-circular-sidebar",
-        "backgrounds": [
-          "light",
-          "dark",
-          "grid"
-        ],
-        "defaultBackground": "light",
+        "backgrounds": ["dark", "grid"],
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5405,13 +5703,20 @@
               "id": "search",
               "label": "Search"
             },
-            {
-              "id": "explore",
-              "label": "Explore"
-            },
+            {"id": "explore", "label": "Explore", "children": [{"id": "explore-recent", "label": "Recent work"}, {"id": "explore-archive", "label": "Archive"}]},
             {
               "id": "projects",
-              "label": "Projects"
+              "label": "Projects",
+              "children": [
+                {
+                  "id": "projects-recent",
+                  "label": "Recent work"
+                },
+                {
+                  "id": "projects-archive",
+                  "label": "Archive"
+                }
+              ]
             },
             {
               "id": "settings",
@@ -5450,6 +5755,11 @@
           "name": "className",
           "type": "string",
           "description": "Outer navigation classes."
+        },
+        {
+          "name": "items[].children",
+          "type": "readonly { id: string; label: string; href?: string }[]",
+          "description": "Optional nested destinations displayed in the selected sector compartment. IDs must be unique across parent and child destinations."
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."

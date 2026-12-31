@@ -679,10 +679,8 @@ test("text effects: screen-reader text remains whole and configurable styles app
 test("visual surfaces: consumer content, color/radius configuration and reduced motion", async () => {
   const view = render(<C.GlowCard glowColor="#123456" radius={30} glowIntensity={0.8}>Content</C.GlowCard>);
   assert.equal((view.container.firstElementChild as HTMLElement).style.borderRadius, "30px");
-  const glow = view.container.querySelector<HTMLElement>('[aria-hidden="true"]')!;
-  const before = Number(glow.style.opacity);
-  fireEvent.pointerEnter(view.container.firstElementChild!);
-  await waitFor(() => assert.ok(Number(glow.style.opacity) > before));
+  assert.equal((view.container.firstElementChild as HTMLElement).style.getPropertyValue("--sleeve-accent"), "#123456");
+  assert.equal((view.container.firstElementChild as HTMLElement).style.getPropertyValue("--sleeve-strength"), "0.8");
   view.rerender(<C.SpotlightCard spotlightColor="#123456" radius={25}>Content</C.SpotlightCard>);
   assert.equal((view.container.firstElementChild as HTMLElement).style.borderRadius, "25px");
   view.rerender(<C.TiltCard perspective={1200}>Content</C.TiltCard>);

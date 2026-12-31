@@ -1,4 +1,5 @@
 "use client";
+import "./shimmer-button.css";
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
@@ -33,11 +34,8 @@ export function ShimmerButton({
   return (
     <motion.button
       {...props}
-      className={`group/shimmer relative isolate inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 ${
-        variant === "solid"
-          ? "bg-blue-300 text-slate-950 hover:bg-blue-200"
-          : "border border-white/20 bg-white/5 text-white hover:bg-white/10"
-      } ${className}`}
+      data-variant={variant}
+      className={`reign-shimmer-button ${className}`}
       disabled={disabled}
       initial="idle"
       type={type}
@@ -56,6 +54,7 @@ export function ShimmerButton({
           shimmer: { x: "520%", transition: { duration, ease: "easeInOut" } },
         }}
       />
+      <span className="reign-shimmer-slots" aria-hidden="true"><i /><i /><i /></span>
       <span className="relative z-10">{children}</span>
     </motion.button>
   );

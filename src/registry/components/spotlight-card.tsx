@@ -1,10 +1,14 @@
 "use client";
 
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { useId, useState } from "react";
+import "./spotlight-card.css";
 import type { HTMLAttributes, PointerEvent, PointerEventHandler, ReactNode } from "react";
 
 export interface SpotlightCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "onPointerMove" | "onPointerLeave"> {
   children: ReactNode;
+  details?: ReactNode;
+  revealLabel?: string;
   spotlightColor?: string;
   intensity?: number;
   spotlightSize?: number;
@@ -15,6 +19,8 @@ export interface SpotlightCardProps extends Omit<HTMLAttributes<HTMLDivElement>,
 
 export function SpotlightCard({
   children,
+  details,
+  revealLabel = "Open corner",
   className = "",
   intensity = 0.35,
   onPointerEnter,
@@ -27,6 +33,8 @@ export function SpotlightCard({
   ...props
 }: SpotlightCardProps) {
   const reduceMotion = useReducedMotion();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const opacity = useSpring(0, { stiffness: 240, damping: 28 });
@@ -56,7 +64,8 @@ export function SpotlightCard({
   return (
     <div
       {...props}
-      className={`group/spotlight relative isolate overflow-hidden border border-white/10 bg-slate-950 p-6 text-white ${className}`}
+      className={`reign-corner group/spotlight relative isolate overflow-hidden border border-white/10 bg-black p-6 text-white ${className}`}
+      data-open={open}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
@@ -67,7 +76,8 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0"
         style={{ background: spotlight, opacity }}
       />
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 reign-corner-content">{children}</div>
+      {details !== undefined && <><button type="button" className="reign-corner-hinge" aria-label={open ? "Close corner" : revealLabel} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}><span aria-hidden="true">{open ? "−" : "+"}</span></button><div id={panelId} hidden={!open} className="reign-corner-details">{details}</div></>}
     </div>
   );
 }

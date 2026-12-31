@@ -1,3 +1,4 @@
+import "../../../tests/css-setup";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -41,7 +42,7 @@ test("controlled disclosure ignores unknown ids and respects single or multiple 
   for (const mode of ["single", "multiple"] as const) {
     const html = renderToStaticMarkup(createElement(AnimatedAccordion, { items, mode, openItems: ["missing", "two", "one"] }));
     assert.equal((html.match(/aria-expanded="true"/g) ?? []).length, mode === "single" ? 1 : 2);
-    if (mode === "single") assert.match(html, /aria-expanded="true"[^>]*>Two</);
+    if (mode === "single") assert.match(html.match(/<button[^>]*aria-expanded="true"[\s\S]*?<\/button>/)?.[0] ?? "", />Two<\/span>/);
   }
   const closed = renderToStaticMarkup(createElement(AnimatedAccordion, { items, defaultOpen: true, openItems: [] }));
   assert.equal((closed.match(/aria-expanded="true"/g) ?? []).length, 0);
@@ -343,7 +344,7 @@ test("local registry transport validates metadata, resolves IDs, and reads only 
     isTTY: false,
     write: (message) => listOutput.push(message),
   });
-  assert.match(listOutput.join("\n"), /glow-border-card\s+Glow Border Card/);
+  assert.match(listOutput.join("\n"), /glow-border-card\s+Sleeve Card/);
   const infoOutput: string[] = [];
   await runCli(["info", "animated-button", "--registry", repositoryRegistry], {
     cwd: project,
@@ -747,6 +748,10 @@ test("CLI conflict options never overwrite silently and can safely skip existing
   );
   assert.equal(await readFile(destination, "utf8"), "custom source");
   assert.equal(dependencyInstallCalls, 0);
+
+  const stylesheet = join(project, "src", "components", "ui", "animated-button.css");
+  await assert.rejects(access(stylesheet));
+  await writeFile(stylesheet, "custom styles");
 
   await runCli(["add", "animated-button", "--yes", "--skip-conflicts", "--registry", repositoryRegistry, "--trust-registry"], {
     cwd: project,

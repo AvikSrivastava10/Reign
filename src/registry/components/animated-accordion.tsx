@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { useId, useState } from "react";
+import "./animated-accordion.css";
 
 export interface AnimatedAccordionItem {
   id: string;
@@ -61,31 +62,27 @@ export function AnimatedAccordion({
   }
 
   return (
-    <div {...props} className={`w-full max-w-xl overflow-hidden rounded-xl border border-white/10 bg-slate-950 text-white ${className}`}>
+    <div {...props} className={`reign-sheets ${className}`}>
       {accordionItems.map((item, index) => {
         const open = activeOpenItems.has(item.id);
         const triggerId = `${instanceId}-trigger-${index}`;
         const panelId = `${instanceId}-panel-${index}`;
 
         return (
-          <section className={index === 0 ? "" : "border-t border-white/10"} key={item.id}>
+          <section className="reign-sheet" data-open={open} key={item.id}>
             <h3 className="m-0">
               <button
                 aria-controls={panelId}
                 aria-expanded={open}
-                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
+                className="reign-sheet-trigger"
                 disabled={item.disabled}
                 id={triggerId}
                 onClick={() => toggleItem(item.id)}
                 type="button"
               >
-                {item.title}
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ rotate: open ? 225 : 45 }}
-                  className="h-2 w-2 shrink-0 border-b border-r border-blue-300"
-                  transition={{ duration: reduceMotion ? 0 : 0.18 }}
-                />
+                <span className="reign-sheet-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span className="reign-sheet-title">{item.title}</span>
+                <span className="reign-sheet-latch" aria-hidden="true">{open ? "−" : "+"}</span>
               </button>
             </h3>
             <motion.div
@@ -100,7 +97,7 @@ export function AnimatedAccordion({
               transition={{ duration: reduceMotion ? 0 : 0.24, ease: "easeInOut" }}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-slate-300">
+                <div className="reign-sheet-content">
                   {item.content}
                 </div>
               </div>

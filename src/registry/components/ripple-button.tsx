@@ -1,4 +1,5 @@
 "use client";
+import "./ripple-button.css";
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, MouseEvent, MouseEventHandler, ReactNode } from "react";
@@ -72,19 +73,18 @@ export function RippleButton({
   return (
     <motion.button
       {...props}
-      className={`relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 ${sizeClasses} ${
-        variant === "solid"
-          ? "bg-blue-300 text-slate-950 hover:bg-blue-200"
-          : "border border-white/20 bg-white/5 text-white hover:bg-white/10"
-      } ${className}`}
+      data-variant={variant}
+      className={`reign-ripple-button ${sizeClasses} ${className}`}
       disabled={disabled}
       onClick={handleClick}
       type={type}
       whileTap={hasReducedMotion || disabled ? undefined : { scale: 0.98 }}
     >
+      <span className="reign-ripple-stud" aria-hidden="true" />
       {ripples.map((ripple) => (
         <motion.span
           aria-hidden="true"
+          data-ripple=""
           className="pointer-events-none absolute z-0 rounded-full"
           key={ripple.id}
           onAnimationComplete={() => {

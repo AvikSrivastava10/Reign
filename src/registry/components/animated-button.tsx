@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useSyncExternalStore } from "react";
+import { motion } from "motion/react";
+import "./animated-button.css";
 import type { ComponentProps, ReactNode } from "react";
 
 export type AnimatedButtonProps = Omit<
@@ -11,20 +11,9 @@ export type AnimatedButtonProps = Omit<
   children: ReactNode;
   variant?: "solid" | "outline";
   size?: "sm" | "md" | "lg";
+  status?: "idle" | "loading" | "success";
   motionIntensity?: "subtle" | "balanced" | "expressive";
 };
-
-function subscribeToNothing() {
-  return () => {};
-}
-
-function getClientSnapshot() {
-  return true;
-}
-
-function getServerSnapshot() {
-  return false;
-}
 
 export function AnimatedButton({
   children,
@@ -33,51 +22,27 @@ export function AnimatedButton({
   size = "md",
   motionIntensity = "balanced",
   disabled = false,
+  status = "idle",
   ...props
 }: AnimatedButtonProps) {
-  const reduceMotion = useReducedMotion();
-  const isMounted = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
-  const hasReducedMotion = isMounted && reduceMotion === true;
-  const hoverMotion = {
-    subtle: { y: -1, scale: 1.005 },
-    balanced: { y: -2, scale: 1.015 },
-    expressive: { y: -3, scale: 1.035 },
-  }[motionIntensity];
-  const sizeClasses = {
-    sm: "min-h-9 gap-2 px-4 text-xs",
-    md: "min-h-12 gap-3 px-5 text-sm",
-    lg: "min-h-14 gap-3.5 px-7 text-base",
-  }[size];
-
   return (
     <motion.button
-      type="button"
-      disabled={disabled}
-      whileHover={hasReducedMotion || disabled ? undefined : hoverMotion}
-      whileTap={hasReducedMotion || disabled ? undefined : { scale: motionIntensity === "subtle" ? 0.99 : 0.97 }}
-      transition={{ type: "spring", stiffness: 420, damping: 22 }}
-      className={`group inline-flex items-center justify-center rounded-full font-semibold tracking-[-0.01em] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6] disabled:cursor-not-allowed disabled:opacity-45 ${
-        variant === "solid"
-          ? "bg-[#60a5fa] text-[#07182e] hover:bg-[#93c5fd]"
-          : "border border-white/15 bg-white/[0.035] text-white hover:border-white/30 hover:bg-white/[0.08]"
-      } ${sizeClasses} ${className}`}
       {...props}
+      type={props.type ?? "button"}
+      disabled={disabled || status === "loading"}
+      aria-busy={status === "loading" || undefined}
+      data-status={status}
+      data-size={size}
+      data-variant={variant}
+      data-intensity={motionIntensity}
+      className={`reign-action ${className}`}
     >
-      <span>{children}</span>
-      <svg
-        aria-hidden="true"
-        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
-        fill="none"
-        viewBox="0 0 16 16"
-      >
-        <path
-          d="M4.25 11.75 11.5 4.5M5 4.5h6.5V11"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-      </svg>
+      <span className="reign-action-label">{children}</span>
+      <span className="reign-action-channel" aria-hidden="true"><i /><i /><i /></span>
+      <span className="reign-action-block" aria-hidden="true">
+        {status === "success" ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m5 12 4 4L19 6" /></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>}
+      </span>
+      <span className="sr-only" role="status">{status === "loading" ? "Loading" : status === "success" ? "Complete" : ""}</span>
     </motion.button>
   );
 }

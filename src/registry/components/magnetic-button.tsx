@@ -1,4 +1,5 @@
 "use client";
+import "./magnetic-button.css";
 
 import { motion, useReducedMotion, useSpring } from "motion/react";
 import type { ComponentProps, PointerEvent, PointerEventHandler, ReactNode } from "react";
@@ -56,11 +57,8 @@ export function MagneticButton({
   return (
     <motion.button
       {...props}
-      className={`relative inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 ${
-        variant === "solid"
-          ? "bg-blue-300 text-slate-950 hover:bg-blue-200"
-          : "border border-white/20 bg-white/5 text-white hover:bg-white/10"
-      } ${className}`}
+      data-variant={variant}
+      className={`reign-magnetic-button ${className}`}
       disabled={disabled}
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
@@ -68,7 +66,7 @@ export function MagneticButton({
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
       type={type}
     >
-      {children}
+      <span className="reign-magnetic-bracket" aria-hidden="true" /><span className="reign-magnetic-label">{children}</span><span className="reign-magnetic-pin" aria-hidden="true" />
     </motion.button>
   );
 }

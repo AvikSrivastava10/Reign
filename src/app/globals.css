@@ -336,7 +336,7 @@ body {
 .home-component-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .home-component-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform 220ms ease, border-color 220ms ease; }
 .home-component-card:hover { border-color: color-mix(in srgb, var(--brand) 33%, var(--line)); transform: translateY(-4px); }
-.home-card-preview { display: flex; height: 219px; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); background: #000000; padding: 20px; }
+.home-card-preview { display: flex; min-height: 260px; height: auto; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); background: #000000; padding: 20px; }
 .home-card-2 .home-card-preview { background: #000000; }
 .home-card-3 .home-card-preview { background: #000000; }
 .home-card-meta { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 0; }

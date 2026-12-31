@@ -1,53 +1,20 @@
 "use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import type { HTMLAttributes, ReactNode } from "react";
-import { useState } from "react";
-
+import { useId, useState, type HTMLAttributes, type ReactNode, type CSSProperties } from "react";
+import "./glow-card.css";
 export interface GlowCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
+  details?: ReactNode;
+  revealLabel?: string;
   glowColor?: string;
   glowIntensity?: number;
   radius?: number;
 }
-
-export function GlowCard({
-  children,
-  className = "",
-  glowColor = "#60a5fa",
-  glowIntensity = 0.75,
-  radius = 22,
-  onPointerEnter,
-  onPointerLeave,
-  style,
-  ...props
-}: GlowCardProps) {
-  const reduceMotion = useReducedMotion();
-  const [hovered, setHovered] = useState(false);
-  const safeIntensity = Number.isFinite(glowIntensity) ? Math.max(0, Math.min(1, glowIntensity)) : 0.75;
-
-  return (
-    <div
-      className={`group/glow relative isolate border border-white/[0.12] bg-[#111510] p-px ${className}`}
-      style={{ ...style, borderRadius: radius }}
-      {...props}
-      onPointerEnter={(event) => { onPointerEnter?.(event); setHovered(true); }}
-      onPointerLeave={(event) => { onPointerLeave?.(event); setHovered(false); }}
-    >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px -z-10 rounded-[inherit] blur-xl"
-        style={{ background: `radial-gradient(70% 70% at 50% 50%, ${glowColor}, transparent)` }}
-        initial={false}
-        animate={{ opacity: hovered ? safeIntensity : safeIntensity * 0.18 }}
-        transition={{ duration: reduceMotion ? 0 : 0.3 }}
-      />
-      <div
-        className="relative h-full overflow-hidden bg-[#111510]"
-        style={{ borderRadius: Math.max(0, radius - 1) }}
-      >
-        {children}
-      </div>
-    </div>
-  );
+export function GlowCard({ children, details, revealLabel = "Open sleeve", className = "", glowColor = "#ee4b2b", glowIntensity = .75, radius = 12, style, ...props }: GlowCardProps) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return <div {...props} className={`reign-sleeve ${className}`} data-open={open} style={{ ...style, borderRadius: Number.isFinite(radius) ? Math.max(0, Math.min(96, radius)) : 12, "--sleeve-accent": glowColor, "--sleeve-strength": Number.isFinite(glowIntensity) ? Math.min(1, Math.max(0, glowIntensity)) : .75, "--sleeve-radius": `${Number.isFinite(radius) ? Math.max(0, Math.min(96, radius)) : 12}px` } as CSSProperties}>
+    <div className="reign-sleeve-frame" aria-hidden="true"><span /></div>
+    <div className="reign-sleeve-insert">{children}</div>
+    {details !== undefined && <><button type="button" className="reign-sleeve-pull" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{open ? "Close sleeve" : revealLabel}<span aria-hidden="true">{open ? "−" : "+"}</span></button><div id={id} className="reign-sleeve-details" hidden={!open}>{details}</div></>}
+  </div>;
 }

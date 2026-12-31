@@ -199,12 +199,12 @@ test("ripple starts at the pointer, keyboard activation is centered, and ripples
   const button = screen.getByRole("button");
   button.getBoundingClientRect = () => bounds;
   fireEvent.click(button, { detail: 1, clientX: 10, clientY: 20 });
-  let ripple = view.container.querySelector<HTMLElement>('[aria-hidden="true"]')!;
+  let ripple = view.container.querySelector<HTMLElement>('[data-ripple]')!;
   assert.equal(ripple.style.left, "-190px");
   assert.equal(ripple.style.top, "-180px");
-  await waitFor(() => assert.equal(view.container.querySelectorAll('[aria-hidden="true"]').length, 0), { timeout: 1500 });
+  await waitFor(() => assert.equal(view.container.querySelectorAll('[data-ripple]').length, 0), { timeout: 1500 });
   fireEvent.click(button, { detail: 0 });
-  ripple = view.container.querySelector<HTMLElement>('[aria-hidden="true"]')!;
+  ripple = view.container.querySelector<HTMLElement>('[data-ripple]')!;
   assert.equal(ripple.style.left, "-100px");
   assert.equal(ripple.style.top, "-150px");
 });

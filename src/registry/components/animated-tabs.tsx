@@ -1,8 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { HTMLAttributes, KeyboardEventHandler, ReactNode } from "react";
 import { useId, useState } from "react";
+import "./animated-tabs.css";
 
 export interface AnimatedTabItem {
   value: string;
@@ -68,10 +69,10 @@ export function AnimatedTabs({
   }
 
   return (
-    <div {...props} className={`w-full ${className}`}>
+    <div {...props} className={`reign-tabs ${className}`} data-variant={variant}>
       <div
         aria-label={ariaLabel}
-        className={`relative flex w-fit max-w-full gap-1 ${variant === "underline" ? "border-b border-white/15" : "rounded-xl border border-white/10 bg-white/5 p-1"}`}
+        className="reign-tabs-rail"
         onKeyDown={handleKeyDown}
         role="tablist"
       >
@@ -81,9 +82,7 @@ export function AnimatedTabs({
             <button
               aria-controls={`${instanceId}-panel`}
               aria-selected={selected}
-              className={`relative isolate min-h-10 rounded-lg px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
-                selected ? "text-slate-950" : "text-slate-300 hover:text-white"
-              } ${variant === "underline" ? "rounded-none" : ""}`}
+              className="reign-tabs-trigger"
               id={`${instanceId}-tab-${index}`}
               key={item.value}
               onClick={() => select(item.value)}
@@ -91,36 +90,27 @@ export function AnimatedTabs({
               tabIndex={selected ? 0 : -1}
               type="button"
             >
-              {selected && (
-                <motion.span
-                  aria-hidden="true"
-                  className={`absolute inset-0 -z-10 ${variant === "pill" ? "rounded-lg bg-blue-300" : "top-auto h-0.5 bg-blue-300"}`}
-                  layoutId={`${instanceId}-indicator`}
-                  transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 38 }}
-                />
-              )}
+              <span className="reign-tabs-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <span className="relative z-10">{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div
-          aria-labelledby={`${instanceId}-tab-${activeIndex}`}
-          className="mt-4 rounded-xl border border-white/10 bg-slate-950/70 p-5 text-sm leading-relaxed text-slate-300"
-          id={`${instanceId}-panel`}
-          initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-          key={activeItem.value}
-          role="tabpanel"
-          tabIndex={0}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-          transition={{ duration: reduceMotion ? 0 : 0.18 }}
-        >
-          {activeItem.content}
-        </motion.div>
-      </AnimatePresence>
+
+      <motion.div
+        aria-labelledby={`${instanceId}-tab-${activeIndex}`}
+        className="reign-tabs-panel"
+        id={`${instanceId}-panel`}
+        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+        role="tabpanel"
+        tabIndex={0}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.18 }}
+      >
+        {activeItem.content}
+      </motion.div>
+
     </div>
   );
 }

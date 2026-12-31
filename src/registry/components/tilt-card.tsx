@@ -1,10 +1,14 @@
 "use client";
 
 import { motion, useMotionTemplate, useReducedMotion, useSpring } from "motion/react";
+import { useId, useState } from "react";
+import "./tilt-card.css";
 import type { ComponentProps, PointerEvent, PointerEventHandler, ReactNode } from "react";
 
 export interface TiltCardProps extends Omit<ComponentProps<typeof motion.div>, "onPointerMove" | "onPointerLeave"> {
   children: ReactNode;
+  details?: ReactNode;
+  revealLabel?: string;
   maxTilt?: number;
   scale?: number;
   perspective?: number;
@@ -14,6 +18,8 @@ export interface TiltCardProps extends Omit<ComponentProps<typeof motion.div>, "
 
 export function TiltCard({
   children,
+  details,
+  revealLabel = "Separate layers",
   className = "",
   maxTilt = 10,
   onPointerLeave,
@@ -24,6 +30,8 @@ export function TiltCard({
   ...props
 }: TiltCardProps) {
   const reduceMotion = useReducedMotion();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
   const rotateX = useSpring(0, { stiffness: 220, damping: 24 });
   const rotateY = useSpring(0, { stiffness: 220, damping: 24 });
   const scaleValue = useSpring(1, { stiffness: 220, damping: 24 });
@@ -55,7 +63,8 @@ export function TiltCard({
   return (
     <motion.div
       {...props}
-      className={`relative border border-white/10 bg-slate-950 p-6 text-white shadow-xl shadow-black/20 ${className}`}
+      className={`reign-interleaved relative text-white ${className}`}
+      data-open={open}
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
       style={{
@@ -65,7 +74,9 @@ export function TiltCard({
         transformStyle: "preserve-3d",
       }}
     >
-      {children}
+      <div className="reign-interleaved-back" aria-hidden="true" />
+      <div className="reign-interleaved-front">{children}</div>
+      {details !== undefined && <><button type="button" className="reign-interleaved-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>{open ? "Join layers" : revealLabel}<span aria-hidden="true">{open ? "−" : "+"}</span></button><div id={panelId} hidden={!open} className="reign-interleaved-details">{details}</div></>}
     </motion.div>
   );
 }
