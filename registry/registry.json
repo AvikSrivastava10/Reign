@@ -5453,6 +5453,105 @@
         }
       ],
       "accessibility": "Native labeled links/buttons, active state, keyboard focus and disabled items. Arrow keys move between navigation items; Home/End move to the endpoints. Responsive SVG geometry remains separate from clickable content. Reduced motion disables transitions."
+    },
+    {
+      "id": "isometric-stack",
+      "name": "Isometric Stack",
+      "type": "registry:component",
+      "description": "Solid matte-black technology slabs with selective vertical separation: hover a layer to lift only the layers above it.",
+      "category": "Interactive Objects",
+      "tags": [
+        "3d",
+        "isometric",
+        "stack",
+        "technology",
+        "hover"
+      ],
+      "status": "stable",
+      "styling": [
+        "tailwind"
+      ],
+      "preview": {
+        "component": "isometric-stack",
+        "backgrounds": [
+          "dark",
+          "grid"
+        ],
+        "defaultBackground": "dark",
+        "defaultViewport": "desktop",
+        "responsive": true
+      },
+      "playground": {
+        "controls": [
+          {
+            "name": "lift",
+            "label": "Upper group elevation",
+            "type": "slider",
+            "defaultValue": 145,
+            "min": 0,
+            "max": 200,
+            "step": 1
+          },
+          {
+            "name": "duration",
+            "label": "Transition duration (ms)",
+            "type": "slider",
+            "defaultValue": 480,
+            "min": 0,
+            "max": 1200,
+            "step": 20
+          }
+        ]
+      },
+      "documentation": {
+        "route": "/components/isometric-stack"
+      },
+      "dependencies": [],
+      "dependencyVersions": {},
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/components/isometric-stack.tsx",
+          "target": "components/ui/isometric-stack.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "install": "Copy components/ui/isometric-stack.tsx into your React project with Tailwind CSS configured.",
+      "usage": {
+        "importName": "IsometricStack",
+        "importPath": "@/components/ui/isometric-stack"
+      },
+      "accessibility": "Each layer is a native button with a technology label. Tab focuses and reveals layers; Enter, Space or tapping selects a layer. Escape, focus leaving the stack, or pointer exit collapses the group. Reduced motion removes the transition while preserving access to each logo. Custom item IDs must be unique; items are ordered top to bottom.",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly IsometricStackItem[]",
+          "description": "Optional top-to-bottom layers, each with a unique id, accessible label, and ReactNode logo. Defaults to React, JavaScript, Python, Node.js, Docker and TypeScript."
+        },
+        {
+          "name": "lift",
+          "type": "number",
+          "default": "145",
+          "description": "Extra Z elevation applied collectively to layers above the active layer, clamped to 0-200px."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "480",
+          "description": "Transform transition duration in milliseconds, clamped to 0-2000. Uses cubic-bezier(0.2, 0.75, 0.25, 1)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Technology stack",
+          "description": "Accessible name for the group."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional classes for the outer stage."
+        }
+      ]
     }
   ]
 }

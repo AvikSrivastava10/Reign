@@ -1,4 +1,5 @@
 "use client";
+import { IsometricStack } from "@/registry/components/isometric-stack";
 import { SemiCircularSidebar, type SemiCircularSidebarItem } from "@/registry/components/semi-circular-sidebar";
 import { RecessedNavbar, type RecessedNavbarItem } from "@/registry/components/recessed-navbar";
 import { NotchedNavbar, type NotchedNavbarItem } from "@/registry/components/notched-navbar";
@@ -558,6 +559,8 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const previewCardId = useRef(0);
   switch (item.preview.component) {
+    case "isometric-stack":
+      return <IsometricStack lift={numberValue(values, "lift", 145)} duration={numberValue(values, "duration", 480)} />;
     case "semi-circular-sidebar":
       return <SemiCircularSidebar items={item.usage.exampleProps?.items as SemiCircularSidebarItem[]} />;
     case "recessed-navbar":

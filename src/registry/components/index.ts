@@ -81,3 +81,5 @@ export * from "./notched-navbar";
 export * from "./offset-navbar";
 export * from "./bat-bar";
 export * from "./semi-circular-sidebar";
+
+export * from "./isometric-stack";
