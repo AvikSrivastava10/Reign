@@ -25,7 +25,7 @@ export function ComponentSidebar({ items }: { items: readonly SidebarItem[] }) {
     <details ref={menu} className="component-mobile-menu" open><summary>Browse components</summary>
       <div className="component-library-sidebar-body">
         <label className="component-library-search">Search components<input ref={search} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a component…" /></label>
-        <nav aria-label="Installation guides" className="component-install-links"><strong>Installation</strong><Link href="/docs#installation">Getting started</Link><Link href="/docs">Documentation & CLI</Link></nav>
+        <nav aria-label="Collections" className="component-install-links"><strong>Explore Reign</strong><Link href="/">Home</Link><Link href="/icons">Icons</Link><Link href="/backgrounds">Backgrounds</Link><Link href="/3d-components">3D components</Link></nav>
         <nav aria-label="Components by category">
           {categories.map(category => { const entries = filtered.filter(item => item.category === category); if (!entries.length) return null;
             return <details className="component-category-group" open key={`${category}:${query}`}><summary>{category}<span>{entries.length}</span></summary><div>{entries.map(item => <Link key={item.id} aria-current={pathname === `/components/${item.id}` ? "page" : undefined} href={`/components/${item.id}`}>{item.name}</Link>)}</div></details>;

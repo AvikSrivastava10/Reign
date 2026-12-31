@@ -11,7 +11,6 @@ export function Brand() {
         src="/logo1.png"
         width={150}
       />
-      <Image alt="Reign" className="brand-logo brand-logo-light" height={54} src="/logo2.png" width={150} />
     </Link>
   );
 }

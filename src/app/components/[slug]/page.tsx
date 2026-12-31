@@ -117,8 +117,8 @@ export default async function ComponentDetailPage({ params }: ComponentPageProps
             <h2><ShieldCheck aria-hidden="true" size={15} /> Accessibility</h2>
             <p className="sidebar-copy">{item.accessibility}</p>
           </section>
-          <Link className="sidebar-link" href="/docs">
-            Read the docs <ArrowUpRight aria-hidden="true" size={14} />
+          <Link className="sidebar-link" href="/components">
+            Browse components <ArrowUpRight aria-hidden="true" size={14} />
           </Link>
         </div>
       </div>

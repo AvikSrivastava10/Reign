@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, GitBranch, Layers3, MoveUpRight, Sparkles, WandSparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Boxes, GitBranch, Layers3, MoveUpRight, Sparkles, WandSparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -35,40 +35,21 @@ const categories = [...new Set(registryItems.map((item) => item.category))].map(
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="hero-section">
-        <div className="hero-grid-line" aria-hidden="true" />
-        <div className="hero-content">
-          <div className="hero-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" /> OPEN SOURCE MOTION COMPONENTS</span>
-            <h1>Interfaces<br />with <span>a pulse.</span></h1>
-            <p className="hero-description">
-              Considered React components for the moments that make an interface feel unmistakably alive.
-            </p>
-            <div className="hero-actions">
-              <Link className="button-primary" href="/components">Explore components <ArrowUpRight aria-hidden="true" size={15} /></Link>
-              <Link className="button-quiet" href="/docs">Read the docs <ArrowRight aria-hidden="true" size={14} /></Link>
-            </div>
-            <div className="hero-footnote">
-              <span className="status-pulse" /> Built in the open
-              <span className="footnote-divider" />
-              Copy, adapt, make it yours
-            </div>
-          </div>
-
-          <div className="hero-art hero-king-art">
-            <Image
-              src="/reign-king.svg"
-              alt="The Reign king standing with his sword, crown and flowing orange cloak"
-              width={412}
-              height={577}
-              className="hero-king-image"
-              preload
-              unoptimized
-            />
-          </div>
-        </div>
-        <a aria-label="Scroll to the component collection" className="scroll-cue" href="#collection"><ArrowDown aria-hidden="true" size={14} /></a>
-        <span className="hero-side-note">A SMALL LIBRARY WITH ROOM TO GROW</span>
+      <section className="reign-hero" aria-label="Reign">
+        <h1 className="sr-only">Reign — Animated React components</h1>
+        <Image src="/reign-king.svg" alt="Reign king with crown, sword and orange cloak" width={412} height={577} className="reign-hero-icon" preload unoptimized />
+      </section>
+      <section className="collection-links section-container" aria-label="Explore Reign">
+        {[
+          { href: "/components", label: "Components", detail: "Motion for every interaction", icon: Boxes },
+          { href: "/icons", label: "Icons", detail: "Small details. Clear meaning.", icon: Sparkles },
+          { href: "/backgrounds", label: "Backgrounds", detail: "Set the atmosphere", icon: Layers3 },
+          { href: "/3d-components", label: "3D components", detail: "A new dimension of interaction", icon: MoveUpRight },
+        ].map(({ href, label, detail, icon: Icon }) => (
+          <Link href={href} key={href} className="collection-link">
+            <Icon size={22} aria-hidden="true" /><h2>{label}</h2><p>{detail}</p><ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        ))}
       </section>
 
       <section className="collection-section" id="collection">
@@ -130,7 +111,7 @@ export default function Home() {
             <span className="eyebrow"><span className="eyebrow-dot" /> YOUR CODE, YOUR RULES</span>
             <h2>Keep the source.<br /><span>Make it yours.</span></h2>
             <p>Reign components are designed to live in your project. No black boxes, no runtime dependency on our site. Just the code you choose and the freedom to change it.</p>
-            <Link className="text-link" href="/docs">How installation works <ArrowRight aria-hidden="true" size={14} /></Link>
+            <Link className="text-link" href="/components">Explore the source <ArrowRight aria-hidden="true" size={14} /></Link>
           </div>
           <GlowCard className="install-card" glowColor="var(--brand)">
             <div className="install-card-top"><span><i /> SOURCE AVAILABLE</span><span>{String(registryItems.length).padStart(2, "0")} COMPONENTS</span></div>
@@ -140,7 +121,7 @@ export default function Home() {
               <div><strong>animated-button.tsx</strong><small>src/registry/components/</small></div>
               <ArrowUpRight aria-hidden="true" size={15} />
             </div>
-            <div className="install-card-foot"><span>Copy into your project</span><span className="green-check">✓</span></div>
+            <div className="install-card-foot"><span>Copy into your project</span><span className="green-check">âœ“</span></div>
           </GlowCard>
         </div>
       </section>
