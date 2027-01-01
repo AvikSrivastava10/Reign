@@ -24,11 +24,15 @@ test("fan sections use concentric arcs, reveal only the hovered/focused label an
  view.rerender(<SemiCircularSidebar items={items} position="right"/>);assert.ok(view.container.querySelector('[transform="translate(380 0) scale(-1 1)"]'));
  for(let i=0;i<5;i++){const part=fanSection(i,5);assert.ok(part.path.includes('A360 360'));assert.ok(part.path.includes('A82 82'));assert.ok(Number.isFinite(part.center.x));}
 });
-test("chain renders dynamic alternating cards and one over-under crossing per join", () => {
+test("chain renders alternating full-image tiles with each frame beneath the next tile", () => {
  const items=Array.from({length:6},(_,i)=>({id:String(i),image:'/photo.jpg',title:`Image ${i}`,description:'Description'}));
  const view=render(<InterlockingImageChain items={items}/>);
  assert.equal(screen.getAllByRole('article').length,6);
- assert.equal(view.container.querySelectorAll('.reign-chain-crossings g').length,5);
+ assert.equal(view.container.querySelectorAll('.reign-chain-crossings').length,0);
+ for (const card of screen.getAllByRole('article')) {
+  assert.equal(card.children[0].tagName.toLowerCase(),'image');
+  assert.equal(card.children[1].tagName.toLowerCase(),'rect');
+ }
  const images=screen.getAllByRole('img');
  assert.equal(images.length,6);
  assert.notEqual(images[0].getAttribute('x'),images[1].getAttribute('x'));

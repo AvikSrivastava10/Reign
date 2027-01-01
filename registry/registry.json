@@ -5777,7 +5777,7 @@
       "id": "interlocking-image-chain",
       "name": "Interlocking Image Chain",
       "type": "registry:component",
-      "description": "Full-image tiles with shared rounded geometry and continuous blue outlines that weave over and under adjacent tiles.",
+      "description": "Overlapping full-image tiles with rounded blue frames. Each lower tile cleanly covers the frame of the tile above.",
       "category": "Image Effects",
       "tags": [
         "geometry",
@@ -5866,7 +5866,7 @@
           "description": "Outer wrapper classes."
         }
       ],
-      "accessibility": "Labeled image tiles with descriptive image alternatives and no visible captions. Decorative outlines ignore pointer events. Shared SVG geometry preserves the woven arrangement on narrow screens."
+      "accessibility": "Labeled image tiles with descriptive image alternatives and no visible captions. Decorative frames are hidden from assistive technology. Shared SVG geometry preserves the overlapping arrangement on narrow screens."
     },
     {
       "id": "recessed-navbar",
