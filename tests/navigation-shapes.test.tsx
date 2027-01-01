@@ -29,7 +29,14 @@ test("chain renders dynamic alternating cards and one over-under crossing per jo
  const view=render(<InterlockingImageChain items={items}/>);
  assert.equal(screen.getAllByRole('article').length,6);
  assert.equal(view.container.querySelectorAll('.reign-chain-crossings g').length,5);
- const cards=screen.getAllByRole('article');assert.notEqual(cards[0].style.left,cards[1].style.left);assert.equal(cards[0].style.left,cards[2].style.left);
+ const images=screen.getAllByRole('img');
+ assert.equal(images.length,6);
+ assert.notEqual(images[0].getAttribute('x'),images[1].getAttribute('x'));
+ assert.equal(images[0].getAttribute('x'),images[2].getAttribute('x'));
+ assert.equal(screen.queryByText('Description'),null);
+ assert.equal(screen.queryByRole('heading'),null);
+ assert.equal(images[0].getAttribute('aria-label'),'Image 0');
+ assert.equal(images[0].getAttribute('preserveAspectRatio'),'xMidYMid slice');
 });
 test("RecessedNavbar is independently usable with controlled navigation",()=>{
  let next='';const items=[{id:'a',label:'Home'},{id:'b',label:'Projects',href:'#projects'},{id:'c',label:'Locked',disabled:true}];

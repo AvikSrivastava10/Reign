@@ -5777,7 +5777,7 @@
       "id": "interlocking-image-chain",
       "name": "Interlocking Image Chain",
       "type": "registry:component",
-      "description": "Alternating overlapping image cards with rounded blue link outlines and foreground crossings that weave over the preceding card.",
+      "description": "Full-image tiles with shared rounded geometry and continuous blue outlines that weave over and under adjacent tiles.",
       "category": "Image Effects",
       "tags": [
         "geometry",
@@ -5795,7 +5795,7 @@
           "dark",
           "grid"
         ],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5829,26 +5829,22 @@
             {
               "id": "mountain",
               "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-              "title": "Mountain peaks",
-              "description": "Snow and open skies"
+              "title": "Mountain peaks"
             },
             {
               "id": "ocean",
               "image": "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=800&q=80",
-              "title": "Ocean sunset",
-              "description": "The last light on the water"
+              "title": "Ocean sunset"
             },
             {
               "id": "forest",
               "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
-              "title": "Forest canopy",
-              "description": "A quiet green escape"
+              "title": "Forest canopy"
             },
             {
               "id": "city",
               "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80",
-              "title": "City lights",
-              "description": "Evening above the skyline"
+              "title": "City lights"
             }
           ]
         }
@@ -5857,7 +5853,7 @@
         {
           "name": "items",
           "type": "readonly InterlockingImageChainItem[]",
-          "description": "Ordered cards with unique id, image URL, title and description; any count is supported."
+          "description": "Ordered image tiles with unique id, image URL and title used as accessible alternative text; any count is supported."
         },
         {
           "name": "outlineColor",
@@ -5870,7 +5866,7 @@
           "description": "Outer wrapper classes."
         }
       ],
-      "accessibility": "Semantic articles and descriptive image alternatives. Connector paths are decorative and ignore pointer events. Proportional geometry preserves the woven arrangement on narrow screens."
+      "accessibility": "Labeled image tiles with descriptive image alternatives and no visible captions. Decorative outlines ignore pointer events. Shared SVG geometry preserves the woven arrangement on narrow screens."
     },
     {
       "id": "recessed-navbar",
