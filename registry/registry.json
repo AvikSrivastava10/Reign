@@ -5795,7 +5795,7 @@
           "dark",
           "grid"
         ],
-        "defaultBackground": "dark",
+        "defaultBackground": "light",
         "defaultViewport": "desktop",
         "responsive": true
       },
