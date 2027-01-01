@@ -24,7 +24,7 @@ export function CatalogPreview({ item }: { item: RegistryItem }) {
 
   return (
     <div className="catalog-preview" ref={container}>
-      {visible ? <ComponentPreview item={item} background="light" values={{ ...getDefaultPlaygroundValues(item), shortcut: false }} />
+      {visible ? <ComponentPreview item={item} background="dark" values={{ ...getDefaultPlaygroundValues(item), shortcut: false }} />
         : <span className="catalog-preview-placeholder">{item.name} preview</span>}
     </div>
   );

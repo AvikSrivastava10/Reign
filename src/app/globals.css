@@ -424,8 +424,8 @@ body {
 .results-count { margin: 20px 0 14px; color: var(--quiet); font-family: var(--font-code); font-size: 8px; letter-spacing: 0.05em; }
 .component-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .component-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); animation: card-in 450ms both; }
-.component-card-preview { display: flex; min-height: 214px; align-items: center; justify-content: center; overflow: hidden; padding: 20px; border-bottom: 1px solid var(--line); background: #f0f0f2; }
-.component-card:nth-child(3n + 2) .component-card-preview { background: #f0f0f2; }
+.component-card-preview { display: flex; min-height: 214px; align-items: center; justify-content: center; overflow: hidden; padding: 20px; border-bottom: 1px solid var(--line); background: #28282b; }
+.component-card:nth-child(3n + 2) .component-card-preview { background: #28282b; }
 .component-card-info { padding: 17px 17px 14px; }
 .component-card-heading { display: flex; align-items: flex-end; justify-content: space-between; }
 .component-category { color: var(--quiet); font-family: var(--font-code); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -669,7 +669,7 @@ body {
 .background-option:hover { color: var(--ink); }
 .background-option-active { border-color: var(--line); background: var(--surface); color: var(--brand-text); }
 .playground-canvas { display: flex; min-height: 383px; align-items: center; justify-content: center; overflow: auto; padding: 16px; transition: background-color 160ms ease; }
-.playground-canvas-dark { background-color: #000000; }
+.playground-canvas-dark { background-color: #28282b; }
 .playground-canvas-light { background-color: #f0f0f2; }
 .playground-canvas-grid {
   background-color: #000000;
@@ -774,8 +774,8 @@ body {
 .control-segmented { flex-wrap: wrap; }
 .install-command { overflow-wrap: anywhere; }
 .card-install-row a { color: var(--brand-text); }
-.catalog-preview { background: #f0f0f2; display: flex; width: 100%; min-height: 160px; align-items: center; justify-content: center; }
-.catalog-preview-placeholder { color: #52525b; font-size: 13px; }
+.catalog-preview { background: #28282b; display: flex; width: 100%; min-height: 160px; align-items: center; justify-content: center; }
+.catalog-preview-placeholder { color: #a1a1aa; font-size: 13px; }
 
 /* Documentation workspace: layout only, using the existing site theme tokens. */
 .component-workspace { display: grid; grid-template-columns: clamp(250px, 20vw, 350px) minmax(0, 1fr); width: min(100%, 1920px); margin-inline: auto; }

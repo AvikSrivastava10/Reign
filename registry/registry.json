@@ -15,7 +15,7 @@
       "preview": {
         "component": "animated-button",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -195,7 +195,7 @@
       "preview": {
         "component": "text-reveal",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -320,7 +320,7 @@
       "preview": {
         "component": "glow-border-card",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -447,7 +447,7 @@
       "preview": {
         "component": "magnetic-button",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -513,7 +513,7 @@
       "preview": {
         "component": "ripple-button",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -589,7 +589,7 @@
       "preview": {
         "component": "typewriter-text",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -643,7 +643,7 @@
       "preview": {
         "component": "animated-counter",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -696,7 +696,7 @@
       "preview": {
         "component": "spotlight-card",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -835,7 +835,7 @@
       "preview": {
         "component": "tilt-card",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -962,7 +962,7 @@
       "preview": {
         "component": "aurora-background",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1014,7 +1014,7 @@
       "preview": {
         "component": "animated-tabs",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1088,7 +1088,7 @@
       "preview": {
         "component": "progress-loader",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1149,7 +1149,7 @@
       "preview": {
         "component": "animated-accordion",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1294,7 +1294,7 @@
       "preview": {
         "component": "shimmer-button",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1362,7 +1362,7 @@
       "preview": {
         "component": "animated-dock",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1422,7 +1422,7 @@
       "preview": {
         "component": "animated-toast",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1594,7 +1594,7 @@
       "preview": {
         "component": "animated-tooltip",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1661,7 +1661,7 @@
       "preview": {
         "component": "animated-popover",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1737,7 +1737,7 @@
       "preview": {
         "component": "command-palette",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1794,7 +1794,7 @@
       "preview": {
         "component": "animated-checkbox",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1849,7 +1849,7 @@
       "preview": {
         "component": "animated-switch",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1904,7 +1904,7 @@
       "preview": {
         "component": "animated-slider",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -1967,7 +1967,7 @@
       "preview": {
         "component": "command-menu",
         "backgrounds": ["dark", "light", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -2021,7 +2021,7 @@
       "tags": ["copy", "clipboard", "feedback"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "copy-button", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "copy-button", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "text", "label": "Text to copy", "type": "text", "defaultValue": "npm install motion@14.14.0", "maxLength": 120 },
@@ -2070,7 +2070,7 @@
       "tags": ["progress", "ring", "loading"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "progress-ring", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "progress-ring", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
@@ -2125,7 +2125,7 @@
       "tags": ["skeleton", "loading", "placeholder"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "skeleton-loader", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "skeleton-loader", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "shape", "label": "Shape", "type": "segmented", "defaultValue": "rectangle", "options": [
@@ -2174,7 +2174,7 @@
       "tags": ["gradient", "typography", "text"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "gradient-text", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "gradient-text", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "children", "label": "Text", "type": "text", "defaultValue": "Color in motion.", "maxLength": 72 },
@@ -2216,7 +2216,7 @@
       "tags": ["modal", "dialog", "overlay"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-modal", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-modal", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "triggerLabel", "label": "Trigger label", "type": "text", "defaultValue": "Open dialog", "maxLength": 40 },
@@ -2304,7 +2304,7 @@
       "tags": ["breadcrumbs", "navigation", "links"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-breadcrumbs", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-breadcrumbs", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "ariaLabel", "label": "Navigation label", "type": "text", "defaultValue": "Breadcrumb", "maxLength": 40 },
@@ -2344,7 +2344,7 @@
       "tags": ["metric", "number", "analytics", "dashboard"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-metric-card", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-metric-card", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           {
@@ -2551,7 +2551,7 @@
       "tags": ["chart", "bar", "analytics", "visualization"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-bar-chart", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-bar-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Mon\", \"value\": 34 },\n  { \"label\": \"Tue\", \"value\": 58 },\n  { \"label\": \"Wed\", \"value\": 42 },\n  { \"label\": \"Thu\", \"value\": 76 },\n  { \"label\": \"Fri\", \"value\": 61 },\n  { \"label\": \"Sat\", \"value\": 89 },\n  { \"label\": \"Sun\", \"value\": 68 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 900 },
@@ -2608,7 +2608,7 @@
       "tags": ["sparkline", "chart", "trend", "analytics"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "sparkline", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "sparkline", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "data", "label": "Values (JSON)", "type": "json", "format": "numbers", "defaultValue": "[18, 24, 21, 33, 29, 42, 38, 51, 47, 62]", "description": "Enter a finite numeric array.", "maxLength": 600 },
@@ -2666,7 +2666,7 @@
       "tags": ["statistics", "circular", "metrics", "analytics"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "circular-statistics", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "circular-statistics", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "data", "label": "Statistics (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Focus\", \"value\": 74, \"color\": \"#60a5fa\" },\n  { \"label\": \"Energy\", \"value\": 58, \"color\": \"#7de3ff\" },\n  { \"label\": \"Balance\", \"value\": 86, \"color\": \"#c29bff\" }\n]", "description": "Use up to three { label, value, color? } entries.", "maxLength": 700 },
@@ -2721,7 +2721,7 @@
       "tags": ["line", "chart", "analytics", "visualization"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-line-chart", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-line-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Jan\", \"value\": 24 },\n  { \"label\": \"Feb\", \"value\": 38 },\n  { \"label\": \"Mar\", \"value\": 31 },\n  { \"label\": \"Apr\", \"value\": 57 },\n  { \"label\": \"May\", \"value\": 49 },\n  { \"label\": \"Jun\", \"value\": 72 },\n  { \"label\": \"Jul\", \"value\": 66 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 800 },
@@ -2772,7 +2772,7 @@
       "tags": ["comparison", "progress", "metrics", "analytics"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "comparison-progress-bar", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "comparison-progress-bar", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "items", "label": "Comparisons (JSON)", "type": "json", "format": "comparisons", "defaultValue": "[\n  { \"label\": \"Design\", \"value\": 82, \"color\": \"#60a5fa\" },\n  { \"label\": \"Engineering\", \"value\": 67, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 91, \"color\": \"#c29bff\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 700 },
@@ -2819,7 +2819,7 @@
       "tags": ["donut", "chart", "segments", "analytics"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-donut-chart", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-donut-chart", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "data", "label": "Segments (JSON)", "type": "json", "format": "segments", "defaultValue": "[\n  { \"label\": \"Product\", \"value\": 42, \"color\": \"#60a5fa\" },\n  { \"label\": \"Services\", \"value\": 28, \"color\": \"#7de3ff\" },\n  { \"label\": \"Research\", \"value\": 18, \"color\": \"#c29bff\" },\n  { \"label\": \"Other\", \"value\": 12, \"color\": \"#ff9f87\" }\n]", "description": "Use an array of { label, value, color? } objects.", "maxLength": 800 },
@@ -2870,7 +2870,7 @@
       "tags": ["timeline", "milestones", "progress"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-timeline", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-timeline", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "orientation", "label": "Orientation", "type": "select", "defaultValue": "vertical", "options": [{ "label": "Vertical", "value": "vertical" }, { "label": "Horizontal", "value": "horizontal" }] },
@@ -2923,7 +2923,7 @@
       "tags": ["image", "comparison", "slider", "before-after"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "image-comparison-slider", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "image-comparison-slider", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "orientation", "label": "Orientation", "type": "segmented", "defaultValue": "horizontal", "options": [{ "label": "Horizontal", "value": "horizontal" }, { "label": "Vertical", "value": "vertical" }] },
@@ -2964,7 +2964,7 @@
       "tags": ["marquee", "ticker", "loop", "motion"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "infinite-marquee", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "infinite-marquee", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "children", "label": "Marquee content", "type": "text", "defaultValue": "Motion with room to breathe", "maxLength": 80 },
@@ -2998,7 +2998,7 @@
       "tags": ["floating", "actions", "menu", "navigation"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "floating-action-menu", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "floating-action-menu", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "position", "label": "Screen position", "type": "select", "defaultValue": "bottom-right", "options": [{ "label": "Bottom right", "value": "bottom-right" }, { "label": "Bottom left", "value": "bottom-left" }, { "label": "Top right", "value": "top-right" }, { "label": "Top left", "value": "top-left" }] },
@@ -3042,7 +3042,7 @@
       "tags": ["panels", "resizable", "layout", "split-pane"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "resizable-panels", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "resizable-panels", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "orientation", "label": "Orientation", "type": "segmented", "defaultValue": "horizontal", "options": [{ "label": "Side by side", "value": "horizontal" }, { "label": "Stacked", "value": "vertical" }] },
@@ -3092,7 +3092,7 @@
       "tags": ["list", "filter", "reorder", "motion"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-list", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-list", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "items", "label": "List items (JSON)", "type": "json", "format": "list-items", "defaultValue": "[\n  { \"id\": \"tokens\", \"label\": \"Define design tokens\" },\n  { \"id\": \"components\", \"label\": \"Build reusable components\" },\n  { \"id\": \"docs\", \"label\": \"Publish the documentation\" }\n]", "description": "Edit keyed items; IDs must remain unique.", "maxLength": 600 },
@@ -3136,7 +3136,7 @@
       "tags": ["carousel", "slides", "touch", "navigation"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-carousel", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-carousel", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "slides", "label": "Slides (JSON)", "type": "json", "format": "strings", "defaultValue": "[\n  \"Build a visual rhythm.\",\n  \"Keep interactions purposeful.\",\n  \"Make every detail accessible.\"\n]", "description": "Provide at least one non-empty slide string.", "maxLength": 500 },
@@ -3182,7 +3182,7 @@
       "tags": ["grid", "layout", "stagger", "responsive"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "staggered-grid", "backgrounds": ["dark", "light"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "staggered-grid", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "items", "label": "Grid items (JSON)", "type": "json", "format": "list-items", "defaultValue": "[\n  { \"id\": \"motion\", \"label\": \"Motion\" },\n  { \"id\": \"type\", \"label\": \"Typography\" },\n  { \"id\": \"color\", \"label\": \"Color\" },\n  { \"id\": \"space\", \"label\": \"Spacing\" }\n]", "description": "Edit keyed items; IDs must remain unique.", "maxLength": 600 },
@@ -3230,7 +3230,7 @@
           "light",
           "grid"
         ],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -3429,7 +3429,7 @@
           "light",
           "grid"
         ],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -3576,7 +3576,7 @@
       "tags": ["combobox", "autocomplete", "search", "form"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "combobox", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "combobox", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Search team", "maxLength": 40 },
@@ -3623,7 +3623,7 @@
       "tags": ["multi-select", "select", "form", "chips"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "multi-select", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "multi-select", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Teams", "maxLength": 40 },
@@ -3670,7 +3670,7 @@
       "tags": ["otp", "verification", "input", "form"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "otp-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "otp-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Verification code", "maxLength": 48 },
@@ -3719,7 +3719,7 @@
       "tags": ["password", "input", "form", "strength"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "password-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "password-input", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "label", "label": "Field label", "type": "text", "defaultValue": "Password", "maxLength": 40 },
@@ -3766,7 +3766,7 @@
       "tags": ["table", "data", "sorting", "search", "pagination"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "data-table", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "data-table", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "searchQuery", "label": "Search", "type": "text", "defaultValue": "", "maxLength": 48 },
@@ -3835,7 +3835,7 @@
       "tags": ["file", "upload", "dropzone", "form"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "file-upload-dropzone", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "file-upload-dropzone", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "accept", "label": "Accepted file types", "type": "text", "defaultValue": ".png,.jpg,.pdf", "maxLength": 96 },
@@ -3881,7 +3881,7 @@
       "tags": ["list", "reorder", "drag-and-drop", "layout"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "drag-and-drop-list", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "drag-and-drop-list", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "items", "label": "List items", "type": "json", "format": "list-items", "defaultValue": "[{\"id\":\"tokens\",\"label\":\"Define design tokens\"},{\"id\":\"components\",\"label\":\"Build reusable components\"},{\"id\":\"docs\",\"label\":\"Publish the documentation\"}]" }
@@ -3921,7 +3921,7 @@
       "tags": ["kanban", "board", "tasks", "drag-and-drop"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "kanban-board", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "kanban-board", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "columns", "label": "Board columns", "type": "json", "format": "kanban-columns", "defaultValue": "[{\"id\":\"todo\",\"title\":\"To do\",\"cards\":[{\"id\":\"brief\",\"title\":\"Write project brief\",\"description\":\"Align on scope and goals.\"},{\"id\":\"research\",\"title\":\"Review references\"}]},{\"id\":\"doing\",\"title\":\"In progress\",\"cards\":[{\"id\":\"prototype\",\"title\":\"Build first prototype\"}]},{\"id\":\"done\",\"title\":\"Done\",\"cards\":[{\"id\":\"kickoff\",\"title\":\"Kickoff meeting\"}]}]" }
@@ -3962,7 +3962,7 @@
       "tags": ["tree", "navigation", "files", "hierarchy"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "tree-view", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "tree-view", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "items", "label": "Tree items", "type": "json", "format": "tree-items", "defaultValue": "[{\"id\":\"src\",\"label\":\"src\",\"children\":[{\"id\":\"app\",\"label\":\"app\",\"children\":[{\"id\":\"page\",\"label\":\"page.tsx\"},{\"id\":\"styles\",\"label\":\"globals.css\"}]},{\"id\":\"components\",\"label\":\"components\",\"children\":[{\"id\":\"button\",\"label\":\"button.tsx\"},{\"id\":\"card\",\"label\":\"card.tsx\"}]}]},{\"id\":\"package\",\"label\":\"package.json\"}]" },
@@ -4007,7 +4007,7 @@
       "tags": ["date", "calendar", "picker", "form"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "date-picker", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "date-picker", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "value", "label": "Selected date (YYYY-MM-DD)", "type": "text", "defaultValue": "2026-03-15", "maxLength": 10 },
@@ -4050,7 +4050,7 @@
       "tags": ["stepper", "progress", "workflow", "form"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-stepper", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-stepper", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "currentStep", "label": "Current step", "type": "slider", "defaultValue": 1, "min": 0, "max": 3, "step": 1 },
@@ -4105,7 +4105,7 @@
       "tags": ["pagination", "navigation", "pages"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "pagination", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "pagination", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "page", "label": "Current page", "type": "slider", "defaultValue": 3, "min": 1, "max": 8, "step": 1 },
@@ -4149,7 +4149,7 @@
       "tags": ["table", "virtualized", "data", "performance"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "virtualized-data-table", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "virtualized-data-table", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "searchQuery", "label": "Search rows", "type": "text", "defaultValue": "", "maxLength": 48 },
@@ -4227,7 +4227,7 @@
       "tags": ["grid", "editable", "data", "forms"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "editable-data-grid", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "editable-data-grid", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "rows", "label": "Grid rows", "type": "json", "format": "grid-rows", "defaultValue": "[{\"id\":\"alex\",\"name\":\"Alex Morgan\",\"role\":\"Design\"},{\"id\":\"casey\",\"name\":\"Casey Chen\",\"role\":\"Engineering\"},{\"id\":\"jordan\",\"name\":\"Jordan Lee\",\"role\":\"Product\"}]" },
@@ -4284,7 +4284,7 @@
       "tags": ["columns", "visibility", "table", "menu"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "column-visibility-menu", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "column-visibility-menu", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "visibleColumns", "label": "Visible columns", "type": "json", "format": "strings", "defaultValue": "[\"name\",\"role\",\"status\"]" }
@@ -4321,7 +4321,7 @@
       "tags": ["filter", "query", "data", "forms"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "advanced-filter-builder", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "advanced-filter-builder", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "conditions", "label": "Filter conditions", "type": "json", "format": "filter-conditions", "defaultValue": "[]" },
@@ -4368,7 +4368,7 @@
       "tags": ["table", "toolbar", "search", "selection"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "data-table-toolbar", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "data-table-toolbar", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "query", "label": "Search query", "type": "text", "defaultValue": "", "maxLength": 48 },
@@ -4399,7 +4399,7 @@
       "tags": ["table", "columns", "resize", "data"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "column-resizing", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "column-resizing", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "columnWidths", "label": "Column widths (px)", "type": "json", "format": "numbers", "defaultValue": "[180,180,180]" }
@@ -4456,7 +4456,7 @@
       "tags": ["heatmap", "data", "visualization", "activity"],
       "status": "stable",
       "styling": ["tailwind"],
-      "preview": { "component": "animated-heatmap", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "light", "defaultViewport": "desktop", "responsive": true },
+      "preview": { "component": "animated-heatmap", "backgrounds": ["dark", "light", "grid"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
           { "name": "rows", "label": "Heatmap values", "type": "json", "format": "heatmap-rows", "defaultValue": "[{\"label\":\"Week 1\",\"values\":[2,4,1,5,3,0,1]},{\"label\":\"Week 2\",\"values\":[5,2,4,3,6,1,0]},{\"label\":\"Week 3\",\"values\":[1,3,6,2,4,0,2]},{\"label\":\"Week 4\",\"values\":[4,5,2,6,3,1,0]}]" },
@@ -4518,7 +4518,7 @@
           "light",
           "grid"
         ],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -4609,7 +4609,7 @@
       "preview": {
         "component": "image-card-carousel",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -4709,7 +4709,7 @@
       "preview": {
         "component": "flowing-pills",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -4858,7 +4858,7 @@
       "preview": {
         "component": "ripple-image-card",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -4947,7 +4947,7 @@
       "preview": {
         "component": "cursor-image-trail",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5051,7 +5051,7 @@
       "preview": {
         "component": "bento-grid",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5167,7 +5167,7 @@
       "preview": {
         "component": "fragment-reveal-card",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5267,7 +5267,7 @@
       "preview": {
         "component": "pixelated-image-card",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5362,7 +5362,7 @@
       "preview": {
         "component": "interactive-book",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5549,7 +5549,7 @@
       "preview": {
         "component": "cloth-image",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5666,7 +5666,7 @@
           "light",
           "grid"
         ],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5768,7 +5768,7 @@
           "dark",
           "grid"
         ],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5859,7 +5859,7 @@
       "preview": {
         "component": "recessed-navbar",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -5970,7 +5970,7 @@
       "preview": {
         "component": "notched-navbar",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -6081,7 +6081,7 @@
       "preview": {
         "component": "offset-navbar",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -6192,7 +6192,7 @@
       "preview": {
         "component": "bat-bar",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -6303,7 +6303,7 @@
       "preview": {
         "component": "semi-circular-sidebar",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
@@ -6428,7 +6428,7 @@
       "preview": {
         "component": "isometric-stack",
         "backgrounds": ["light", "dark", "grid"],
-        "defaultBackground": "light",
+        "defaultBackground": "dark",
         "defaultViewport": "desktop",
         "responsive": true
       },
