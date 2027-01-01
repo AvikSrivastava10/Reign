@@ -50,17 +50,28 @@ export function GradientText({
   const reduceMotion = useReducedMotionPreference();
   const shouldAnimate = animated && !reduceMotion;
   const duration = Number.isFinite(speed) ? Math.min(30, Math.max(1, speed)) : 4;
+  const endPosition = direction === "vertical"
+    ? "0% 100%"
+    : direction === "diagonal" ? "100% 100%" : "100% 0%";
 
   return (
     <motion.span
       {...spanProps}
       animate={shouldAnimate
-        ? { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }
-        : { backgroundPosition: "0% 50%" }}
+        ? { backgroundPosition: ["0% 0%", endPosition, "0% 0%"] }
+        : { backgroundPosition: "0% 0%" }}
       className={`inline-block bg-clip-text text-transparent ${className}`}
       style={{
-        backgroundImage: `linear-gradient(${directionDegrees[direction]}deg, ${fromColor}, ${toColor})`,
-        backgroundSize: shouldAnimate ? "200% 200%" : "100% 100%",
+        display: "inline-block",
+        color: "transparent",
+        paddingBlock: "0.12em",
+        backgroundImage: shouldAnimate
+          ? `linear-gradient(${directionDegrees[direction]}deg, ${fromColor} 0%, ${toColor} 50%, ${fromColor} 100%)`
+          : `linear-gradient(${directionDegrees[direction]}deg, ${fromColor}, ${toColor})`,
+        backgroundSize: shouldAnimate
+          ? direction === "vertical" ? "100% 200%" : direction === "horizontal" ? "200% 100%" : "200% 200%"
+          : "100% 100%",
+        backgroundPosition: "0% 0%",
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
