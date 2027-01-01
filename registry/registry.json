@@ -5827,24 +5827,24 @@
         "exampleProps": {
           "items": [
             {
-              "id": "mountain",
-              "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-              "title": "Mountain peaks"
+              "id": "dunes",
+              "image": "https://images.unsplash.com/photo-1765498068339-ac0586fc2df2?auto=format&fit=crop&w=800&q=80",
+              "title": "Soft sand dunes"
             },
             {
               "id": "ocean",
-              "image": "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=800&q=80",
-              "title": "Ocean sunset"
+              "image": "https://images.unsplash.com/photo-1585238827373-5e93e53b01f3?auto=format&fit=crop&w=800&q=80",
+              "title": "Calm ocean horizon"
             },
             {
-              "id": "forest",
-              "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
-              "title": "Forest canopy"
+              "id": "coast",
+              "image": "https://images.unsplash.com/photo-1770546597341-3bdba4a4bfb3?auto=format&fit=crop&w=800&q=80",
+              "title": "Sand and sea"
             },
             {
-              "id": "city",
-              "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80",
-              "title": "City lights"
+              "id": "sea",
+              "image": "https://images.unsplash.com/photo-1594035261019-e6ec9acbde4f?auto=format&fit=crop&w=800&q=80",
+              "title": "Quiet open water"
             }
           ]
         }
