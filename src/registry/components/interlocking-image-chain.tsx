@@ -16,7 +16,7 @@ export interface InterlockingImageChainProps {
   outlineColor?: string;
 }
 
-export function InterlockingImageChain({ items, className = "", outlineColor = "#18345c" }: InterlockingImageChainProps) {
+export function InterlockingImageChain({ items, className = "", outlineColor = "#000000" }: InterlockingImageChainProps) {
   const instance = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const gradient = `${instance}-outline`;
   const height = Math.max(280, (items.length - 1) * 190 + 280);
@@ -25,7 +25,7 @@ export function InterlockingImageChain({ items, className = "", outlineColor = "
     <svg className="reign-chain-stage" viewBox={`0 0 560 ${height}`} role="group" aria-label="Interlocking image chain">
       <defs>
         <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="560" y2={height}>
-          <stop stopColor="#2e507c" />
+          <stop stopColor="#000000" />
           <stop offset="1" stopColor={outlineColor} />
         </linearGradient>
         {items.map((item, index) => <clipPath id={`${instance}-tile-${index}`} key={item.id}>
