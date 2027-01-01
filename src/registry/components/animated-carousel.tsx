@@ -1,4 +1,5 @@
 "use client";
+import "./animated-carousel.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -25,7 +26,7 @@ export function AnimatedCarousel({
   className,
   ...props
 }: AnimatedCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(() => Math.max(0, Math.min(initialIndex, slides.length - 1)));
+  const [activeIndex, setActiveIndex] = useState(() => Math.max(0, Math.min(Number.isFinite(initialIndex) ? Math.floor(initialIndex) : 0, slides.length - 1)));
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -64,7 +65,7 @@ export function AnimatedCarousel({
   }, [autoplay, hovered, interval, isPlaying, loop, prefersReducedMotion, safeIndex, slides.length]);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse") return;
+    if (event.pointerType === "mouse" || (event.target instanceof Element && event.target.closest("a,button,input,textarea,select,[contenteditable=true]"))) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointerStart.current = { x: event.clientX, y: event.clientY };
   };
@@ -85,13 +86,14 @@ export function AnimatedCarousel({
     <div
       aria-label={ariaLabel}
       aria-roledescription="carousel"
-      className={`w-full rounded-2xl border border-white/10 bg-slate-950 p-4 text-slate-100 ${className ?? ""}`}
+      className={`reign-folio ${className ?? ""}`}
       onFocus={(event) => {
         if (!(event.target instanceof HTMLButtonElement && event.target === rotationControlRef.current)) {
           setIsPaused(true);
         }
       }}
       onKeyDown={(event) => {
+        if (event.target !== event.currentTarget && event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable=true]")) return;
         if (event.key === "ArrowRight") {
           event.preventDefault();
           goTo(safeIndex + 1);
@@ -105,8 +107,9 @@ export function AnimatedCarousel({
       role="region"
       {...props}
     >
+      <div className="reign-folio-heading"><span>{ariaLabel}</span><span aria-hidden="true">{String(safeIndex + 1).padStart(2,"0")} / {String(slides.length).padStart(2,"0")}</span></div>
       <div
-        className="relative min-h-48 touch-pan-y overflow-hidden rounded-xl bg-gradient-to-br from-slate-900 to-slate-800"
+        className="reign-folio-stage"
         onPointerDown={handlePointerDown}
         onPointerCancel={() => {
           pointerStart.current = null;
@@ -118,7 +121,7 @@ export function AnimatedCarousel({
             key={safeIndex}
             aria-label={`Slide ${safeIndex + 1} of ${slides.length}`}
             aria-roledescription="slide"
-            className="absolute inset-0 flex items-center justify-center p-8 text-center text-lg font-medium"
+            className="reign-folio-page"
             initial={prefersReducedMotion ? false : { opacity: 0, x: direction * 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, x: direction * -24 }}
@@ -129,7 +132,7 @@ export function AnimatedCarousel({
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="reign-folio-controls">
         {autoplay && !prefersReducedMotion && (
           <button
             ref={rotationControlRef}
@@ -158,12 +161,10 @@ export function AnimatedCarousel({
                 key={index}
                 aria-current={index === safeIndex ? "true" : undefined}
                 aria-label={`Go to slide ${index + 1}`}
-                className={`size-2.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] motion-reduce:transition-none ${
-                  index === safeIndex ? "bg-[#60a5fa]" : "bg-white/25 hover:bg-white/50"
-                }`}
+                className="reign-folio-spine"
                 onClick={() => goTo(index)}
                 type="button"
-              />
+              ><span aria-hidden="true">{String(index+1).padStart(2,"0")}</span></button>
             ))}
           </div>
         )}

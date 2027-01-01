@@ -1,4 +1,5 @@
 "use client";
+import "./animated-list.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
@@ -34,7 +35,7 @@ export function AnimatedList({
   return (
     <motion.ul
       aria-label={ariaLabel}
-      className={`flex w-full ${horizontal ? "flex-row flex-wrap" : "flex-col"} ${className ?? ""}`}
+      className={`reign-index-strips flex w-full ${horizontal ? "flex-row flex-wrap" : "flex-col"} ${className ?? ""}`}
       layout
       role="list"
       style={{ gap }}
@@ -54,7 +55,8 @@ export function AnimatedList({
               delay: prefersReducedMotion ? 0 : Math.max(0, stagger) * index,
             }}
           >
-            {item.content ?? item.label}
+            <span className="reign-index-strip-number" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+            {item.content !== undefined && item.content !== null ? <details open className="reign-index-strip-details"><summary>{item.label}</summary><div>{item.content}</div></details> : <span>{item.label}</span>}
           </motion.li>
         ))}
       </AnimatePresence>

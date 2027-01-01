@@ -1,4 +1,5 @@
 "use client";
+import "./animated-metric-card.css";
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
@@ -35,6 +36,7 @@ export interface AnimatedMetricCardProps extends ComponentProps<"article"> {
   prefix?: string;
   suffix?: string;
   icon?: ReactNode;
+  detail?: ReactNode;
 }
 
 function safeCurrency(value: string) {
@@ -43,6 +45,7 @@ function safeCurrency(value: string) {
 
 export function AnimatedMetricCard({
   title,
+  detail,
   value,
   description,
   change,
@@ -104,7 +107,7 @@ export function AnimatedMetricCard({
   return (
     <article
       {...articleProps}
-      className={`w-full max-w-sm rounded-2xl border border-white/10 bg-slate-950 p-5 text-left text-slate-100 shadow-xl shadow-black/20 ${className}`}
+      className={`reign-metric-placard w-full max-w-sm rounded-2xl border border-white/10 bg-slate-950 p-5 text-left text-slate-100 shadow-xl shadow-black/20 ${className}`}
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -128,6 +131,7 @@ export function AnimatedMetricCard({
           <span className="ml-1 text-slate-500">from previous period</span>
         </p>
       )}
+      {detail && <details className="reign-metric-context"><summary>Inspect metric</summary><div>{detail}</div></details>}
     </article>
   );
 }

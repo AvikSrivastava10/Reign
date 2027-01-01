@@ -1,4 +1,5 @@
 "use client";
+import "./skeleton-loader.css";
 
 import { motion } from "motion/react";
 import { useSyncExternalStore, type ComponentProps, type CSSProperties } from "react";
@@ -56,7 +57,8 @@ export function SkeletonLoader({
       {...divProps}
       animate={reduceMotion ? { opacity: 0.55 } : { opacity: [0.42, 0.78, 0.42] }}
       aria-hidden="true"
-      className={`shrink-0 bg-slate-400/30 ${className}`}
+      className={`reign-placeholder shrink-0 ${className}`}
+      data-shape={shape}
       initial={false}
       style={{
         width: width ?? dimensions[shape].width,
@@ -65,6 +67,6 @@ export function SkeletonLoader({
         ...style,
       }}
       transition={{ duration: reduceMotion ? 0 : duration, ease: "easeInOut", repeat: reduceMotion ? 0 : Infinity }}
-    />
+    ><span className="reign-placeholder-grid" /><span className="reign-placeholder-mark" /></motion.div>
   );
 }

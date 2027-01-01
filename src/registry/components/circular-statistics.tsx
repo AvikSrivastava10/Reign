@@ -1,11 +1,12 @@
 "use client";
+import "./circular-statistics.css";
 
 import { motion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useId, useSyncExternalStore } from "react";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const palette = ["#60a5fa", "#7de3ff", "#c29bff"];
+const palette = ["#e4ff38", "#ff70b4", "#66dfff"];
 
 function subscribeToReducedMotion(onChange: () => void) {
   const query = window.matchMedia(reducedMotionQuery);
@@ -84,7 +85,7 @@ export function CircularStatistics({
   const ringGap = safeStroke * 0.65;
 
   return (
-    <figure {...figureProps} className={`flex w-full flex-col items-center gap-4 text-slate-100 ${className}`}>
+    <figure {...figureProps} className={`reign-radial-instrument flex w-full flex-col items-center gap-4 text-slate-100 ${className}`}>
       <svg
         aria-labelledby={titleId}
         className="h-auto max-w-full overflow-visible"
@@ -132,6 +133,7 @@ export function CircularStatistics({
           {centerLabel.length > 14 ? `${centerLabel.slice(0, 13)}…` : centerLabel}
         </text>
       </svg>
+      <details className="reign-plot-inspector"><summary>Inspect source values</summary><div><table aria-label={`${ariaLabel} values`}><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody>{statistics.map((point,index)=><tr key={`${point.label}-${index}`}><th scope="row">{point.label}</th><td>{point.value}</td></tr>)}</tbody></table></div></details>
       <figcaption className="sr-only">
         {statistics.length
           ? statistics.map((statistic) => `${statistic.label}: ${Math.round(Math.min(1, statistic.value / safeMax) * 100)}%`).join(", ")

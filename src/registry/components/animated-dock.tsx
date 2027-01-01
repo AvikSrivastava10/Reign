@@ -1,4 +1,5 @@
 "use client";
+import "./animated-dock.css";
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
@@ -54,7 +55,7 @@ export function AnimatedDock({
     <nav
       {...props}
       aria-label={ariaLabel}
-      className={`w-fit max-w-full rounded-2xl border border-white/10 bg-slate-950/90 p-2 text-white shadow-xl shadow-black/25 backdrop-blur ${className}`}
+      className={`reign-cartridge-dock w-fit max-w-full rounded-2xl border border-white/10 bg-slate-950/90 p-2 text-white shadow-xl shadow-black/25 backdrop-blur ${className}`}
       onKeyDown={handleKeyDown}
     >
       <ul
@@ -100,6 +101,7 @@ export function AnimatedDock({
           );
         })}
       </ul>
+      {activeIndex !== null && <div className="reign-dock-reader" aria-hidden="true"><span>{String(activeIndex+1).padStart(2,"0")}</span>{items[activeIndex]?.label}</div>}
     </nav>
   );
 }

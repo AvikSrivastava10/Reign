@@ -1,4 +1,5 @@
 "use client";
+import "./password-input.css";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatedInput } from "./animated-input";
@@ -54,7 +55,7 @@ export function PasswordInput({
   }
 
   return (
-    <div className={`w-full max-w-sm ${className}`}>
+    <div className={`reign-vault w-full max-w-sm ${className}`}>
       <AnimatedInput
         {...inputProps}
         ref={inputRef}
@@ -82,7 +83,7 @@ export function PasswordInput({
         )}
       />
       {showStrength && boundedStrength !== undefined ? (
-        <div className="mt-3">
+        <div className="reign-vault-audit">
           <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
             <span className="text-slate-400">{strengthLabel}</span>
             <span className="font-medium text-slate-200">{boundedStrength}%</span>
@@ -96,7 +97,7 @@ export function PasswordInput({
             role="progressbar"
           >
             <div
-              className="h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"
+              className="reign-vault-strength"
               style={{ backgroundColor: strengthColor, width: `${boundedStrength}%` }}
             />
           </div>

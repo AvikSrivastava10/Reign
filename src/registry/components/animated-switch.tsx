@@ -1,4 +1,5 @@
 "use client";
+import "./animated-switch.css";
 
 import type { ChangeEvent, ChangeEventHandler, ComponentProps } from "react";
 import { useState } from "react";
@@ -35,7 +36,7 @@ export function AnimatedSwitch({
   }
 
   return (
-    <label className={`group inline-flex min-h-8 cursor-pointer items-center gap-3 text-sm text-current ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className}`}>
+    <label data-checked={isChecked} className={`reign-rocker group inline-flex min-h-8 cursor-pointer items-center gap-3 text-sm text-current ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className}`}>
       <input
         {...inputProps}
         aria-checked={isChecked}
@@ -46,17 +47,8 @@ export function AnimatedSwitch({
         role="switch"
         type="checkbox"
       />
-      <span
-        aria-hidden="true"
-        className="relative h-6 w-11 shrink-0 rounded-full bg-current/15 transition-colors duration-200 peer-checked:bg-[#60a5fa] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#60a5fa] motion-reduce:transition-none"
-      >
-        <span
-          className={`absolute left-1 top-1 size-4 rounded-full bg-white shadow-sm transition-[transform,background-color] duration-200 motion-reduce:transition-none ${
-            isChecked ? "translate-x-5 bg-[#07182e]" : "translate-x-0"
-          }`}
-        />
-      </span>
-      <span>{label}</span>
+      <span aria-hidden="true" className="reign-rocker-bed"><span className="reign-rocker-half">OFF</span><span className="reign-rocker-half">ON</span><span className="reign-rocker-lever">{isChecked ? "I" : "O"}</span></span>
+      <span className="reign-rocker-caption">{label}<span aria-hidden="true">{isChecked ? "ENGAGED" : "RELEASED"}</span></span>
     </label>
   );
 }

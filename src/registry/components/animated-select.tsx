@@ -1,4 +1,5 @@
 "use client";
+import "./animated-select.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -160,7 +161,7 @@ export function AnimatedSelect({
   }
 
   return (
-    <div className={`relative w-full max-w-sm text-left ${className}`} ref={containerRef}>
+    <div className={`reign-selector relative w-full max-w-sm text-left ${className}`} data-open={open} ref={containerRef}>
       <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor={triggerId} id={`${triggerId}-label`}>
         {label}
       </label>
@@ -189,7 +190,7 @@ export function AnimatedSelect({
         {open ? (
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="absolute z-30 mt-2 w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 p-1.5 shadow-2xl shadow-black/40"
+            className="reign-picker-compartment"
             exit={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
             initial={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
             role="presentation"
@@ -232,7 +233,7 @@ export function AnimatedSelect({
                   }}
                   role="option"
                 >
-                  <span>{option.label}</span>
+                  <span className="reign-option-label"><span className="reign-option-index" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>{option.label}</span>
                   {option.value === selectedValue ? <span aria-hidden="true" className="text-blue-300">✓</span> : null}
                 </div>
               ))}

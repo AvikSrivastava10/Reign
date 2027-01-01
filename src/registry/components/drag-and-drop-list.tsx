@@ -1,4 +1,5 @@
 "use client";
+import "./drag-and-drop-list.css";
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -54,7 +55,7 @@ export function DragAndDropList({
   }
 
   return (
-    <ol aria-label={ariaLabel} className={`w-full space-y-2 ${className}`}>
+    <ol aria-label={ariaLabel} className={`reign-sequence-clips w-full space-y-2 ${className}`}>
       <AnimatePresence initial={false}>
         {items.map((item, index) => (
           <motion.li

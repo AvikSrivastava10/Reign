@@ -1,4 +1,5 @@
 "use client";
+import "./comparison-progress-bar.css";
 
 import { motion } from "motion/react";
 import type { ComponentProps } from "react";
@@ -61,14 +62,14 @@ export function ComparisonProgressBar({
   const safeDuration = Number.isFinite(duration) ? Math.min(5, Math.max(0, duration)) : 0.65;
 
   return (
-    <div {...divProps} aria-label={ariaLabel} className={`w-full max-w-lg space-y-5 text-slate-100 ${className}`} role="group">
+    <div {...divProps} aria-label={ariaLabel} className={`reign-comparison-rack w-full max-w-lg space-y-5 text-slate-100 ${className}`} role="group">
       {comparisons.length === 0 && <p className="text-sm text-slate-400">No comparison data.</p>}
       {comparisons.map((item, index) => {
         const value = Math.min(safeMax, item.value);
         const percentage = (value / safeMax) * 100;
         const color = item.color ?? palette[index % palette.length];
         return (
-          <div key={`${item.label}-${index}`}>
+          <div className="reign-comparison-channel" key={`${item.label}-${index}`}><span className="reign-comparison-channel-index" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
             <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
               <span className="truncate font-medium">{item.label}</span>
               {showValues && <span className="shrink-0 tabular-nums opacity-65">{Math.round(percentage)}%</span>}

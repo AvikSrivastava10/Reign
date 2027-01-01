@@ -1,4 +1,5 @@
 "use client";
+import "./animated-timeline.css";
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
@@ -46,7 +47,7 @@ export function AnimatedTimeline({
   return (
     <ol
       aria-label={ariaLabel}
-      className={`relative before:pointer-events-none before:absolute before:bg-white/15 ${
+      className={`reign-route-ledger relative before:pointer-events-none before:absolute before:bg-white/15 ${
         isHorizontal
           ? "flex min-w-max gap-6 overflow-visible px-1 pb-2 pt-1 before:left-3 before:right-3 before:top-[11px] before:h-px"
           : "flex flex-col gap-6 before:bottom-3 before:left-[11px] before:top-3 before:w-px"
@@ -67,6 +68,7 @@ export function AnimatedTimeline({
         return (
           <motion.li
             key={item.id}
+            data-milestone={status}
             className={
               isHorizontal
                 ? "flex w-52 flex-col items-start gap-3"
@@ -88,9 +90,7 @@ export function AnimatedTimeline({
                   {status}
                 </span>
               </div>
-              {item.description && (
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.description}</p>
-              )}
+              {item.description && <details open className="reign-route-note"><summary>Milestone details</summary><p>{item.description}</p></details>}
               {item.date && (
                 <time className="mt-2 block text-[11px] text-slate-500">{item.date}</time>
               )}

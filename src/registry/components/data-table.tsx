@@ -1,4 +1,5 @@
 "use client";
+import "./data-table.css";
 
 import { useMemo, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -59,6 +60,7 @@ export function DataTable<T extends Record<string, unknown>>({
   onSelectionChange,
 }: DataTableProps<T>) {
   const reducedMotion = useReducedMotion();
+  const [compact, setCompact] = useState(false);
   const [internalQuery, setInternalQuery] = useState("");
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("ascending");
@@ -132,7 +134,8 @@ export function DataTable<T extends Record<string, unknown>>({
   }
 
   return (
-    <div className={`w-full space-y-3 ${className}`}>
+    <div className={`reign-record-cabinet w-full space-y-3 ${className}`} data-compact={compact}>
+      <div className="reign-record-header"><span>{columns.length} columns / {rows.length} records</span><button type="button" aria-pressed={compact} onClick={()=>setCompact(!compact)}>Compact rows</button></div>
       {searchable && (
         <label className="block">
           <span className="sr-only">Search {ariaLabel.toLocaleLowerCase()}</span>

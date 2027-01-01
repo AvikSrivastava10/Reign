@@ -1,4 +1,5 @@
 "use client";
+import "./column-resizing.css";
 
 import { useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
@@ -97,7 +98,7 @@ export function ColumnResizing<T extends Record<string, unknown>>({
   return (
     <div
       aria-label={ariaLabel}
-      className={`w-full overflow-x-auto rounded-xl border border-white/10 ${className}`}
+      className={`reign-column-bench w-full overflow-x-auto rounded-xl border border-white/10 ${className}`}
     >
       <table
         aria-label={ariaLabel}

@@ -1,4 +1,5 @@
 "use client";
+import "./animated-checkbox.css";
 
 import type { ChangeEvent, ChangeEventHandler, ComponentProps } from "react";
 import { useState } from "react";
@@ -35,7 +36,7 @@ export function AnimatedCheckbox({
   }
 
   return (
-    <label className={`group inline-flex min-h-8 cursor-pointer items-center gap-3 text-sm text-current ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className}`}>
+    <label data-checked={isChecked} className={`reign-lock group inline-flex min-h-8 cursor-pointer items-center gap-3 text-sm text-current ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className}`}>
       <input
         {...inputProps}
         aria-checked={isChecked}
@@ -63,7 +64,7 @@ export function AnimatedCheckbox({
           />
         </svg>
       </span>
-      <span>{label}</span>
+      <span className="reign-lock-caption">{label}<span aria-hidden="true">{isChecked ? "ENGAGED" : "RELEASED"}</span></span>
     </label>
   );
 }

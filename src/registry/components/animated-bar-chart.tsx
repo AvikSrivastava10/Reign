@@ -1,4 +1,5 @@
 "use client";
+import "./animated-bar-chart.css";
 
 import { motion } from "motion/react";
 import type { ComponentProps } from "react";
@@ -47,7 +48,7 @@ function isPoint(point: unknown): point is AnimatedBarChartPoint {
 export function AnimatedBarChart({
   data,
   orientation = "vertical",
-  color = "#60a5fa",
+  color = "#5038de",
   duration = 0.7,
   maxValue,
   showGrid = true,
@@ -66,7 +67,7 @@ export function AnimatedBarChart({
   const safeRadius = Number.isFinite(cornerRadius) ? Math.min(16, Math.max(0, cornerRadius)) : 5;
 
   if (points.length === 0) {
-    return <figure {...figureProps} aria-label={`${ariaLabel}: no data`} className={`w-full ${className}`} role="img" />;
+    return <figure {...figureProps} aria-label={`${ariaLabel}: no data`} className={`reign-bar-instrument w-full ${className}`} role="img" />;
   }
 
   if (orientation === "horizontal") {
@@ -82,7 +83,7 @@ export function AnimatedBarChart({
     const baseline = left + ((0 - low) / range) * plotWidth;
 
     return (
-      <figure {...figureProps} className={`w-full ${className}`}>
+      <figure {...figureProps} className={`reign-bar-instrument w-full ${className}`}>
         <svg aria-labelledby={titleId} className="h-auto w-full overflow-visible" role="img" viewBox={`0 0 ${width} ${height}`}>
           <title id={titleId}>{ariaLabel}</title>
           {showGrid && Array.from({ length: 5 }, (_, index) => {
@@ -125,7 +126,8 @@ export function AnimatedBarChart({
             );
           })}
         </svg>
-        <figcaption className="sr-only">{points.map((point) => `${point.label}: ${point.value}`).join(", ")}</figcaption>
+        <details className="reign-plot-inspector"><summary>Inspect source values</summary><div><table aria-label={`${ariaLabel} values`}><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody>{points.map((point,index)=><tr key={`${point.label}-${index}`}><th scope="row">{point.label}</th><td>{point.value}</td></tr>)}</tbody></table></div></details>
+      <figcaption className="sr-only">{points.map((point) => `${point.label}: ${point.value}`).join(", ")}</figcaption>
       </figure>
     );
   }
@@ -146,7 +148,7 @@ export function AnimatedBarChart({
   const barWidth = Math.max(1, step - Math.min(safeGap, step * 0.7));
 
   return (
-    <figure {...figureProps} className={`w-full ${className}`}>
+    <figure {...figureProps} className={`reign-bar-instrument w-full ${className}`}>
       <svg aria-labelledby={titleId} className="h-auto w-full overflow-visible" role="img" viewBox={`0 0 ${width} ${height}`}>
         <title id={titleId}>{ariaLabel}</title>
         {showGrid && Array.from({ length: 5 }, (_, index) => {
@@ -189,6 +191,7 @@ export function AnimatedBarChart({
           );
         })}
       </svg>
+      <details className="reign-plot-inspector"><summary>Inspect source values</summary><div><table aria-label={`${ariaLabel} values`}><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody>{points.map((point,index)=><tr key={`${point.label}-${index}`}><th scope="row">{point.label}</th><td>{point.value}</td></tr>)}</tbody></table></div></details>
       <figcaption className="sr-only">{points.map((point) => `${point.label}: ${point.value}`).join(", ")}</figcaption>
     </figure>
   );

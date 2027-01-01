@@ -1,4 +1,5 @@
 "use client";
+import "./pagination.css";
 
 import { useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -76,7 +77,7 @@ export function Pagination({
   }
 
   return (
-    <nav aria-label={ariaLabel} className={`flex flex-wrap items-center justify-center gap-1 ${className}`}>
+    <nav aria-label={ariaLabel} className={`reign-page-roll flex flex-wrap items-center justify-center gap-1 ${className}`}>
       {showFirstLast && (
         <button
           aria-label="First page"
@@ -120,6 +121,7 @@ export function Pagination({
           <span aria-hidden="true">»</span>
         </button>
       )}
+      <label className="reign-page-jump">Jump to<input type="number" min={1} max={count} aria-label="Jump to page" defaultValue={currentPage} key={currentPage} onKeyDown={event=>{if(event.key==="Enter" && Number.isFinite(event.currentTarget.valueAsNumber)){event.preventDefault();changePage(Math.floor(event.currentTarget.valueAsNumber));}}} /></label>
     </nav>
   );
 }

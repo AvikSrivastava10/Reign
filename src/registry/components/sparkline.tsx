@@ -1,4 +1,5 @@
 "use client";
+import "./sparkline.css";
 
 import { motion } from "motion/react";
 import type { ComponentProps } from "react";
@@ -42,7 +43,7 @@ function isFiniteNumber(value: unknown): value is number {
 export function Sparkline({
   data,
   color,
-  positiveColor = "#86efac",
+  positiveColor = "#29e5a8",
   negativeColor = "#ff8c8c",
   neutralColor = "#94a3b8",
   trend = "auto",
@@ -87,7 +88,8 @@ export function Sparkline({
   const maximumIndex = values.indexOf(maximum);
 
   return (
-    <div {...divProps} className={`w-full ${className}`}>
+    <div {...divProps} className={`reign-trend-ticker w-full ${className}`}>
+      <div className="reign-trend-ticker-readout" aria-hidden="true"><span>{firstValue} → {lastValue}</span><span>MIN {minimum} / MAX {maximum}</span></div>
       <svg aria-label={`${ariaLabel}: ${values.length} values, from ${values[0]} to ${values[values.length - 1]}`} className="h-16 w-full overflow-visible" preserveAspectRatio="none" role="img" viewBox="0 0 240 72">
         {area && <path d={areaPath} fill={lineColor} fillOpacity="0.12" />}
         <motion.path

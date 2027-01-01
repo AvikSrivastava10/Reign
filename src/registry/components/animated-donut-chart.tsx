@@ -1,11 +1,12 @@
 "use client";
+import "./animated-donut-chart.css";
 
 import { motion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useId, useSyncExternalStore } from "react";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const palette = ["#60a5fa", "#7de3ff", "#c29bff", "#ff9f87", "#ffd36e", "#86efac"];
+const palette = ["#e4ff38", "#ff70b4", "#66dfff", "#a392ff", "#ffb84d", "#62f2b6"];
 
 function subscribeToReducedMotion(onChange: () => void) {
   const query = window.matchMedia(reducedMotionQuery);
@@ -81,7 +82,7 @@ export function AnimatedDonutChart({
   let accumulated = 0;
 
   return (
-    <figure {...figureProps} className={`flex w-full flex-wrap items-center justify-center gap-6 text-slate-100 ${className}`}>
+    <figure {...figureProps} className={`reign-donut-instrument flex w-full flex-wrap items-center justify-center gap-6 text-slate-100 ${className}`}>
       <svg
         aria-labelledby={titleId}
         className="h-auto max-w-full overflow-visible"
@@ -135,6 +136,7 @@ export function AnimatedDonutChart({
           ))}
         </ul>
       )}
+      <details className="reign-plot-inspector"><summary>Inspect source values</summary><div><table aria-label={`${ariaLabel} values`}><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody>{segments.map((point,index)=><tr key={`${point.label}-${index}`}><th scope="row">{point.label}</th><td>{point.value}</td></tr>)}</tbody></table></div></details>
       <figcaption className="sr-only">
         {segments.length && total > 0
           ? segments.map((segment) => `${segment.label}: ${Math.round((segment.value / total) * 100)}%`).join(", ")

@@ -1,4 +1,5 @@
 "use client";
+import "./progress-ring.css";
 
 import { motion } from "motion/react";
 import { useSyncExternalStore, type HTMLAttributes } from "react";
@@ -36,7 +37,7 @@ export function ProgressRing({
   value = 64,
   size = 88,
   strokeWidth = 7,
-  color = "#60a5fa",
+  color = "#b8ff38",
   trackColor = "rgba(255,255,255,0.12)",
   valueColor = "#ffffff",
   label = "Progress",
@@ -66,11 +67,18 @@ export function ProgressRing({
       aria-valuemin={indeterminate ? undefined : 0}
       aria-valuenow={indeterminate ? undefined : progress}
       aria-valuetext={indeterminate ? "In progress" : valueText}
-      className={`relative inline-grid shrink-0 place-items-center ${className}`}
+      className={`reign-gauge relative inline-grid shrink-0 place-items-center ${className}`}
+      data-complete={!indeterminate && progress === 100}
       role="progressbar"
       style={{ height: diameter, width: diameter, ...divProps.style }}
     >
       <svg aria-hidden="true" className="-rotate-90" height={diameter} viewBox={`0 0 ${diameter} ${diameter}`} width={diameter}>
+        {Array.from({length:20},(_,index)=> {
+          const angle = index * Math.PI / 10;
+          const inner = Math.max(0, radius - stroke * 1.3);
+          const outer = Math.max(0, radius - stroke * .65);
+          return <line key={index} x1={center + Math.cos(angle)*inner} y1={center + Math.sin(angle)*inner} x2={center + Math.cos(angle)*outer} y2={center + Math.sin(angle)*outer} stroke={!indeterminate && index * 5 < progress ? color : "#7770a8"} strokeWidth={1} />;
+        })}
         <circle cx={center} cy={center} fill="none" r={radius} stroke={trackColor} strokeWidth={stroke} />
         <motion.circle
           animate={{

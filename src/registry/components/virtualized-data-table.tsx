@@ -1,4 +1,5 @@
 "use client";
+import "./virtualized-data-table.css";
 
 import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -123,7 +124,7 @@ export function VirtualizedDataTable<T extends Record<string, unknown>>({
   }
 
   return (
-    <div className={`w-full space-y-3 ${className}`}>
+    <div className={`reign-record-reel w-full space-y-3 ${className}`}>
       <label className="block">
         <span className="sr-only">Search {ariaLabel.toLocaleLowerCase()}</span>
         <input

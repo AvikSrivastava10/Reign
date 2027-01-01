@@ -432,7 +432,7 @@ function AnimatedToastPreview({
 
   return (
     <div
-      className={`relative flex min-h-48 w-full max-w-sm items-center justify-center overflow-hidden rounded-xl border border-dashed p-6 ${
+      className={`relative flex flex-col gap-5 min-h-80 w-full max-w-sm items-center justify-center rounded-xl border border-dashed p-5 ${
         background === "light"
           ? "border-black/15 bg-white text-[#171b15]"
           : "border-white/15 bg-slate-950 text-white"
@@ -451,7 +451,8 @@ function AnimatedToastPreview({
       </button>
       {showToast && (
         <AnimatedToast
-          className="!absolute"
+          attached={booleanValue(values, "attached", true)}
+          className={booleanValue(values, "attached", true) ? "w-full" : "!absolute"}
           duration={numberValue(values, "duration", 5000)}
           key={[
             stringValue(values, "message", "Changes saved successfully."),
@@ -1054,6 +1055,7 @@ export function ComponentPreview({
     case "animated-metric-card":
       return (
         <AnimatedMetricCard
+          detail={stringValue(values, "detail", "Compare this figure with the same reporting period.")}
           change={numberValue(values, "change", 12.8)}
           currency={stringValue(values, "currency", "USD")}
           decimals={numberValue(values, "decimals", 0)}

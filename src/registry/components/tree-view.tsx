@@ -1,4 +1,5 @@
 "use client";
+import "./tree-view.css";
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -207,7 +208,7 @@ export function TreeView({
               </button>
             ) : <span aria-hidden="true" className="w-5 shrink-0" />}
             {item.icon && <span aria-hidden="true" className="shrink-0">{item.icon}</span>}
-            <span className="truncate">{item.label}</span>
+            <span className="truncate">{item.label}</span>{children.length>0 && <span className="reign-branch-count" aria-hidden="true">{children.length}</span>}
           </div>
           {children.length > 0 && (
             <AnimatePresence initial={false}>
@@ -234,7 +235,7 @@ export function TreeView({
     <ul
       aria-label={ariaLabel}
       aria-multiselectable={selectionMode === "multiple" || undefined}
-      className={`w-full space-y-0.5 rounded-xl border border-white/10 bg-white/[0.025] p-2 ${className}`}
+      className={`reign-branch-cabinet w-full space-y-0.5 rounded-xl border border-white/10 bg-white/[0.025] p-2 ${className}`}
       role="tree"
     >
       {renderItems(items)}

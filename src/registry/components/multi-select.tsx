@@ -1,4 +1,5 @@
 "use client";
+import "./multi-select.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -130,7 +131,7 @@ export function MultiSelect({
   }
 
   return (
-    <div className={`relative w-full max-w-sm text-left ${className}`} ref={containerRef}>
+    <div className={`reign-token-bank relative w-full max-w-sm text-left ${className}`} data-open={open} ref={containerRef}>
       <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor={inputId}>
         {label}
       </label>
@@ -185,11 +186,12 @@ export function MultiSelect({
       {name ? selectedValues.map((selectedValue) => (
         <input disabled={disabled} key={selectedValue} name={name} type="hidden" value={selectedValue} />
       )) : null}
+      <div className="reign-picker-caption" aria-hidden="true">{selectedValues.length} selected{maxSelected ? ` / ${maxSelected} available slots` : ""}</div>
       <AnimatePresence>
         {open ? (
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="absolute z-30 mt-2 w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 p-1.5 shadow-2xl shadow-black/40"
+            className="reign-picker-compartment"
             exit={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
             initial={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
             transition={{ duration: reduceMotion ? 0 : 0.14 }}
@@ -218,7 +220,7 @@ export function MultiSelect({
                     }}
                     role="option"
                   >
-                    <span>{option.label}</span>
+                    <span className="reign-option-label"><span className="reign-option-index" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>{option.label}</span>
                     {isSelected ? <span aria-hidden="true" className="text-blue-300">✓</span> : null}
                   </div>
                 );

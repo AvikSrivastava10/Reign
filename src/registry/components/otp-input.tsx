@@ -1,4 +1,5 @@
 "use client";
+import "./otp-input.css";
 
 import { useId, useRef, useState } from "react";
 import type { ClipboardEvent, KeyboardEvent } from "react";
@@ -88,7 +89,7 @@ export function OtpInput({
   }
 
   return (
-    <fieldset className={`m-0 w-full max-w-sm border-0 p-0 text-left ${className}`} disabled={disabled}>
+    <fieldset className={`reign-code-comb ${className}`} data-complete={characters.every(Boolean)} disabled={disabled}>
       <legend className="mb-3 text-sm font-medium text-slate-200">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {characters.map((character, index) => (
@@ -116,6 +117,7 @@ export function OtpInput({
           />
         ))}
       </div>
+      <div className="reign-code-count" aria-hidden="true">{characters.every(Boolean) ? "CODE COMPLETE" : `${characters.filter(Boolean).length} / ${safeLength} CHARACTERS`}</div>
       {name ? <input name={name} type="hidden" value={currentValue} /> : null}
       {error ? <p className="mb-0 mt-2 text-xs text-rose-300" id={errorId} role="alert">{error}</p> : null}
     </fieldset>

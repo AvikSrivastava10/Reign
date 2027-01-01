@@ -1,4 +1,5 @@
 "use client";
+import "./animated-line-chart.css";
 
 import { motion } from "motion/react";
 import type { ComponentProps } from "react";
@@ -44,7 +45,7 @@ function isPoint(point: unknown): point is AnimatedLineChartPoint {
 
 export function AnimatedLineChart({
   data,
-  color = "#60a5fa",
+  color = "#ce155d",
   duration = 0.9,
   showGrid = true,
   showArea = true,
@@ -61,7 +62,7 @@ export function AnimatedLineChart({
   const safeStroke = Number.isFinite(strokeWidth) ? Math.min(8, Math.max(1, strokeWidth)) : 3;
 
   if (points.length === 0) {
-    return <figure {...figureProps} aria-label={`${ariaLabel}: no data`} className={`w-full ${className}`} role="img" />;
+    return <figure {...figureProps} aria-label={`${ariaLabel}: no data`} className={`reign-line-instrument w-full ${className}`} role="img" />;
   }
 
   const width = 560;
@@ -84,7 +85,7 @@ export function AnimatedLineChart({
   const areaPath = `${linePath} L ${coordinates[coordinates.length - 1].x} ${baseline} L ${coordinates[0].x} ${baseline} Z`;
 
   return (
-    <figure {...figureProps} className={`w-full ${className}`}>
+    <figure {...figureProps} className={`reign-line-instrument w-full ${className}`}>
       <svg aria-labelledby={titleId} className="h-auto w-full overflow-visible" role="img" viewBox={`0 0 ${width} ${height}`}>
         <title id={titleId}>{ariaLabel}</title>
         {showGrid && Array.from({ length: 5 }, (_, index) => {
@@ -132,6 +133,7 @@ export function AnimatedLineChart({
           );
         })}
       </svg>
+      <details className="reign-plot-inspector"><summary>Inspect source values</summary><div><table aria-label={`${ariaLabel} values`}><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody>{points.map((point,index)=><tr key={`${point.label}-${index}`}><th scope="row">{point.label}</th><td>{point.value}</td></tr>)}</tbody></table></div></details>
       <figcaption className="sr-only">{points.map((point) => `${point.label}: ${point.value}`).join(", ")}</figcaption>
     </figure>
   );

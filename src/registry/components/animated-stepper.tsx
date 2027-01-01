@@ -1,4 +1,5 @@
 "use client";
+import "./animated-stepper.css";
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -52,13 +53,13 @@ export function AnimatedStepper({
   }
 
   return (
-    <section aria-label="Progress" className={`w-full max-w-2xl space-y-6 ${className}`}>
+    <section aria-label="Progress" className={`reign-step-passport w-full max-w-2xl space-y-6 ${className}`}>
       <ol className={`flex ${isVertical ? "flex-col gap-3" : "items-start"} `} aria-label="Steps">
         {steps.map((step, index) => {
           const completed = index < activeStep;
           const current = index === activeStep;
           return (
-            <li className={`${isVertical ? "w-full" : "min-w-0 flex-1"} relative`} key={step.id}>
+            <li data-step-state={current ? "current" : completed ? "complete" : "upcoming"} className={`${isVertical ? "w-full" : "min-w-0 flex-1"} relative`} key={step.id}>
               {!isVertical && index < steps.length - 1 && (
                 <span aria-hidden="true" className="absolute left-[calc(50%+18px)] right-[-50%] top-4 h-px bg-white/10">
                   <motion.span

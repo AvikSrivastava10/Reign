@@ -1,4 +1,5 @@
 "use client";
+import "./image-card-carousel.css";
 
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
@@ -29,20 +30,20 @@ export function ImageCardCarousel({ images, index, defaultIndex = 0, onIndexChan
   }
   if (!images.length) return <p role="status">Add images to build a deck.</p>;
   return (
-    <section aria-label={ariaLabel} aria-roledescription="carousel" className={`w-full min-w-0 text-white ${className}`}>
-      <div className="relative h-96 overflow-hidden rounded-3xl bg-slate-950" style={{ perspective: 1000 }}>
+    <section aria-label={ariaLabel} aria-roledescription="carousel" className={`reign-image-folio w-full min-w-0 text-white ${className}`}>
+      <div className="reign-image-folio-stage" style={{ perspective: 1000 }}>
         {images.map((image, i) => {
           let offset = (i - current + images.length) % images.length;
           if (offset > images.length / 2) offset -= images.length;
           const active = i === current;
           return (
             <motion.figure key={image.id} aria-hidden={!active} inert={!active} aria-label={`Slide ${i + 1} of ${images.length}`} role="group"
-              className="absolute inset-y-6 left-1/2 m-0 w-[min(65%,260px)] overflow-hidden rounded-2xl border border-white/20 bg-slate-900 shadow-2xl"
+              className="reign-image-folio-leaf"
               initial={false} animate={{ x: `calc(-50% + ${offset * 65}%)`, z: reduced ? 0 : -Math.abs(offset) * distance, rotateY: reduced ? 0 : offset * -25, scale: active ? 1 : 0.86, opacity: Math.abs(offset) > 2 ? 0 : active ? 1 : 0.45 }}
               transition={{ duration: reduced ? 0 : 0.45 }} style={{ zIndex: images.length - Math.abs(offset) }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- Standalone React registry component. */}
-              <img src={image.src} alt={image.alt} className="h-full w-full object-cover" draggable={false} />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 pt-16">
+              <img src={image.src} alt={image.alt} className="reign-image-folio-photo" draggable={false} />
+              <figcaption className="reign-image-folio-description">
                 <p className="text-lg font-semibold">{image.title ?? image.alt}</p>
                 {image.description && <p className="mt-1 text-xs text-white/70">{image.description}</p>}
               </figcaption>
@@ -50,6 +51,7 @@ export function ImageCardCarousel({ images, index, defaultIndex = 0, onIndexChan
           );
         })}
       </div>
+      <div className="reign-image-folio-spines" role="group" aria-label="Choose image">{images.map((image,i)=><button key={image.id} type="button" aria-label={`Show ${image.title ?? image.alt}`} aria-pressed={current===i} onClick={()=>go(i)}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{image.title ?? image.alt}</button>)}</div>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3" onKeyDown={event => {
         if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); go(current + (event.key === "ArrowRight" ? 1 : -1)); }
         if (event.key === "Home" || event.key === "End") { event.preventDefault(); go(event.key === "Home" ? 0 : images.length - 1); }

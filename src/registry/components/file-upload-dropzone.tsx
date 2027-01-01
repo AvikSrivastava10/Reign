@@ -1,4 +1,5 @@
 "use client";
+import "./file-upload-dropzone.css";
 
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -95,7 +96,7 @@ export function FileUploadDropzone({
   }
 
   return (
-    <section aria-label={ariaLabel} className={`w-full space-y-3 ${className}`}>
+    <section aria-label={ariaLabel} className={`reign-loading-bay w-full space-y-3 ${className}`} data-loaded={selectedFiles.length>0}>
       <input
         accept={accept || undefined}
         className="sr-only"
@@ -153,6 +154,7 @@ export function FileUploadDropzone({
         </p>
       </div>
 
+      <div className="reign-loading-manifest" aria-hidden="true"><span>MANIFEST</span><span>{selectedFiles.length} FILE{selectedFiles.length===1?"":"S"}</span></div>
       {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
 
       {uploading && (

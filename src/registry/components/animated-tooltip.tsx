@@ -1,4 +1,5 @@
 "use client";
+import "./animated-tooltip.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { createPortal } from "react-dom";
@@ -162,7 +163,7 @@ export function AnimatedTooltip({
       {isOpen && (
         <motion.span
           animate={{ opacity: position ? 1 : 0, scale: 1 }}
-          className="pointer-events-none fixed z-[140] w-max max-w-[min(18rem,calc(100vw-1rem))] rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white shadow-xl shadow-black/30"
+          className="reign-note pointer-events-none fixed z-[140] w-max max-w-[min(18rem,calc(100vw-1rem))] rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white shadow-xl shadow-black/30"
           data-side={position?.side ?? side}
           exit={{ opacity: 0, scale: 0.96 }}
           id={tooltipId}
@@ -176,7 +177,7 @@ export function AnimatedTooltip({
           }}
           transition={{ duration: reduceMotion ? 0 : durationMs / 1000, ease: "easeOut" }}
         >
-          {content}
+          <span className="reign-note-pin" aria-hidden="true">↳</span><span>{content}</span>
         </motion.span>
       )}
     </AnimatePresence>

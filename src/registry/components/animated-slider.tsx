@@ -1,4 +1,5 @@
 "use client";
+import "./animated-slider.css";
 
 import type { ChangeEvent, ChangeEventHandler, ComponentProps, CSSProperties } from "react";
 import { useId, useState } from "react";
@@ -29,7 +30,7 @@ export function AnimatedSlider({
   defaultValue = 50,
   onValueChange,
   onChange,
-  accentColor = "#60a5fa",
+  accentColor = "#dfff00",
   showValue = true,
   disabled = false,
   className = "",
@@ -47,37 +48,22 @@ export function AnimatedSlider({
     ? Math.max(lowerBound, Math.min(upperBound, rawValue))
     : lowerBound;
   const progress = ((currentValue - lowerBound) / (upperBound - lowerBound)) * 100;
-  const trackStyle = {
-    backgroundImage: `linear-gradient(to right, ${accentColor} 0%, ${accentColor} ${progress}%, color-mix(in srgb, currentColor 18%, transparent) ${progress}%, color-mix(in srgb, currentColor 18%, transparent) 100%)`,
-  } satisfies CSSProperties;
+  const trackStyle = { "--ruler-accent": accentColor, "--ruler-position": `${progress}%` } as CSSProperties;
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const nextValue = Number(event.currentTarget.value);
+    const requested = event.currentTarget.valueAsNumber;
+    if (!Number.isFinite(requested)) return;
+    const nextValue = Math.max(lowerBound, Math.min(upperBound, Number((lowerBound + Math.round((requested - lowerBound) / safeStep) * safeStep).toFixed(10))));
     if (value === undefined) setUncontrolledValue(nextValue);
     onChange?.(event);
     onValueChange?.(nextValue);
   }
 
-  return (
-    <div className={`w-full max-w-sm text-current ${className}`}>
-      <div className="mb-3 flex items-center justify-between gap-4 text-sm">
-        <label className="font-medium" htmlFor={inputId}>{label}</label>
-        {showValue && <output className="font-mono text-xs tabular-nums" htmlFor={inputId}>{currentValue}</output>}
-      </div>
-      <input
-        {...inputProps}
-        aria-label={inputProps["aria-label"] ?? label}
-        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-blue-300 transition-[filter] duration-150 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60a5fa] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-[#60a5fa] [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-current [&::-moz-range-thumb]:bg-[#60a5fa] [&::-moz-range-thumb]:shadow-md [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-full [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-current [&::-webkit-slider-thumb]:bg-[#60a5fa] [&::-webkit-slider-thumb]:shadow-md"
-        disabled={disabled}
-        id={inputId}
-        max={upperBound}
-        min={lowerBound}
-        onChange={handleChange}
-        step={safeStep}
-        style={trackStyle}
-        type="range"
-        value={currentValue}
-      />
+  return <div className={`reign-ruler ${className}`} style={trackStyle} data-disabled={disabled}>
+    <div className="reign-ruler-heading"><label htmlFor={inputId}>{label}</label>{showValue && <input type="number" aria-label={`${label} exact value`} value={currentValue} min={lowerBound} max={upperBound} step={safeStep} disabled={disabled} onChange={handleChange} className="reign-ruler-readout" />}</div>
+    <div className="reign-ruler-window"><div className="reign-ruler-ticks" aria-hidden="true" />
+      <input {...inputProps} aria-label={inputProps["aria-label"] ?? label} className="reign-ruler-range" disabled={disabled} id={inputId} max={upperBound} min={lowerBound} onChange={handleChange} step={safeStep} type="range" value={currentValue} />
     </div>
-  );
+    <div className="reign-ruler-limits" aria-hidden="true"><span>{lowerBound}</span><span>{lowerBound + (upperBound - lowerBound) / 2}</span><span>{upperBound}</span></div>
+  </div>;
 }

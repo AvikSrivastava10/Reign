@@ -1,4 +1,5 @@
 "use client";
+import "./inline-edit.css";
 import { useEffect, useRef, useState } from "react";
 export interface InlineEditProps {
     defaultValue?: string;
@@ -20,7 +21,7 @@ export function InlineEdit({ title = "Inline Edit", defaultValue = "", value: co
     useEffect(() => { if (editing) { field.current?.focus(); field.current?.select(); } }, [editing]);
     function close() { setEditing(false); window.requestAnimationFrame(() => trigger.current?.focus()); }
     function save() { if (disabled || !draft.trim()) return; setValue(draft.trim()); close(); }
-    return (<div className={`w-full max-w-md space-y-3 rounded-xl border border-white/10 bg-slate-950 p-5 text-sm text-white ${className}`}>
+    return (<div data-editing={editing} className={`reign-edit-ticket w-full max-w-md space-y-3 rounded-xl border border-white/10 bg-slate-950 p-5 text-sm text-white ${className}`}>
       <div><p>{title}</p>{editing ? <div className="flex flex-wrap gap-2"><input className="min-w-0 rounded-lg border border-white/20 bg-slate-900 p-2 focus-visible:outline-2 focus-visible:outline-blue-300" aria-label={title} disabled={disabled} ref={field} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.nativeEvent.isComposing) return; if (e.key === "Enter") { e.preventDefault(); save(); } if (e.key === "Escape") { e.preventDefault(); close(); } }}/><button className="rounded-lg border border-white/20 px-3 py-2 focus-visible:outline-2 focus-visible:outline-blue-300 disabled:opacity-50" type="button" disabled={disabled || !draft.trim()} onClick={save}>Save</button><button className="rounded-lg border border-white/20 px-3 py-2 focus-visible:outline-2 focus-visible:outline-blue-300 disabled:opacity-50" type="button" onClick={close}>Cancel</button></div> : <button ref={trigger} disabled={disabled} className="rounded-lg border border-white/20 px-3 py-2 focus-visible:outline-2 focus-visible:outline-blue-300 disabled:opacity-50" type="button" onClick={() => { setDraft(value); setEditing(true); }}>{value || "Set value"} · Edit</button>}</div>
     </div>);
 }

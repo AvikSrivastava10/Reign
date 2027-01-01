@@ -1,4 +1,5 @@
 "use client";
+import "./animated-popover.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
@@ -91,7 +92,7 @@ export function AnimatedPopover({
   return (
     <div
       {...wrapperProps}
-      className={`relative inline-flex ${className}`}
+      className={`reign-drawer-trigger relative inline-flex ${className}`}
       ref={wrapper}
     >
       <button
@@ -114,7 +115,7 @@ export function AnimatedPopover({
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
             aria-labelledby={triggerId}
-            className={`absolute z-30 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-slate-950 p-5 text-left text-white shadow-2xl shadow-black/40 ${positionClasses[side][align]}`}
+            className={`reign-detail-drawer absolute z-30 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-slate-950 p-5 text-left text-white shadow-2xl shadow-black/40 ${positionClasses[side][align]}`}
             exit={{ opacity: 0, scale: 0.97, y: reduceMotion ? 0 : -4 }}
             id={panelId}
             initial={{ opacity: 0, scale: 0.97, y: -6 }}
@@ -123,7 +124,8 @@ export function AnimatedPopover({
             tabIndex={-1}
             transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
           >
-            {content}
+            <div className="reign-detail-drawer-cap"><span>Details</span><button type="button" aria-label="Close popover" onClick={()=>{updateOpen(false);triggerButton.current?.focus();}}>×</button></div>
+            <div className="reign-detail-drawer-body">{content}</div>
           </motion.div>
         )}
       </AnimatePresence>

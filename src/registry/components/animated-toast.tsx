@@ -1,4 +1,5 @@
 "use client";
+import "./animated-toast.css";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
@@ -19,6 +20,8 @@ export interface AnimatedToastProps extends Omit<ComponentProps<"div">, "childre
   duration?: number;
   position?: AnimatedToastPosition;
   onDismiss?: () => void;
+  action?: ReactNode;
+  attached?: boolean;
 }
 
 const positionClasses: Record<AnimatedToastPosition, string> = {
@@ -30,16 +33,11 @@ const positionClasses: Record<AnimatedToastPosition, string> = {
   "bottom-right": "bottom-4 right-4",
 };
 
-const variantClasses: Record<AnimatedToastVariant, string> = {
-  success: "border-lime-300/30 bg-lime-300/10 text-lime-50",
-  info: "border-sky-300/30 bg-sky-300/10 text-sky-50",
-  warning: "border-amber-300/30 bg-amber-300/10 text-amber-50",
-  error: "border-rose-300/30 bg-rose-300/10 text-rose-50",
-};
-
 export function AnimatedToast({
   className = "",
-  duration = 5000,
+  duration,
+  action,
+  attached = false,
   message,
   onDismiss,
   position = "bottom-right",
@@ -50,7 +48,12 @@ export function AnimatedToast({
   const [visible, setVisible] = useState(true);
   const dismissed = useRef(false);
   const timeoutRef = useRef<number | null>(null);
-  const durationMs = Number.isFinite(duration) ? Math.max(0, duration) : 5000;
+  const isUrgent = variant === "warning" || variant === "error";
+  const durationMs = duration === undefined ? (isUrgent ? 0 : 5000) : Number.isFinite(duration) ? Math.max(0, duration) : 5000;
+  const remaining = useRef(durationMs);
+  const started = useRef(0);
+  const paused = useRef(new Set<string>());
+
 
   const dismiss = useCallback(() => {
     if (dismissed.current) return;
@@ -63,23 +66,35 @@ export function AnimatedToast({
     onDismiss?.();
   }, [onDismiss]);
 
-  useEffect(() => {
-    if (durationMs === 0) return;
-    timeoutRef.current = window.setTimeout(dismiss, durationMs);
-    return () => {
-      if (timeoutRef.current !== null) {
-        window.clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
-    };
+  const resume = useCallback((reason: string) => {
+    paused.current.delete(reason);
+    if (paused.current.size || dismissed.current || durationMs === 0 || timeoutRef.current !== null) return;
+    started.current = Date.now();
+    timeoutRef.current = window.setTimeout(dismiss, Math.max(0, remaining.current));
   }, [dismiss, durationMs]);
-
-  const isUrgent = variant === "warning" || variant === "error";
+  function pause(reason: string) {
+    paused.current.add(reason);
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+      remaining.current = Math.max(0, remaining.current - (Date.now() - started.current));
+    }
+  }
+  useEffect(() => {
+    remaining.current = durationMs;
+    resume("setup");
+    return () => { if (timeoutRef.current !== null) { window.clearTimeout(timeoutRef.current); timeoutRef.current = null; } };
+  }, [durationMs, resume]);
 
   return (
     <div
       {...props}
-      className={`pointer-events-none fixed z-[100] max-w-[calc(100vw-2rem)] ${positionClasses[position]} ${className}`}
+      className={`pointer-events-none z-[100] max-w-[calc(100vw-2rem)] ${attached ? "relative" : `fixed ${positionClasses[position]}`} ${className}`}
+      onPointerEnter={event => { pause("pointer"); props.onPointerEnter?.(event); }}
+      onPointerLeave={event => { resume("pointer"); props.onPointerLeave?.(event); }}
+      onFocus={event => { pause("focus"); props.onFocus?.(event); }}
+      onKeyDown={event => { props.onKeyDown?.(event); if (!event.defaultPrevented && event.key === "Escape") {event.stopPropagation();dismiss();} }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) resume("focus"); props.onBlur?.(event); }}
     >
       <AnimatePresence>
         {visible && (
@@ -87,13 +102,15 @@ export function AnimatedToast({
             animate={{ opacity: 1, y: 0 }}
             aria-atomic="true"
             aria-live={isUrgent ? "assertive" : "polite"}
-            className={`pointer-events-auto flex w-80 max-w-full items-start gap-4 rounded-xl border p-4 shadow-xl shadow-black/30 backdrop-blur-xl ${variantClasses[variant]}`}
+            className="reign-ticket"
+            data-variant={variant}
             exit={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-            initial={{ opacity: 0, y: 8 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
             role={isUrgent ? "alert" : "status"}
             transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
           >
-            <div className="min-w-0 flex-1 text-sm leading-relaxed">{message}</div>
+            <div className="reign-ticket-stub" aria-hidden="true"><b>{variant === "success" ? "✓" : variant === "info" ? "i" : "!"}</b><span>{variant}</span></div>
+            <div className="reign-ticket-body"><div>{message}</div>{action && <div className="reign-ticket-action">{action}</div>}<span className="reign-ticket-policy" aria-hidden="true">{durationMs === 0 ? "Dismiss when ready" : "Pauses while you interact"}</span></div>
             <button
               aria-label="Dismiss notification"
               className="shrink-0 rounded-md px-1 text-lg leading-none text-current/70 hover:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"

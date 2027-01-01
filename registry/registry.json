@@ -1078,9 +1078,9 @@
     },
     {
       "id": "progress-loader",
-      "name": "Progress Loader",
+      "name": "Capacity Instrument",
       "type": "registry:component",
-      "description": "A configurable progress indicator with accessible numeric status.",
+      "description": "A cobalt instrument divides progress into twenty proportional cells with a large numeric readout.",
       "category": "Feedback",
       "tags": ["progress", "loader", "status"],
       "status": "stable",
@@ -1096,22 +1096,27 @@
         "controls": [
           { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
           { "name": "label", "label": "Label", "type": "text", "defaultValue": "Progress" },
-          { "name": "color", "label": "Fill color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "color", "label": "Fill color", "type": "color", "defaultValue": "#deff00" },
           { "name": "showValue", "label": "Show percentage", "type": "toggle", "defaultValue": true }
         ]
       },
       "documentation": { "route": "/components/progress-loader" },
-      "dependencies": ["motion"],
-      "dependencyVersions": { "motion": "14.14.0" },
+      "dependencies": [],
+      "dependencyVersions": {},
       "registryDependencies": [],
       "files": [
         {
           "path": "src/registry/components/progress-loader.tsx",
           "target": "components/ui/progress-loader.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/progress-loader.css",
+          "target": "components/ui/progress-loader.css",
+          "type": "registry:component"
         }
       ],
-      "install": "npm install motion@14.14.0",
+      "install": "Copy the component and its CSS stylesheet into your project.",
       "usage": {
         "importName": "ProgressLoader",
         "importPath": "@/components/ui/progress-loader"
@@ -1120,7 +1125,7 @@
       "props": [
         { "name": "value", "type": "number", "description": "Progress value, clamped from 0 to 100." },
         { "name": "label", "type": "string", "default": "\"Progress\"", "description": "Accessible name and visible label." },
-        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "CSS fill color." },
+        { "name": "color", "type": "string", "default": "\"#deff00\"", "description": "CSS fill color." },
         { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to show the visible percentage." },
         { "name": "className", "type": "string", "description": "Additional classes on the root container." },
         { "name": "…div props", "type": "HTMLAttributes<HTMLDivElement>", "description": "Native div attributes are forwarded." }
@@ -1347,9 +1352,9 @@
     },
     {
       "id": "animated-dock",
-      "name": "Animated Dock",
+      "name": "Cartridge Dock",
       "type": "registry:component",
-      "description": "A compact, keyboard-friendly navigation dock with springy magnification.",
+      "description": "Violet navigation cartridges expose a shared reader for the hovered or keyboard-focused destination.",
       "category": "Navigation",
       "tags": ["navigation", "dock", "magnification"],
       "status": "stable",
@@ -1375,6 +1380,11 @@
         {
           "path": "src/registry/components/animated-dock.tsx",
           "target": "components/ui/animated-dock.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-dock.css",
+          "target": "components/ui/animated-dock.css",
           "type": "registry:component"
         }
       ],
@@ -1402,9 +1412,9 @@
     },
     {
       "id": "animated-toast",
-      "name": "Animated Toast",
+      "name": "Notification Ticket",
       "type": "registry:component",
-      "description": "A dismissible, auto-closing notification with accessible status and alert variants.",
+      "description": "A colored status stub and tear-off message body support attached actions, interaction-paused expiry and persistent urgent feedback.",
       "category": "Feedback",
       "tags": ["toast", "notification", "feedback"],
       "status": "stable",
@@ -1418,33 +1428,83 @@
       },
       "playground": {
         "controls": [
-          { "name": "message", "label": "Message", "type": "text", "defaultValue": "Changes saved successfully.", "maxLength": 120 },
+          {
+            "name": "message",
+            "label": "Message",
+            "type": "text",
+            "defaultValue": "Changes saved successfully.",
+            "maxLength": 120
+          },
           {
             "name": "variant",
             "label": "Variant",
             "type": "segmented",
             "defaultValue": "success",
             "options": [
-              { "label": "Success", "value": "success" },
-              { "label": "Info", "value": "info" },
-              { "label": "Warning", "value": "warning" },
-              { "label": "Error", "value": "error" }
+              {
+                "label": "Success",
+                "value": "success"
+              },
+              {
+                "label": "Info",
+                "value": "info"
+              },
+              {
+                "label": "Warning",
+                "value": "warning"
+              },
+              {
+                "label": "Error",
+                "value": "error"
+              }
             ]
           },
-          { "name": "duration", "label": "Duration (0 stays open)", "type": "slider", "defaultValue": 5000, "min": 0, "max": 10000, "step": 500 },
+          {
+            "name": "duration",
+            "label": "Duration (0 stays open)",
+            "type": "slider",
+            "defaultValue": 5000,
+            "min": 0,
+            "max": 10000,
+            "step": 500
+          },
           {
             "name": "position",
             "label": "Position",
             "type": "segmented",
             "defaultValue": "bottom-right",
             "options": [
-              { "label": "Top left", "value": "top-left" },
-              { "label": "Top center", "value": "top-center" },
-              { "label": "Top right", "value": "top-right" },
-              { "label": "Bottom left", "value": "bottom-left" },
-              { "label": "Bottom center", "value": "bottom-center" },
-              { "label": "Bottom right", "value": "bottom-right" }
+              {
+                "label": "Top left",
+                "value": "top-left"
+              },
+              {
+                "label": "Top center",
+                "value": "top-center"
+              },
+              {
+                "label": "Top right",
+                "value": "top-right"
+              },
+              {
+                "label": "Bottom left",
+                "value": "bottom-left"
+              },
+              {
+                "label": "Bottom center",
+                "value": "bottom-center"
+              },
+              {
+                "label": "Bottom right",
+                "value": "bottom-right"
+              }
             ]
+          },
+          {
+            "name": "attached",
+            "label": "Attach to originating surface",
+            "type": "toggle",
+            "defaultValue": true
           }
         ]
       },
@@ -1457,6 +1517,11 @@
           "path": "src/registry/components/animated-toast.tsx",
           "target": "components/ui/animated-toast.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-toast.css",
+          "target": "components/ui/animated-toast.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -1464,22 +1529,64 @@
         "importName": "AnimatedToast",
         "importPath": "@/components/ui/animated-toast"
       },
-      "accessibility": "Success and info messages use a polite status; warning and error messages use an assertive alert. A labeled dismiss button is provided, and reduced motion removes entrance and exit movement.",
+      "accessibility": "Success and info messages use a polite status; warning and error messages use an assertive alert. A labeled dismiss button is provided, and reduced motion removes entrance and exit movement. Timed notifications pause while hovered or focused. Warning and error variants persist by default when duration is omitted; duration=0 always persists.",
       "props": [
-        { "name": "message", "type": "ReactNode", "description": "Notification content." },
-        { "name": "variant", "type": "\"success\" | \"info\" | \"warning\" | \"error\"", "default": "\"info\"", "description": "Visual treatment and live-region urgency." },
-        { "name": "duration", "type": "number", "default": "5000", "description": "Auto-dismiss delay in milliseconds; zero disables auto-dismiss." },
-        { "name": "position", "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", "default": "\"bottom-right\"", "description": "Viewport position for the notification." },
-        { "name": "onDismiss", "type": "() => void", "description": "Called once when the toast is dismissed manually or by its timer." },
-        { "name": "className", "type": "string", "description": "Additional classes on the fixed toast container." },
-        { "name": "…div props", "type": "Omit<ComponentProps<\"div\">, \"children\" | \"role\">", "description": "Native div attributes are forwarded." }
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "description": "Notification content."
+        },
+        {
+          "name": "variant",
+          "type": "\"success\" | \"info\" | \"warning\" | \"error\"",
+          "default": "\"info\"",
+          "description": "Visual treatment and live-region urgency."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "5000",
+          "description": "Auto-dismiss delay in milliseconds; zero disables auto-dismiss."
+        },
+        {
+          "name": "position",
+          "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+          "default": "\"bottom-right\"",
+          "description": "Viewport position for the notification."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "description": "Called once when the toast is dismissed manually or by its timer."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Additional classes on the fixed toast container."
+        },
+        {
+          "name": "\u2026div props",
+          "type": "Omit<ComponentProps<\"div\">, \"children\" | \"role\">",
+          "description": "Native div attributes are forwarded."
+        },
+        {
+          "name": "attached",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render in document flow next to the originating action instead of a fixed screen corner."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "description": "Optional caller-provided action such as Undo or Retry."
+        }
       ]
     },
     {
       "id": "animated-tooltip",
-      "name": "Animated Tooltip",
+      "name": "Annotation Note",
       "type": "registry:component",
-      "description": "A viewport-aware tooltip that opens on hover or focus and avoids clipping near screen edges.",
+      "description": "A violet annotation flag separates its pointer marker from the explanatory text.",
       "category": "Overlays",
       "tags": ["tooltip", "overlay", "accessibility"],
       "status": "stable",
@@ -1520,6 +1627,11 @@
           "path": "src/registry/components/animated-tooltip.tsx",
           "target": "components/ui/animated-tooltip.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-tooltip.css",
+          "target": "components/ui/animated-tooltip.css",
+          "type": "registry:component"
         }
       ],
       "install": "npm install motion@14.14.0",
@@ -1539,9 +1651,9 @@
     },
     {
       "id": "animated-popover",
-      "name": "Animated Popover",
+      "name": "Detail Drawer",
       "type": "registry:component",
-      "description": "A compact, dismissible panel anchored to an interactive trigger.",
+      "description": "A mint trigger opens a bordered detail compartment with a separate close control and focus return.",
       "category": "Overlays",
       "tags": ["popover", "overlay", "disclosure"],
       "status": "stable",
@@ -1590,6 +1702,11 @@
         {
           "path": "src/registry/components/animated-popover.tsx",
           "target": "components/ui/animated-popover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-popover.css",
+          "target": "components/ui/animated-popover.css",
           "type": "registry:component"
         }
       ],
@@ -1667,9 +1784,9 @@
     },
     {
       "id": "animated-checkbox",
-      "name": "Animated Checkbox",
+      "name": "Latch Checkbox",
       "type": "registry:component",
-      "description": "A tactile checkbox with a crisp checkmark reveal and native form behavior.",
+      "description": "A chartreuse lock plate with a recessed check socket and explicit engaged or released state.",
       "category": "Forms",
       "tags": ["checkbox", "form", "input"],
       "status": "stable",
@@ -1697,6 +1814,11 @@
           "path": "src/registry/components/animated-checkbox.tsx",
           "target": "components/ui/animated-checkbox.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-checkbox.css",
+          "target": "components/ui/animated-checkbox.css",
+          "type": "registry:component"
         }
       ],
       "install": "npx reigns-ui add animated-checkbox",
@@ -1717,9 +1839,9 @@
     },
     {
       "id": "animated-switch",
-      "name": "Animated Switch",
+      "name": "Rocker Switch",
       "type": "registry:component",
-      "description": "A keyboard-ready switch with a smooth thumb glide and native checkbox form behavior.",
+      "description": "A mint two-position switch seats a contrasting rocker over OFF and ON compartments.",
       "category": "Forms",
       "tags": ["switch", "toggle", "form"],
       "status": "stable",
@@ -1747,6 +1869,11 @@
           "path": "src/registry/components/animated-switch.tsx",
           "target": "components/ui/animated-switch.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-switch.css",
+          "target": "components/ui/animated-switch.css",
+          "type": "registry:component"
         }
       ],
       "install": "npx reigns-ui add animated-switch",
@@ -1767,9 +1894,9 @@
     },
     {
       "id": "animated-slider",
-      "name": "Animated Slider",
+      "name": "Ruler Slider",
       "type": "registry:component",
-      "description": "A precise range control with a live value readout and fluid interaction feedback.",
+      "description": "A chartreuse ruler window and fuchsia needle pair native range adjustment with an exact numeric entry.",
       "category": "Forms",
       "tags": ["slider", "range", "form"],
       "status": "stable",
@@ -1786,7 +1913,7 @@
           { "name": "label", "label": "Label", "type": "text", "defaultValue": "Intensity", "maxLength": 32 },
           { "name": "defaultValue", "label": "Initial value", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
           { "name": "max", "label": "Maximum", "type": "number", "defaultValue": 100, "min": 100, "max": 200, "step": 10 },
-          { "name": "accentColor", "label": "Accent color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "accentColor", "label": "Accent color", "type": "color", "defaultValue": "#dfff00" },
           { "name": "showValue", "label": "Show value", "type": "toggle", "defaultValue": true },
           { "name": "disabled", "label": "Disabled", "type": "toggle", "defaultValue": false }
         ]
@@ -1800,6 +1927,11 @@
           "path": "src/registry/components/animated-slider.tsx",
           "target": "components/ui/animated-slider.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-slider.css",
+          "target": "components/ui/animated-slider.css",
+          "type": "registry:component"
         }
       ],
       "install": "npx reigns-ui add animated-slider",
@@ -1807,7 +1939,7 @@
         "importName": "AnimatedSlider",
         "importPath": "@/components/ui/animated-slider"
       },
-      "accessibility": "Uses a native range input with an associated label, keyboard-operable range semantics, visible focus indication, disabled behavior, and a live output value.",
+      "accessibility": "Uses a native range input with an associated label, keyboard-operable range semantics, visible focus indication, disabled behavior, and a live output value. A labelled numeric field offers precise entry when showValue is enabled. Both controls clamp and snap values to the configured bounds and step.",
       "props": [
         { "name": "label", "type": "string", "description": "Visible and accessible label for the range input." },
         { "name": "min", "type": "number", "default": "0", "description": "Minimum allowed value." },
@@ -1816,7 +1948,7 @@
         { "name": "value", "type": "number", "description": "Controlled current value." },
         { "name": "defaultValue", "type": "number", "default": "50", "description": "Initial value when used uncontrolled." },
         { "name": "onValueChange", "type": "(value: number) => void", "description": "Called with the numeric value after user interaction." },
-        { "name": "accentColor", "type": "string", "default": "\"#60a5fa\"", "description": "Track fill and thumb accent color." },
+        { "name": "accentColor", "type": "string", "default": "\"#dfff00\"", "description": "Track fill and thumb accent color." },
         { "name": "showValue", "type": "boolean", "default": "true", "description": "Whether to display the current numeric value." },
         { "name": "disabled", "type": "boolean", "default": "false", "description": "Disables interaction and form submission." },
         { "name": "className", "type": "string", "description": "Additional Tailwind classes for the slider container." },
@@ -1882,9 +2014,9 @@
     },
     {
       "id": "copy-button",
-      "name": "Copy Button",
+      "name": "Copy Receipt",
       "type": "registry:component",
-      "description": "Copies supplied text with animated success and failure feedback.",
+      "description": "A pink copy tab unfolds a receipt containing character count or a recoverable clipboard failure.",
       "category": "Feedback",
       "tags": ["copy", "clipboard", "feedback"],
       "status": "stable",
@@ -1903,7 +2035,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/copy-button.tsx", "target": "components/ui/copy-button.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/copy-button.tsx",
+          "target": "components/ui/copy-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/copy-button.css",
+          "target": "components/ui/copy-button.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "CopyButton", "importPath": "@/components/ui/copy-button" },
       "accessibility": "Uses a native button and live status, preserves keyboard activation, and never reports success when clipboard access fails.",
@@ -1920,9 +2063,9 @@
     },
     {
       "id": "progress-ring",
-      "name": "Progress Ring",
+      "name": "Indexed Progress Gauge",
       "type": "registry:component",
-      "description": "A customizable circular progress indicator with determinate and indeterminate modes.",
+      "description": "A violet progress instrument combines a continuous ring with an inner indexed scale.",
       "category": "Feedback",
       "tags": ["progress", "ring", "loading"],
       "status": "stable",
@@ -1933,7 +2076,7 @@
           { "name": "value", "label": "Progress", "type": "slider", "defaultValue": 64, "min": 0, "max": 100, "step": 1 },
           { "name": "size", "label": "Size", "type": "slider", "defaultValue": 88, "min": 48, "max": 160, "step": 8 },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 7, "min": 1, "max": 15, "step": 1 },
-          { "name": "color", "label": "Progress color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "color", "label": "Progress color", "type": "color", "defaultValue": "#b8ff38" },
           { "name": "label", "label": "Accessible label", "type": "text", "defaultValue": "Progress", "maxLength": 36 },
           { "name": "showValue", "label": "Show percentage", "type": "toggle", "defaultValue": true },
           { "name": "indeterminate", "label": "Indeterminate mode", "type": "toggle", "defaultValue": false },
@@ -1944,7 +2087,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/progress-ring.tsx", "target": "components/ui/progress-ring.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/progress-ring.tsx",
+          "target": "components/ui/progress-ring.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/progress-ring.css",
+          "target": "components/ui/progress-ring.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "ProgressRing", "importPath": "@/components/ui/progress-ring" },
       "accessibility": "Provides labeled progressbar semantics; indeterminate mode omits numeric value attributes and the SVG is decorative.",
@@ -1952,7 +2106,7 @@
         { "name": "value", "type": "number", "default": "64", "description": "Determinate progress from 0 to 100." },
         { "name": "size", "type": "number", "default": "88", "description": "Rendered ring size in pixels, clamped from 32 to 240." },
         { "name": "strokeWidth", "type": "number", "default": "7", "description": "Ring stroke width in pixels." },
-        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Progress stroke color." },
+        { "name": "color", "type": "string", "default": "\"#b8ff38\"", "description": "Progress stroke color." },
         { "name": "trackColor", "type": "string", "default": "\"rgba(255,255,255,0.12)\"", "description": "Background track color." },
         { "name": "valueColor", "type": "string", "default": "\"#ffffff\"", "description": "Center percentage text color." },
         { "name": "label", "type": "string", "default": "\"Progress\"", "description": "Accessible progressbar label." },
@@ -1964,9 +2118,9 @@
     },
     {
       "id": "skeleton-loader",
-      "name": "Skeleton Loader",
+      "name": "Blueprint Placeholder",
       "type": "registry:component",
-      "description": "A reduced-motion-aware placeholder for text, media, and custom loading layouts.",
+      "description": "Hatched structural placeholders distinguish text, circular and rectangular content during loading.",
       "category": "Feedback",
       "tags": ["skeleton", "loading", "placeholder"],
       "status": "stable",
@@ -1987,7 +2141,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/skeleton-loader.tsx", "target": "components/ui/skeleton-loader.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/skeleton-loader.tsx",
+          "target": "components/ui/skeleton-loader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/skeleton-loader.css",
+          "target": "components/ui/skeleton-loader.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "SkeletonLoader", "importPath": "@/components/ui/skeleton-loader" },
       "accessibility": "The placeholder is hidden from assistive technology and becomes static when reduced motion is requested; pair it with an accessible loading status.",
@@ -2044,9 +2209,9 @@
     },
     {
       "id": "animated-modal",
-      "name": "Animated Modal",
+      "name": "Decision Dossier",
       "type": "registry:component",
-      "description": "A focused, keyboard-accessible dialog with animated entrance and dismissal.",
+      "description": "A violet title compartment, ivory content chamber and optional action footer preserve focus containment and controlled state.",
       "category": "Overlays",
       "tags": ["modal", "dialog", "overlay"],
       "status": "stable",
@@ -2064,19 +2229,70 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-modal.tsx", "target": "components/ui/animated-modal.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-modal.tsx",
+          "target": "components/ui/animated-modal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-modal.css",
+          "target": "components/ui/animated-modal.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedModal", "importPath": "@/components/ui/animated-modal" },
       "accessibility": "Uses a labeled modal dialog with focus capture, Tab-key wrapping, Escape and backdrop dismissal, background scroll locking, focus restoration, and reduced-motion-aware transitions.",
       "props": [
-        { "name": "title", "type": "string", "description": "Visible dialog title and accessible name." },
-        { "name": "description", "type": "string", "description": "Optional explanatory text associated with the dialog." },
-        { "name": "children", "type": "ReactNode", "description": "Dialog content." },
-        { "name": "triggerLabel", "type": "string", "default": "\"Open dialog\"", "description": "Accessible label for the trigger button." },
-        { "name": "closeLabel", "type": "string", "default": "\"Close dialog\"", "description": "Accessible label for the close button." },
-        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": "Initial open state for uncontrolled usage." },
-        { "name": "open", "type": "boolean", "description": "Controlled open state." },
-        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": "Called when the trigger or dismissal changes open state." }
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Visible dialog title and accessible name."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Optional explanatory text associated with the dialog."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Dialog content."
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "default": "\"Open dialog\"",
+          "description": "Accessible label for the trigger button."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close dialog\"",
+          "description": "Accessible label for the close button."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initial open state for uncontrolled usage."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Called when the trigger or dismissal changes open state."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "description": "Optional caller-provided actions in the separate footer compartment."
+        }
       ]
     },
     {
@@ -2121,9 +2337,9 @@
     },
     {
       "id": "animated-metric-card",
-      "name": "Animated Metric Card",
+      "name": "Metric Placard",
       "type": "registry:component",
-      "description": "A compact metric card with an animated, locale-aware value and optional change indicator.",
+      "description": "A violet title cap and large numeric plate expose optional supporting context in a separate inspection drawer.",
       "category": "Data",
       "tags": ["metric", "number", "analytics", "dashboard"],
       "status": "stable",
@@ -2131,53 +2347,206 @@
       "preview": { "component": "animated-metric-card", "backgrounds": ["dark", "light"], "defaultBackground": "dark", "defaultViewport": "desktop", "responsive": true },
       "playground": {
         "controls": [
-          { "name": "title", "label": "Metric title", "type": "text", "defaultValue": "Monthly active users", "maxLength": 48 },
-          { "name": "description", "label": "Description", "type": "text", "defaultValue": "Compared with the previous period", "maxLength": 72 },
-          { "name": "value", "label": "Value", "type": "number", "defaultValue": 12840, "min": 0, "max": 1000000, "step": 10 },
-          { "name": "format", "label": "Number format", "type": "select", "defaultValue": "compact", "options": [
-            { "label": "Compact", "value": "compact" },
-            { "label": "Number", "value": "number" },
-            { "label": "Currency", "value": "currency" },
-            { "label": "Percent", "value": "percent" }
-          ] },
-          { "name": "currency", "label": "Currency code", "type": "text", "defaultValue": "USD", "maxLength": 3 },
-          { "name": "change", "label": "Change (%)", "type": "number", "defaultValue": 12.8, "min": -100, "max": 100, "step": 0.1 },
-          { "name": "trend", "label": "Trend", "type": "segmented", "defaultValue": "positive", "options": [
-            { "label": "Up", "value": "positive" },
-            { "label": "Down", "value": "negative" },
-            { "label": "Flat", "value": "neutral" }
-          ] },
-          { "name": "duration", "label": "Count duration", "type": "slider", "defaultValue": 1.1, "min": 0, "max": 3, "step": 0.1 },
-          { "name": "decimals", "label": "Decimal places", "type": "slider", "defaultValue": 0, "min": 0, "max": 3, "step": 1 }
+          {
+            "name": "title",
+            "label": "Metric title",
+            "type": "text",
+            "defaultValue": "Monthly active users",
+            "maxLength": 48
+          },
+          {
+            "name": "description",
+            "label": "Description",
+            "type": "text",
+            "defaultValue": "Compared with the previous period",
+            "maxLength": 72
+          },
+          {
+            "name": "value",
+            "label": "Value",
+            "type": "number",
+            "defaultValue": 12840,
+            "min": 0,
+            "max": 1000000,
+            "step": 10
+          },
+          {
+            "name": "format",
+            "label": "Number format",
+            "type": "select",
+            "defaultValue": "compact",
+            "options": [
+              {
+                "label": "Compact",
+                "value": "compact"
+              },
+              {
+                "label": "Number",
+                "value": "number"
+              },
+              {
+                "label": "Currency",
+                "value": "currency"
+              },
+              {
+                "label": "Percent",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "name": "currency",
+            "label": "Currency code",
+            "type": "text",
+            "defaultValue": "USD",
+            "maxLength": 3
+          },
+          {
+            "name": "change",
+            "label": "Change (%)",
+            "type": "number",
+            "defaultValue": 12.8,
+            "min": -100,
+            "max": 100,
+            "step": 0.1
+          },
+          {
+            "name": "trend",
+            "label": "Trend",
+            "type": "segmented",
+            "defaultValue": "positive",
+            "options": [
+              {
+                "label": "Up",
+                "value": "positive"
+              },
+              {
+                "label": "Down",
+                "value": "negative"
+              },
+              {
+                "label": "Flat",
+                "value": "neutral"
+              }
+            ]
+          },
+          {
+            "name": "duration",
+            "label": "Count duration",
+            "type": "slider",
+            "defaultValue": 1.1,
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          },
+          {
+            "name": "decimals",
+            "label": "Decimal places",
+            "type": "slider",
+            "defaultValue": 0,
+            "min": 0,
+            "max": 3,
+            "step": 1
+          },
+          {
+            "name": "detail",
+            "label": "Metric context",
+            "type": "text",
+            "defaultValue": "Compare this figure with the same reporting period. Include the source and calculation rules here."
+          }
         ]
       },
       "documentation": { "route": "/components/animated-metric-card" },
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-metric-card.tsx", "target": "components/ui/animated-metric-card.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-metric-card.tsx",
+          "target": "components/ui/animated-metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-metric-card.css",
+          "target": "components/ui/animated-metric-card.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedMetricCard", "importPath": "@/components/ui/animated-metric-card" },
       "accessibility": "Uses a semantic article and screen-reader-only output for the final formatted metric. The value animation honors the user's reduced-motion preference.",
       "props": [
-        { "name": "title", "type": "string", "description": "Short label for the metric." },
-        { "name": "value", "type": "number", "description": "Numeric value to animate toward." },
-        { "name": "description", "type": "string", "description": "Optional secondary context below the title." },
-        { "name": "change", "type": "number", "description": "Optional change percentage displayed with a trend indicator." },
-        { "name": "trend", "type": "\"positive\" | \"negative\" | \"neutral\"", "description": "Controls the change indicator tone; inferred from change when omitted." },
-        { "name": "format", "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"", "default": "\"number\"", "description": "Locale-aware number display format." },
-        { "name": "currency", "type": "string", "default": "\"USD\"", "description": "Three-letter currency code used with currency format." },
-        { "name": "duration", "type": "number", "default": "1.1", "description": "Value animation duration in seconds." },
-        { "name": "decimals", "type": "number", "default": "0", "description": "Maximum displayed fraction digits, clamped to 0–6." },
-        { "name": "prefix / suffix / icon", "type": "string / ReactNode", "description": "Optional value adornments and a decorative icon." },
-        { "name": "…article props", "type": "ComponentProps<\"article\">", "description": "Native article attributes and class names are forwarded." }
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Short label for the metric."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Numeric value to animate toward."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Optional secondary context below the title."
+        },
+        {
+          "name": "change",
+          "type": "number",
+          "description": "Optional change percentage displayed with a trend indicator."
+        },
+        {
+          "name": "trend",
+          "type": "\"positive\" | \"negative\" | \"neutral\"",
+          "description": "Controls the change indicator tone; inferred from change when omitted."
+        },
+        {
+          "name": "format",
+          "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"",
+          "default": "\"number\"",
+          "description": "Locale-aware number display format."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "default": "\"USD\"",
+          "description": "Three-letter currency code used with currency format."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "1.1",
+          "description": "Value animation duration in seconds."
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "default": "0",
+          "description": "Maximum displayed fraction digits, clamped to 0\u20136."
+        },
+        {
+          "name": "prefix / suffix / icon",
+          "type": "string / ReactNode",
+          "description": "Optional value adornments and a decorative icon."
+        },
+        {
+          "name": "\u2026article props",
+          "type": "ComponentProps<\"article\">",
+          "description": "Native article attributes and class names are forwarded."
+        },
+        {
+          "name": "detail",
+          "type": "ReactNode",
+          "description": "Optional supporting context in a native collapsible inspection compartment."
+        }
       ]
     },
     {
       "id": "animated-bar-chart",
-      "name": "Animated Bar Chart",
+      "name": "Bar Instrument",
       "type": "registry:component",
-      "description": "A responsive SVG bar chart for positive and negative values, with vertical and horizontal layouts.",
+      "description": "A bold bar plot on an ivory measurement board includes a keyboard-accessible source-value ledger.",
       "category": "Data",
       "tags": ["chart", "bar", "analytics", "visualization"],
       "status": "stable",
@@ -2190,7 +2559,7 @@
             { "label": "Vertical", "value": "vertical" },
             { "label": "Horizontal", "value": "horizontal" }
           ] },
-          { "name": "color", "label": "Bar color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "color", "label": "Bar color", "type": "color", "defaultValue": "#5038de" },
           { "name": "maxValue", "label": "Axis maximum", "type": "slider", "defaultValue": 100, "min": 10, "max": 200, "step": 10 },
           { "name": "showGrid", "label": "Show grid", "type": "toggle", "defaultValue": true },
           { "name": "showValues", "label": "Show values", "type": "toggle", "defaultValue": false },
@@ -2203,14 +2572,25 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-bar-chart.tsx", "target": "components/ui/animated-bar-chart.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-bar-chart.tsx",
+          "target": "components/ui/animated-bar-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-bar-chart.css",
+          "target": "components/ui/animated-bar-chart.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedBarChart", "importPath": "@/components/ui/animated-bar-chart" },
       "accessibility": "Provides an accessible SVG title and a screen-reader-only textual summary for every plotted value. Reduced-motion preferences disable bar entrance animation.",
       "props": [
         { "name": "data", "type": "readonly AnimatedBarChartPoint[]", "description": "Displays the first 24 valid labeled finite values, including negative values." },
         { "name": "orientation", "type": "\"vertical\" | \"horizontal\"", "default": "\"vertical\"", "description": "Bar direction." },
-        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Bar fill color." },
+        { "name": "color", "type": "string", "default": "\"#5038de\"", "description": "Bar fill color." },
         { "name": "duration", "type": "number", "default": "0.7", "description": "Entrance animation duration in seconds." },
         { "name": "maxValue", "type": "number", "description": "Optional positive axis maximum; data outside the domain expands it automatically." },
         { "name": "showGrid / showValues", "type": "boolean", "description": "Toggles grid guides and numeric labels." },
@@ -2221,9 +2601,9 @@
     },
     {
       "id": "sparkline",
-      "name": "Sparkline",
+      "name": "Trend Ticker",
       "type": "registry:component",
-      "description": "A compact, responsive SVG trend line with optional area fill and data-point markers.",
+      "description": "A violet trend strip pairs its trace with start, end, minimum and maximum readouts.",
       "category": "Data",
       "tags": ["sparkline", "chart", "trend", "analytics"],
       "status": "stable",
@@ -2238,8 +2618,8 @@
             { "label": "Negative", "value": "negative" },
             { "label": "Neutral", "value": "neutral" }
           ] },
-          { "name": "positiveColor", "label": "Positive color", "type": "color", "defaultValue": "#86efac" },
-          { "name": "negativeColor", "label": "Negative color", "type": "color", "defaultValue": "#ff8c8c" },
+          { "name": "positiveColor", "label": "Positive color", "type": "color", "defaultValue": "#29e5a8" },
+          { "name": "negativeColor", "label": "Negative color", "type": "color", "defaultValue": "#ff498e" },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 2.5, "min": 1, "max": 6, "step": 0.5 },
           { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
           { "name": "area", "label": "Show area", "type": "toggle", "defaultValue": true },
@@ -2251,7 +2631,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/sparkline.tsx", "target": "components/ui/sparkline.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/sparkline.tsx",
+          "target": "components/ui/sparkline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/sparkline.css",
+          "target": "components/ui/sparkline.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "Sparkline", "importPath": "@/components/ui/sparkline" },
       "accessibility": "The SVG exposes an accessible label containing the number of values and the start and end values. The line animation respects reduced-motion preferences.",
@@ -2268,9 +2659,9 @@
     },
     {
       "id": "circular-statistics",
-      "name": "Circular Statistics Indicator",
+      "name": "Radial Instrument",
       "type": "registry:component",
-      "description": "A multi-ring circular display for comparing up to three related statistics at a glance.",
+      "description": "Independent vivid ring scales share a teal instrument board with numeric source inspection.",
       "category": "Data",
       "tags": ["statistics", "circular", "metrics", "analytics"],
       "status": "stable",
@@ -2294,7 +2685,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/circular-statistics.tsx", "target": "components/ui/circular-statistics.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/circular-statistics.tsx",
+          "target": "components/ui/circular-statistics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/circular-statistics.css",
+          "target": "components/ui/circular-statistics.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "CircularStatistics", "importPath": "@/components/ui/circular-statistics" },
       "accessibility": "Uses an accessible SVG title, a screen-reader-only summary, and a text legend that does not rely on color alone. Reduced-motion preferences disable ring animation.",
@@ -2312,9 +2714,9 @@
     },
     {
       "id": "animated-line-chart",
-      "name": "Animated Line Chart",
+      "name": "Line Instrument",
       "type": "registry:component",
-      "description": "A responsive SVG line chart with an optional area fill, grid, and animated data points.",
+      "description": "A magenta trace on an ivory measurement board opens a source-value ledger for direct inspection.",
       "category": "Data",
       "tags": ["line", "chart", "analytics", "visualization"],
       "status": "stable",
@@ -2324,7 +2726,7 @@
         "controls": [
           { "name": "data", "label": "Chart data (JSON)", "type": "json", "format": "points", "defaultValue": "[\n  { \"label\": \"Jan\", \"value\": 24 },\n  { \"label\": \"Feb\", \"value\": 38 },\n  { \"label\": \"Mar\", \"value\": 31 },\n  { \"label\": \"Apr\", \"value\": 57 },\n  { \"label\": \"May\", \"value\": 49 },\n  { \"label\": \"Jun\", \"value\": 72 },\n  { \"label\": \"Jul\", \"value\": 66 }\n]", "description": "Use an array of { label, value } objects.", "maxLength": 800 },
           { "name": "ariaLabel", "label": "Accessible label", "type": "text", "defaultValue": "Monthly activity", "maxLength": 48 },
-          { "name": "color", "label": "Line color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "color", "label": "Line color", "type": "color", "defaultValue": "#ce155d" },
           { "name": "strokeWidth", "label": "Stroke width", "type": "slider", "defaultValue": 3, "min": 1, "max": 6, "step": 0.5 },
           { "name": "duration", "label": "Draw duration", "type": "slider", "defaultValue": 0.9, "min": 0, "max": 2, "step": 0.1 },
           { "name": "showGrid", "label": "Show grid", "type": "toggle", "defaultValue": true },
@@ -2336,13 +2738,24 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-line-chart.tsx", "target": "components/ui/animated-line-chart.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-line-chart.tsx",
+          "target": "components/ui/animated-line-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-line-chart.css",
+          "target": "components/ui/animated-line-chart.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedLineChart", "importPath": "@/components/ui/animated-line-chart" },
       "accessibility": "Includes an accessible SVG title and a screen-reader-only text summary of all plotted values. Draw and point animations respect reduced-motion preferences.",
       "props": [
         { "name": "data", "type": "readonly AnimatedLineChartPoint[]", "description": "Displays the first 40 valid labeled finite values, including negative values." },
-        { "name": "color", "type": "string", "default": "\"#60a5fa\"", "description": "Line and point color." },
+        { "name": "color", "type": "string", "default": "\"#ce155d\"", "description": "Line and point color." },
         { "name": "duration", "type": "number", "default": "0.9", "description": "Line draw duration in seconds." },
         { "name": "showGrid / showArea / showPoints", "type": "boolean", "description": "Toggles grid guides, area fill, and point markers." },
         { "name": "strokeWidth", "type": "number", "default": "3", "description": "Line stroke width." },
@@ -2352,9 +2765,9 @@
     },
     {
       "id": "comparison-progress-bar",
-      "name": "Comparison Progress Bar",
+      "name": "Comparison Rack",
       "type": "registry:component",
-      "description": "A stacked set of labeled progress tracks for comparing completion or performance across categories.",
+      "description": "Numbered teal channels separate labels, proportional segmented tracks and numeric comparisons.",
       "category": "Data",
       "tags": ["comparison", "progress", "metrics", "analytics"],
       "status": "stable",
@@ -2373,7 +2786,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/comparison-progress-bar.tsx", "target": "components/ui/comparison-progress-bar.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/comparison-progress-bar.tsx",
+          "target": "components/ui/comparison-progress-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/comparison-progress-bar.css",
+          "target": "components/ui/comparison-progress-bar.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "ComparisonProgressBar", "importPath": "@/components/ui/comparison-progress-bar" },
       "accessibility": "Each row exposes a labeled progressbar with its numeric range and value text. The fill animations respect reduced-motion preferences.",
@@ -2388,9 +2812,9 @@
     },
     {
       "id": "animated-donut-chart",
-      "name": "Animated Donut Chart",
+      "name": "Segment Instrument",
       "type": "registry:component",
-      "description": "A segmented, animated SVG donut chart with an optional legend and centered label.",
+      "description": "A teal chart instrument separates vivid proportional segments, a legend and a source-value ledger.",
       "category": "Data",
       "tags": ["donut", "chart", "segments", "analytics"],
       "status": "stable",
@@ -2411,7 +2835,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-donut-chart.tsx", "target": "components/ui/animated-donut-chart.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-donut-chart.tsx",
+          "target": "components/ui/animated-donut-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-donut-chart.css",
+          "target": "components/ui/animated-donut-chart.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedDonutChart", "importPath": "@/components/ui/animated-donut-chart" },
       "accessibility": "Includes an accessible SVG title and a screen-reader-only summary of segment proportions; the optional legend pairs each color with a text label. Reduced-motion preferences disable segment animations.",
@@ -2428,9 +2863,9 @@
     },
     {
       "id": "animated-timeline",
-      "name": "Animated Timeline",
+      "name": "Route Ledger",
       "type": "registry:component",
-      "description": "A responsive chronological timeline with staggered milestones and clear progress states.",
+      "description": "Teal milestone slips combine indexed route markers, dated status and collapsible supporting notes.",
       "category": "Data",
       "tags": ["timeline", "milestones", "progress"],
       "status": "stable",
@@ -2447,7 +2882,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-timeline.tsx", "target": "components/ui/animated-timeline.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-timeline.tsx",
+          "target": "components/ui/animated-timeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-timeline.css",
+          "target": "components/ui/animated-timeline.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "AnimatedTimeline",
@@ -2589,9 +3035,9 @@
     },
     {
       "id": "resizable-panels",
-      "name": "Resizable Panels",
+      "name": "Split Workbench",
       "type": "registry:component",
-      "description": "A two-pane layout with pointer resizing, keyboard controls, and an optional collapsible first panel.",
+      "description": "Blue and yellow working surfaces share a wide tactile resize rail with native keyboard and collapse control.",
       "category": "Layout",
       "tags": ["panels", "resizable", "layout", "split-pane"],
       "status": "stable",
@@ -2609,7 +3055,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/resizable-panels.tsx", "target": "components/ui/resizable-panels.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/resizable-panels.tsx",
+          "target": "components/ui/resizable-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/resizable-panels.css",
+          "target": "components/ui/resizable-panels.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "No additional dependencies required.",
       "usage": {
         "importName": "ResizablePanels",
@@ -2628,9 +3085,9 @@
     },
     {
       "id": "animated-list",
-      "name": "Animated List",
+      "name": "Index Strips",
       "type": "registry:component",
-      "description": "A keyed list that animates item entry, removal, and reordering without losing item identity.",
+      "description": "Numbered pink strips separate list identity from collapsible supporting content while preserving keyed placement.",
       "category": "Data",
       "tags": ["list", "filter", "reorder", "motion"],
       "status": "stable",
@@ -2649,7 +3106,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-list.tsx", "target": "components/ui/animated-list.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-list.tsx",
+          "target": "components/ui/animated-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-list.css",
+          "target": "components/ui/animated-list.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedList", "importPath": "@/components/ui/animated-list" },
       "accessibility": "Uses a semantic list and stable item IDs. Entry, exit, and layout motion are disabled or minimized for reduced-motion preferences.",
@@ -2661,9 +3129,9 @@
     },
     {
       "id": "animated-carousel",
-      "name": "Animated Carousel",
+      "name": "Carousel Folio",
       "type": "registry:component",
-      "description": "An accessible carousel with smooth transitions, optional autoplay, pagination, and touch navigation.",
+      "description": "An ivory content leaf opens inside a violet folio with numbered selection spines and native navigation.",
       "category": "Media",
       "tags": ["carousel", "slides", "touch", "navigation"],
       "status": "stable",
@@ -2683,7 +3151,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-carousel.tsx", "target": "components/ui/animated-carousel.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-carousel.tsx",
+          "target": "components/ui/animated-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-carousel.css",
+          "target": "components/ui/animated-carousel.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "AnimatedCarousel", "importPath": "@/components/ui/animated-carousel" },
       "accessibility": "Provides carousel and slide announcements, labeled previous/next and pagination controls, and arrow-key navigation. Automatic rotation pauses on hover and keyboard interaction, can be paused or restarted explicitly, and is disabled for reduced-motion preferences.",
@@ -2730,9 +3209,9 @@
     },
     {
       "id": "animated-input",
-      "name": "Animated Input",
+      "name": "Compartment Input",
       "type": "registry:component",
-      "description": "A polished text field with native form behavior, clear validation feedback, and a responsive focus treatment.",
+      "description": "A cobalt label cap, ivory editing bay and separate guidance rail keep native form behavior intact.",
       "category": "Forms",
       "tags": [
         "input",
@@ -2855,6 +3334,11 @@
           "path": "src/registry/components/animated-input.tsx",
           "target": "components/ui/animated-input.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-input.css",
+          "target": "components/ui/animated-input.css",
+          "type": "registry:component"
         }
       ],
       "install": "npx reigns-ui add animated-input",
@@ -2924,9 +3408,9 @@
     },
     {
       "id": "animated-select",
-      "name": "Animated Select",
+      "name": "Selection Cabinet",
       "type": "registry:component",
-      "description": "An accessible single-choice listbox with a composed open transition and reliable keyboard navigation.",
+      "description": "A violet control unfolds an attached, numbered option compartment without covering adjacent fields.",
       "category": "Forms",
       "tags": [
         "select",
@@ -3016,6 +3500,11 @@
           "path": "src/registry/components/animated-select.tsx",
           "target": "components/ui/animated-select.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-select.css",
+          "target": "components/ui/animated-select.css",
+          "type": "registry:component"
         }
       ],
       "install": "npx reigns-ui add animated-select",
@@ -3080,9 +3569,9 @@
     },
     {
       "id": "combobox",
-      "name": "Combobox",
+      "name": "Suggestion Ledger",
       "type": "registry:component",
-      "description": "An editable, keyboard-first option picker with filtered suggestions and optional free-text values.",
+      "description": "A mint search field opens an in-flow suggestion ledger with numbered matches and a result count.",
       "category": "Forms",
       "tags": ["combobox", "autocomplete", "search", "form"],
       "status": "stable",
@@ -3102,7 +3591,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": ["animated-select"],
-      "files": [{ "path": "src/registry/components/combobox.tsx", "target": "components/ui/combobox.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/combobox.tsx",
+          "target": "components/ui/combobox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/combobox.css",
+          "target": "components/ui/combobox.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npx reigns-ui add combobox",
       "usage": { "importName": "Combobox", "importPath": "@/components/ui/combobox" },
       "accessibility": "Uses a labeled editable combobox with listbox suggestions, active-descendant keyboard navigation, disabled-item skipping, Escape dismissal, and an announced no-results state.",
@@ -3116,9 +3616,9 @@
     },
     {
       "id": "multi-select",
-      "name": "Multi-Select",
+      "name": "Token Bank",
       "type": "registry:component",
-      "description": "A searchable multi-choice field with removable selection chips, keyboard navigation, and optional selection limits.",
+      "description": "Coral selection tokens occupy their own tray above an attached search and option compartment.",
       "category": "Forms",
       "tags": ["multi-select", "select", "form", "chips"],
       "status": "stable",
@@ -3138,7 +3638,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": ["animated-select"],
-      "files": [{ "path": "src/registry/components/multi-select.tsx", "target": "components/ui/multi-select.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/multi-select.tsx",
+          "target": "components/ui/multi-select.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/multi-select.css",
+          "target": "components/ui/multi-select.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npx reigns-ui add multi-select",
       "usage": { "importName": "MultiSelect", "importPath": "@/components/ui/multi-select" },
       "accessibility": "Provides an editable multi-select combobox with listbox multiselect semantics, selected-value chips with labeled removal actions, arrow/Enter/Escape/Backspace controls, and hidden form values.",
@@ -3152,9 +3663,9 @@
     },
     {
       "id": "otp-input",
-      "name": "OTP Input",
+      "name": "Code Comb",
       "type": "registry:component",
-      "description": "A split verification-code input with paste distribution, configurable character rules, and automatic focus movement.",
+      "description": "A yellow verification comb groups character slots and changes its completion rail when every slot is filled.",
       "category": "Forms",
       "tags": ["otp", "verification", "input", "form"],
       "status": "stable",
@@ -3176,7 +3687,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/otp-input.tsx", "target": "components/ui/otp-input.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/otp-input.tsx",
+          "target": "components/ui/otp-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/otp-input.css",
+          "target": "components/ui/otp-input.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npx reigns-ui add otp-input",
       "usage": { "importName": "OtpInput", "importPath": "@/components/ui/otp-input" },
       "accessibility": "Uses a fieldset and legend, individually labeled inputs, one-time-code autocomplete, keyboard arrow/backspace navigation, native required behavior, and an announced validation error.",
@@ -3190,9 +3712,9 @@
     },
     {
       "id": "password-input",
-      "name": "Password Input",
+      "name": "Password Vault",
       "type": "registry:component",
-      "description": "A password field with an accessible visibility toggle that preserves the caret and an optional strength meter.",
+      "description": "A compartment field with a separate visibility control and segmented strength audit strip.",
       "category": "Forms",
       "tags": ["password", "input", "form", "strength"],
       "status": "stable",
@@ -3213,7 +3735,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": ["animated-input"],
-      "files": [{ "path": "src/registry/components/password-input.tsx", "target": "components/ui/password-input.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/password-input.tsx",
+          "target": "components/ui/password-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/password-input.css",
+          "target": "components/ui/password-input.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npx reigns-ui add password-input",
       "usage": { "importName": "PasswordInput", "importPath": "@/components/ui/password-input" },
       "accessibility": "Reuses AnimatedInput's associated label and feedback semantics; the visibility toggle is keyboard operable with a changing accessible name and pressed state, and the optional strength meter exposes progress semantics.",
@@ -3226,9 +3759,9 @@
     },
     {
       "id": "data-table",
-      "name": "Data Table",
+      "name": "Record Cabinet",
       "type": "registry:component",
-      "description": "A searchable, sortable, paginated data table with optional row selection and custom cell rendering.",
+      "description": "A mint record cabinet separates a density-control header, search lane, indexed data plane and paging controls.",
       "category": "Data",
       "tags": ["table", "data", "sorting", "search", "pagination"],
       "status": "stable",
@@ -3248,7 +3781,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/data-table.tsx", "target": "components/ui/data-table.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/data-table.tsx",
+          "target": "components/ui/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/data-table.css",
+          "target": "components/ui/data-table.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "DataTable",
@@ -3284,9 +3828,9 @@
     },
     {
       "id": "file-upload-dropzone",
-      "name": "File Upload Dropzone",
+      "name": "Upload Loading Bay",
       "type": "registry:component",
-      "description": "An accessible drag-and-drop file picker with type and size validation, removable selections, and optional upload progress.",
+      "description": "A cyan intake bay opens a file manifest with removable file slips and a dedicated upload-progress lane.",
       "category": "Forms",
       "tags": ["file", "upload", "dropzone", "form"],
       "status": "stable",
@@ -3305,7 +3849,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/file-upload-dropzone.tsx", "target": "components/ui/file-upload-dropzone.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/file-upload-dropzone.tsx",
+          "target": "components/ui/file-upload-dropzone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/file-upload-dropzone.css",
+          "target": "components/ui/file-upload-dropzone.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "FileUploadDropzone", "importPath": "@/components/ui/file-upload-dropzone" },
       "accessibility": "Provides a native keyboard-operable file picker, labeled selected-file removals, announced validation errors, and progressbar semantics. File selection never claims to upload files by itself.",
@@ -3319,9 +3874,9 @@
     },
     {
       "id": "drag-and-drop-list",
-      "name": "Drag-and-Drop List",
+      "name": "Sequence Clips",
       "type": "registry:component",
-      "description": "A motion-enhanced sortable list with native drag-and-drop, keyboard shortcuts, and touch-friendly move controls.",
+      "description": "Purple sequence clips separate grip, record label, position and move controls into distinct physical compartments.",
       "category": "Layout",
       "tags": ["list", "reorder", "drag-and-drop", "layout"],
       "status": "stable",
@@ -3336,7 +3891,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/drag-and-drop-list.tsx", "target": "components/ui/drag-and-drop-list.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/drag-and-drop-list.tsx",
+          "target": "components/ui/drag-and-drop-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/drag-and-drop-list.css",
+          "target": "components/ui/drag-and-drop-list.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "DragAndDropList", "importPath": "@/components/ui/drag-and-drop-list" },
       "accessibility": "Uses a labeled ordered list, keyboard-operable move buttons, Alt+Arrow shortcuts on the drag handle, and reduced-motion-aware reorder transitions.",
@@ -3348,9 +3914,9 @@
     },
     {
       "id": "kanban-board",
-      "name": "Kanban Board",
+      "name": "Task Terminal",
       "type": "registry:component",
-      "description": "A responsive task board with draggable cards, cross-column movement, and accessible add, remove, and reorder actions.",
+      "description": "Blue, purple and teal workflow bays separate column headers from perforated movable card slips.",
       "category": "Data",
       "tags": ["kanban", "board", "tasks", "drag-and-drop"],
       "status": "stable",
@@ -3365,7 +3931,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/kanban-board.tsx", "target": "components/ui/kanban-board.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/kanban-board.tsx",
+          "target": "components/ui/kanban-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/kanban-board.css",
+          "target": "components/ui/kanban-board.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "KanbanBoard", "importPath": "@/components/ui/kanban-board" },
       "accessibility": "Provides labeled board columns and cards with keyboard-operable move and remove buttons alongside pointer dragging. Reduced-motion preferences disable layout transitions.",
@@ -3378,9 +3955,9 @@
     },
     {
       "id": "tree-view",
-      "name": "Tree View",
+      "name": "Branch Cabinet",
       "type": "registry:component",
-      "description": "A nested, selectable tree with animated expansion, single or multiple selection, and complete arrow-key navigation.",
+      "description": "Yellow folder plates nest along visible connectors, with purple selection and explicit branch counts.",
       "category": "Navigation",
       "tags": ["tree", "navigation", "files", "hierarchy"],
       "status": "stable",
@@ -3398,7 +3975,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/tree-view.tsx", "target": "components/ui/tree-view.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/tree-view.tsx",
+          "target": "components/ui/tree-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/tree-view.css",
+          "target": "components/ui/tree-view.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "TreeView", "importPath": "@/components/ui/tree-view" },
       "accessibility": "Uses tree, treeitem, and group semantics with roving focus, arrow/Home/End navigation, Enter/Space selection, and aria-expanded/aria-selected states.",
@@ -3412,9 +4000,9 @@
     },
     {
       "id": "date-picker",
-      "name": "Date Picker",
+      "name": "Date Stamp",
       "type": "registry:component",
-      "description": "A keyboard-navigable calendar date picker with localized labels, date bounds, and disabled-day support.",
+      "description": "A pink calendar sheet pairs its date grid with a large ivory selection stamp and separate month controls.",
       "category": "Forms",
       "tags": ["date", "calendar", "picker", "form"],
       "status": "stable",
@@ -3430,7 +4018,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/date-picker.tsx", "target": "components/ui/date-picker.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/date-picker.tsx",
+          "target": "components/ui/date-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/date-picker.css",
+          "target": "components/ui/date-picker.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "DatePicker", "importPath": "@/components/ui/date-picker", "exampleProps": { "ariaLabel": "Project deadline" } },
       "accessibility": "Exposes a calendar grid with labeled weekdays and dates, selected/current date states, keyboard day/week/month navigation, and reduced-motion-aware transitions.",
@@ -3444,9 +4043,9 @@
     },
     {
       "id": "animated-stepper",
-      "name": "Animated Stepper",
+      "name": "Workflow Passport",
       "type": "registry:component",
-      "description": "A navigable multi-step progress indicator with animated completion, vertical or horizontal layouts, and synchronous step validation.",
+      "description": "Cobalt step tickets open an ivory working leaf, with yellow active stamps and explicit completion controls.",
       "category": "Navigation",
       "tags": ["stepper", "progress", "workflow", "form"],
       "status": "stable",
@@ -3463,7 +4062,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-stepper.tsx", "target": "components/ui/animated-stepper.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-stepper.tsx",
+          "target": "components/ui/animated-stepper.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-stepper.css",
+          "target": "components/ui/animated-stepper.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "AnimatedStepper",
@@ -3488,9 +4098,9 @@
     },
     {
       "id": "pagination",
-      "name": "Pagination",
+      "name": "Page Roll",
       "type": "registry:component",
-      "description": "An animated, accessible pagination control with sibling pages, ellipses, and first/last navigation.",
+      "description": "Mint page tickets combine a punched active page with an explicit Enter-to-jump numeric compartment.",
       "category": "Navigation",
       "tags": ["pagination", "navigation", "pages"],
       "status": "stable",
@@ -3507,10 +4117,21 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/pagination.tsx", "target": "components/ui/pagination.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/pagination.tsx",
+          "target": "components/ui/pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/pagination.css",
+          "target": "components/ui/pagination.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": { "importName": "Pagination", "importPath": "@/components/ui/pagination", "exampleProps": { "totalPages": 8 } },
-      "accessibility": "Uses a labeled navigation landmark, native buttons, page-specific accessible names, aria-current for the selected page, and reduced-motion-aware active-page transitions.",
+      "accessibility": "Uses a labeled navigation landmark, native buttons, page-specific accessible names, aria-current for the selected page, and reduced-motion-aware active-page transitions. An explicitly labelled numeric jump field applies a bounded page number on Enter.",
       "props": [
         { "name": "totalPages", "type": "number", "description": "Number of available pages; values below one are safely treated as one." },
         { "name": "page / defaultPage", "type": "number", "default": "defaultPage: 1", "description": "Current page, controlled or initially uncontrolled." },
@@ -3521,9 +4142,9 @@
     },
     {
       "id": "virtualized-data-table",
-      "name": "Virtualized Data Table",
+      "name": "Record Reel",
       "type": "registry:component",
-      "description": "A searchable, sortable table that renders only visible rows for long datasets.",
+      "description": "A violet data reel separates search, a fixed viewport of records and paging controls for large datasets.",
       "category": "Data",
       "tags": ["table", "virtualized", "data", "performance"],
       "status": "stable",
@@ -3541,7 +4162,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/virtualized-data-table.tsx", "target": "components/ui/virtualized-data-table.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/virtualized-data-table.tsx",
+          "target": "components/ui/virtualized-data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/virtualized-data-table.css",
+          "target": "components/ui/virtualized-data-table.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "No additional dependencies required.",
       "usage": {
         "importName": "VirtualizedDataTable",
@@ -3588,9 +4220,9 @@
     },
     {
       "id": "editable-data-grid",
-      "name": "Editable Data Grid",
+      "name": "Cell Workshop",
       "type": "registry:component",
-      "description": "An accessible grid for inline text, number, and select editing with validation and keyboard navigation.",
+      "description": "A mint editing grid exposes cell edits in framed drafting compartments with a visible edit-session readout.",
       "category": "Data",
       "tags": ["grid", "editable", "data", "forms"],
       "status": "stable",
@@ -3606,7 +4238,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/editable-data-grid.tsx", "target": "components/ui/editable-data-grid.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/editable-data-grid.tsx",
+          "target": "components/ui/editable-data-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/editable-data-grid.css",
+          "target": "components/ui/editable-data-grid.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "No additional dependencies required.",
       "usage": {
         "importName": "EditableDataGrid",
@@ -3749,9 +4392,9 @@
     },
     {
       "id": "column-resizing",
-      "name": "Column Resizing",
+      "name": "Column Bench",
       "type": "registry:component",
-      "description": "A scrollable data table with pointer and keyboard controls for resizing each column.",
+      "description": "An amber data bench gives every column a distinct adjustable boundary and tactile keyboard resize handle.",
       "category": "Data",
       "tags": ["table", "columns", "resize", "data"],
       "status": "stable",
@@ -3766,7 +4409,18 @@
       "dependencies": [],
       "dependencyVersions": {},
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/column-resizing.tsx", "target": "components/ui/column-resizing.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/column-resizing.tsx",
+          "target": "components/ui/column-resizing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/column-resizing.css",
+          "target": "components/ui/column-resizing.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "No additional dependencies required.",
       "usage": {
         "importName": "ColumnResizing",
@@ -3795,9 +4449,9 @@
     },
     {
       "id": "animated-heatmap",
-      "name": "Animated Heatmap",
+      "name": "Calibration Matrix",
       "type": "registry:component",
-      "description": "A responsive, animated heatmap that maps numeric values to a customizable color scale.",
+      "description": "A violet-to-chartreuse matrix separates its calibration range from the cells and offers on-demand numeric inspection.",
       "category": "Data",
       "tags": ["heatmap", "data", "visualization", "activity"],
       "status": "stable",
@@ -3806,8 +4460,8 @@
       "playground": {
         "controls": [
           { "name": "rows", "label": "Heatmap values", "type": "json", "format": "heatmap-rows", "defaultValue": "[{\"label\":\"Week 1\",\"values\":[2,4,1,5,3,0,1]},{\"label\":\"Week 2\",\"values\":[5,2,4,3,6,1,0]},{\"label\":\"Week 3\",\"values\":[1,3,6,2,4,0,2]},{\"label\":\"Week 4\",\"values\":[4,5,2,6,3,1,0]}]" },
-          { "name": "fromColor", "label": "Low value color", "type": "color", "defaultValue": "#172033" },
-          { "name": "toColor", "label": "High value color", "type": "color", "defaultValue": "#60a5fa" },
+          { "name": "fromColor", "label": "Low value color", "type": "color", "defaultValue": "#432176" },
+          { "name": "toColor", "label": "High value color", "type": "color", "defaultValue": "#e4ff38" },
           { "name": "showValues", "label": "Show cell values", "type": "toggle", "defaultValue": true },
           { "name": "duration", "label": "Color transition", "type": "slider", "defaultValue": 0.3, "min": 0, "max": 1.2, "step": 0.1 }
         ]
@@ -3816,7 +4470,18 @@
       "dependencies": ["motion"],
       "dependencyVersions": { "motion": "14.14.0" },
       "registryDependencies": [],
-      "files": [{ "path": "src/registry/components/animated-heatmap.tsx", "target": "components/ui/animated-heatmap.tsx", "type": "registry:component" }],
+      "files": [
+        {
+          "path": "src/registry/components/animated-heatmap.tsx",
+          "target": "components/ui/animated-heatmap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/animated-heatmap.css",
+          "target": "components/ui/animated-heatmap.css",
+          "type": "registry:component"
+        }
+      ],
       "install": "npm install motion@14.14.0",
       "usage": {
         "importName": "AnimatedHeatmap",
@@ -3834,9 +4499,9 @@
     },
     {
       "id": "inline-edit",
-      "name": "Inline Edit",
+      "name": "Edit Ticket",
       "type": "registry:component",
-      "description": "Edit a short value with explicit save and cancel actions.",
+      "description": "An editable value unfolds into a yellow drafting compartment with explicit save and cancel controls.",
       "category": "Forms",
       "tags": [
         "forms",
@@ -3877,6 +4542,11 @@
         {
           "path": "src/registry/components/inline-edit.tsx",
           "target": "components/ui/inline-edit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/inline-edit.css",
+          "target": "components/ui/inline-edit.css",
           "type": "registry:component"
         }
       ],
@@ -3923,9 +4593,9 @@
     },
     {
       "id": "image-card-carousel",
-      "name": "3D Image Card Carousel",
+      "name": "Image Folio Deck",
       "type": "registry:component",
-      "description": "A perspective image deck with layered depth, rotating cards, keyboard navigation, and controlled selection.",
+      "description": "A selected image unfolds into photo and description planes; labelled spines offer direct access to every leaf.",
       "category": "Media",
       "tags": [
         "media",
@@ -3980,6 +4650,11 @@
         {
           "path": "src/registry/components/image-card-carousel.tsx",
           "target": "components/ui/image-card-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/components/image-card-carousel.css",
+          "target": "components/ui/image-card-carousel.css",
           "type": "registry:component"
         }
       ],

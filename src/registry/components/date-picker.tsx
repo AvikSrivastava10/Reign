@@ -1,4 +1,5 @@
 "use client";
+import "./date-picker.css";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -148,7 +149,8 @@ export function DatePicker({
   const nextDisabled = maxDate !== undefined && monthKey(visibleMonth) >= maxDate.slice(0, 7);
 
   return (
-    <section aria-label={ariaLabel} className={`w-full max-w-sm rounded-2xl border border-white/10 bg-slate-950 p-4 text-white ${className}`}>
+    <section aria-label={ariaLabel} className={`reign-date-stamp w-full max-w-sm rounded-2xl border border-white/10 bg-slate-950 p-4 text-white ${className}`}>
+      <div className="reign-date-stamp-imprint" aria-hidden="true"><strong>{parsedSelected ? parsedSelected.getUTCDate() : "—"}</strong><span>{parsedSelected ? "SELECTED DAY" : "PICK A DAY"}</span></div>
       <div className="mb-4 flex items-center justify-between gap-3">
         <button
           aria-label="Previous month"

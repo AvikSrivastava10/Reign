@@ -1,4 +1,5 @@
 "use client";
+import "./kanban-board.css";
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -73,7 +74,7 @@ export function KanbanBoard({
   }
 
   return (
-    <div aria-label={ariaLabel} className={`flex w-full gap-3 overflow-x-auto pb-2 ${className}`} role="region" tabIndex={0}>
+    <div aria-label={ariaLabel} className={`reign-task-terminal flex w-full gap-3 overflow-x-auto pb-2 ${className}`} role="region" tabIndex={0}>
       {columns.map((column, columnIndex) => (
         <section
           aria-label={`${column.title} column`}

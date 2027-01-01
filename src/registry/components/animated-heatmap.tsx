@@ -1,6 +1,8 @@
 "use client";
+import "./animated-heatmap.css";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
 import type { HTMLAttributes } from "react";
 
 export interface HeatmapRow {
@@ -39,8 +41,8 @@ function blendColor(from: string, to: string, progress: number): string {
 export function AnimatedHeatmap({
   columns,
   rows,
-  fromColor = "#172033",
-  toColor = "#60a5fa",
+  fromColor = "#432176",
+  toColor = "#e4ff38",
   showValues = true,
   duration = 0.3,
   ariaLabel = "Activity heatmap",
@@ -48,6 +50,7 @@ export function AnimatedHeatmap({
   ...props
 }: AnimatedHeatmapProps) {
   const reducedMotion = useReducedMotion();
+  const [inspect, setInspect] = useState(false);
   const bounds = rows.reduce((result, row) => {
     row.values.forEach((value) => {
       if (!Number.isFinite(value)) return;
@@ -64,8 +67,9 @@ export function AnimatedHeatmap({
   return (
     <div
       {...props}
-      className={`w-full overflow-x-auto ${className}`}
+      className={`reign-heatmap-matrix w-full overflow-x-auto ${className}`}
     >
+      <div className="reign-heatmap-calibration"><span>RANGE {minimum} — {maximum}</span>{!showValues && <button type="button" aria-pressed={inspect} onClick={()=>setInspect(!inspect)}>Reveal cell values</button>}</div>
       <table aria-label={ariaLabel} className="w-full min-w-[520px] border-separate border-spacing-1 text-left text-xs">
         <thead>
           <tr>
@@ -84,6 +88,9 @@ export function AnimatedHeatmap({
               {columns.map((column, columnIndex) => {
                 const value = Number.isFinite(row.values[columnIndex]) ? row.values[columnIndex] : 0;
                 const intensity = (value - minimum) / range;
+                const cellColor = blendColor(fromColor, toColor, intensity);
+                const linear = colorChannels(cellColor, "#432176").map(channel => {const value=channel/255; return value<=.04045 ? value/12.92 : ((value+.055)/1.055)**2.4;});
+                const luminance = .2126*linear[0]+.7152*linear[1]+.0722*linear[2];
                 return (
                   <td
                     aria-label={`${row.label}, ${column}: ${value}`}
@@ -91,14 +98,14 @@ export function AnimatedHeatmap({
                     key={`${row.label}-${column}`}
                   >
                     <motion.div
-                      animate={{ backgroundColor: blendColor(fromColor, toColor, intensity) }}
+                      animate={{ backgroundColor: cellColor }}
                       className="flex min-h-8 items-center justify-center rounded-md px-1 text-[11px] font-medium"
                       initial={false}
-                      style={{ color: intensity > 0.58 ? "#0b1220" : "#f8fafc" }}
+                      style={{ color: luminance > .179 ? "#000000" : "#ffffff" }}
                       title={`${row.label} · ${column}: ${value}`}
                       transition={{ duration: reducedMotion ? 0 : safeDuration }}
                     >
-                      {showValues ? value : <span className="sr-only">{value}</span>}
+                      {showValues || inspect ? value : <span className="sr-only">{value}</span>}
                     </motion.div>
                   </td>
                 );

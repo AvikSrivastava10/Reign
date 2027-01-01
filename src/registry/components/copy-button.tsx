@@ -1,4 +1,5 @@
 "use client";
+import "./copy-button.css";
 
 import { AnimatePresence, motion } from "motion/react";
 import type { ComponentProps, MouseEvent } from "react";
@@ -100,7 +101,7 @@ export function CopyButton({
       : label;
 
   return (
-    <>
+    <span className="reign-copy-receipt" data-state={copyState}>
       <button
         {...buttonProps}
         className={`inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${className}`}
@@ -122,8 +123,9 @@ export function CopyButton({
           </motion.span>
         </AnimatePresence>
       </button>
+      {copyState !== "idle" && <span className="reign-copy-tear" aria-hidden="true">{copyState === "success" ? `${text.length} characters copied` : "Clipboard unavailable. Try again."}</span>}
       <span aria-live="polite" className="sr-only" role="status">{displayedLabel}</span>
-    </>
+    </span>
   );
 }
 

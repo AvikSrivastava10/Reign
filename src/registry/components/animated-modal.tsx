@@ -1,4 +1,5 @@
 "use client";
+import "./animated-modal.css";
 
 import { AnimatePresence, motion } from "motion/react";
 import { createPortal } from "react-dom";
@@ -24,6 +25,7 @@ export interface AnimatedModalProps {
   title: string;
   description?: string;
   children: ReactNode;
+  footer?: ReactNode;
   triggerLabel?: string;
   closeLabel?: string;
   defaultOpen?: boolean;
@@ -44,6 +46,7 @@ export function AnimatedModal({
   title,
   description,
   children,
+  footer,
   triggerLabel = "Open dialog",
   closeLabel = "Close dialog",
   defaultOpen = false,
@@ -136,7 +139,7 @@ export function AnimatedModal({
             aria-describedby={description ? `${instanceId}-description` : undefined}
             aria-labelledby={`${instanceId}-title`}
             aria-modal="true"
-            className="relative my-auto w-full max-w-lg rounded-2xl border border-white/10 bg-slate-950 p-6 text-white shadow-2xl shadow-black/50 outline-none"
+            className="reign-dialog"
             exit={{ opacity: 0, scale: 0.97, y: reduceMotion ? 0 : 8 }}
             id={`${instanceId}-dialog`}
             initial={{ opacity: 0, scale: 0.97, y: reduceMotion ? 0 : 8 }}
@@ -145,7 +148,7 @@ export function AnimatedModal({
             tabIndex={-1}
             transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
           >
-            <div className="mb-5 flex items-start justify-between gap-5">
+            <div className="reign-dialog-heading">
               <div>
                 <h2 className="m-0 text-lg font-semibold tracking-tight" id={`${instanceId}-title`}>{title}</h2>
                 {description && (
@@ -163,7 +166,8 @@ export function AnimatedModal({
                 Close
               </button>
             </div>
-            <div className="text-sm leading-relaxed text-white/75">{children}</div>
+            <div className="reign-dialog-content">{children}</div>
+            {footer && <div className="reign-dialog-footer">{footer}</div>}
           </motion.div>
         </motion.div>
       )}
@@ -176,7 +180,7 @@ export function AnimatedModal({
         aria-controls={isOpen ? `${instanceId}-dialog` : undefined}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-300"
+        className="reign-dialog-trigger"
         onClick={() => setOpen(true)}
         type="button"
       >

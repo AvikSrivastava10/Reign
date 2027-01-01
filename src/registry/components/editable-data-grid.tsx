@@ -1,4 +1,5 @@
 "use client";
+import "./editable-data-grid.css";
 
 import { useMemo, useState } from "react";
 import type { KeyboardEvent } from "react";
@@ -147,7 +148,7 @@ export function EditableDataGrid<T extends Record<string, unknown>>({
   }
 
   return (
-    <div className={`w-full overflow-x-auto rounded-xl border border-white/10 ${className}`}>
+    <div className={`reign-cell-workshop w-full overflow-x-auto rounded-xl border border-white/10 ${className}`}><div className="reign-grid-session" aria-live="polite">{editedCells.size} edited cells{editing ? " / editing" : " / ready"}</div>
       <table aria-label={ariaLabel} className="w-full min-w-[560px] border-collapse text-left text-sm" role="grid">
         <thead className="bg-white/[0.035] text-xs uppercase tracking-wide text-white/55">
           <tr role="row">

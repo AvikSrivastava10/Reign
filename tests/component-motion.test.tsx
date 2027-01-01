@@ -185,7 +185,7 @@ test("carousel rotates automatically, pauses on focus and requires explicit rest
 
 test("carousel touch swipe advances while vertical scrolling does not", async () => {
   const view = render(<AnimatedCarousel slides={["Alpha", "Beta"]} />);
-  const surface = view.container.querySelector(".touch-pan-y")!;
+  const surface = view.container.querySelector(".reign-folio-stage")!;
   fireEvent.pointerDown(surface, { pointerId: 1, pointerType: "touch", clientX: 150, clientY: 40 });
   fireEvent.pointerUp(surface, { pointerId: 1, pointerType: "touch", clientX: 30, clientY: 45 });
   await waitFor(() => assert.ok(screen.getByRole("group", { name: "Slide 2 of 2" })));

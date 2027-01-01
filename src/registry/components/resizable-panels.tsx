@@ -1,4 +1,5 @@
 "use client";
+import "./resizable-panels.css";
 
 import { useId, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent, PointerEvent, ReactNode } from "react";
@@ -87,7 +88,7 @@ export function ResizablePanels({
       ref={containerRef}
       aria-label={ariaLabel}
       role="group"
-      className={`flex min-h-56 w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 text-slate-100 ${
+      className={`reign-workbench flex min-h-56 w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 text-slate-100 ${
         vertical ? "min-h-80 flex-col" : "min-w-0 flex-row"
       } ${className ?? ""}`}
       style={{ height: vertical ? 320 : undefined, minHeight: vertical ? 320 : 224, ...style }}
@@ -95,7 +96,7 @@ export function ResizablePanels({
     >
       <div
         id={`${id}-first`}
-        className="min-h-0 min-w-0 overflow-auto p-4"
+        className="reign-workbench-first min-h-0 min-w-0 overflow-auto p-4"
         aria-hidden={size === 0 || undefined}
         inert={size === 0}
         style={{ flex: `0 0 ${size}%` }}
@@ -104,6 +105,7 @@ export function ResizablePanels({
       </div>
       <div
         aria-label="Resize panels"
+        data-resize-handle=""
         aria-orientation={vertical ? "horizontal" : "vertical"}
         aria-controls={`${id}-first`}
         aria-valuemax={max}
@@ -143,7 +145,7 @@ export function ResizablePanels({
       />
       <div
         id={`${id}-second`}
-        className="min-h-0 min-w-0 flex-1 overflow-auto p-4"
+        className="reign-workbench-second min-h-0 min-w-0 flex-1 overflow-auto p-4"
       >
         {second}
       </div>
