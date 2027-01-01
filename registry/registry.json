@@ -5777,7 +5777,7 @@
       "id": "interlocking-image-chain",
       "name": "Interlocking Image Chain",
       "type": "registry:component",
-      "description": "Overlapping full-image tiles with rounded blue frames. Each lower tile cleanly covers the frame of the tile above.",
+      "description": "Overlapping full-image tiles with rounded charcoal frames. Each lower tile cleanly covers the frame of the tile above.",
       "category": "Image Effects",
       "tags": [
         "geometry",
